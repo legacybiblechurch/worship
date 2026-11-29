@@ -68,16 +68,16 @@ window.WORSHIP_SERVICE = [
     "passage": "2 Corinthians 8:8-15",
     "thesis": "This morning we will see that Paul called the Corinthian Christians to follow the example of the Macedonians in their giving, but also in the example of the grace and sacrifice of Jesus Christ so that we, in our giving, will trust God who will abundantly supply all of our needs.",
     "points": [
-      "1. Learn from example and teach by example . . .",
-      "a. with ______________ (8a)",
-      "b. with _______ (8b)",
-      "c. with ________ (9a)",
-      "d. with ___________ (9b)",
-      "2. Finish well what you started . . .",
-      "a. with READINESS",
-      "3. (10-12)",
-      "a. Share the Burden, share the Blessing (13-15)",
-      "4. STEWARDSHIP MINISTRY REPORT"
+      "1. FOLLOW and LEAD by example . . .",
+      "a. with SINCERITY (8a)",
+      "b. with LOVE (8b)",
+      "c. with GRACE (9a)",
+      "d. with SACRIFICE (9b)",
+      "2. Finish well what you BEGAN (10-11a) . . .",
+      "a. with EAGERNESS (11b)",
+      "b. with ABILITY (12)",
+      "3. In EQUALITY, share your ABUNDANCE and share your BURDENS (13-15).",
+      "STEWARDSHIP MINISTRY REPORT"
     ],
     "who": "Todd Barnett"
   },
