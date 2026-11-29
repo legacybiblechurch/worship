@@ -1106,9 +1106,17 @@
         paintRematch(slug);
       });
     }
-    function applyRematch(slug, c) {
+    // Words typed or fixed by hand while the new ones were on their way are never replaced on their own. The new
+    // words wait behind a button. Asked for by hand (force), they go in, and the typed ones can still come back.
+    function applyRematch(slug, c, force) {
       var r = rematch[slug], s = songOf(slug); if (!r) return;
       clearTimeout(r.timer);
+      if (r.touched && !force) {
+        r.phase = 'ready'; r.cand = c; paintRematch(slug);
+        toast('New lyrics are ready for “' + s.title + '”. The words you typed were kept.', 'ok', true);
+        return;
+      }
+      if (r.touched) r.old = { lyrics: JSON.parse(JSON.stringify(s.lyrics || [])), engineLines: s.engineLines || null };
       s.lyrics = JSON.parse(JSON.stringify(c.lyrics || []));
       s.engineLines = (c.engine && c.engine.lines) ? JSON.parse(JSON.stringify(c.engine.lines.filter(function (l) { return l.status !== 'excluded'; }))) : null;
       var wasSaved = !dirty[slug];      // the new link was already saved while the words were on their way
@@ -1124,14 +1132,18 @@
       var box = document.getElementById('rematch'); if (!box || curSlug() !== slug) return;
       var r = rematch[slug];
       if (!r || S.videoId(songOf(slug).youtube) !== r.vid) { box.className = 'rematch'; box.innerHTML = ''; return; }
-      box.className = 'rematch on' + (r.phase === 'done' ? ' done' : r.phase === 'failed' ? ' bad' : '');
+      box.className = 'rematch on' + (r.phase === 'done' || r.phase === 'ready' ? ' done' : r.phase === 'failed' ? ' bad' : '');
       box.innerHTML = '<span class="dot"></span><span class="m"></span>';
       var m = box.querySelector('.m');
       function btn(label, fn) { var b = el('button', 'btn quiet', label); b.type = 'button'; b.onclick = fn; box.appendChild(b); }
       if (r.phase === 'finding') m.textContent = 'Pending new lyrics';
       else if (r.phase === 'listening') {
         m.textContent = 'Pending new lyrics';
-        if (r.cand) btn('Use the words found so far', function () { applyRematch(slug, r.cand); });
+        if (r.cand) btn('Use the words found so far', function () { applyRematch(slug, r.cand, true); });
+      }
+      else if (r.phase === 'ready') {
+        m.textContent = 'New lyrics are ready. Your words were kept.';
+        if (r.cand) btn('Use the new lyrics', function () { applyRematch(slug, r.cand, true); });
       }
       else if (r.phase === 'done') {
         m.textContent = 'New lyrics are in.';
@@ -1552,6 +1564,7 @@
       document.getElementById('saveBtn').onclick = function () { saveSong(slug); };
       function changed() {
         dirty[slug] = true; paintSaveState();
+        var rm = rematch[slug]; if (rm && (rm.phase === 'finding' || rm.phase === 'listening')) rm.touched = true;   // typed by hand while new words are on their way
         var active = document.querySelector('.song-row.active');
         if (active && !active.querySelector('.unsaved')) renderRail();
       }
