@@ -356,7 +356,8 @@
       var lab = slideLabel.offsetHeight ? slideLabel.offsetHeight + (parseFloat(getComputedStyle(slideLabel).marginBottom) || 0) : 0;
       var room = window.innerHeight * 0.86 - lab;          // a clear margin top and bottom: some TVs trim the edges of the picture
       function set(px) { slideLines.style.fontSize = px + 'px'; }
-      function wide() { for (var i = 0; i < kids.length; i++) if (kids[i].getBoundingClientRect().width > W + 1) return true; return false; }
+      // a line is too wide when its box is wider than the screen allows, or when its words spill out of a box that has a width limit
+      function wide() { for (var i = 0; i < kids.length; i++) { var k = kids[i]; if (k.getBoundingClientRect().width > W + 1 || k.scrollWidth > W + 1 || k.scrollWidth > k.clientWidth + 1) return true; } return false; }
       function shrink(test) { var size = base, n = 0; set(size); while (test() && n++ < 60) { size *= 0.96; set(size); } return size; }
       var tall = function () { return slideLines.scrollHeight > room; };
       var wrapped = shrink(tall);
