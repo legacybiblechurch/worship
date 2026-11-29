@@ -64,7 +64,7 @@
       position: fixed; inset: 0;
       display: flex; flex-direction: column;
       align-items: center; justify-content: center;
-      padding: 4vw 7vw;
+      padding: 3vw 3.5vw;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.35s ease;
@@ -104,7 +104,7 @@
     .slide-lines.prose { align-items: stretch; text-align: left; width: min(92vw, 34ch); margin: 0 auto; gap: 0.55em; font-size: clamp(26px, 5.4vw, 104px); }
     .slide-lines.prose .slide-line { font-size: 1em; line-height: 1.34; text-wrap: pretty; }
     .nb { white-space: nowrap; }
-    .slide-lines.rich .slide-line { text-wrap: balance; max-width: min(86vw, 34ch); margin-left: auto; margin-right: auto; }
+    .slide-lines.rich .slide-line { text-wrap: balance; max-width: min(92vw, 34ch); margin-left: auto; margin-right: auto; }
     .slide-lines.rich .cite { display: block; font-size: 0.48em; font-weight: 600; letter-spacing: 0.08em; color: #C9A84C; margin-top: 0.5em; }
     .slide-lines.prose .vn { font-size: 0.5em; font-weight: 600; color: #C9A84C; vertical-align: 0.55em; margin-right: 0.45em; }
 
@@ -316,26 +316,30 @@
       }, 340);
     }
 
-    // Every slide fits the screen. Song words and a short point stay one line each: the size comes down until the
-    // longest line fits across. A line too long for that at a readable size is allowed to wrap. Then the whole
-    // slide is brought down until it fits top to bottom (a long So That sentence, a long point).
+    // Every slide fits the screen, as big as it can be. Two ways to lay a slide out are tried and the bigger one wins:
+    //   one line each  every line on its own row, the size brought down until the longest fits across
+    //   wrapped        long lines may break in two (evenly), the size brought down until it fits top to bottom
+    // A slide whose lines are short ends up one line each at full size. One with a long line wraps instead of shrinking
+    // the whole slide to fit it. A long So That sentence or point is always wrapped.
     function fitSlide(slide) {
       var kids = slideLines.children, k;
-      for (k = 0; k < kids.length; k++) kids[k].style.whiteSpace = '';
-      var base = parseFloat(getComputedStyle(slideLines).fontSize) || 40, size = base, tries = 0;
-      var W = window.innerWidth * 0.86, floor = base * 0.58;
+      function wrap(on) { for (var i = 0; i < kids.length; i++) kids[i].style.whiteSpace = on ? '' : 'nowrap'; }
+      wrap(true); slideLines.style.fontSize = '';
+      var base = parseFloat(getComputedStyle(slideLines).fontSize) || 40;
+      var W = window.innerWidth * 0.93;
       var lab = slideLabel.offsetHeight ? slideLabel.offsetHeight + (parseFloat(getComputedStyle(slideLabel).marginBottom) || 0) : 0;
-      var room = window.innerHeight * 0.84 - lab;
-      function set(px) { size = px; slideLines.style.fontSize = px + 'px'; }
+      var room = window.innerHeight * 0.9 - lab;
+      function set(px) { slideLines.style.fontSize = px + 'px'; }
       function wide() { for (var i = 0; i < kids.length; i++) if (kids[i].getBoundingClientRect().width > W + 1) return true; return false; }
-      var oneLine = !slide.rich || (slide.lines.length === 1 && String(slide.lines[0]).length <= 30);
-      if (oneLine) {
-        for (k = 0; k < kids.length; k++) kids[k].style.whiteSpace = 'nowrap';
-        while (wide() && size * 0.95 >= floor && tries++ < 40) set(size * 0.95);
-        if (wide()) for (k = 0; k < kids.length; k++) kids[k].style.whiteSpace = '';
-      }
-      tries = 0;
-      while (slideLines.scrollHeight > room && tries++ < 40) set(size * 0.95);
+      function shrink(test) { var size = base, n = 0; set(size); while (test() && n++ < 60) { size *= 0.96; set(size); } return size; }
+      var tall = function () { return slideLines.scrollHeight > room; };
+      var wrapped = shrink(tall);
+      var longText = slide.rich && !(slide.lines.length === 1 && String(slide.lines[0]).length <= 34);
+      if (longText) return;                                   // a sentence: wrapped is the only sensible layout
+      wrap(false);
+      var single = shrink(function () { return wide() || tall(); });
+      if (single >= wrapped * 0.8) return;                    // one line each, unless wrapping buys clearly bigger words
+      wrap(true); set(wrapped);
     }
 
     /* ── DVD SCREENSAVER ──────────────────────── */
