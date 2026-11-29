@@ -590,7 +590,7 @@
     // the slide before it says so, so nobody presses Next into an instrumental. A recording with no times gets no
     // note: nothing is guessed. All of this is extra. If any part of it fails the slides run exactly as before.
     var Waits = (function () {
-      var cache = {}, GAP = 7, INTRO = 8, LEAD = 1;      // LEAD: the words go up one second before they are sung
+      var cache = {}, GAP = 6, INTRO = 8, LEAD = 1;      // LEAD: the words go up one second before they are sung
       function norm(t) { return String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ''); }
       function clock(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + (s % 60); }
       function getJSON(url) { return fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('none'); return r.json(); }); }
@@ -616,6 +616,7 @@
         if (!A.length || !B.length) return 0;
         var hit = 0; A.forEach(function (w) { if (B.some(function (x) { return alike(w, x); })) hit++; });
         if (hit < Math.min(2, A.length, B.length)) return 0;
+        if (hit <= 2 && A.length >= 3 && B.length >= 3 && hit / Math.max(A.length, B.length) <= 0.4) return 0;   // two lines that only share everyday words ("take", "let") are not the same line
         return hit / Math.min(A.length, B.length);
       }
       function mark(song, lines) {
@@ -633,7 +634,9 @@
           if (a < 0) return;
           var b = a;
           if (sl.lines.length > 1) { b = find(last, a + 1, sl.lines.length + 2); if (b < 0) b = score(last, T[a].w) >= 0.6 ? a : -1; }
-          if (b < 0) { j = a + 1; at[i] = { a: a, b: -1 }; return; }                       // the start is known, the end is not: no wait is claimed after it
+          if (b < 0) return;                                     // only half found (a credit under the title, say): it is not placed and takes no line
+          // the last line sung again straight away (a hymn's repeated closing line) is still this slide
+          while (b + 1 < T.length && score(last, T[b + 1].w) >= 0.9 && score(T[b + 1].w, last) >= 0.9) b++;
           at[i] = { a: a, b: b }; placed++; j = b + 1;
         });
         if (!words || placed / words < 0.7) return false;      // the words were changed too much to trust the times
@@ -641,7 +644,7 @@
         song.slides.forEach(function (sl, i) { if (sung(sl)) sungIdx.push(i); });
         sungIdx.forEach(function (i, n) {
           var me = at[i], nextI = sungIdx[n + 1], nx = nextI != null ? at[nextI] : null;
-          if (!me || me.b < 0 || nextI == null || me.b + 1 >= T.length) return;
+          if (!me || nextI == null || me.b + 1 >= T.length) return;
           var gap = T[me.b + 1].t0 - T[me.b].t1;
           if (gap < GAP) return;
           if (nx && nx.a <= me.b) return;                        // the two slides overlap in the recording: nothing is claimed
@@ -650,8 +653,12 @@
           song.slides[i].wait = 'Hold here. Music only for about ' + Math.round(until - T[me.b].t1) + ' seconds';
           song.slides[i].waitUntil = until; wrote = true;
         });
-        var head = song.slides[0], f = sungIdx[0];
-        if (head && head.title && f != null && at[f] && at[f].a === 0 && T[0].t0 >= INTRO) { head.wait = 'The singing starts about ' + clock(T[0].t0) + ' into the song'; head.waitUntil = T[0].t0; wrote = true; }
+        // the intro: every slide ahead of the first sung line (the title, a credit) says when the singing starts
+        var f = -1; sungIdx.some(function (i) { if (at[i]) { f = i; return true; } return false; });
+        if (f > 0 && at[f].a === 0 && T[0].t0 >= INTRO && song.slides[0] && song.slides[0].title) {
+          for (var q = 0; q < f; q++) { song.slides[q].wait = 'The singing starts about ' + clock(T[0].t0) + ' into the song'; song.slides[q].waitUntil = T[0].t0; }
+          wrote = true;
+        }
         return wrote;
       }
       function apply(list) {
