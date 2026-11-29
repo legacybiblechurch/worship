@@ -2311,9 +2311,59 @@
       });
       return g;
     }
+    // A second import, onto a page that already has work on it, keeps that work. Only what the guide has and the
+    // page lacks is added: a missing reading, songs that are not on the list, an empty sermon field, the prayer.
+    function hasWork() { return order.some(function (it) { return !(it.type === 'words' && it.id === 'lords-table'); }); }
+    function mergeGuide(g) {
+      var added = [], firstKey = null;
+      pick = null; swapKey = null;
+      function note(it, label) { if (it && !firstKey) firstKey = it.key; added.push(label); }
+      var reading = firstOf('scripture');
+      if (g.reading && !reading) { reading = addItem({ type: 'scripture', ref: g.reading, who: g.reader, version: defaultVersion(), verses: [] }); note(reading, 'the reading (' + g.reading + ')'); autoFetch(reading); }
+      else if (g.reading && !reading.ref) { reading.ref = g.reading; if (!reading.who) reading.who = g.reader; note(reading, 'the reading (' + g.reading + ')'); autoFetch(reading); }
+      // each name in the guide is either a song we already have or a new one to find
+      function resolve(name) { var top = S.searchLibrary(name, 1)[0]; return top && top.score >= 80 ? { slug: top.slug, title: top.title, lib: true } : { slug: S.slugify(name), title: name, lib: false }; }
+      var s1 = g.songs1.map(resolve), s2 = g.songs2.map(resolve), closing = s2.map(function (x) { return x.slug; });
+      function place(slug, opening) {
+        var songs = order.filter(function (x) { return x.type === 'song' && !x.after; });
+        // the opening song is missing and a closing song is sitting in its place: the new one goes first
+        if (opening && songs.length && closing.indexOf(songs[0].slug) >= 0) { var it = withKey({ type: 'song', slug: slug }); order.splice(order.indexOf(songs[0]), 0, it); return it; }
+        return addItem({ type: 'song', slug: slug });
+      }
+      function addSongs(list, opening) {
+        list.forEach(function (x) {
+          if (!x.slug || order.some(function (it) { return it.type === 'song' && !it.after && it.slug === x.slug; })) return;
+          if (x.lib) { note(place(x.slug, opening), '“' + x.title + '”'); return; }
+          if (!connected) { setTimeout(function () { findNew(x.title); }, 50); return; }
+          note(place(x.slug, opening), '“' + x.title + '” (new: it will be found)');
+          setTimeout(function () { var keep = current; findNew(x.title); if (keep && keep !== current) select(keep); }, 50);
+        });
+      }
+      addSongs(s1, true);
+      var sermon = firstOf('sermon');
+      if (!sermon && (g.title || g.points.length)) note(addItem({ type: 'sermon', title: g.title, passage: g.passage, thesis: g.thesis, points: g.points }), 'the sermon with ' + g.points.length + ' points');
+      else if (sermon) {
+        var bits = [];
+        if (g.title && !sermon.title) { sermon.title = g.title; bits.push('title'); }
+        if (g.passage && !sermon.passage) { sermon.passage = g.passage; bits.push('passage'); }
+        if (g.thesis && !sermon.thesis) { sermon.thesis = g.thesis; bits.push('So That'); }
+        if (g.points.length && !(sermon.points || []).filter(String).length) { sermon.points = g.points; bits.push(g.points.length + ' points'); }
+        if (bits.length) note(sermon, 'the sermon’s ' + bits.join(' and '));
+      }
+      if (!saved['lords-table']) saved['lords-table'] = { title: 'The Lord’s Table', lyrics: [] };
+      if (!order.some(function (it) { return it.type === 'words' && it.id === 'lords-table'; })) addItem({ type: 'words', id: 'lords-table' });
+      addSongs(s2, false);
+      var prayer = firstOf('prayer');
+      if (g.prayer && !prayer) note(addItem({ type: 'prayer', who: g.prayer }), 'closing prayer (' + g.prayer + ')');
+      else if (g.prayer && !prayer.who) { prayer.who = g.prayer; note(prayer, 'closing prayer (' + g.prayer + ')'); }
+      order = canonical(); persistOrder();
+      if (firstKey) select(firstKey); else { renderRail(); renderMain(); }
+      toast(added.length ? 'Added ' + added.join(', ') + '. The rest of this page was kept as it was.' : 'Nothing was missing. This page was kept as it was.', 'ok', true);
+    }
     function applyGuide(g) {
+      if (hasWork()) { mergeGuide(g); return; }
       var report = [];
-      order = [];
+      order = []; pick = null;
       if (g.reading) { addItem({ type: 'scripture', ref: g.reading, who: g.reader, version: defaultVersion(), verses: [] }); report.push('the reading (' + g.reading + ')'); }
       function addSongs(names) {
         names.forEach(function (name) {
