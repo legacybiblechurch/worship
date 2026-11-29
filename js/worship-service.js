@@ -60,7 +60,7 @@ window.WORSHIP_SERVICE = [
   },
   {
     "type": "song",
-    "slug": "be-thou-my-vision"
+    "slug": "take-my-life-and-let-it-be"
   },
   {
     "type": "sermon",
@@ -87,11 +87,11 @@ window.WORSHIP_SERVICE = [
   },
   {
     "type": "song",
-    "slug": "how-deep-the-fathers-love-for-us"
+    "slug": "thou-who-wast-rich-beyond-all-splendor"
   },
   {
     "type": "song",
-    "slug": "jesus-paid-it-all"
+    "slug": "when-i-survey-the-wondrous-cross"
   },
   {
     "type": "prayer",
