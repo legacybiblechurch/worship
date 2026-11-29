@@ -585,7 +585,8 @@
     var cite = '', m = String(line).match(CITE);
     if (m) { cite = m[1]; line = String(line).slice(0, m.index); }
     var t = escHtml(line).replace(/(\S+-\S+)/g, '<span class="nb">$1</span>');   // keep soon-coming on one line
-    t = t.replace(/\b([A-Z][A-Z'’-]{2,}[A-Z])\b/g, '<u>$1</u>');
+    // a word in capitals inside a sentence is a filled blank and is underlined. A line that is all capitals is a heading and is left plain
+    if (/[a-z]/.test(String(line))) t = t.replace(/\b([A-Z][A-Z'’-]{2,}[A-Z])\b/g, '<u>$1</u>');
     if (/^\s*[a-h]\.\s/.test(line)) t = '<span class="sub">&emsp;&emsp;' + t + '</span>';
     if (cite) t += '<span class="cite">' + escHtml(cite) + '</span>';   // the reference on its own small line
     return t;

@@ -476,7 +476,7 @@
     // for Sunday is kept for ten minutes, so a refresh inside that minute shows it and not the copy from before.
     try { (function () { var k = JSON.parse(localStorage.getItem('lbc-studio-just-set') || 'null'); if (k && k.text && Date.now() - k.at < 600000) new Function(k.text)(); else localStorage.removeItem('lbc-studio-just-set'); })(); } catch (e) {}
   </script>
-  <script src="js/sheet.js?v=42"></script>
+  <script src="js/sheet.js?v=43"></script>
   <script>
   (function () {
     'use strict';
