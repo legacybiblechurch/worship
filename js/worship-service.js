@@ -66,7 +66,7 @@ window.WORSHIP_SERVICE = [
     "type": "sermon",
     "title": "The Poor Who Are Rich",
     "passage": "2 Corinthians 8:8-15",
-    "thesis": "This morning we will see that Paul called the Corinthian Christians to follow the example of the Macedonians in their giving, but also in the example of the grace and sacrifice of Jesus Christ so that we, in our giving, will trust God who will abundantly supply all of our needs.",
+    "thesis": "Paul called the Corinthians and us to follow and lead with the example of sincere, loving giving, with the grace and sacrifice of Jesus, trusting God to abundantly supply all our needs.",
     "points": [
       "1. FOLLOW and LEAD by example . . .",
       "a. with SINCERITY (8a)",

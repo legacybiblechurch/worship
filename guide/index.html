@@ -147,11 +147,24 @@
         return svc.filter(function (it) { return it.type === 'song' && !it.after; }).map(function (it) { return LBCSheet.titleOf(it.slug).replace(/'/g, '\u2019'); });
       } catch (e) { return []; }
     }
+    // The song lines of a guide: every line under SINGING and under SINGING & GIVING, up to the next heading, and any
+    // line that only says "Song". Whatever is typed there is a stand-in. The songs are chosen in the Studio.
+    function isHead(t) { return /[A-Z]{3,}/.test(t) && !/[a-z]/.test(t); }
+    function songSpots(list, textOf) {
+      var on = false, out = [];
+      list.forEach(function (p) {
+        var t = String(textOf(p)).replace(/\s+/g, ' ').trim(); if (!t) return;
+        if (/^song$/i.test(t)) { out.push(p); return; }
+        if (isHead(t)) { on = /^SINGING( ?(&|AND) ?GIVING)?$/.test(t); return; }
+        if (on) out.push(p);
+      });
+      return out;
+    }
     function songNames() {
       try {
         var titles = songsFor(doc.textContent);
         if (!titles.length) return;
-        var spots = [].slice.call(doc.querySelectorAll('section.docx p')).filter(function (p) { return /^song$/i.test(p.textContent.trim()); });
+        var spots = songSpots([].slice.call(doc.querySelectorAll('section.docx p')), function (p) { return p.textContent; });
         spots.forEach(function (p, i) {
           if (!titles[i]) return;
           var w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), n, first = true;
@@ -187,7 +200,7 @@
         });
       } catch (e) {}
     }
-    // ── The print copy: Pastor Todd's own Word document with the songs written in where it says "Song". Nothing else
+    // ── The print copy: Pastor Todd's own Word document with the Studio's songs written on its song lines. Nothing else
     // in it is touched, so it prints exactly as he made it. It is made here in the browser and downloaded.
     function printCopy() {
       if (!shown) return Promise.reject(new Error('No worship guide is posted yet.'));
@@ -200,12 +213,12 @@
         var titles = songsFor(paras.map(textOf).join(' '));
         if (!titles.length) throw new Error('The songs for this guide are not set in the Studio yet, so there is nothing to write in.');
         var n = 0;
-        paras.forEach(function (p) {
-          if (!/^song$/i.test(textOf(p).trim()) || !titles[n]) return;
+        songSpots(paras, textOf).forEach(function (p) {
+          if (!titles[n]) return;
           var ts = [].slice.call(p.getElementsByTagNameNS(W, 't')), first = true, title = titles[n++];
           ts.forEach(function (t) { if (!t.textContent.trim() && !first) return; t.textContent = first ? title : ''; first = false; });
         });
-        if (!n) throw new Error('This guide has no \u201cSong\u201d lines to fill in.');
+        if (!n) throw new Error('This guide has no song lines to fill in.');
         zip.file('word/document.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' + new XMLSerializer().serializeToString(dom).replace(/^<\?xml[^>]*\?>\s*/, ''));
         return zip.generateAsync({ type: 'blob', compression: 'DEFLATE', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }).then(function (blob) { return { blob: blob, songs: n }; });
       });
