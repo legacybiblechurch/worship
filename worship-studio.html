@@ -2330,7 +2330,11 @@
         if (opening && songs.length && closing.indexOf(songs[0].slug) >= 0) { var it = withKey({ type: 'song', slug: slug }); order.splice(order.indexOf(songs[0]), 0, it); return it; }
         return addItem({ type: 'song', slug: slug });
       }
+      // Every song slot the guide has is already filled here: the songs were chosen on this page, so the guide's
+      // own song names are left out. (Otherwise a song swapped for another would come back as an extra row.)
+      var full = order.filter(function (x) { return x.type === 'song' && !x.after; }).length >= s1.length + s2.length;
       function addSongs(list, opening) {
+        if (full) return;
         list.forEach(function (x) {
           if (!x.slug || order.some(function (it) { return it.type === 'song' && !it.after && it.slug === x.slug; })) return;
           if (x.lib) { note(place(x.slug, opening), '“' + x.title + '”'); return; }
