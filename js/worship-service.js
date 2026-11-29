@@ -60,7 +60,7 @@ window.WORSHIP_SERVICE = [
   },
   {
     "type": "song",
-    "slug": "take-my-life-and-let-it-be"
+    "slug": "jesus-paid-it-all"
   },
   {
     "type": "sermon",
@@ -82,10 +82,6 @@ window.WORSHIP_SERVICE = [
     "who": "Todd Barnett"
   },
   {
-    "type": "words",
-    "id": "lords-table"
-  },
-  {
     "type": "song",
     "slug": "thou-who-wast-rich-beyond-all-splendor"
   },
@@ -94,14 +90,9 @@ window.WORSHIP_SERVICE = [
     "slug": "when-i-survey-the-wondrous-cross"
   },
   {
-    "type": "prayer",
-    "who": "Quaid Barnett"
-  },
-  {
     "type": "song",
-    "slug": "the-king-of-glory-psalm-24",
-    "after": true,
-    "start": 27
+    "slug": "amazing-grace",
+    "after": true
   }
 ];
 
