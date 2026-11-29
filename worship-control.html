@@ -157,6 +157,7 @@
     .song-name .ty { font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
     .thumb-label .kick { color: var(--ink-faint); font-weight: 500; letter-spacing: 0.04em; text-transform: none; }
     .thumb-lines .cue { color: var(--ink-faint); font-style: italic; }
+    .thumb-lines .wait { color: var(--gold); font-weight: 600; margin-top: 5px; }
 
     /* ── main / slide grid ──────────────────── */
     #main { flex: 1; overflow-y: auto; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; }
@@ -549,6 +550,7 @@
         // every line of the slide, exactly as the TV shows it, so the operator never has to look up
         var preview = slide.lines.map(function (l) { return '<span class="tl">' + (slide.rich ? LBCSheet.markup(l) : esc(l)) + '</span>'; }).join('');
         if (slide.cue) preview += '<span class="tl cue">' + esc(slide.cue) + '</span>';
+        if (slide.wait) preview += '<span class="tl wait">' + esc(slide.wait) + '</span>';
         return '<div class="slide-thumb' + (isActive ? ' active' : '') + '" onclick="goTo(' + songIdx + ',' + i + ')">' +
           (isActive ? '<div class="live-badge">Live</div>' : '') +
           '<div class="thumb-label">' + esc(thumbLabel(slide, i)) + (slide.kicker && slide.kicker !== slide.label ? '<span class="kick"> · ' + esc(slide.kicker) + '</span>' : '') + '</div>' +
@@ -577,8 +579,82 @@
     document.getElementById('btn-prev').addEventListener('click', prev);
     document.getElementById('btn-blank').addEventListener('click', toggleBlank);
 
+    // ── Music-only breaks. A saved song keeps the time each line is sung in its recording (verified/<video>.json; a
+    // song picked from the finder has the same in drafts/<slug>.json). Where the next slide's words are a long way off,
+    // the slide before it says so, so nobody presses Next into an instrumental. A recording with no times gets no
+    // note: nothing is guessed. All of this is extra. If any part of it fails the slides run exactly as before.
+    var Waits = (function () {
+      var cache = {}, GAP = 10, INTRO = 12;
+      function norm(t) { return String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ''); }
+      function clock(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + (s % 60); }
+      function getJSON(url) { return fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('none'); return r.json(); }); }
+      function timings(song) {
+        var vid = LBCSheet.videoId(song.youtube);
+        if (!vid) return Promise.resolve([]);
+        if (cache[vid]) return cache[vid];
+        return (cache[vid] = getJSON('verified/' + vid + '.json').then(function (d) { if (!d.lines || !d.lines.length) throw new Error('none'); return d.lines; })
+          .catch(function () {
+            return getJSON('drafts/' + song.slug + '.json').then(function (d) {
+              var c = (d.candidates || []).filter(function (x) { return x.videoId === vid; })[0];
+              return c && c.engine && c.engine.lines ? c.engine.lines.filter(function (l) { return l.status !== 'excluded'; }) : [];
+            });
+          }).catch(function () { return []; }));
+      }
+      // find each slide's first and last line among the timed lines, in order. Returns true when a note was written.
+      function mark(song, lines) {
+        var T = (lines || []).filter(function (l) { return l && l.t0 != null && l.t1 != null; }).map(function (l) { return { n: norm(l.text), t0: +l.t0, t1: +l.t1 }; });
+        if (T.length < 2) return false;
+        var j = 0, placed = 0, words = 0, spans = [];
+        function find(n) {
+          if (n.length < 4) return -1;
+          for (var k = j; k < Math.min(T.length, j + 8); k++) { var m = T[k].n; if (m === n || (m.length > 5 && n.indexOf(m) >= 0) || m.indexOf(n) >= 0) return k; }
+          return -1;
+        }
+        function sung(sl) { return !sl.title && !sl.logo && sl.lines && sl.lines.length; }
+        song.slides.forEach(function (sl, i) {
+          spans[i] = null;
+          if (!sung(sl)) return;
+          words++;
+          var firstN = norm(sl.lines[0]), lastN = norm(sl.lines[sl.lines.length - 1]);
+          var a = find(firstN); if (a < 0) return;
+          var b = a;
+          if (sl.lines.length > 1) { j = lastN === firstN ? a + 1 : a; b = find(lastN); if (b < 0) b = a; }
+          spans[i] = { t0: T[a].t0, t1: T[b].t1 }; placed++;
+          j = T[b].n === lastN ? b + 1 : b;          // a line split over two slides is found again on the next one
+        });
+        if (!words || placed / words < 0.7) return false;      // the words were changed too much to trust the times
+        var wrote = false, last = -1, firstSung = -1;
+        song.slides.forEach(function (sl, i) {
+          if (!sung(sl)) return;
+          if (firstSung < 0) firstSung = i;
+          if (!spans[i]) { last = -1; return; }                 // no claim is made across a slide that could not be placed
+          if (last >= 0) {
+            var gap = spans[i].t0 - spans[last].t1;
+            if (gap >= GAP) { song.slides[last].wait = 'Hold here. Music only for about ' + (Math.round(gap / 5) * 5) + ' seconds'; wrote = true; }
+          }
+          last = i;
+        });
+        var head = song.slides[0];
+        if (head && head.title && firstSung > 0 && spans[firstSung] && spans[firstSung].t0 >= INTRO) { head.wait = 'The singing starts about ' + clock(spans[firstSung].t0) + ' into the song'; wrote = true; }
+        return wrote;
+      }
+      function apply(list) {
+        if (!window.fetch || !window.Promise || !window.LBCSheet || !LBCSheet.videoId) return;
+        list.forEach(function (song) {
+          if (!song || song.type !== 'song' || song.after || !song.youtube || !song.slides) return;
+          timings(song).then(function (lines) {
+            if (songs.indexOf(song) < 0) return;                // the service was reloaded while this was on its way
+            var ok = false; try { ok = mark(song, lines); } catch (e) {}
+            if (ok) { try { render(); } catch (e) {} }
+          }).catch(function () {});
+        });
+      }
+      return { apply: apply };
+    })();
+
     function init(items) {
       songs = buildSongs(items);
+      try { Waits.apply(songs); } catch (e) {}
       try {
         var saved = JSON.parse(localStorage.getItem('lbc-worship-state') || 'null');
         if (saved && saved.songIndex != null) {
