@@ -190,6 +190,13 @@
     .pt input { min-height: 0; }
     .pt textarea:focus, .pt input:focus { outline: none; border-color: var(--ink-faint); }
     .pt small { display: block; color: var(--ink-faint); font-size: 11.5px; margin-top: 6px; }
+    .blanks { margin: 12px 16px 0; padding: 13px 14px; border: 1px solid rgba(201,168,76,0.45); border-radius: 9px; background: rgba(201,168,76,0.06); display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
+    .blanks:empty { display: none; }
+    .blanks b { font-size: 13.5px; color: var(--ink); }
+    .blanks textarea { width: 100%; font: inherit; font-size: 14px; line-height: 1.55; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; resize: vertical; min-height: 84px; }
+    .blanks textarea:focus { outline: none; border-color: var(--ink-faint); }
+    .blanks small { color: var(--ink-faint); font-size: 11.5px; }
+    .blanks .btn { align-self: flex-start; }
     .addpt { width: 100%; font: inherit; font-size: 13.5px; font-weight: 600; background: none; border: 1px dashed var(--line); color: var(--ink-dim); border-radius: 8px; padding: 12px; cursor: pointer; }
     .addpt:hover { color: var(--ink); border-color: var(--ink-faint); }
 
@@ -708,6 +715,10 @@
     }
     function isReady(slug) { var s = songOf(slug); return !!(s.lyrics && s.lyrics.length); }
     // is this item of the order ready for Sunday?
+    // The printed guide leaves blanks in the sermon outline for people to write in. On the TV the words are shown,
+    // so a sermon whose points still hold blanks is not finished.
+    function sermonBlanks(it) { var n = 0; ((it && it.points) || []).forEach(function (p) { var m = String(p).match(/_{3,}/g); if (m) n += m.length; }); return n; }
+    function stamp(points) { var t = (points || []).join('\n'), h = 5381; for (var i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
     function itemReady(it) {
       if (it.type === 'song') return it.after ? !!S.videoId(songOf(it.slug).youtube) : isReady(it.slug);   // the After Prayer Song is audio only: a recording is all it needs
       if (it.type === 'scripture') return !!(it.verses && it.verses.length);
@@ -831,7 +842,7 @@
         rowFor('Scripture Reading', reading, !!(reading && itemReady(reading)), !reading ? 'Click here, then type the passage' : 'Type it in, like Psalm 24, and click Get the passage',
                reading ? (reading.ref || 'Reading') + ' · ' + (reading.version || '') : '', function () { return { type: 'scripture', ref: '', version: defaultVersion(), verses: [] }; }, 'to the top'),
         songRow('Opening Song', opening, 'under the reading'),
-        rowFor('Sermon', sermon, !!(sermon && itemReady(sermon)), !sermon ? 'Click here: the title and the points' : 'Needs a title',
+        rowFor('Sermon', sermon, !!(sermon && itemReady(sermon) && !sermonBlanks(sermon)), !sermon ? 'Click here: the title and the points' : !itemReady(sermon) ? 'Needs a title' : 'The points still have blanks. Click to fill them',
                sermon ? sermon.title + (sermon.points && sermon.points.filter(String).length ? ' · ' + sermon.points.filter(String).length + ' points' : '') : '', function () { return { type: 'sermon', title: '', passage: '', points: [] }; }, 'under the opening song'),
         rowFor('Lord’s Table', table, !!(table && itemReady(table)), !table ? 'Click here and type what the TV shows during the Table' : 'Type what the TV shows during the Table. It is kept from week to week', 'Words in',
                function () { if (!saved['lords-table']) saved['lords-table'] = { title: 'The Lord’s Table', lyrics: [] }; return { type: 'words', id: 'lords-table' }; }, 'under the sermon'),
@@ -1905,6 +1916,7 @@
             '<label>So that</label><textarea id="thesisIn" rows="2" placeholder="In preparation for the soon-coming end, pray, love, and serve so that God will be glorified."></textarea>' +
           '</div>' +
           '<div class="pane-head">Points<span class="hint">CAPITAL words come out underlined</span><button class="addpt" id="addPt">+ Add a slide</button></div>' +
+          '<div class="blanks" id="blanks"></div>' +
           '<div class="points" id="points"></div>' +
         '</div>' + previewPane() + '</div>';
       main.querySelector('.main-title').textContent = 'Sermon' + (it.title ? ' · ' + it.title : '');
@@ -1943,15 +1955,40 @@
         h.appendChild(up); h.appendChild(dn); h.appendChild(rm); c.appendChild(h);
         var ta = document.createElement('textarea'); ta.value = it.points[i]; ta.rows = Math.max(2, it.points[i].split('\n').length);
         ta.placeholder = '1. REMEMBER the imminent return of Christ (7a), therefore . . .';
-        ta.oninput = function () { it.points[i] = ta.value.replace(/\r/g, '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean).join('\n'); touched(); paintItemPreview(it); markHere('.pv', slideOf(i)); markHere('.pt', i); renameCards(); };
+        ta.oninput = function () { it.points[i] = ta.value.replace(/\r/g, '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean).join('\n'); touched(); paintItemPreview(it); markHere('.pv', slideOf(i)); markHere('.pt', i); renameCards(); paintBlanks(); };
         ta.onfocus = function () { markHere('.pv', slideOf(i)); markHere('.pt', i); };
         c.appendChild(ta);
         c.appendChild(el('small', '', 'Everything in this box is on the TV at the same time.'));
         insertButtons(c, i, function (at) { it.points.splice(at, 0, ''); touched(); paint(at); });
         return c;
       }
+      // The words for the blanks arrive as a list (a text from the preacher). Pasted here, they fill the blanks in order.
+      function blankLabel(n) { return n === 1 ? '1 blank to fill' : n + ' blanks to fill'; }
+      function paintBlanks() {
+        var box = document.getElementById('blanks'); if (!box) return;
+        var n = sermonBlanks(it);
+        if (!n) { box.innerHTML = ''; return; }
+        if (box.firstChild) { box.querySelector('b').textContent = blankLabel(n); return; }
+        box.innerHTML = '<b></b><textarea id="blankWords" spellcheck="false" placeholder="Paste the words for the blanks here, in order"></textarea>' +
+          '<button class="btn primary" id="blankFill" type="button">Fill the blanks</button><small>The printed guide keeps its blanks. These words go on the TV only.</small>';
+        box.querySelector('b').textContent = blankLabel(n);
+        document.getElementById('blankFill').onclick = function () {
+          var words = [];
+          document.getElementById('blankWords').value.split('\n').forEach(function (ln) {
+            ln.replace(/^\s*(?:\d+|[a-zA-Z])[.)]\s*/, '').split(/\s*[,;]\s*/).forEach(function (w) { w = w.trim(); if (w) words.push(w.toUpperCase()); });
+          });
+          var need = sermonBlanks(it);
+          if (!words.length) { toast('Paste the words first.', 'err'); return; }
+          if (words.length !== need) { toast('The points have ' + need + (need === 1 ? ' blank' : ' blanks') + ' and the list has ' + words.length + (words.length === 1 ? ' word' : ' words') + '. Nothing was changed.', 'err', true); return; }
+          var k = 0;
+          it.points = it.points.map(function (p) { return String(p).replace(/_{3,}/g, function () { return words[k++]; }); });
+          touched(); paint();
+          toast('The blanks are filled. Read each point once.', 'ok');
+        };
+      }
       function paint(focusIdx) {
         list.innerHTML = '';
+        paintBlanks();
         it.points.forEach(function (_, i) { list.appendChild(card(i)); });
         document.getElementById('addPt').onclick = function () {
           var cur = list.querySelector('.pt.here'), at = cur ? +cur.dataset.block + 1 : it.points.length;
@@ -2345,13 +2382,15 @@
       }
       addSongs(s1, true);
       var sermon = firstOf('sermon');
-      if (!sermon && (g.title || g.points.length)) note(addItem({ type: 'sermon', title: g.title, passage: g.passage, thesis: g.thesis, points: g.points }), 'the sermon with ' + g.points.length + ' points');
+      if (!sermon && (g.title || g.points.length)) note(addItem({ type: 'sermon', title: g.title, passage: g.passage, thesis: g.thesis, points: g.points, from: stamp(g.points) }), 'the sermon with ' + g.points.length + ' points');
       else if (sermon) {
         var bits = [];
         if (g.title && !sermon.title) { sermon.title = g.title; bits.push('title'); }
         if (g.passage && !sermon.passage) { sermon.passage = g.passage; bits.push('passage'); }
         if (g.thesis && !sermon.thesis) { sermon.thesis = g.thesis; bits.push('So That'); }
-        if (g.points.length && !(sermon.points || []).filter(String).length) { sermon.points = g.points; bits.push(g.points.length + ' points'); }
+        if (g.points.length && !(sermon.points || []).filter(String).length) { sermon.points = g.points; sermon.from = stamp(g.points); bits.push(g.points.length + ' points'); }
+        // the outline came from an earlier copy of the guide and nobody has changed it here: the guide's new outline replaces it
+        else if (g.points.length && sermon.from && stamp(sermon.points) === sermon.from && stamp(g.points) !== sermon.from) { sermon.points = g.points; sermon.from = stamp(g.points); bits.push('new outline'); }
         if (bits.length) note(sermon, 'the sermon’s ' + bits.join(' and '));
       }
       if (!saved['lords-table']) saved['lords-table'] = { title: 'The Lord’s Table', lyrics: [] };
@@ -2377,7 +2416,7 @@
         });
       }
       addSongs(g.songs1);
-      if (g.title || g.points.length) { addItem({ type: 'sermon', title: g.title, passage: g.passage, thesis: g.thesis, points: g.points }); report.push('the sermon with ' + g.points.length + ' points'); }
+      if (g.title || g.points.length) { addItem({ type: 'sermon', title: g.title, passage: g.passage, thesis: g.thesis, points: g.points, from: stamp(g.points) }); report.push('the sermon with ' + g.points.length + ' points'); }
       if (!saved['lords-table']) saved['lords-table'] = { title: 'The Lord’s Table', lyrics: [] };
       addItem({ type: 'words', id: 'lords-table' });
       addSongs(g.songs2);
