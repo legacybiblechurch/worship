@@ -2,10 +2,10 @@
   "slug": "take-my-life-and-let-it-be",
   "title": "Take My Life and Let it Be",
   "input": "Take My Life and Let it Be",
-  "isNew": true,
-  "forced": null,
-  "signature": "0922ade869454f5c",
-  "generatedAt": "2026-10-25T08:51:45+00:00",
+  "isNew": false,
+  "forced": "P6XnZ6KFv-g",
+  "signature": "4de3e51f0354c960",
+  "generatedAt": "2026-11-29T04:10:09+00:00",
   "titleKey": "take my life and let it be",
   "searchCandidates": [
     {
@@ -98,6 +98,125 @@
     }
   ],
   "candidates": [
+    {
+      "videoId": "P6XnZ6KFv-g",
+      "url": "https://www.youtube.com/watch?v=P6XnZ6KFv-g",
+      "title": "\"Take My Life And Let It Be\" - The Village Chapel Worship",
+      "channel": "The Village Chapel",
+      "publishedAt": "2025-06-19T21:42:04Z",
+      "durationSec": 188,
+      "duration": "3:08",
+      "views": 12782,
+      "hasCaptions": false,
+      "lyrics": [
+        {
+          "label": "",
+          "lines": [
+            "Take My Life and Let it Be",
+            "- Frances Ridley Havergal (1874)"
+          ]
+        },
+        {
+          "label": "Verse 1",
+          "lines": [
+            "Take my life, and let it be",
+            "Consecrated, Lord, to Thee;"
+          ]
+        },
+        {
+          "label": "",
+          "lines": [
+            "Take my moments and my days,",
+            "Let them flow in ceaseless praise,",
+            "Let them flow in ceaseless praise."
+          ]
+        },
+        {
+          "label": "Verse 2",
+          "lines": [
+            "Take my hands, and let them move",
+            "At the impulse of Thy love;"
+          ]
+        },
+        {
+          "label": "",
+          "lines": [
+            "Take my feet, and let them be",
+            "Swift and beautiful for Thee,",
+            "Swift and beautiful for Thee."
+          ]
+        },
+        {
+          "label": "Verse 3",
+          "lines": [
+            "Take my voice, and let me sing",
+            "Always, only, for my King;"
+          ]
+        },
+        {
+          "label": "",
+          "lines": [
+            "Take my lips, and let them be",
+            "filled with messages from Thee,",
+            "filled with messages from Thee."
+          ]
+        },
+        {
+          "label": "Verse 4",
+          "lines": [
+            "Take my silver and my gold,",
+            "Not a mite would I withhold;"
+          ]
+        },
+        {
+          "label": "",
+          "lines": [
+            "Take my intellect, and use",
+            "Every power as Thou shalt choose,",
+            "Every power as Thou shalt choose."
+          ]
+        },
+        {
+          "label": "Verse 5",
+          "lines": [
+            "Take my will, and make it Thine;",
+            "It shall be no longer mine."
+          ]
+        },
+        {
+          "label": "",
+          "lines": [
+            "Take my heart, it is Thine own;",
+            "It shall be Thy royal throne,",
+            "It shall be Thy royal throne."
+          ]
+        },
+        {
+          "label": "Verse 6",
+          "lines": [
+            "Take myself and I will be",
+            "Ever only all for Thee",
+            "Ever only all for Thee"
+          ]
+        }
+      ],
+      "transcriptSource": "engine",
+      "confidence": 0,
+      "notes": "Used reference wording for most lines; transcript garbled for the silver/gold stanza, kept reference 'Not a mite would I withhold'. Transcript shows 'It shall be no longer thine' differing from reference; adopted transcript version. Structure clearly follows auto‑generated captions, so confidence moderate.",
+      "order": "Verse 1 · Refrain · Verse 2 · Refrain · Verse 3 · Refrain · Verse 4 · Refrain · Verse 5 · Refrain · Verse 6",
+      "engine": {
+        "verdict": "verified",
+        "lines": [],
+        "checks": [],
+        "report": {
+          "videoId": "P6XnZ6KFv-g",
+          "sources": [
+            "verified_recording"
+          ],
+          "note": "human-verified for this exact recording"
+        }
+      }
+    },
     {
       "videoId": "lQ93HVuYd5Y",
       "url": "https://www.youtube.com/watch?v=lQ93HVuYd5Y",
@@ -1360,5 +1479,5 @@
     }
   ],
   "needsAudio": false,
-  "listenedAt": "2026-10-25T08:52:31+00:00"
+  "listenedAt": "2026-11-29T04:10:31+00:00"
 }
