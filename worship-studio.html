@@ -464,9 +464,16 @@
     </div>
   </div>
 
-  <script src="js/songs-data.js"></script>
-  <script src="js/worship-songs.js"></script>
-  <script src="js/worship-service.js"></script>
+  <script>
+    // The three data files are fetched fresh every time the Studio opens. The website hands out a copy up to ten
+    // minutes old otherwise, and that once made a song saved a moment before look unsaved after a refresh.
+    (function () { var cb = Date.now(); ['js/songs-data.js', 'js/worship-songs.js', 'js/worship-service.js'].forEach(function (f) { document.write('<script src="' + f + '?cb=' + cb + '"><\/script>'); }); })();
+  </script>
+  <script>
+    // A save reaches GitHub at once, but the website takes about a minute to catch up. What this computer just set
+    // for Sunday is kept for ten minutes, so a refresh inside that minute shows it and not the copy from before.
+    try { (function () { var k = JSON.parse(localStorage.getItem('lbc-studio-just-set') || 'null'); if (k && k.text && Date.now() - k.at < 600000) new Function(k.text)(); else localStorage.removeItem('lbc-studio-just-set'); })(); } catch (e) {}
+  </script>
   <script src="js/sheet.js?v=41"></script>
   <script>
   (function () {
@@ -477,6 +484,14 @@
     var S = LBCSheet;
 
     var LIB = S.library();
+    // the same for a song saved on this computer in the last ten minutes: the saved copy is the one shown
+    var JUST_KEY = 'lbc-studio-just-saved';
+    function justSaved() { try { return JSON.parse(localStorage.getItem(JUST_KEY) || '{}') || {}; } catch (e) { return {}; } }
+    (function () {
+      var j = justSaved(), keep = {};
+      Object.keys(j).forEach(function (slug) { if (j[slug] && j[slug].song && j[slug].song.lyrics && Date.now() - j[slug].at < 600000) { LIB[slug] = j[slug].song; keep[slug] = j[slug]; } });
+      try { localStorage.setItem(JUST_KEY, JSON.stringify(keep)); } catch (e) {}
+    })();
     // songs the finder already heard, waiting in drafts/ (filled in at load; titles made from the file names)
     var FOUND_TITLES = {};
     function titleFromSlug(slug) {
@@ -562,6 +577,9 @@
       else localStorage.removeItem(ORDER_KEY);
     } catch (e) {}
     try { finding = JSON.parse(localStorage.getItem(FIND_KEY) || '{}') || {}; } catch (e) {}
+    // a song that is in the library with its words is not being found, whatever an old note on this computer says
+    Object.keys(finding).forEach(function (slug) { var d = LIB[slug]; if (d && d.lyrics && d.lyrics.length) delete finding[slug]; });
+    try { localStorage.setItem(FIND_KEY, JSON.stringify(finding)); } catch (e) {}
 
     // ───────────────────────────── GitHub
     function token() { try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; } }
@@ -2083,6 +2101,7 @@
         return putFile(SONGS_PATH, next, f.sha, 'worship studio: ' + (before[slug] ? 'update' : 'add') + ' ' + s.title);
       }).then(function () {
         dirty[slug] = false; LIB[slug] = JSON.parse(JSON.stringify(s));
+        try { var j = justSaved(); j[slug] = { at: Date.now(), song: LIB[slug] }; localStorage.setItem(JUST_KEY, JSON.stringify(j)); } catch (e) {}
         toast('Saved “' + s.title + '”.', 'ok');
         renderRail(); paintSaveState();
         return storeVerified(slug, s);
@@ -2237,6 +2256,7 @@
         }).catch(function () {});
       }).then(function () {
         published = order.map(plain); window.WORSHIP_FOR = targetSunday(new Date());
+        try { localStorage.setItem('lbc-studio-just-set', JSON.stringify({ at: Date.now(), text: serviceText })); } catch (e) {}
         persistOrder();
         window.WORSHIP_SAVED = JSON.parse(JSON.stringify(saved));
         RS.done();
