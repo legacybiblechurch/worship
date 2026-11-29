@@ -235,6 +235,7 @@
         var a = document.createElement('a'); a.href = URL.createObjectURL(r.blob); a.download = 'LBC Worship Guide ' + sundayStamp() + ' with songs.docx';
         document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
         note.textContent = 'Downloaded. Open it to print.';
+        document.getElementById('printCopy').textContent = 'Download it again';   // it is already in Downloads: the button is only for a second copy
       }).catch(function (e) { note.textContent = e.message; });
     }
     // printing: every picture goes back to how it is in the document (the burgundy letterhead on white paper)
