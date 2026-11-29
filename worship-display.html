@@ -137,19 +137,19 @@
 
     /* ── THE QR SCREEN: before the service and after it. Its own layer, under the logo layer, so B still shows the logo. */
     #codes { position: fixed; inset: 0; z-index: 900; background: #000; opacity: 0; pointer-events: none; transition: opacity 0.6s ease;
-             display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7vh; padding: 4vh 4vw; }
+             display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5vh; padding: 4vh 3vw; }
     #codes.active { opacity: 1; }
     /* ── A PICTURE from the order of service (a graph, a report). It fills the screen, whole, never cropped. */
     #picture { position: fixed; inset: 0; z-index: 890; background: #000; opacity: 0; pointer-events: none; transition: opacity 0.5s ease; }
     #picture.active { opacity: 1; }
     #picture img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    #codes .c-logo { width: min(34vw, 62vh); }
+    #codes .c-logo { width: min(22vw, 40vh); }
     #codes .c-logo img { width: 100%; display: block; opacity: 0.92; }
-    #codes .c-row { display: flex; gap: 6.5vw; align-items: flex-start; justify-content: center; }
-    #codes .c-card { display: flex; flex-direction: column; align-items: center; gap: 2.6vh; }
-    #codes .c-qr { width: 27vh; height: 27vh; background: #fff; border-radius: 2.2vh; padding: 1.7vh; box-shadow: 0 30px 90px -30px rgba(201,168,76,0.45); }
+    #codes .c-row { display: flex; gap: 4vw; align-items: flex-start; justify-content: center; }
+    #codes .c-card { display: flex; flex-direction: column; align-items: center; gap: 3vh; }
+    #codes .c-qr { width: min(50vh, 28vw); height: min(50vh, 28vw); background: #fff; border-radius: 2.4vh; padding: 2.2vh; box-shadow: 0 30px 90px -30px rgba(201,168,76,0.45); }
     #codes .c-qr img { width: 100%; height: 100%; display: block; }
-    #codes .c-lb { font-size: 2.6vh; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #C9A84C; white-space: nowrap; }
+    #codes .c-lb { font-size: min(3.8vh, 2.2vw); font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #C9A84C; white-space: nowrap; }
 
     /* static, centered church logo — no motion during the service */
     #dvd-logo {
