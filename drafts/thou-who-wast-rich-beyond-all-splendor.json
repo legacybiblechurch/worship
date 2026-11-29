@@ -3,9 +3,9 @@
   "title": "Thou Who Wast Rich beyond All Splendor",
   "input": "Thou Who Wast Rich beyond All Splendor",
   "isNew": true,
-  "forced": null,
-  "signature": "bdf90994acbbd55b",
-  "generatedAt": "2026-11-28T16:08:59+00:00",
+  "forced": "XCkjAjj8kxQ",
+  "signature": "8513aa7b288e5745",
+  "generatedAt": "2026-11-29T02:42:00+00:00",
   "titleKey": "thou who wast rich beyond all splendor",
   "searchCandidates": [
     {
@@ -98,6 +98,38 @@
     }
   ],
   "candidates": [
+    {
+      "videoId": "XCkjAjj8kxQ",
+      "url": "https://www.youtube.com/watch?v=XCkjAjj8kxQ",
+      "title": "Thou Who Wast Rich Beyond All Splendor",
+      "channel": "Keith & Kristyn Getty - Topic",
+      "publishedAt": "2018-07-30T00:08:30Z",
+      "durationSec": 268,
+      "duration": "4:28",
+      "views": 17722,
+      "hasCaptions": false,
+      "lyrics": null,
+      "transcriptSource": "none",
+      "confidence": 0,
+      "notes": "Waiting to listen to the recording.",
+      "order": "Verse 1, Verse 2, Chorus, Bridge, Tag",
+      "fetchError": "ERROR: [youtube] XCkjAjj8kxQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-d",
+      "engine": {
+        "verdict": "unverified",
+        "lines": [],
+        "checks": [],
+        "report": {
+          "videoId": "XCkjAjj8kxQ",
+          "sources": [],
+          "missing": [
+            "captions",
+            "library",
+            "audio"
+          ],
+          "note": "no recording evidence: needs audio or captions"
+        }
+      }
+    },
     {
       "videoId": "WeiI0eMzrV0",
       "url": "https://www.youtube.com/watch?v=WeiI0eMzrV0",
@@ -1403,22 +1435,6 @@
       "order": ""
     },
     {
-      "videoId": "XCkjAjj8kxQ",
-      "url": "https://www.youtube.com/watch?v=XCkjAjj8kxQ",
-      "title": "Thou Who Wast Rich Beyond All Splendor",
-      "channel": "Keith & Kristyn Getty - Topic",
-      "publishedAt": "2018-07-30T00:08:30Z",
-      "durationSec": 268,
-      "duration": "4:28",
-      "views": 17712,
-      "hasCaptions": false,
-      "lyrics": null,
-      "transcriptSource": "none",
-      "confidence": 0,
-      "notes": "No transcript (yt-dlp: ERROR: [youtube] cXWgFCx6oWE: Requested format is not available. Use --list-formats for a list of available formats; yt-dlp: ERROR: [youtube] XCkjAjj8kxQ: Requested format is not available. Use --list-formats for a list of available formats).",
-      "order": ""
-    },
-    {
       "videoId": "QjLMF30JF60",
       "url": "https://www.youtube.com/watch?v=QjLMF30JF60",
       "title": "Thou Who Wast Rich beyond All Splendor",
@@ -1483,6 +1499,5 @@
       "order": ""
     }
   ],
-  "needsAudio": false,
-  "listenedAt": "2026-11-28T16:10:09+00:00"
+  "needsAudio": true
 }
