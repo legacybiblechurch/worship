@@ -28,13 +28,14 @@
   {
    "label": "Verse 2",
    "lines": [
-    "All the vain things that charm me most I sacrifice them to his blood"
+    "All the vain things that charm me most I sacrifice them",
+    "to his blood"
    ]
   },
   {
    "label": "Verse 3",
    "lines": [
-    "See from his head",
+    "See from His head",
     "His hands, His feet,",
     "Sorrow and love flow mingled down"
    ]
@@ -180,6 +181,6 @@
    "t1": 220.52533
   }
  ],
- "verifiedAt": "2026-11-29T03:44:55.766Z",
+ "verifiedAt": "2026-11-29T04:06:26.039Z",
  "by": "worship studio"
 }
