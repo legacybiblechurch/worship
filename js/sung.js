@@ -139,4 +139,6 @@ window.SUNG_SONGS = [
   'blessed-be-the-tie-that-binds',
   'to-god-be-the-glory',
   'may-the-peoples-praise-you',
+  'thou-who-wast-rich-beyond-all-splendor',
+  'when-i-survey-the-wondrous-cross',
 ];
