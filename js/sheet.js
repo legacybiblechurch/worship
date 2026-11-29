@@ -271,7 +271,7 @@
   // words written once and kept (the Lord's Table…), published alongside the service
   function saved() { return global.WORSHIP_SAVED && typeof global.WORSHIP_SAVED === 'object' ? global.WORSHIP_SAVED : {}; }
 
-  var TYPE_NAMES = { song: 'Song', scripture: 'Reading', sermon: 'Sermon', words: 'Words', video: 'Video', logo: 'Logo', prayer: 'Prayer', codes: 'TV' };
+  var TYPE_NAMES = { song: 'Song', scripture: 'Reading', sermon: 'Sermon', words: 'Words', video: 'Video', logo: 'Logo', prayer: 'Prayer', picture: 'Picture', codes: 'TV' };
   function itemTitle(it) {
     switch (it.type) {
       case 'song': return titleOf(it.slug);
@@ -280,6 +280,7 @@
       case 'words': var w = saved()[it.id]; return (w && w.title) || it.id || 'Words';
       case 'video': return it.title || 'Video';
       case 'logo': return it.title || 'Logo';
+      case 'picture': return it.title || 'Picture';
       case 'prayer': return 'Closing Prayer' + (it.who ? ' · ' + it.who : '');
     }
     return it.type || '';
@@ -378,6 +379,13 @@
     } else if (it.type === 'prayer') {
       out.ready = !!(it.who && String(it.who).trim());
       out.slides = [{ label: 'Closing Prayer', kicker: 'Closing Prayer', lines: [out.ready ? String(it.who).trim() : 'Who is praying? Open Studio'] }];
+    } else if (it.type === 'picture') {
+      // a picture put up in the Studio: a graph, a report, a map. A PDF is one slide per page. Each fills the TV.
+      var pics = (it.pics || []).filter(Boolean), nm = it.title ? '“' + it.title + '”' : 'the picture';
+      out.ready = pics.length > 0;
+      out.slides = out.ready ? pics.map(function (p, i) {
+        return { label: pics.length > 1 ? 'Page ' + (i + 1) : 'Picture', lines: [], pic: p, cue: 'The TV shows ' + nm + (pics.length > 1 ? ', page ' + (i + 1) + ' of ' + pics.length : '') };
+      }) : [{ label: '', lines: ['No picture yet. Open Studio'] }];
     } else if (it.type === 'video') {
       out.slides = [{ label: 'Video', lines: [], logo: true, cue: 'Play “' + (it.title || 'the video') + '” on the TV' + (it.note ? '. ' + it.note : '') }];
     } else {

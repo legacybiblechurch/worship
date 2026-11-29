@@ -139,6 +139,10 @@
     #codes { position: fixed; inset: 0; z-index: 900; background: #000; opacity: 0; pointer-events: none; transition: opacity 0.6s ease;
              display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7vh; padding: 4vh 4vw; }
     #codes.active { opacity: 1; }
+    /* ── A PICTURE from the order of service (a graph, a report). It fills the screen, whole, never cropped. */
+    #picture { position: fixed; inset: 0; z-index: 890; background: #000; opacity: 0; pointer-events: none; transition: opacity 0.5s ease; }
+    #picture.active { opacity: 1; }
+    #picture img { width: 100%; height: 100%; object-fit: contain; display: block; }
     #codes .c-logo { width: min(34vw, 62vh); }
     #codes .c-logo img { width: 100%; display: block; opacity: 0.92; }
     #codes .c-row { display: flex; gap: 6.5vw; align-items: flex-start; justify-content: center; }
@@ -199,6 +203,9 @@
   <!-- The QR codes: before the service and after it -->
   <div id="codes"></div>
 
+  <!-- A picture from the order of service -->
+  <div id="picture"><img alt=""></div>
+
   <!-- Blank screen: the church logo, still -->
   <div id="blank">
     <div id="dvd-logo">
@@ -209,14 +216,14 @@
   <script src="js/songs-data.js"></script>
   <script src="js/worship-songs.js"></script>
   <script src="js/worship-service.js"></script>
-  <script src="js/sheet.js?v=41"></script>
+  <script src="js/sheet.js?v=42"></script>
   <script>
     var SONGS_BUILT = [];
     var songsReady  = false;
     var pendingState = null;
 
     // every item of the service, already built into slides by LBCSheet
-    function buildSongs(items) { return items; }
+    function buildSongs(items) { try { warmPics(items); } catch (e) {} return items; }
 
     function onSongsReady(items) {
       SONGS_BUILT = buildSongs(items);
@@ -253,6 +260,23 @@
         return '<div class="c-card"><div class="c-qr"><img src="' + c.img + '" alt=""></div><div class="c-lb">' + esc(c.label) + '</div></div>';
       }).join('') + '</div>';
 
+    var picEl = document.getElementById('picture'), picImg = picEl.querySelector('img'), picTry = null;
+    function showPic(src) {
+      if (!src) { picEl.classList.remove('active'); return; }
+      if (picImg.getAttribute('data-src') !== src) { clearTimeout(picTry); picImg.setAttribute('data-src', src); picImg.src = src; }
+      picEl.classList.add('active');
+    }
+    // a picture posted a moment ago can take a minute to reach the site: keep asking until it is there
+    picImg.onerror = function () {
+      var src = picImg.getAttribute('data-src'); if (!src) return;
+      clearTimeout(picTry);
+      picTry = setTimeout(function () { if (picImg.getAttribute('data-src') === src) picImg.src = src + (src.indexOf('?') < 0 ? '?' : '&') + 'r=' + Date.now(); }, 4000);
+    };
+    // every picture of the service is fetched ahead, so it is on the TV the instant its slide comes up
+    function warmPics(items) {
+      (items || []).forEach(function (it) { (it.slides || []).forEach(function (sl) { if (sl.pic) { var im = new Image(); im.src = sl.pic; } }); });
+    }
+
     function esc(t) {
       return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
     }
@@ -273,6 +297,7 @@
       // the QR screen belongs to its own slides only; anything else takes it down
       var qrNow = !blank && state.songIndex != null && SONGS_BUILT[state.songIndex] && SONGS_BUILT[state.songIndex].slides[state.slideIndex];
       codesEl.classList.toggle('active', !!(qrNow && qrNow.qr));
+      showPic(qrNow && qrNow.pic ? qrNow.pic : '');
 
       if (songIdx == null || songIdx === undefined) {
         showStandby();
@@ -284,6 +309,7 @@
       if (!song || !slide) { showStandby(); return; }
 
       if (slide.qr) { standby.classList.add('hidden'); slideWrap.classList.remove('visible'); songTitle.textContent = ''; return; }
+      if (slide.pic) { standby.classList.add('hidden'); slideWrap.classList.remove('visible'); songTitle.textContent = ''; return; }
       // a video cue or a logo slot in the order: the TV shows the logo, same as B
       if (slide.logo) { blankEl.classList.add('active'); standby.classList.add('hidden'); songTitle.textContent = ''; return; }
 
