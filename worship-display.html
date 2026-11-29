@@ -89,20 +89,22 @@
       align-items: center;
       gap: clamp(6px, 1.8vh, 26px);
       text-align: center;
+      font-size: clamp(32px, 7.4vw, 150px);   /* a living-room TV: as big as the slide allows. fitSlide() below brings down any slide that would not fit */
     }
 
     .slide-line {
-      font-size: clamp(32px, 7.4vw, 150px);   /* a living-room TV: as big as the slide allows, the fit loop below trims the tall ones */
+      font-size: 1em;
       font-weight: 300;
       line-height: 1.3;
       color: #ffffff;
+      text-wrap: balance;
     }
     /* a reading: each verse is a paragraph in a measured column, wrapped by the
        browser evenly, read left to right like a page */
     .slide-lines.prose { align-items: stretch; text-align: left; width: min(92vw, 34ch); margin: 0 auto; gap: 0.55em; font-size: clamp(26px, 5.4vw, 104px); }
     .slide-lines.prose .slide-line { font-size: 1em; line-height: 1.34; text-wrap: pretty; }
     .nb { white-space: nowrap; }
-    .slide-lines.rich .slide-line { text-wrap: balance; max-width: min(90vw, 30ch); margin-left: auto; margin-right: auto; }
+    .slide-lines.rich .slide-line { text-wrap: balance; max-width: min(86vw, 34ch); margin-left: auto; margin-right: auto; }
     .slide-lines.rich .cite { display: block; font-size: 0.48em; font-weight: 600; letter-spacing: 0.08em; color: #C9A84C; margin-top: 0.5em; }
     .slide-lines.prose .vn { font-size: 0.5em; font-weight: 600; color: #C9A84C; vertical-align: 0.55em; margin-right: 0.45em; }
 
@@ -299,14 +301,41 @@
         slideLines.innerHTML = slide.lines
           .map(function(l){ return '<div class="slide-line">' + (slide.prose ? LBCSheet.proseLine(l) : slide.rich ? LBCSheet.markup(l) : esc(l)) + '</div>'; })
           .join('');
+        // one point to a slide: the indent that marks a sub-point in a list only pushes it off centre here
+        var subs = slideLines.querySelectorAll('.sub');
+        for (var q = 0; q < subs.length; q++) subs[q].innerHTML = subs[q].innerHTML.replace(/^(?:\u2003|&emsp;)+/, '');
         slideLines.style.fontSize = '';
         if (slide.prose) {
           var room = window.innerHeight * 0.84, size = parseFloat(getComputedStyle(slideLines).fontSize) || 40, tries = 0;
           while (slideLines.scrollHeight > room && tries++ < 14) { size *= 0.94; slideLines.style.fontSize = size + 'px'; }
+        } else {
+          try { fitSlide(slide); } catch (e) {}
         }
         songTitle.textContent = song.type === 'song' && !slide.title ? song.title : '';   // the title card says it already
         slideWrap.classList.add('visible');
       }, 340);
+    }
+
+    // Every slide fits the screen. Song words and a short point stay one line each: the size comes down until the
+    // longest line fits across. A line too long for that at a readable size is allowed to wrap. Then the whole
+    // slide is brought down until it fits top to bottom (a long So That sentence, a long point).
+    function fitSlide(slide) {
+      var kids = slideLines.children, k;
+      for (k = 0; k < kids.length; k++) kids[k].style.whiteSpace = '';
+      var base = parseFloat(getComputedStyle(slideLines).fontSize) || 40, size = base, tries = 0;
+      var W = window.innerWidth * 0.86, floor = base * 0.58;
+      var lab = slideLabel.offsetHeight ? slideLabel.offsetHeight + (parseFloat(getComputedStyle(slideLabel).marginBottom) || 0) : 0;
+      var room = window.innerHeight * 0.84 - lab;
+      function set(px) { size = px; slideLines.style.fontSize = px + 'px'; }
+      function wide() { for (var i = 0; i < kids.length; i++) if (kids[i].getBoundingClientRect().width > W + 1) return true; return false; }
+      var oneLine = !slide.rich || (slide.lines.length === 1 && String(slide.lines[0]).length <= 30);
+      if (oneLine) {
+        for (k = 0; k < kids.length; k++) kids[k].style.whiteSpace = 'nowrap';
+        while (wide() && size * 0.95 >= floor && tries++ < 40) set(size * 0.95);
+        if (wide()) for (k = 0; k < kids.length; k++) kids[k].style.whiteSpace = '';
+      }
+      tries = 0;
+      while (slideLines.scrollHeight > room && tries++ < 40) set(size * 0.95);
     }
 
     /* ── DVD SCREENSAVER ──────────────────────── */
