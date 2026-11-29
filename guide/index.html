@@ -160,13 +160,15 @@
       });
       return out;
     }
+    // the same song, however it is capitalised or punctuated: that line is left exactly as it was typed
+    function sameSong(a, b) { function k(t) { return String(t).toLowerCase().replace(/[\u2018\u2019']/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); } return k(a) === k(b); }
     function songNames() {
       try {
         var titles = songsFor(doc.textContent);
         if (!titles.length) return;
         var spots = songSpots([].slice.call(doc.querySelectorAll('section.docx p')), function (p) { return p.textContent; });
         spots.forEach(function (p, i) {
-          if (!titles[i]) return;
+          if (!titles[i] || sameSong(p.textContent, titles[i])) return;
           var w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), n, first = true;
           while ((n = w.nextNode())) { if (!n.nodeValue.trim()) continue; n.nodeValue = first ? titles[i] : ''; first = false; }
         });
@@ -212,13 +214,18 @@
         function textOf(p) { return [].slice.call(p.getElementsByTagNameNS(W, 't')).map(function (t) { return t.textContent; }).join(''); }
         var titles = songsFor(paras.map(textOf).join(' '));
         if (!titles.length) throw new Error('The songs for this guide are not set in the Studio yet, so there is nothing to write in.');
-        var n = 0;
+        var n = 0, changed = 0;
         songSpots(paras, textOf).forEach(function (p) {
           if (!titles[n]) return;
-          var ts = [].slice.call(p.getElementsByTagNameNS(W, 't')), first = true, title = titles[n++];
+          var title = titles[n++];
+          if (sameSong(textOf(p), title)) return;          // already the right song: not a letter of it is touched
+          changed++;
+          var ts = [].slice.call(p.getElementsByTagNameNS(W, 't')), first = true;
           ts.forEach(function (t) { if (!t.textContent.trim() && !first) return; t.textContent = first ? title : ''; first = false; });
         });
         if (!n) throw new Error('This guide has no song lines to fill in.');
+        // the guide already names the songs chosen in the Studio: the print copy is the posted document itself, untouched
+        if (!changed) return { blob: shown, songs: n, untouched: true };
         zip.file('word/document.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' + new XMLSerializer().serializeToString(dom).replace(/^<\?xml[^>]*\?>\s*/, ''));
         return zip.generateAsync({ type: 'blob', compression: 'DEFLATE', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }).then(function (blob) { return { blob: blob, songs: n }; });
       });
@@ -234,7 +241,7 @@
       return printCopy().then(function (r) {
         var a = document.createElement('a'); a.href = URL.createObjectURL(r.blob); a.download = 'LBC Worship Guide ' + sundayStamp() + ' with songs.docx';
         document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
-        note.textContent = 'Downloaded. Open it to print.';
+        note.textContent = 'Downloaded. Open it in Word to print.';
         document.getElementById('printCopy').textContent = 'Download it again';   // it is already in Downloads: the button is only for a second copy
       }).catch(function (e) { note.textContent = e.message; });
     }
