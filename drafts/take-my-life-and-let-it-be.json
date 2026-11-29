@@ -5,7 +5,7 @@
   "isNew": false,
   "forced": "P6XnZ6KFv-g",
   "signature": "4de3e51f0354c960",
-  "generatedAt": "2026-11-29T04:10:09+00:00",
+  "generatedAt": "2026-11-29T04:12:47+00:00",
   "titleKey": "take my life and let it be",
   "searchCandidates": [
     {
@@ -110,13 +110,6 @@
       "hasCaptions": false,
       "lyrics": [
         {
-          "label": "",
-          "lines": [
-            "Take My Life and Let it Be",
-            "- Frances Ridley Havergal (1874)"
-          ]
-        },
-        {
           "label": "Verse 1",
           "lines": [
             "Take my life, and let it be",
@@ -124,11 +117,11 @@
           ]
         },
         {
-          "label": "",
+          "label": "Verse 1",
           "lines": [
             "Take my moments and my days,",
             "Let them flow in ceaseless praise,",
-            "Let them flow in ceaseless praise."
+            "Let them flow in ceaseless praise,"
           ]
         },
         {
@@ -139,11 +132,11 @@
           ]
         },
         {
-          "label": "",
+          "label": "Verse 2",
           "lines": [
             "Take my feet, and let them be",
             "Swift and beautiful for Thee,",
-            "Swift and beautiful for Thee."
+            "Swift and beautiful for Thee,"
           ]
         },
         {
@@ -154,11 +147,11 @@
           ]
         },
         {
-          "label": "",
+          "label": "Verse 3",
           "lines": [
             "Take my lips, and let them be",
-            "filled with messages from Thee,",
-            "filled with messages from Thee."
+            "Filled with messages from Thee,",
+            "Filled with messages from Thee,"
           ]
         },
         {
@@ -169,26 +162,26 @@
           ]
         },
         {
-          "label": "",
+          "label": "Verse 4",
           "lines": [
             "Take my intellect, and use",
             "Every power as Thou shalt choose,",
-            "Every power as Thou shalt choose."
+            "Every power as Thou shalt choose,"
           ]
         },
         {
           "label": "Verse 5",
           "lines": [
             "Take my will, and make it Thine;",
-            "It shall be no longer mine."
+            "It shall be no longer mine"
           ]
         },
         {
-          "label": "",
+          "label": "Verse 5",
           "lines": [
             "Take my heart, it is Thine own;",
             "It shall be Thy royal throne,",
-            "It shall be Thy royal throne."
+            "It shall be Thy royal throne,"
           ]
         },
         {
@@ -201,19 +194,565 @@
         }
       ],
       "transcriptSource": "engine",
-      "confidence": 0,
-      "notes": "Used reference wording for most lines; transcript garbled for the silver/gold stanza, kept reference 'Not a mite would I withhold'. Transcript shows 'It shall be no longer thine' differing from reference; adopted transcript version. Structure clearly follows auto‑generated captions, so confidence moderate.",
-      "order": "Verse 1 · Refrain · Verse 2 · Refrain · Verse 3 · Refrain · Verse 4 · Refrain · Verse 5 · Refrain · Verse 6",
+      "confidence": 96,
+      "notes": "This video has no captions, so these are the lyrics already in the library, in the song's standard order. Play the video through and check the verses and repeats match - note any change in Fixes.",
+      "order": "",
       "engine": {
-        "verdict": "verified",
-        "lines": [],
-        "checks": [],
+        "verdict": "check",
+        "lines": [
+          {
+            "text": "Take my life, and let it be",
+            "t0": 10.96,
+            "t1": 15.52,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "captions_auto": "Sing. Take my life and let it be",
+              "library": "Take my life, and let it be",
+              "asr_large": "Take my life and let it be,",
+              "asr_turbo": "Take my life and let it be",
+              "asr_prompted": "let it be"
+            },
+            "label": "Verse 1",
+            "block": 1
+          },
+          {
+            "text": "Consecrated, Lord, to Thee;",
+            "t0": 15.52,
+            "t1": 20.34,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "captions_auto": "consecrated, Lord, to thee.",
+              "library": "Consecrated, Lord, to Thee;",
+              "asr_large": "Consecrated, Lord, to Thee",
+              "asr_turbo": "consecrated, Lord, to Thee.",
+              "asr_prompted": "consecrated, Lord, to Thee."
+            },
+            "label": "Verse 1",
+            "block": 1
+          },
+          {
+            "text": "Take my moments and my days,",
+            "t0": 20.94,
+            "t1": 25.9,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "captions_auto": "Take my moments and my days.",
+              "library": "Take my moments and my days,",
+              "asr_large": "Take my moments and my days",
+              "asr_turbo": "Take my moments and my days",
+              "asr_prompted": "Take my moments and my days,"
+            },
+            "label": "",
+            "block": 2
+          },
+          {
+            "text": "Let them flow in ceaseless praise,",
+            "t0": 25.48,
+            "t1": 30.68,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 2x, 2 agree",
+            "sources": {
+              "captions_auto": "Let them flow in ceaseless praise.",
+              "library": "Let them flow in ceaseless praise,",
+              "asr_large": "Let them flow in ceaseless praise",
+              "asr_turbo": "Let them flow in ceaseless praise",
+              "asr_prompted": "Let them flow in ceaseless praise,"
+            },
+            "label": "",
+            "block": 2
+          },
+          {
+            "text": "Let them flow in ceaseless praise,",
+            "t0": 30.72,
+            "t1": 35.82,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 2x, 2 agree",
+            "sources": {
+              "captions_auto": "Let them flow in ceaseless praise.",
+              "library": "Let them flow in ceaseless praise,",
+              "asr_large": "Let them flow in ceaseless praise",
+              "asr_turbo": "Let them flow in ceaseless praise",
+              "asr_prompted": "Let them flow in ceaseless praise."
+            },
+            "label": "",
+            "block": 2
+          },
+          {
+            "text": "Take my hands, and let them move",
+            "t0": 42.76,
+            "t1": 47.62,
+            "conf": 0.95,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand",
+            "sources": {
+              "captions_auto": "Take my hand and let them move",
+              "library": "Take my hands, and let them move",
+              "asr_large": "Take my hands and let them move",
+              "asr_turbo": "Take my hands and let them move",
+              "asr_prompted": "Take my hands, and let them move"
+            },
+            "label": "Verse 2",
+            "block": 3
+          },
+          {
+            "text": "At the impulse of Thy love;",
+            "t0": 48.3,
+            "t1": 52.7,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "captions_auto": "at the impulse of thy love.",
+              "library": "At the impulse of Thy love;",
+              "asr_large": "At the impulse of Thy love",
+              "asr_turbo": "At the impulse of Thy love",
+              "asr_prompted": "At the impulse of Thy love."
+            },
+            "label": "Verse 2",
+            "block": 3
+          },
+          {
+            "text": "Take my feet, and let them be",
+            "t0": 52.32,
+            "t1": 57.86,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "captions_auto": "Take my feet and let them be",
+              "library": "Take my feet, and let them be",
+              "asr_large": "Take my feet and let them be",
+              "asr_turbo": "Take my feet and let them be",
+              "asr_prompted": "Take my feet, and let them be"
+            },
+            "label": "",
+            "block": 4
+          },
+          {
+            "text": "Swift and beautiful for Thee,",
+            "t0": 58.56,
+            "t1": 63.24,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 2x, 2 agree",
+            "sources": {
+              "captions_auto": "swift and beautiful for thee.",
+              "library": "Swift and beautiful for Thee,",
+              "asr_large": "Swift and beautiful for Thee",
+              "asr_turbo": "Swift and beautiful for Thee",
+              "asr_prompted": "Swift and beautiful for Thee,"
+            },
+            "label": "",
+            "block": 4
+          },
+          {
+            "text": "Swift and beautiful for Thee,",
+            "t0": 62.96,
+            "t1": 68.42,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand; sung 2x, 2 agree",
+            "sources": {
+              "captions_auto": "Swift and beautiful for me.",
+              "library": "Swift and beautiful for Thee,",
+              "asr_large": "Swift and beautiful for Thee",
+              "asr_turbo": "Swift and beautiful for Thee",
+              "asr_prompted": "Swift and beautiful for Thee."
+            },
+            "label": "",
+            "block": 4
+          },
+          {
+            "text": "Take my voice, and let me sing",
+            "t0": 72.0,
+            "t1": 77.3,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "captions_auto": "Take my voice and let me sing",
+              "library": "Take my voice, and let me sing",
+              "asr_large": "Take my voice and let me sing",
+              "asr_turbo": "Take my voice and let me sing",
+              "asr_prompted": "Take my voice, and let me sing"
+            },
+            "label": "Verse 3",
+            "block": 5
+          },
+          {
+            "text": "Always, only, for my King;",
+            "t0": 78.08,
+            "t1": 82.26,
+            "conf": 0.85,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand",
+            "sources": {
+              "captions_auto": "always before my king.",
+              "library": "Always, only, for my King;",
+              "asr_large": "Always only for my King",
+              "asr_turbo": "Always only for my gain",
+              "asr_prompted": "Aalways, only, for my King."
+            },
+            "label": "Verse 3",
+            "block": 5
+          },
+          {
+            "text": "Take my lips, and let them be",
+            "t0": 81.96,
+            "t1": 87.54,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "captions_auto": "Take my lips and let them be",
+              "library": "Take my lips, and let them be",
+              "asr_large": "Take my lips and let them be",
+              "asr_turbo": "Take my lips and let them be",
+              "asr_prompted": "Take my lips, and let them be"
+            },
+            "label": "",
+            "block": 6
+          },
+          {
+            "text": "Filled with messages from Thee,",
+            "t0": 88.24,
+            "t1": 93.0,
+            "conf": 0.95,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand; sung 2x, 2 agree",
+            "sources": {
+              "captions_auto": "filled with mees from me.",
+              "library": "filled with messages from Thee,",
+              "asr_large": "Filled with messages from Thee",
+              "asr_turbo": "Filled with messages from me",
+              "asr_prompted": "Filled with messages from Thee,"
+            },
+            "label": "",
+            "block": 6
+          },
+          {
+            "text": "Filled with messages from Thee,",
+            "t0": 93.099655,
+            "t1": 98.67966,
+            "conf": 0.95,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand; sung 2x, 2 agree",
+            "sources": {
+              "captions_auto": "filled with mees from me.",
+              "library": "filled with messages from Thee,",
+              "asr_large": "Filled with messages from Thee",
+              "asr_turbo": "Filled with messages from me.",
+              "asr_prompted": "Filled with messages from Thee."
+            },
+            "label": "",
+            "block": 6
+          },
+          {
+            "text": "Take my silver and my gold,",
+            "t0": 102.43965,
+            "t1": 107.15965,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "captions_auto": "Take my silver and my gold",
+              "library": "Take my silver and my gold,",
+              "asr_large": "Take my silver and my gold",
+              "asr_turbo": "Take my silver and my gold.",
+              "asr_prompted": "tis my life, and let it"
+            },
+            "label": "Verse 4",
+            "block": 7
+          },
+          {
+            "text": "Not a mite would I withhold;",
+            "t0": 107.57965,
+            "t1": 111.89966,
+            "conf": 0.33,
+            "status": "check",
+            "alts": [
+              {
+                "text": "Not all my gold I will hold",
+                "sources": [
+                  "asr_large"
+                ]
+              },
+              {
+                "text": "Not all my food I will hold",
+                "sources": [
+                  "asr_turbo"
+                ]
+              }
+            ],
+            "why": "one witness only; sources disagree",
+            "sources": {
+              "captions_auto": "my foot.",
+              "library": "Not a mite would I withhold;",
+              "asr_large": "Not all my gold I will hold",
+              "asr_turbo": "Not all my food I will hold.",
+              "asr_prompted": "be Swaying, swaying, swaying,"
+            },
+            "label": "Verse 4",
+            "block": 7
+          },
+          {
+            "text": "Take my intellect, and use",
+            "t0": 112.57965,
+            "t1": 117.639656,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "captions_auto": "Take my intellect and use",
+              "library": "Take my intellect, and use",
+              "asr_large": "Take my intellect and use",
+              "asr_turbo": "Take my intellect and use.",
+              "asr_prompted": "swaying, swaying. tt"
+            },
+            "label": "",
+            "block": 8
+          },
+          {
+            "text": "Every power as Thou shalt choose,",
+            "t0": 118.099655,
+            "t1": 122.29965,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 2x, 2 agree",
+            "sources": {
+              "captions_auto": "every power as thou shalt choose.",
+              "library": "Every power as Thou shalt choose,",
+              "asr_large": "Every power as Thou shalt choose",
+              "asr_turbo": "Every power as Thou shalt choose",
+              "asr_prompted": "Every power as Thou shalt choose,"
+            },
+            "label": "",
+            "block": 8
+          },
+          {
+            "text": "Every power as Thou shalt choose,",
+            "t0": 123.139656,
+            "t1": 127.419655,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 2x, 2 agree",
+            "sources": {
+              "captions_auto": "Every power as thou shalt choose.",
+              "library": "Every power as Thou shalt choose,",
+              "asr_large": "Every power as Thou shalt choose",
+              "asr_turbo": "Every power as Thou shalt choose",
+              "asr_prompted": "Every power as Thou shalt choose."
+            },
+            "label": "",
+            "block": 8
+          },
+          {
+            "text": "Take my will, and make it Thine;",
+            "t0": 131.69965,
+            "t1": 136.65965,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "captions_auto": "Take my will and make it thine.",
+              "library": "Take my will, and make it Thine;",
+              "asr_large": "Take my will and make it Thine",
+              "asr_turbo": "Take my will and make it Thine",
+              "asr_prompted": "Take my will, and make it Thine,"
+            },
+            "label": "Verse 5",
+            "block": 9
+          },
+          {
+            "text": "It shall be no longer mine",
+            "t0": 137.31966,
+            "t1": 141.65965,
+            "conf": 0.85,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sound-alike resolved by verified words",
+            "sources": {
+              "captions_auto": "It shall be no longer thine.",
+              "library": "It shall be no longer mine.",
+              "asr_large": "It shall be no longer Thine",
+              "asr_turbo": "It shall be no longer there",
+              "asr_prompted": "It shall be no longer Thine."
+            },
+            "label": "Verse 5",
+            "block": 9
+          },
+          {
+            "text": "Take my heart, it is Thine own;",
+            "t0": 142.43965,
+            "t1": 146.93965,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "captions_auto": "Take my heart, it is thine own.",
+              "library": "Take my heart, it is Thine own;",
+              "asr_large": "Take my heart and it is Thine own",
+              "asr_turbo": "Take my heart, it is Thine own",
+              "asr_prompted": "Take my heart, and it is Thy known,"
+            },
+            "label": "",
+            "block": 10
+          },
+          {
+            "text": "It shall be Thy royal throne,",
+            "t0": 147.65965,
+            "t1": 151.91965,
+            "conf": 0.99,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand; sung 2x, 2 agree",
+            "sources": {
+              "captions_auto": "It shall be thy royal throne.",
+              "library": "It shall be Thy royal throne,",
+              "asr_large": "This shall be Thy royal throne",
+              "asr_turbo": "It shall be thy royal throne",
+              "asr_prompted": "It shall be Thy royal throne,"
+            },
+            "label": "",
+            "block": 10
+          },
+          {
+            "text": "It shall be Thy royal throne,",
+            "t0": 152.61966,
+            "t1": 157.07965,
+            "conf": 0.99,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand; sung 2x, 2 agree",
+            "sources": {
+              "captions_auto": "It shall be thy royal throne.",
+              "library": "It shall be Thy royal throne,",
+              "asr_large": "This shall be Thy royal throne",
+              "asr_turbo": "It shall be thy royal throne",
+              "asr_prompted": "It shall be Thy royal throne."
+            },
+            "label": "",
+            "block": 10
+          },
+          {
+            "text": "Take myself and I will be",
+            "t0": 158.97964,
+            "t1": 163.89966,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "captions_auto": "Take myself and I will be",
+              "library": "Take myself and I will be",
+              "asr_large": "Take myself and I will be",
+              "asr_turbo": "Take myself and I will be",
+              "asr_prompted": "Take myself, and I will be,"
+            },
+            "label": "Verse 6",
+            "block": 11
+          },
+          {
+            "text": "Ever only all for Thee",
+            "t0": 164.41965,
+            "t1": 168.97964,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 2x, 2 agree",
+            "sources": {
+              "captions_auto": "ever only all for thee.",
+              "library": "Ever only all for Thee",
+              "asr_large": "Ever, only, all for Thee",
+              "asr_turbo": "Ever only all for thee",
+              "asr_prompted": "Ever only all for Thee,"
+            },
+            "label": "Verse 6",
+            "block": 11
+          },
+          {
+            "text": "Ever only all for Thee",
+            "t0": 168.71967,
+            "t1": 174.03966,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 2x, 2 agree",
+            "sources": {
+              "captions_auto": "Ever only all for thee.",
+              "library": "Ever only all for Thee",
+              "asr_large": "Ever, only, all for Thee",
+              "asr_turbo": "Ever only all for thee Thank",
+              "asr_prompted": "Ever only all for Thee."
+            },
+            "label": "Verse 6",
+            "block": 11
+          }
+        ],
+        "checks": [
+          {
+            "t0": 105.57965,
+            "t1": 111.89966,
+            "text": "Not a mite would I withhold;",
+            "options": [
+              "Not a mite would I withhold;",
+              "Not all my gold I will hold",
+              "Not all my food I will hold"
+            ],
+            "why": "one witness only; sources disagree"
+          }
+        ],
         "report": {
           "videoId": "P6XnZ6KFv-g",
           "sources": [
-            "verified_recording"
+            "captions_auto",
+            "library",
+            "asr_large",
+            "asr_turbo",
+            "asr_prompted"
           ],
-          "note": "human-verified for this exact recording"
+          "missing": [],
+          "asr_seconds": 6.4,
+          "excluded": [
+            {
+              "t0": 176.59966,
+              "text": "You"
+            }
+          ],
+          "lines": 28,
+          "verified": 27,
+          "checks": 1,
+          "seconds": 11.6,
+          "generatedAt": "2026-11-29T04:13:30+00:00"
         }
       }
     },
@@ -1479,5 +2018,5 @@
     }
   ],
   "needsAudio": false,
-  "listenedAt": "2026-11-29T04:10:31+00:00"
+  "listenedAt": "2026-11-29T04:13:30+00:00"
 }
