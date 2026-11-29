@@ -2101,7 +2101,6 @@ const LEGACY_SONGS = {
     title: "Thou Who Wast Rich beyond All Splendor",
     youtube: "https://www.youtube.com/watch?v=XCkjAjj8kxQ",
     lyrics: [
-    { label: "", lines: ["Thou Who Wast Rich beyond All Splendor"] },
     { label: "Verse 1", lines: ["Thou who was rich beyond all splendor", "All for love's sake becamest poor", "Thrones for a manger did surrender"] },
     { label: "Verse 1", lines: ["Sapphire paved courts for stable floor", "Thou who was rich beyond all splendor,", "All for love's sake becamest poor"] },
     { label: "Verse 3", lines: ["Thou who art love, beyond all telling, Savior", "And King, we worship Thee", "Emmanuel, within us dwelling,"] },
