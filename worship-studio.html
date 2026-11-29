@@ -2325,7 +2325,7 @@
     function headOf(t) { var k = t.toUpperCase().replace(/\s+/g, ' ').trim(); return HEADS[k] || null; }
     function readGuide(lines) {
       var g = { reading: null, reader: '', songs1: [], songs2: [], title: '', passage: '', thesis: '', points: [], prayer: '' };
-      var sec = null, n = 0, sub = 0, seenMessage = false;
+      var sec = null, n = 0, sub = 0, seenMessage = false, listed = false;
       lines.forEach(function (ln) {
         var t = ln.text; if (!t) return;
         var h = headOf(t);
@@ -2338,6 +2338,10 @@
           case 'message': if (!g.title) g.title = t.replace(/^[“"]|[”"]$/g, '').trim(); else if (!g.passage) g.passage = t; break;
           case 'sothat': case 'outline': case 'intro':
             if (ln.level == null && !ln.numbered && sec === 'sothat' && !g.points.length) { g.thesis = (g.thesis + ' ' + t).trim(); break; }
+            // a line in capitals with no number, under an outline that is numbered (STEWARDSHIP MINISTRY REPORT):
+            // a part of the service, not a sermon point. It keeps its own slide and gets no number.
+            if (listed && ln.level == null && !ln.numbered && /[A-Z]{2,}/.test(t) && !/[a-z_]/.test(t)) { g.points.push(t); break; }
+            if (ln.level != null || ln.numbered) listed = true;
             // a point: give it the guide's number or letter if the text lacks one
             var text = t;
             if (ln.level === 1 || /^[a-h][.)]\s/i.test(t)) { if (!/^[a-h][.)]\s/i.test(text)) text = String.fromCharCode(97 + (sub++)) + '. ' + text; }
