@@ -5,8 +5,8 @@
  */
 
 window.WORSHIP_SETLIST = [
-  'be-thou-my-vision',
-  'how-deep-the-fathers-love-for-us',
-  'jesus-paid-it-all',
+  'take-my-life-and-let-it-be',
+  'thou-who-wast-rich-beyond-all-splendor',
+  'when-i-survey-the-wondrous-cross',
   'the-king-of-glory-psalm-24',
 ];
