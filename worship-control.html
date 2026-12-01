@@ -159,8 +159,14 @@
     .thumb-lines .cue { color: var(--ink-faint); font-style: italic; }
     .wait-tag { display: inline-block; margin-left: 8px; padding: 1px 7px; border: 1px solid var(--gold); border-radius: 999px; color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; vertical-align: 1px; }
     /* the countdown beside Next: gold while the music plays on, green the moment to press */
-    .wait-timer { display: none; flex-shrink: 0; white-space: nowrap; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--gold); color: var(--gold); }
+    /* the timer for a long pause: large, right above the Next button it is about */
+    .wait-timer { display: none; position: fixed; right: 24px; bottom: 92px; z-index: 60; min-width: 320px; max-width: 92vw; text-align: center; padding: 14px 28px 16px; border-radius: 14px; background: #17140a; border: 2px solid var(--gold); color: var(--gold); box-shadow: 0 22px 60px -14px rgba(0,0,0,0.85); pointer-events: none; }
     .wait-timer.hold, .wait-timer.go { display: block; }
+    .wait-timer .wt-k { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+    .wait-timer .wt-n { font-size: 52px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; margin-top: 2px; }
+    .wait-timer .wt-n.txt { font-size: 26px; line-height: 1.5; }
+    .wait-timer .wt-bar { height: 5px; border-radius: 3px; background: rgba(201,168,76,0.25); margin-top: 9px; overflow: hidden; }
+    .wait-timer .wt-bar i { display: block; height: 100%; background: var(--gold); transform-origin: left center; }
     .wait-timer.go { background: #2e7d4f; border-color: #2e7d4f; color: #fff; }
     #btn-next.holding { opacity: 0.4; }
 
@@ -428,7 +434,7 @@
   <script src="js/songs-data.js"></script>
   <script src="js/worship-songs.js"></script>
   <script src="js/worship-service.js"></script>
-  <script src="js/sheet.js?v=44"></script>
+  <script src="js/sheet.js?v=45"></script>
   <script>
 
     // `songs` is every item of the service in order - songs, readings, the
@@ -560,7 +566,7 @@
         if (slide.cue) preview += '<span class="tl cue">' + esc(slide.cue) + '</span>';
         return '<div class="slide-thumb' + (isActive ? ' active' : '') + '" onclick="goTo(' + songIdx + ',' + i + ')">' +
           (isActive ? '<div class="live-badge">Live</div>' : '') +
-          '<div class="thumb-label">' + esc(thumbLabel(slide, i)) + (slide.wait ? '<span class="wait-tag">Wait after this</span>' : '') + (slide.kicker && slide.kicker !== slide.label ? '<span class="kick"> · ' + esc(slide.kicker) + '</span>' : '') + '</div>' +
+          '<div class="thumb-label">' + esc(thumbLabel(slide, i)) + (slide.wait ? '<span class="wait-tag">Long pause' + (slide.waitFrom != null && slide.waitUntil ? ' · ' + Math.round(slide.waitUntil - slide.waitFrom) + 's' : '') + '</span>' : '') + (slide.kicker && slide.kicker !== slide.label ? '<span class="kick"> · ' + esc(slide.kicker) + '</span>' : '') + '</div>' +
           '<div class="thumb-lines">' + preview + '</div></div>';
       }).join('');
 
@@ -599,11 +605,26 @@
         var song = songs[songIdx], sl = song && song.slides ? song.slides[slideIdx] : null, c = null;
         if (sl && sl.wait && sl.waitUntil != null && window.Deck && Deck.clock) c = Deck.clock();
         var rem = c && c.idx === songIdx ? sl.waitUntil - LEAD - c.t : null;
-        if (rem != null && rem > 0) { box.className = 'wait-timer hold'; box.textContent = 'Wait ' + clock(Math.ceil(rem)); if (nx) nx.classList.add('holding'); return; }
+        function show(cls, k, n, txt, frac) {
+          var key = cls + '|' + k + '|' + (txt ? 1 : 0);
+          if (box.dataset.k !== key) {
+            box.dataset.k = key; box.className = 'wait-timer ' + cls;
+            box.innerHTML = '<div class="wt-k"></div><div class="wt-n' + (txt ? ' txt' : '') + '"></div><div class="wt-bar"><i></i></div>';
+            box.querySelector('.wt-k').textContent = k;
+          }
+          var num = box.querySelector('.wt-n'); if (num.textContent !== n) num.textContent = n;
+          var bar = box.querySelector('.wt-bar'); bar.style.display = frac == null ? 'none' : '';
+          if (frac != null) bar.firstChild.style.transform = 'scaleX(' + Math.max(0, Math.min(1, frac)).toFixed(3) + ')';
+        }
+        if (rem != null && rem > 0) {
+          var total = sl.waitFrom != null ? sl.waitUntil - LEAD - sl.waitFrom : 0;
+          show('hold', 'Long pause. Next slide in', clock(Math.ceil(rem)), false, total > 0 ? rem / total : null);
+          if (nx) nx.classList.add('holding'); return;
+        }
         if (nx) nx.classList.remove('holding');
-        if (rem != null && rem > -4) { box.className = 'wait-timer go'; box.textContent = 'Next now'; return; }
-        if (sl && sl.wait && rem == null) { box.className = 'wait-timer hold'; box.textContent = 'Wait for the singing'; return; }
-        box.className = 'wait-timer'; box.textContent = '';
+        if (rem != null && rem > -4) { show('go', 'The singing is back', 'Next slide now', true, null); return; }
+        if (sl && sl.wait && rem == null) { show('hold', 'Long pause after this slide', 'Wait for the singing', true, null); return; }
+        box.className = 'wait-timer'; box.dataset.k = '';
       }
       setInterval(function () { try { tick(); } catch (e) {} }, 200);
     })();

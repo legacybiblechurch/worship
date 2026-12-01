@@ -95,8 +95,16 @@
     .wz-slide { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 11px 15px; font-size: 14.5px; line-height: 1.7; color: var(--ink); white-space: pre-wrap; }
     .wz-slide .k { font-size: 10.5px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--gold); margin-bottom: 2px; white-space: normal; }
     .wz-slide.sub { margin-left: 26px; }
-    .wz-slide.on { border-color: rgba(123,179,126,0.45); }
-    .wz-slide.on .k { color: var(--good); }
+    /* facts about a step, stated plainly: a small heading, rows, one line under them */
+    .wz-facts { width: min(540px, 100%); margin-top: 28px; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .wz-facts-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 15px; border-bottom: 1px solid var(--line-soft); font-size: 10.5px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--ink-dim); }
+    .wz-facts-h button, .wz-fact button { font: inherit; font-size: 12.5px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--ink-dim); background: none; border: 0; padding: 2px 0; cursor: pointer; flex-shrink: 0; }
+    .wz-facts-h button:hover, .wz-fact button:hover { color: var(--ink); text-decoration: underline; }
+    .wz-fact { display: flex; align-items: baseline; gap: 14px; padding: 10px 15px; border-bottom: 1px solid var(--line-soft); font-size: 14.5px; line-height: 1.5; }
+    .wz-fact .t { flex-shrink: 0; width: 102px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--gold); }
+    .wz-fact .d { flex: 1; min-width: 0; color: var(--ink); }
+    .wz-facts-note { padding: 10px 15px; font-size: 13px; color: var(--ink-dim); }
+    @media (max-width: 900px) { .wz-fact { flex-wrap: wrap; gap: 4px 12px; } .wz-fact .d { flex-basis: 100%; order: 3; } }
     .wz-slide .row-btns { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; white-space: normal; }
     .wz-slide img { display: block; width: 100%; border-radius: 6px; }
     .bl { font: inherit; font-weight: 600; text-transform: uppercase; background: var(--bg); color: var(--ink); border: 0; border-bottom: 2px solid var(--gold); border-radius: 5px 5px 0 0; padding: 1px 6px; margin: 0 3px; width: 9ch; text-align: center; outline: none; }
@@ -593,7 +601,7 @@
     // for Sunday is kept for ten minutes, so a refresh inside that minute shows it and not the copy from before.
     try { (function () { var k = JSON.parse(localStorage.getItem('lbc-studio-just-set') || 'null'); if (k && k.text && Date.now() - k.at < 600000) new Function(k.text)(); else localStorage.removeItem('lbc-studio-just-set'); })(); } catch (e) {}
   </script>
-  <script src="js/sheet.js?v=44"></script>
+  <script src="js/sheet.js?v=45"></script>
   <script>
   (function () {
     'use strict';
@@ -1015,6 +1023,7 @@
       return steps;
     }
     function paintCheck() {
+      try { autoPauses(); } catch (e) {}
       try { paintWiz(); } catch (e) {}
       var box = document.getElementById('check'); if (!box) return;
       box.innerHTML = '';
@@ -2888,7 +2897,7 @@
     function tidyWaits(it) {
       if (!it.waits) return [];
       var slides = pauseSlides(it), used = {};
-      it.waits = it.waits.map(function (w) { var i = S.resolveWait(slides, w); if (i < 0 || used[i]) return null; used[i] = 1; var o = { slide: i, text: S.lastLine(slides[i]), until: typeof w.until === 'number' && w.until > 0 ? w.until : null }; if (w.intro) o.intro = true; return o; }).filter(Boolean).sort(function (a, b) { return a.slide - b.slide; });      // in the order they come in the song
+      it.waits = it.waits.map(function (w) { var i = S.resolveWait(slides, w); if (i < 0 || used[i]) return null; used[i] = 1; var o = { slide: i, text: S.lastLine(slides[i]), until: typeof w.until === 'number' && w.until > 0 ? w.until : null }; if (w.intro) o.intro = true; if (w.auto) o.auto = true; if (typeof w.from === 'number') o.from = w.from; return o; }).filter(Boolean).sort(function (a, b) { return a.slide - b.slide; });      // in the order they come in the song
       if (!it.waits.length) delete it.waits;
       return it.waits || [];
     }
@@ -2964,6 +2973,33 @@
       var f = -1; sungIdx.some(function (i) { if (at[i]) { f = i; return true; } return false; });
       if (f > 0 && at[f].a === 0 && T[0].t0 >= INTRO) out.unshift({ slide: f - 1, text: S.lastLine(slides[f - 1]), until: Math.round(T[0].t0 * 10) / 10, from: 0, gap: Math.round(T[0].t0), intro: true });
       return out;
+    }
+
+    // Every song in the order has its long pauses found and put in, with nobody pressing anything. It is done once
+    // for a song's words and recording (it.waitsFor remembers which), so a pause somebody removed stays removed, and
+    // one added by hand is never touched. it.waitsRead says whether the recording could be read at all.
+    var pauseBusy = {};
+    function autoPauses() {
+      order.forEach(function (it) {
+        if (it.type !== 'song' || it.after || !isReady(it.slug) || finding[it.slug] || found[it.slug] || dirty[it.slug]) return;
+        var sg = songOf(it.slug), vid = S.videoId(sg.youtube); if (!vid) return;
+        var mark = vid + '|' + hashOf(JSON.stringify(sg.lyrics || []));
+        if (it.waitsFor === mark || pauseBusy[it.key + mark]) return;
+        pauseBusy[it.key + mark] = true;
+        pauseTimings(it.slug).then(function (lines) {
+          delete pauseBusy[it.key + mark];
+          if (order.indexOf(it) < 0) return;
+          var got = null; try { got = pauseFind(pauseSlides(it), lines); } catch (e) {}
+          var mine = (it.waits || []).filter(function (w) { return !w.auto; });
+          it.waitsFor = mark; it.waitsRead = !!got;
+          it.waits = mine.concat((got || []).filter(function (p) { return !mine.some(function (w) { return w.slide === p.slide; }); }).map(function (p) {
+            var w = { slide: p.slide, text: p.text, until: p.until, from: Math.round(p.from * 10) / 10, auto: true }; if (p.intro) w.intro = true; return w;
+          }));
+          if (!it.waits.length) delete it.waits;
+          persistOrder(); renderRail();
+          if (current === it.key && wizOn && wizFull !== it.key && pzMode === 'home' && swapKey !== it.key) renderMain();
+        });
+      });
     }
 
     // A wait is marked from the song's own step: which slide is up when the music-only stretch starts, then when the
@@ -3117,47 +3153,33 @@
         var slug = it.slug;
         if (it.after || swapKey === it.key || finding[slug] || found[slug] || pendingChecks[slug] || dirty[slug] || !isReady(slug)) return false;
         if (pauseFlow(main, it)) return true;
-        var waits = tidyWaits(it);
+        var waits = tidyWaits(it), hasVid = !!S.videoId(songOf(slug).youtube), checked = it.waitsFor != null || !hasVid;
         main.innerHTML = head0 + apOpen(st.title, '') +
           '<div class="ap-btns"><button class="btn" id="wzFix" type="button">Review the words</button><button class="btn" id="wzSwap" type="button">Choose a different song</button></div>' +
-          '<div class="wz-words" id="wzWaits"></div><div class="wz-words" id="wzFound" style="margin-top:8px"></div>' +
-          '<div class="ap-btns"><button class="btn quiet" id="wzPause" type="button">Mark a long pause in the music</button></div></div>';
+          '<div class="wz-facts" id="wzFacts"><div class="wz-facts-h"><span>Long pauses</span><button id="wzPause" type="button">Add a pause</button></div></div></div>';
         main.querySelector('.ap h2').textContent = itemTitle(it); main.querySelector('.ap h2').className = 'ap-song';
-        var wb = document.getElementById('wzWaits');
+        var fb = document.getElementById('wzFacts');
         waits.forEach(function (w) {
-          var row = el('div', 'wz-slide on'); row.appendChild(el('div', 'k', 'Reminder on'));
-          row.appendChild(document.createTextNode(
-            w.intro ? 'The song opens with music only. On Sunday the screen that runs the slides counts down to ' + mmss(w.until || 0) + ' when the singing starts.'
-            : w.until ? 'After “' + w.text + '” the screen that runs the slides counts down to ' + mmss(w.until) + ' when the singing comes back.'
-            : 'After “' + w.text + '” the screen that runs the slides says to wait for the singing.'));
-          var btns = el('div', 'row-btns'), rm = el('button', 'btn', 'Turn it off'), tm = el('button', 'btn quiet', w.until ? 'Change the time' : 'Set the time');
-          tm.type = rm.type = 'button';
-          tm.onclick = function () { pzKey = it.key; pzSlide = w.slide; pzMode = 'time'; renderMain(); paintWiz(); };
+          var row = el('div', 'wz-fact');
+          row.appendChild(el('span', 't', w.until ? (w.from != null ? mmss(w.from) + ' to ' + mmss(w.until) : 'to ' + mmss(w.until)) : 'No time'));
+          row.appendChild(el('span', 'd', w.intro ? 'Music before the singing starts' : 'After “' + w.text + '”'));
+          if (!w.auto) {
+            var tm = el('button', '', w.until ? 'Edit' : 'Set the time'); tm.type = 'button';
+            tm.onclick = function () { pzKey = it.key; pzSlide = w.slide; pzMode = 'time'; renderMain(); paintWiz(); };
+            row.appendChild(tm);
+          }
+          var rm = el('button', '', 'Remove'); rm.type = 'button';
           rm.onclick = function () { it.waits = (it.waits || []).filter(function (x) { return x !== w; }); if (!it.waits.length) delete it.waits; touched(); renderMain(); };
-          btns.appendChild(rm); btns.appendChild(tm); row.appendChild(btns); wb.appendChild(row);
+          row.appendChild(rm); fb.appendChild(row);
         });
+        fb.appendChild(el('div', 'wz-facts-note', waits.length ? 'Run Sunday shows a timer for each one.'
+          : !checked ? 'Checking the recording.'
+          : !hasVid ? 'This song has no recording.'
+          : it.waitsRead === false ? 'The recording could not be read for pauses.'
+          : 'None in this song.'));
         document.getElementById('wzFix').onclick = function () { wizOpenFull(it); };
         document.getElementById('wzSwap').onclick = function () { swapKey = it.key; renderMain(); paintWiz(); };
         document.getElementById('wzPause').onclick = function () { pzKey = it.key; pzMode = 'slide'; renderMain(); paintWiz(); };
-        // the long pauses the recording shows, each one button
-        var vidNow = S.videoId(songOf(slug).youtube);
-        pauseTimings(slug).then(function (lines) {
-          var fb = document.getElementById('wzFound'); if (!fb || current !== it.key || !document.body.contains(wb)) return;
-          var got = null; try { got = pauseFind(pauseSlides(it), lines); } catch (e) {}
-          if (!got) return;                                    // no times for this recording: the by-hand button is the way
-          var pb = document.getElementById('wzPause');
-          if (!got.length) { if (pb && !waits.length) pb.textContent = 'No long pauses found. Mark one myself'; return; }
-          if (pb) pb.textContent = 'Mark a different pause myself';
-          got.filter(function (p) { return !waits.some(function (w) { return w.slide === p.slide; }); }).forEach(function (p) {
-            var row = el('div', 'wz-slide'); row.appendChild(el('div', 'k', 'A long pause in this song'));
-            row.appendChild(document.createTextNode(p.intro ? 'It opens with ' + p.gap + ' seconds of music before the singing starts.' : 'After “' + p.text + '” the music plays for ' + p.gap + ' seconds with no singing.'));
-            var btns = el('div', 'row-btns'), yes = el('button', 'btn', 'Remind me to wait'), hear = el('button', 'btn quiet', 'Listen');
-            yes.type = hear.type = 'button';
-            yes.onclick = function () { var nw = { slide: p.slide, text: p.text, until: p.until }; if (p.intro) nw.intro = true; (it.waits = it.waits || []).push(nw); touched(); renderMain(); };
-            hear.onclick = function () { window.open('https://www.youtube.com/watch?v=' + vidNow + '&t=' + Math.max(0, Math.floor(p.from - 6)) + 's', '_blank', 'noopener'); };
-            btns.appendChild(yes); btns.appendChild(hear); row.appendChild(btns); fb.appendChild(row);
-          });
-        });
         return true;
       }
 

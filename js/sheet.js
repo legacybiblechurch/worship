@@ -364,6 +364,7 @@
       var i = resolveWait(slides, w); if (i < 0) return;
       slides[i].wait = true;
       slides[i].waitUntil = (typeof w.until === 'number' && w.until > 0) ? w.until : null;
+      slides[i].waitFrom = (typeof w.from === 'number' && w.from >= 0) ? w.from : null;
     });
   }
 
