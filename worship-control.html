@@ -566,7 +566,7 @@
         if (slide.cue) preview += '<span class="tl cue">' + esc(slide.cue) + '</span>';
         return '<div class="slide-thumb' + (isActive ? ' active' : '') + '" onclick="goTo(' + songIdx + ',' + i + ')">' +
           (isActive ? '<div class="live-badge">Live</div>' : '') +
-          '<div class="thumb-label">' + esc(thumbLabel(slide, i)) + (slide.wait ? '<span class="wait-tag">Long pause' + (slide.waitFrom != null && slide.waitUntil ? ' · ' + Math.round(slide.waitUntil - slide.waitFrom) + 's' : '') + '</span>' : '') + (slide.kicker && slide.kicker !== slide.label ? '<span class="kick"> · ' + esc(slide.kicker) + '</span>' : '') + '</div>' +
+          '<div class="thumb-label">' + esc(thumbLabel(slide, i)) + (slide.wait ? '<span class="wait-tag">Break' + (slide.waitFrom != null && slide.waitUntil ? ' · ' + Math.round(slide.waitUntil - slide.waitFrom) + 's' : '') + '</span>' : '') + (slide.kicker && slide.kicker !== slide.label ? '<span class="kick"> · ' + esc(slide.kicker) + '</span>' : '') + '</div>' +
           '<div class="thumb-lines">' + preview + '</div></div>';
       }).join('');
 
@@ -618,12 +618,12 @@
         }
         if (rem != null && rem > 0) {
           var total = sl.waitFrom != null ? sl.waitUntil - LEAD - sl.waitFrom : 0;
-          show('hold', 'Long pause. Next slide in', clock(Math.ceil(rem)), false, total > 0 ? rem / total : null);
+          show('hold', 'Instrumental break. Next lyrics in', clock(Math.ceil(rem)), false, total > 0 ? rem / total : null);
           if (nx) nx.classList.add('holding'); return;
         }
         if (nx) nx.classList.remove('holding');
-        if (rem != null && rem > -4) { show('go', 'The singing is back', 'Next slide now', true, null); return; }
-        if (sl && sl.wait && rem == null) { show('hold', 'Long pause after this slide', 'Wait for the singing', true, null); return; }
+        if (rem != null && rem > -4) { show('go', 'The singing is back', 'Next lyrics now', true, null); return; }
+        if (sl && sl.wait && rem == null) { show('hold', 'Instrumental break after this slide', 'Wait for the singing', true, null); return; }
         box.className = 'wait-timer'; box.dataset.k = '';
       }
       setInterval(function () { try { tick(); } catch (e) {} }, 200);
