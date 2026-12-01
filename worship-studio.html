@@ -1051,7 +1051,7 @@
       if (problems.length) { n.textContent = problems.length + (problems.length === 1 ? ' item isn’t' : ' items aren’t') + ' ready yet'; n.className = 'ready-note warn'; return; }
       if (anyDirty()) { n.textContent = 'Unsaved song edits. Save first'; n.className = 'ready-note warn'; return; }
       if (samePlan()) { n.textContent = 'Control and Display are showing this service'; n.className = 'ready-note good'; return; }
-      n.textContent = order.length + (order.length === 1 ? ' item' : ' items') + '. Click when it is right'; n.className = 'ready-note';
+      n.textContent = order.length + (order.length === 1 ? ' item' : ' items') + '. Click when it is correct'; n.className = 'ready-note';
     }
 
     function move(i, d) {
@@ -1334,7 +1334,7 @@
         delete finding[slug]; persistFinding();
         found[slug] = d;
         renderRail(); if (curSlug() === slug) renderMain();
-        toast('Found “' + (d.title || name) + '” already. Pick the video that sounds right.', 'ok');
+        toast('Found “' + (d.title || name) + '” already. Pick the video that sounds correct.', 'ok');
       }).catch(function () {
         return gh('/repos/' + REPO + '/actions/workflows/' + WORKFLOW + '/dispatches', { method: 'POST', actions: true,
           body: JSON.stringify({ ref: 'main', inputs: { song: name, video: '' } }) })
@@ -1367,7 +1367,7 @@
         found[slug] = d;
         renderRail();
         if (curSlug() === slug) renderMain();
-        toast(d.error ? 'Couldn’t find that song automatically.' : 'Found “' + (d.title || slug) + '”. Pick the video that sounds right.', d.error ? 'err' : 'ok');
+        toast(d.error ? 'Couldn’t find that song automatically.' : 'Found “' + (d.title || slug) + '”. Pick the video that sounds correct.', d.error ? 'err' : 'ok');
       }).catch(function () {
         if (Date.now() - started > 20 * 60000) {
           delete finding[slug]; persistFinding();
@@ -3118,7 +3118,7 @@
 
       if (it.type === 'scripture') {
         main.innerHTML = head0 + apOpen('', 'Scripture Reading') +
-          '<p>The TV shows this passage while it is read aloud. Make sure the passage and the reader are right.</p>' +
+          '<p>The TV shows this passage while it is read aloud. Make sure the passage and the reader are correct.</p>' +
           '<input class="wz-in" id="wzRef" placeholder="Psalm 24 or John 3:16-21" autocomplete="off"><div class="wz-stat" id="wzStat"></div>' +
           '<div class="wz-lab">Read by</div><input class="wz-in small" id="wzReader" placeholder="Type the name" autocomplete="off">' +
           '<div class="ap-btns"><button class="btn" id="wzSee" type="button">See the slides</button></div></div>';
@@ -3152,7 +3152,7 @@
         if (pauseFlow(main, it)) return true;
         var waits = tidyWaits(it), hasVid = !!S.videoId(songOf(slug).youtube), checked = it.waitsFor != null || !hasVid;
         main.innerHTML = head0 + apOpen('', '') +
-          '<p>Make sure this is the right song and that the lyrics match the recording.</p>' +
+          '<p>Make sure this is the correct song and that the lyrics match the recording.</p>' +
           '<div class="ap-btns"><button class="btn" id="wzFix" type="button">Review song lyrics</button><button class="btn quiet" id="wzSwap" type="button">Change song</button></div>' +
           '<div class="wz-facts" id="wzFacts"><div class="wz-facts-h">Instrumental breaks</div>' +
           '<p class="wz-facts-p">These are parts of the song where nobody is singing. On Sunday a countdown shows the person running the slides when to put up the next lyrics.</p></div></div>';
@@ -3172,7 +3172,7 @@
         var add = el('button', 'wz-facts-add', '+ Add an instrumental break'); add.type = 'button'; add.id = 'wzPause';
         add.onclick = function () { pzKey = it.key; pzMode = 'slide'; renderMain(); paintWiz(); };
         fb.appendChild(add);
-        if (waits.length) fb.appendChild(el('div', 'wz-facts-note', 'If these times are right there is nothing to change.'));
+        if (waits.length) fb.appendChild(el('div', 'wz-facts-note', 'If these times are correct there is nothing to change.'));
         document.getElementById('wzFix').onclick = function () { wizOpenFull(it); };
         document.getElementById('wzSwap').onclick = function () { swapKey = it.key; renderMain(); paintWiz(); };
         return true;
@@ -3207,7 +3207,7 @@
       if (it.type === 'words') {
         var w = saved[it.id], slides = w && w.lyrics && w.lyrics.length ? S.buildItem(plain(it)).slides : [];
         main.innerHTML = head0 + apOpen('', 'Lord’s Table') +
-          (slides.length ? (w.ref ? '<p class="wz-ref">' + esc(w.ref) + '</p>' : '') + '<p>The TV shows this passage during the Lord’s Table. If it is right there is nothing to change.</p>' : '<p>The TV shows a passage during the Lord’s Table. There is none yet.</p>') +
+          (slides.length ? (w.ref ? '<p class="wz-ref">' + esc(w.ref) + '</p>' : '') + '<p>The TV shows this passage during the Lord’s Table. If it is correct there is nothing to change.</p>' : '<p>The TV shows a passage during the Lord’s Table. There is none yet.</p>') +
           '<div class="ap-btns"><button class="btn' + (slides.length ? ' quiet' : '') + '" id="wzFix" type="button">' + (slides.length ? 'Edit the passage' : 'Type the passage') + '</button></div>' +
           '<div class="wz-words" id="wzWords"></div></div>';
         slides.forEach(function (sl) { document.getElementById('wzWords').appendChild(el('div', 'wz-slide', sl.lines.join('\n'))); });
@@ -3367,7 +3367,7 @@
         if (it.type === 'song' && found[it.slug]) { f.help = 'Pick the recording that sounds like how we sing it. Its words come with it.'; f.note = 'Pick a recording first'; }
         else if (it.type === 'song' && pendingChecks[it.slug]) f.help = 'Answer the questions about this song.';
         else if (it.type === 'song' && dirty[it.slug]) { f.help = 'Save the song to keep your changes.'; f.note = 'Save the song first'; }
-        else if (it.type === 'song' && it.after && itemReady(it)) { f.help = 'Play it and make sure it is the right song.'; f.note = 'Press Confirm to continue'; }
+        else if (it.type === 'song' && it.after && itemReady(it)) { f.help = 'Play it and make sure it is the correct song.'; f.note = 'Press Confirm to continue'; }
         else if (it.type === 'song') { f.help = it.after ? 'This song needs a recording. Choose a different song or add its YouTube link.' : 'This song has no words yet. Type them in or choose a different song.'; f.note = st.note; }
         else if (it.type === 'picture') { f.help = 'Choose the PDF or the picture. Each page becomes one slide on the TV.'; f.note = 'No file yet'; }
         else { f.help = WIZ_HELP[st.title] || ''; f.note = it.type === 'scripture' ? 'No passage yet' : it.type === 'sermon' ? 'It needs a title' : it.type === 'prayer' ? 'It needs a name' : it.type === 'words' ? 'No words yet' : ''; }
@@ -3375,7 +3375,7 @@
       }
       if (stSeen(st) || it.after) { f.help = 'Checked. If you change anything here you check it again.'; f.next = CONT; }
       else f.help = (seen.guide && it.type !== 'words' && it.type !== 'picture' ? 'This came from the worship guide. ' : '') +
-        (it.type === 'song' ? (it.after ? 'Play it and make sure it is the right song.' : 'Read the words slide by slide. The TV shows them exactly like this.')
+        (it.type === 'song' ? (it.after ? 'Play it and make sure it is the correct song.' : 'Read the words slide by slide. The TV shows them exactly like this.')
           : it.type === 'words' ? 'These words stay from week to week. Read them over.'
           : it.type === 'picture' ? 'Look at each slide on the right. That is what the TV shows.'
           : seen.guide ? 'Check it against the guide. Fix anything that is off.' : 'Read it over. Fix anything that is off.');
