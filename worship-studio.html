@@ -52,6 +52,24 @@
     body.wiz #wizFoot { display: flex; align-items: center; gap: 14px; padding: 12px 22px; border-top: 1px solid var(--line); background: var(--panel); }
     body.wiz.wiz-open #wizFoot { display: none; }
     body.wiz .main { overflow: hidden; }
+    /* ── pauses: the slides of a song, and where to wait ── */
+    .pz-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+    .pz-tabs .btn { font-size: 12.5px; padding: 6px 11px; }
+    .pz-video { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; overflow: hidden; }
+    .pz-video iframe, .pz-video > div { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .pz-clock { font-size: 13px; color: var(--ink-dim); }
+    .pz-clock b { font-size: 20px; color: var(--ink); font-variant-numeric: tabular-nums; margin-left: 6px; }
+    .pz-list { padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .pz-row { display: flex; gap: 14px; align-items: center; border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; background: var(--panel); }
+    .pz-row.on { border-color: var(--gold); background: rgba(201,168,76,0.06); }
+    .pz-tx { flex: 1; min-width: 0; }
+    .pz-k { font-size: 10.5px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 2px; }
+    .pz-line { font-size: 13.5px; color: var(--ink-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pz-ctl { flex-shrink: 0; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; max-width: 60%; }
+    .pz-state { font-size: 12.5px; color: var(--gold); font-weight: 600; text-align: right; }
+    .pz-btns { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+    .pz-in { width: 64px; font: inherit; font-size: 13px; text-align: center; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 7px; padding: 7px 6px; font-variant-numeric: tabular-nums; }
+    @media (max-width: 900px) { .pz-row { flex-direction: column; align-items: stretch; } .pz-ctl { align-items: flex-start; max-width: none; } .pz-state { text-align: left; } .pz-btns { justify-content: flex-start; } .pz-tabs { margin-left: 0; } }
     .btn.guided { width: 100%; justify-content: center; margin-bottom: 4px; font-size: 12.5px; }
     body.wiz #toast { bottom: 86px; }
     .wz-bar { display: flex; gap: 4px; margin-bottom: 13px; }
@@ -535,7 +553,7 @@
     // for Sunday is kept for ten minutes, so a refresh inside that minute shows it and not the copy from before.
     try { (function () { var k = JSON.parse(localStorage.getItem('lbc-studio-just-set') || 'null'); if (k && k.text && Date.now() - k.at < 600000) new Function(k.text)(); else localStorage.removeItem('lbc-studio-just-set'); })(); } catch (e) {}
   </script>
-  <script src="js/sheet.js?v=43"></script>
+  <script src="js/sheet.js?v=44"></script>
   <script>
   (function () {
     'use strict';
@@ -946,6 +964,9 @@
       var afterRow = songRow(AFTER_SLOT, exit, 'under the Closing Prayer');
       if (!exit) { afterRow.optional = true; afterRow.note = 'Optional. A song to play the moment the prayer ends'; }
       steps.push(afterRow);
+      var pz = pauseCount();
+      steps.push({ title: PAUSE_SLOT, kind: 'pauses', optional: true, done: pz > 0, note: pz ? (pz === 1 ? '1 wait placed' : pz + ' waits placed') : 'Optional. Where the band plays on with no words',
+                   go: function () { pick = PAUSE_SLOT; current = null; swapKey = null; renderRail(); renderMain(); } });
       var allIn = steps.every(function (st) { return st.done || st.optional; });
       // the pill at the top right already says Connected, so this row only shows on a computer that still has to be
       if (!connected) steps.push({ title: 'Connect this computer', kind: 'connect', done: false, note: connected ? 'It can save Sunday to the church website' : 'One-time setup, about two minutes', go: function () { if (!connected) openConnect(); } });
@@ -1451,6 +1472,7 @@
           setTimeout(function () { var a = document.getElementById('addName'); if (a) a.focus(); }, 650);
           return;
         }
+        if (pick === PAUSE_SLOT) { renderPauses(main); return; }
         if (pick) {
           main.innerHTML = head() + '<div class="center"><h2>' + esc(pick) + '</h2>' +
             '<p>Type the song name. Songs we have sung come up as you type. A new one is found on YouTube and its words come with it.</p>' +
@@ -1662,8 +1684,14 @@
       }
       if (asText) {
         var box = document.getElementById('lyricBox');
-        box.value = S.blocksToText(s.lyrics);
-        box.oninput = function () { s.lyrics = S.textToBlocks(box.value); changed(); paintPreview(s); followCaret(box, s); };
+        // the words as plain text, with no [Verse 1] lines. A name a slide already has is kept quietly with its words.
+        box.value = S.blocksToText(s.lyrics.map(function (b) { return { label: '', lines: b.lines }; }));
+        box.oninput = function () {
+          var names = {}; s.lyrics.forEach(function (b) { if (b.label && b.lines && b.lines.length && !names[b.lines[0]]) names[b.lines[0]] = b.label; });
+          s.lyrics = S.textToBlocks(box.value);
+          s.lyrics.forEach(function (b) { if (!b.label && names[b.lines[0]]) { b.label = names[b.lines[0]]; delete names[b.lines[0]]; } });
+          changed(); paintPreview(s); followCaret(box, s);
+        };
         ['click', 'keyup', 'focus'].forEach(function (ev) { box.addEventListener(ev, function () { followCaret(box, s); }); });
       } else {
         paintCards(slug, s, changed);
@@ -1722,9 +1750,8 @@
         var c = el('div', 'pt'); c.dataset.block = i;
         var h = el('div', 'pt-head');
         h.appendChild(el('span', '', 'Slide ' + (i + 1)));
-        var name = document.createElement('input'); name.value = b.label || ''; name.placeholder = 'Verse 1, Chorus…'; name.className = 'pt-name';
-        name.oninput = function () { b.label = name.value.trim(); changed(); paintPreview(s); };
-        h.appendChild(name); h.appendChild(el('span', 'sp', ''));
+        h.appendChild(el('span', 'sp', ''));     // a slide has a number and no name: nobody needs "Verse 1"
+
         var up = el('button', '', '▲'), dn = el('button', '', '▼'), rm = el('button', '', 'Remove');
         up.onclick = function () { if (i > 0) { s.lyrics.splice(i - 1, 0, s.lyrics.splice(i, 1)[0]); changed(); paintPreview(s); paintCards(slug, s, changed, i - 1); } };
         dn.onclick = function () { if (i < s.lyrics.length - 1) { s.lyrics.splice(i + 1, 0, s.lyrics.splice(i, 1)[0]); changed(); paintPreview(s); paintCards(slug, s, changed, i + 1); } };
@@ -1836,7 +1863,6 @@
         var k = 0;
         S.buildSlides([block]).forEach(function (sl) {
           var d = el('div', 'pv'); d.dataset.block = bi;
-          if (sl.label) d.appendChild(el('div', 'pv-label', sl.label));
           sl.lines.forEach(function (line) { var ln = el('div', 'pv-line', line); ln.dataset.block = bi; ln.dataset.src = src[k++]; d.appendChild(ln); });
           pv.appendChild(d); n++;
         });
@@ -2791,6 +2817,95 @@
       if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); var s = curSlug(); if (s && dirty[s]) saveSong(s); }
     });
 
+    // ───────────────────────────── pauses
+    // Where the band plays on with no words. The person picks the slide that is up when the music-only stretch
+    // starts, and can stamp the moment the singing comes back by playing the song here. Run Sunday shows a WAIT tag
+    // on that slide and, when a moment was stamped, a countdown. The waits live on the song's place in this
+    // Sunday's order (it.waits), so they are for this Sunday and its recording.
+    var PAUSE_SLOT = 'Pauses';
+    function pauseSongs() { return order.filter(function (it) { return it.type === 'song' && !it.after && isReady(it.slug) && !finding[it.slug] && !found[it.slug]; }); }
+    function pauseSlides(it) { var o = plain(it); delete o.waits; return S.buildItem(o).slides; }
+    // every wait points at a slide that is really there: one whose line was edited away is dropped
+    function tidyWaits(it) {
+      if (!it.waits) return [];
+      var slides = pauseSlides(it), used = {};
+      it.waits = it.waits.map(function (w) { var i = S.resolveWait(slides, w); if (i < 0 || used[i]) return null; used[i] = 1; return { slide: i, text: S.lastLine(slides[i]), until: typeof w.until === 'number' && w.until > 0 ? w.until : null }; }).filter(Boolean);
+      if (!it.waits.length) delete it.waits;
+      return it.waits || [];
+    }
+    function pauseCount() { var n = 0; order.forEach(function (it) { if (it.type === 'song' && !it.after && it.waits) n += it.waits.length; }); return n; }
+    function pauseSig() { return hashOf(JSON.stringify(order.filter(function (it) { return it.type === 'song' && !it.after; }).map(function (it) { return [it.slug, it.waits || []]; }))); }
+    function mmss(t) { t = Math.max(0, Math.round(t)); return Math.floor(t / 60) + ':' + (t % 60 < 10 ? '0' : '') + (t % 60); }
+    function readTime(v) { var m = String(v || '').trim().match(/^(\d+):([0-5]?\d)$/); if (m) return +m[1] * 60 + +m[2]; m = String(v || '').trim().match(/^\d+$/); return m ? +m[0] : null; }
+    var pzKey = null, pzPlayer = null, pzTimer = null;
+    function pzNow() { try { return pzPlayer && pzPlayer.getCurrentTime ? pzPlayer.getCurrentTime() : null; } catch (e) { return null; } }
+    function renderPauses(main) {
+      var list = pauseSongs();
+      clearInterval(pzTimer); pzPlayer = null;
+      if (!list.length) {
+        main.innerHTML = '<div class="main-head"><span class="main-title">Pauses</span></div><div class="center"><h2>The songs come first</h2><p>Come back to this step when the songs have their words.</p></div>';
+        return;
+      }
+      if (!list.some(function (it) { return it.key === pzKey; })) pzKey = list[0].key;
+      var it = list.filter(function (x) { return x.key === pzKey; })[0], vid = S.videoId(songOf(it.slug).youtube);
+      main.innerHTML = '<div class="main-head"><span class="main-title">Pauses</span><div class="pz-tabs" id="pzTabs"></div></div>' +
+        '<div class="panes"><div class="pane"><div class="fields">' +
+          (vid ? '<div class="pz-video"><div id="pzPlayer"></div></div><div class="pz-clock">In the recording <b id="pzTime">0:00</b></div>'
+               : '<div class="note">This song has no recording. A wait can still be marked. It will show with no countdown.</div>') +
+          '<div class="note">1. Press <b>Wait after this</b> on the slide that is up when the music-only stretch starts.<br>2. Play the song. The moment the singing comes back press <b>Singing starts now</b>.</div>' +
+        '</div></div><div class="pane scroll"><div class="pane-head">The slides of this song</div><div class="pz-list" id="pzList"></div></div></div>';
+      var tabs = document.getElementById('pzTabs');
+      list.forEach(function (x) {
+        var b = el('button', 'btn' + (x.key === pzKey ? ' primary' : ''), itemTitle(x)); b.type = 'button';
+        b.onclick = function () { if (pzKey !== x.key) { pzKey = x.key; renderMain(); } }; tabs.appendChild(b);
+      });
+      paintPauses();
+      if (vid) {
+        var boot = function () {
+          if (!document.getElementById('pzPlayer') || pzKey !== it.key) return;
+          try { pzPlayer = new YT.Player('pzPlayer', { videoId: vid, width: '100%', height: '100%', playerVars: { playsinline: 1, rel: 0, modestbranding: 1 } }); } catch (e) {}
+        };
+        if (window.YT && YT.Player) boot();
+        else { loadScript('https://www.youtube.com/iframe_api').catch(function () {}); var tries = 0, w = setInterval(function () { if (window.YT && YT.Player) { clearInterval(w); boot(); } else if (++tries > 80) clearInterval(w); }, 150); }
+        pzTimer = setInterval(function () { var t = document.getElementById('pzTime'); if (!t) { clearInterval(pzTimer); return; } var n = pzNow(); if (n != null) t.textContent = mmss(n); }, 300);
+      }
+    }
+    function paintPauses() {
+      var box = document.getElementById('pzList'); if (!box) return;
+      var it = order.filter(function (x) { return x.key === pzKey; })[0]; if (!it) return;
+      var slides = pauseSlides(it), waits = tidyWaits(it), n = 0;
+      function waitAt(i) { return waits.filter(function (w) { return w.slide === i; })[0] || null; }
+      function changed() { if (it.waits && !it.waits.length) delete it.waits; touched(); paintPauses(); }
+      box.innerHTML = '';
+      slides.forEach(function (sl, i) {
+        if (i === slides.length - 1) return;                       // nothing comes after the last slide
+        var w = waitAt(i), row = el('div', 'pz-row' + (w ? ' on' : ''));
+        var tx = el('div', 'pz-tx'); tx.appendChild(el('div', 'pz-k', sl.title ? 'Title' : 'Slide ' + (++n)));
+        sl.lines.forEach(function (l) { tx.appendChild(el('div', 'pz-line', l)); });
+        row.appendChild(tx);
+        var ctl = el('div', 'pz-ctl');
+        if (!w) {
+          var add = el('button', 'btn', 'Wait after this'); add.type = 'button';
+          add.onclick = function () { (it.waits = it.waits || []).push({ slide: i, text: S.lastLine(sl), until: null }); changed(); };
+          ctl.appendChild(add);
+        } else {
+          ctl.appendChild(el('div', 'pz-state', w.until ? 'Wait here. The next slide goes up at ' + mmss(w.until) : 'Wait here. No time set yet'));
+          var stampBtn = el('button', 'btn primary', 'Singing starts now'); stampBtn.type = 'button';
+          stampBtn.onclick = function () {
+            var t = pzNow();
+            if (t == null || t <= 0) { toast('Play the song first. Press this the moment the singing comes back.', 'err'); return; }
+            w.until = Math.round(t * 10) / 10; changed();
+          };
+          var typed = document.createElement('input'); typed.className = 'pz-in'; typed.placeholder = '1:20'; typed.value = w.until ? mmss(w.until) : ''; typed.setAttribute('aria-label', 'The time the singing comes back');
+          typed.onchange = function () { var t = readTime(typed.value); if (typed.value.trim() && t == null) { toast('Type the time like 1:20.', 'err'); typed.value = w.until ? mmss(w.until) : ''; return; } w.until = t || null; changed(); };
+          var rm = el('button', 'btn quiet', 'Remove'); rm.type = 'button';
+          rm.onclick = function () { it.waits = (it.waits || []).filter(function (x) { return x !== w; }); changed(); };
+          var line = el('div', 'pz-btns'); if (S.videoId(songOf(it.slug).youtube)) line.appendChild(stampBtn); line.appendChild(typed); line.appendChild(rm); ctl.appendChild(line);
+        }
+        row.appendChild(ctl); box.appendChild(row);
+      });
+    }
+
     // ───────────────────────────── the guided setup
     // One thing at a time, the way a phone app walks a new person through signing in. Every step is one row of the
     // set-up list (buildSteps). Its screen says what to do, the editor that already exists sits under it, and one
@@ -2816,6 +2931,7 @@
     // a step that may be left empty: no picture, no After Prayer Song, only one closing song
     function stEmptyOk(st) { return st.kind === 'item' && !st.item && (!!st.optional || st.title === 'Closing Song 2'); }
     function stReady(st) {
+      if (st.kind === 'pauses') return true;
       if (st.kind !== 'item') return !!st.done;
       var it = st.item; if (!it) return false;
       if (it.type === 'song') return itemReady(it) && !finding[it.slug] && !found[it.slug] && !dirty[it.slug] && !pendingChecks[it.slug];
@@ -2823,6 +2939,7 @@
     }
     function stSeen(st) {
       if (st.kind === 'print') return true;
+      if (st.kind === 'pauses') return seen.ok[st.title] === pauseSig();
       if (st.kind !== 'item') return !!st.done;
       if (stEmptyOk(st)) return seen.ok[st.title] === 'skip';
       return stReady(st) && seen.ok[st.title] === sigOf(st);
@@ -2836,7 +2953,7 @@
       var st = steps[i]; wizAt = st.title; wizDrawn = '';
       if (!seen.begun) { seen.begun = true; keepSeen(); }
       if (st.kind === 'item' && st.item) { select(st.item.key); return; }
-      if (st.kind === 'item' && st.title !== 'Picture or Report') { st.go(); return; }     // nothing there yet: its own "type it in" screen
+      if (st.kind === 'pauses' || (st.kind === 'item' && st.title !== 'Picture or Report')) { st.go(); return; }     // its own screen
       current = null; pick = null; swapKey = null; renderRail(); renderMain();
     }
     function wizNext() {
@@ -2844,6 +2961,7 @@
       if (st.kind === 'connect') { if (!st.done) { openConnect(); return; } }
       else if (st.kind === 'ready') { if (!st.done) { publish(); return; } }
       else if (st.kind === 'print') { if (steps.some(function (x) { return x.kind === 'ready' && x.done; })) openPrintCopy(); return; }
+      else if (st.kind === 'pauses') { seen.ok[st.title] = pauseSig(); keepSeen(); }
       else if (stWaiting(st)) { /* left behind on purpose: it is still being found */ }
       else if (stEmptyOk(st)) { seen.ok[st.title] = 'skip'; keepSeen(); }
       else if (stReady(st)) { seen.ok[st.title] = sigOf(st); keepSeen(); }
@@ -2867,7 +2985,7 @@
       var steps = buildSteps();
       // a Sunday that is already set was checked by whoever set it
       if (samePlan() && published.length && window.WORSHIP_FOR === seen.sunday && !Object.keys(seen.ok).length) {
-        steps.forEach(function (st) { if (st.kind !== 'item') return; if (stEmptyOk(st)) seen.ok[st.title] = 'skip'; else if (stReady(st)) seen.ok[st.title] = sigOf(st); });
+        steps.forEach(function (st) { if (st.kind === 'pauses') { seen.ok[st.title] = pauseSig(); return; } if (st.kind !== 'item') return; if (stEmptyOk(st)) seen.ok[st.title] = 'skip'; else if (stReady(st)) seen.ok[st.title] = sigOf(st); });
         seen.begun = true; keepSeen();
       }
       if (!hasWork() && !seen.begun) { wizAt = null; wizDrawn = ''; current = null; pick = null; swapKey = null; renderRail(); renderMain(); return; }
@@ -2889,10 +3007,16 @@
       var f = { title: st.title, help: '', note: '', next: 'This is right', off: false };
       if (st.kind === 'connect') { f.help = 'A one-time setup on this computer. It takes about two minutes.'; f.next = 'Connect this computer'; return f; }
       if (st.kind === 'ready') {
-        var open = steps.filter(function (x) { return x.kind === 'item' && !stSeen(x); });
+        var open = steps.filter(function (x) { return (x.kind === 'item' || x.kind === 'pauses') && !stSeen(x); });
         if (st.done) { f.title = 'Sunday is set'; f.help = 'Run Sunday and the TV show this service.'; f.next = 'Next'; }
         else if (open.length) { f.title = 'Almost there'; f.help = 'Check what is left. Then Sunday can be set.'; f.next = 'Set Sunday'; f.off = true; f.note = open.length + ' left to check'; }
         else { f.help = 'Everything is checked. Send it to Run Sunday and the TV.'; f.next = 'Set Sunday'; }
+        return f;
+      }
+      if (st.kind === 'pauses') {
+        f.title = 'Long pauses in the songs';
+        f.help = 'Is there a long stretch of music with no singing? Mark the slide that is up when it starts. Run Sunday then says to wait there.';
+        f.next = pauseCount() ? 'This is right' : 'No long pauses';
         return f;
       }
       if (st.kind === 'print') {
@@ -2950,7 +3074,7 @@
       } else if (st.kind === 'connect') {
         html = '<div class="wz-screen"><h2>Connect this computer</h2><p>Saving Sunday to the church website needs a one-time setup on this computer. It takes about two minutes.</p></div>';
       } else if (st.kind === 'ready') {
-        var rows = steps.map(function (x, n) { return { x: x, n: n }; }).filter(function (r) { return r.x.kind === 'item'; });
+        var rows = steps.map(function (x, n) { return { x: x, n: n }; }).filter(function (r) { return r.x.kind === 'item' || r.x.kind === 'pauses'; });
         html = '<div class="wz-screen"><h2>' + (st.done ? 'Sunday is set' : rows.some(function (r) { return !stSeen(r.x); }) ? 'Almost there' : 'Everything is checked') + '</h2>' +
           '<p>' + (st.done ? 'Run Sunday and the TV show this service. Printing the guide is next.' : 'Click any row to go back to it.') + '</p><div class="wz-list" id="wzList"></div></div>';
         wire = function () {
@@ -2959,7 +3083,7 @@
             var ok = stSeen(r.x), b = document.createElement('button'); b.type = 'button'; b.className = 'ck' + (ok ? ' done' : '');
             b.appendChild(el('span', 'n', ok ? '✓' : String(r.n + 1)));
             var tx = el('span', 'tx'); tx.appendChild(el('b', '', r.x.title));
-            tx.appendChild(el('small', '', stEmptyOk(r.x) ? (ok ? 'None this Sunday' : 'Not decided yet') : stWaiting(r.x) ? 'Still being found' : ok ? (r.x.item ? itemTitle(r.x.item) : '') : 'Not checked yet'));
+            tx.appendChild(el('small', '', r.x.kind === 'pauses' ? (ok ? (pauseCount() ? r.x.note : 'None this Sunday') : 'Not checked yet') : stEmptyOk(r.x) ? (ok ? 'None this Sunday' : 'Not decided yet') : stWaiting(r.x) ? 'Still being found' : ok ? (r.x.item ? itemTitle(r.x.item) : '') : 'Not checked yet'));
             b.appendChild(tx); b.onclick = function () { wizGo(r.n); }; box.appendChild(b);
           });
         };
@@ -2985,7 +3109,7 @@
       } else if (wizAt !== null && wizIndex(steps) < 0 && !wizBusy) { wizBusy = true; try { wizGo(reach); } finally { wizBusy = false; } return; }
       var idx = wizIndex(steps), st = steps[idx] || null, start = wizAt === null;
       document.body.classList.toggle('wiz-open', start);
-      var bar = steps.map(function (x, n) { return (n === idx ? 'now' : (x.kind === 'item' ? stSeen(x) : x.done) ? 'seen' : stWaiting(x) ? 'wait' : 'todo') + (n > reach ? '!' : ''); }).join(',');
+      var bar = steps.map(function (x, n) { return (n === idx ? 'now' : (x.kind === 'item' || x.kind === 'pauses' ? stSeen(x) : x.done) ? 'seen' : stWaiting(x) ? 'wait' : 'todo') + (n > reach ? '!' : ''); }).join(',');
       if (bar !== wizBar) {
         wizBar = bar;
         var box = document.getElementById('wzBar'); box.innerHTML = '';

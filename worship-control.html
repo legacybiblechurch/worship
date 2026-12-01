@@ -157,7 +157,7 @@
     .song-name .ty { font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
     .thumb-label .kick { color: var(--ink-faint); font-weight: 500; letter-spacing: 0.04em; text-transform: none; }
     .thumb-lines .cue { color: var(--ink-faint); font-style: italic; }
-    .thumb-lines .wait { color: var(--gold); font-weight: 600; margin-top: 5px; }
+    .wait-tag { display: inline-block; margin-left: 8px; padding: 1px 7px; border: 1px solid var(--gold); border-radius: 999px; color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; vertical-align: 1px; }
     /* the countdown beside Next: gold while the music plays on, green the moment to press */
     .wait-timer { display: none; flex-shrink: 0; white-space: nowrap; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--gold); color: var(--gold); }
     .wait-timer.hold, .wait-timer.go { display: block; }
@@ -428,7 +428,7 @@
   <script src="js/songs-data.js"></script>
   <script src="js/worship-songs.js"></script>
   <script src="js/worship-service.js"></script>
-  <script src="js/sheet.js?v=43"></script>
+  <script src="js/sheet.js?v=44"></script>
   <script>
 
     // `songs` is every item of the service in order - songs, readings, the
@@ -558,10 +558,9 @@
         var preview = slide.lines.map(function (l) { return '<span class="tl">' + (slide.rich ? LBCSheet.markup(l) : esc(l)) + '</span>'; }).join('');
         if (slide.pic) preview += '<img class="tl-pic" src="' + esc(slide.pic) + '" alt="">';
         if (slide.cue) preview += '<span class="tl cue">' + esc(slide.cue) + '</span>';
-        if (slide.wait) preview += '<span class="tl wait">' + esc(slide.wait) + '</span>';
         return '<div class="slide-thumb' + (isActive ? ' active' : '') + '" onclick="goTo(' + songIdx + ',' + i + ')">' +
           (isActive ? '<div class="live-badge">Live</div>' : '') +
-          '<div class="thumb-label">' + esc(thumbLabel(slide, i)) + (slide.kicker && slide.kicker !== slide.label ? '<span class="kick"> · ' + esc(slide.kicker) + '</span>' : '') + '</div>' +
+          '<div class="thumb-label">' + esc(thumbLabel(slide, i)) + (slide.wait ? '<span class="wait-tag">Wait after this</span>' : '') + (slide.kicker && slide.kicker !== slide.label ? '<span class="kick"> · ' + esc(slide.kicker) + '</span>' : '') + '</div>' +
           '<div class="thumb-lines">' + preview + '</div></div>';
       }).join('');
 
@@ -587,113 +586,30 @@
     document.getElementById('btn-prev').addEventListener('click', prev);
     document.getElementById('btn-blank').addEventListener('click', toggleBlank);
 
-    // ── Music-only breaks. A saved song keeps the time each line is sung in its recording (verified/<video>.json; a
-    // song picked from the finder has the same in drafts/<slug>.json). Where the next slide's words are a long way off,
-    // the slide before it says so, so nobody presses Next into an instrumental. A recording with no times gets no
-    // note: nothing is guessed. All of this is extra. If any part of it fails the slides run exactly as before.
-    var Waits = (function () {
-      var cache = {}, GAP = 6, INTRO = 8, LEAD = 1;      // LEAD: the words go up one second before they are sung
-      function norm(t) { return String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ''); }
+    // ── Waits. In the Studio the person preparing Sunday marks a slide the band plays on after, with no words, and
+    // can stamp the moment in the recording the singing comes back. That slide carries a WAIT tag in the list. While
+    // it is up and the song plays from this page, a countdown beside Next runs off the recording's own clock and Next
+    // is dimmed until then (it still works). No time stamped: the tag and a plain reminder, no countdown.
+    // Nothing is worked out by a machine. All of this is extra: if any part fails the slides run exactly as before.
+    (function () {
+      var LEAD = 1;      // the words go up one second before they are sung
       function clock(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + (s % 60); }
-      function getJSON(url) { return fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('none'); return r.json(); }); }
-      function timings(song) {
-        var vid = LBCSheet.videoId(song.youtube);
-        if (!vid) return Promise.resolve([]);
-        if (cache[vid]) return cache[vid];
-        return (cache[vid] = getJSON('verified/' + vid + '.json').then(function (d) { if (!d.lines || !d.lines.length) throw new Error('none'); return d.lines; })
-          .catch(function () {
-            return getJSON('drafts/' + song.slug + '.json').then(function (d) {
-              var c = (d.candidates || []).filter(function (x) { return x.videoId === vid; })[0];
-              return c && c.engine && c.engine.lines ? c.engine.lines.filter(function (l) { return l.status !== 'excluded'; }) : [];
-            });
-          }).catch(function () { return []; }));
-      }
-      // Find each slide's last line among the timed lines, in order. The timed lines are what a machine heard, so
-      // the words are close, not exact ("was" for "wast"): lines are compared by the words they share.
-      // A wait is only claimed where the recording itself shows it: the slide's last line is found, and the very
-      // next thing sung starts GAP seconds or more after it ends. Returns true when a note was written.
-      function toks(t) { var seen = {}, out = []; String(t || '').toLowerCase().replace(/[‘’']/g, '').split(/[^a-z0-9]+/).forEach(function (w) { if (w.length >= 3 && !seen[w]) { seen[w] = 1; out.push(w); } }); return out; }
-      function alike(a, b) { return a === b || (a.length >= 3 && b.indexOf(a) === 0) || (b.length >= 3 && a.indexOf(b) === 0); }
-      function score(A, B) {
-        if (!A.length || !B.length) return 0;
-        var hit = 0; A.forEach(function (w) { if (B.some(function (x) { return alike(w, x); })) hit++; });
-        if (hit < Math.min(2, A.length, B.length)) return 0;
-        if (hit <= 2 && A.length >= 3 && B.length >= 3 && hit / Math.max(A.length, B.length) <= 0.4) return 0;   // two lines that only share everyday words ("take", "let") are not the same line
-        return hit / Math.min(A.length, B.length);
-      }
-      function mark(song, lines) {
-        var T = (lines || []).filter(function (l) { return l && l.t0 != null && l.t1 != null; }).map(function (l) { return { w: toks(l.text), t0: +l.t0, t1: +l.t1 }; });
-        if (T.length < 2) return false;
-        function sung(sl) { return !sl.title && !sl.logo && sl.lines && sl.lines.length; }
-        function find(w, from, span) { for (var k = from; k < Math.min(T.length, from + span); k++) if (score(w, T[k].w) >= 0.6) return k; return -1; }
-        var j = 0, placed = 0, words = 0, at = [];
-        song.slides.forEach(function (sl, i) {
-          at[i] = null;
-          if (!sung(sl)) return;
-          words++;
-          var first = toks(sl.lines[0]), last = toks(sl.lines[sl.lines.length - 1]);
-          var a = find(first, j, 6); if (a < 0 && j > 0) a = find(first, j - 1, 1);       // one heard line can hold the end of a slide and the start of the next
-          if (a < 0) return;
-          var b = a;
-          if (sl.lines.length > 1) { b = find(last, a + 1, sl.lines.length + 2); if (b < 0) b = score(last, T[a].w) >= 0.6 ? a : -1; }
-          if (b < 0) return;                                     // only half found (a credit under the title, say): it is not placed and takes no line
-          // the last line sung again straight away (a hymn's repeated closing line) is still this slide
-          while (b + 1 < T.length && score(last, T[b + 1].w) >= 0.9 && score(T[b + 1].w, last) >= 0.9) b++;
-          at[i] = { a: a, b: b }; placed++; j = b + 1;
-        });
-        if (!words || placed / words < 0.7) return false;      // the words were changed too much to trust the times
-        var wrote = false, sungIdx = [];
-        song.slides.forEach(function (sl, i) { if (sung(sl)) sungIdx.push(i); });
-        sungIdx.forEach(function (i, n) {
-          var me = at[i], nextI = sungIdx[n + 1], nx = nextI != null ? at[nextI] : null;
-          if (!me || nextI == null || me.b + 1 >= T.length) return;
-          var gap = T[me.b + 1].t0 - T[me.b].t1;
-          if (gap < GAP) return;
-          if (nx && nx.a <= me.b) return;                        // the two slides overlap in the recording: nothing is claimed
-          var until = T[me.b + 1].t0;
-          if (nx && nx.a > me.b + 1 && nx.a - me.b <= 2 && T[nx.a].t0 - until <= 5) until = T[nx.a].t0;   // one stray sound before the real line
-          song.slides[i].wait = 'Hold here. Music only for about ' + Math.round(until - T[me.b].t1) + ' seconds';
-          song.slides[i].waitUntil = until; wrote = true;
-        });
-        // the intro: every slide ahead of the first sung line (the title, a credit) says when the singing starts
-        var f = -1; sungIdx.some(function (i) { if (at[i]) { f = i; return true; } return false; });
-        if (f > 0 && at[f].a === 0 && T[0].t0 >= INTRO && song.slides[0] && song.slides[0].title) {
-          for (var q = 0; q < f; q++) { song.slides[q].wait = 'The singing starts about ' + clock(T[0].t0) + ' into the song'; song.slides[q].waitUntil = T[0].t0; }
-          wrote = true;
-        }
-        return wrote;
-      }
-      function apply(list) {
-        if (!window.fetch || !window.Promise || !window.LBCSheet || !LBCSheet.videoId) return;
-        list.forEach(function (song) {
-          if (!song || song.type !== 'song' || song.after || !song.youtube || !song.slides) return;
-          timings(song).then(function (lines) {
-            if (songs.indexOf(song) < 0) return;                // the service was reloaded while this was on its way
-            var ok = false; try { ok = mark(song, lines); } catch (e) {}
-            if (ok) { try { render(); } catch (e) {} }
-          }).catch(function () {});
-        });
-      }
-      // The countdown. While the song plays from this page, the slide before a music-only stretch counts down to
-      // the moment the next words are sung, read off the recording's own clock. Next is dimmed until then (it still
-      // works). The song not playing from here, or no times known: no countdown, only the gold note on the slide.
       function tick() {
         var box = document.getElementById('wait-timer'), nx = document.getElementById('btn-next'); if (!box) return;
         var song = songs[songIdx], sl = song && song.slides ? song.slides[slideIdx] : null, c = null;
-        if (sl && sl.waitUntil != null && window.Deck && Deck.clock) c = Deck.clock();
+        if (sl && sl.wait && sl.waitUntil != null && window.Deck && Deck.clock) c = Deck.clock();
         var rem = c && c.idx === songIdx ? sl.waitUntil - LEAD - c.t : null;
         if (rem != null && rem > 0) { box.className = 'wait-timer hold'; box.textContent = 'Wait ' + clock(Math.ceil(rem)); if (nx) nx.classList.add('holding'); return; }
         if (nx) nx.classList.remove('holding');
         if (rem != null && rem > -4) { box.className = 'wait-timer go'; box.textContent = 'Next now'; return; }
+        if (sl && sl.wait && rem == null) { box.className = 'wait-timer hold'; box.textContent = 'Wait for the singing'; return; }
         box.className = 'wait-timer'; box.textContent = '';
       }
       setInterval(function () { try { tick(); } catch (e) {} }, 200);
-      return { apply: apply };
     })();
 
     function init(items) {
       songs = buildSongs(items);
-      try { Waits.apply(songs); } catch (e) {}
       try {
         var saved = JSON.parse(localStorage.getItem('lbc-worship-state') || 'null');
         if (saved && saved.songIndex != null) {

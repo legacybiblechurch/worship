@@ -347,6 +347,26 @@
     return { label: 'Title', title: true, kicker: by ? 'Written by ' + by : '', lines: [titleOf(slug)] };
   }
 
+  // WAITS. The person preparing Sunday marks a slide after which the band plays on with no words, so nobody
+  // presses Next into an instrumental. A wait remembers its slide's number and that slide's last line: if the words
+  // are edited later it follows its line, and if the line is gone the wait is dropped. `until` is the moment in the
+  // recording the singing comes back (seconds), when the person stamped one. Nothing here is worked out by a machine.
+  function lastLine(sl) { return sl && sl.lines && sl.lines.length ? String(sl.lines[sl.lines.length - 1]) : ''; }
+  function resolveWait(slides, w) {
+    if (!w) return -1;
+    var i = +w.slide, k;
+    if (slides[i] && lastLine(slides[i]) === w.text) return i;
+    for (k = 0; k < slides.length; k++) if (lastLine(slides[k]) === w.text) return k;
+    return -1;
+  }
+  function applyWaits(slides, waits) {
+    (waits || []).forEach(function (w) {
+      var i = resolveWait(slides, w); if (i < 0) return;
+      slides[i].wait = true;
+      slides[i].waitUntil = (typeof w.until === 'number' && w.until > 0) ? w.until : null;
+    });
+  }
+
   // one item of the service, with its slides. The ONE place every page agrees on
   // what a reading, a sermon point or a video cue looks like.
   function buildItem(it) {
@@ -359,6 +379,7 @@
       out.slides = out.ready ? [songTitleSlide(it.slug, d)].concat(buildSlides(d.lyrics)) : [{ label: '', lines: ['No words yet. Open Studio to fix this song'] }];
       // the song for after the Closing Prayer is audio only: the TV stays on the church logo and Play is pressed
       // the moment the prayer ends. No title card, no words.
+      if (!it.after && out.ready && it.waits && it.waits.length) applyWaits(out.slides, it.waits);
       if (it.after) {
         out.after = true; out.ready = !!out.youtube;
         out.start = Math.max(0, Math.round(+it.start || 0));               // seconds into the recording where it begins: a slow opening is skipped
@@ -669,7 +690,7 @@
     slugify: slugify, resolveSlug: resolveSlug, searchLibrary: searchLibrary, searchTitles: searchTitles, videoId: videoId,
     loadSongs: loadSongs,
     service: service, saved: saved, TYPE_NAMES: TYPE_NAMES, itemTitle: itemTitle,
-    buildItem: buildItem, buildService: buildService, tvCodes: tvCodes, loadService: loadService, watchService: watchService, announceData: announceData,
+    buildItem: buildItem, resolveWait: resolveWait, lastLine: lastLine, buildService: buildService, tvCodes: tvCodes, loadService: loadService, watchService: watchService, announceData: announceData,
     buildScriptureSlides: buildScriptureSlides, buildSermonSlides: buildSermonSlides,
     versesToText: versesToText, textToVerses: textToVerses, fetchPassage: fetchPassage,
     parseRef: parseRef, bibleList: bibleList, fetchPassageBible: fetchPassageBible,
