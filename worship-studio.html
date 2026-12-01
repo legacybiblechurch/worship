@@ -102,6 +102,7 @@
     .wz-clock { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 14px; }
     /* the top of the guided setup is the progress bar and the step number. The question is on the page itself */
     #wzT, #wzP { display: none; }
+    body.wiz.wiz-ask #wzNext, body.wiz.wiz-ask .wz-note { visibility: hidden; }
     body.wiz .main-head:not(:has(button, a)) { display: none; }
     .blanks .bl-rows { display: flex; flex-direction: column; gap: 6px; }
     .blanks .wz-slide { background: var(--bg); }
@@ -968,16 +969,13 @@
       ];
       // a graph or a report for the TV: most Sundays have none, so the row is optional until one is added
       var picture = firstOf('picture'), picN = picture && picture.pics ? picture.pics.length : 0;
-      steps.splice(3, 0, { title: 'Picture or Report', kind: 'item', item: picture || null, optional: !picture, done: !!(picture && itemReady(picture)),
+      steps.splice(3, 0, { title: 'Extra Media', kind: 'item', item: picture || null, optional: !picture, done: !!(picture && itemReady(picture)),
         note: !picture ? 'Optional. A graph or a report for the TV' : !picN ? 'Click here and choose the file' : (picture.title ? picture.title + ' · ' : '') + (picN === 1 ? '1 slide' : picN + ' slides'),
         go: function () { var it = picture || addItem({ type: 'picture', title: '', pics: [] }); select(it.key); } });
       // not every Sunday has one, so an empty row never holds Sunday up
       var afterRow = songRow(AFTER_SLOT, exit, 'under the Closing Prayer');
       if (!exit) { afterRow.optional = true; afterRow.note = 'Optional. A song to play the moment the prayer ends'; }
       steps.push(afterRow);
-      var pz = pauseCount();
-      steps.push({ title: PAUSE_SLOT, kind: 'pauses', optional: true, done: pz > 0, note: pz ? (pz === 1 ? '1 wait placed' : pz + ' waits placed') : 'Optional. Where the band plays on with no words',
-                   go: function () { pick = PAUSE_SLOT; current = null; swapKey = null; renderRail(); renderMain(); } });
       var allIn = steps.every(function (st) { return st.done || st.optional; });
       // the pill at the top right already says Connected, so this row only shows on a computer that still has to be
       if (!connected) steps.push({ title: 'Connect this computer', kind: 'connect', done: false, note: connected ? 'It can save Sunday to the church website' : 'One-time setup, about two minutes', go: function () { if (!connected) openConnect(); } });
@@ -1484,7 +1482,6 @@
           setTimeout(function () { var a = document.getElementById('addName'); if (a) a.focus(); }, 650);
           return;
         }
-        if (pick === PAUSE_SLOT) { renderPauses(main); return; }
         if (pick) {
           main.innerHTML = '<div class="main-head"><span class="main-title"></span></div>' +
             '<div class="ap wz"><div class="ap-k">' + esc(pick) + '</div><h2>' + (pick === 'Opening Song' ? 'What is the opening song?' : 'What is the closing song?') + '</h2>' +
@@ -2827,7 +2824,6 @@
     // starts, and can stamp the moment the singing comes back by playing the song here. Run Sunday shows a WAIT tag
     // on that slide and, when a moment was stamped, a countdown. The waits live on the song's place in this
     // Sunday's order (it.waits), so they are for this Sunday and its recording.
-    var PAUSE_SLOT = 'Pauses';
     function pauseSongs() { return order.filter(function (it) { return it.type === 'song' && !it.after && isReady(it.slug) && !finding[it.slug] && !found[it.slug]; }); }
     function pauseSlides(it) { var o = plain(it); delete o.waits; return S.buildItem(o).slides; }
     // every wait points at a slide that is really there: one whose line was edited away is dropped
@@ -2839,54 +2835,20 @@
       return it.waits || [];
     }
     function pauseCount() { var n = 0; order.forEach(function (it) { if (it.type === 'song' && !it.after && it.waits) n += it.waits.length; }); return n; }
-    function pauseSig() { return hashOf(JSON.stringify(order.filter(function (it) { return it.type === 'song' && !it.after; }).map(function (it) { return [it.slug, it.waits || []]; }))); }
     function mmss(t) { t = Math.max(0, Math.round(t)); return Math.floor(t / 60) + ':' + (t % 60 < 10 ? '0' : '') + (t % 60); }
     function readTime(v) { var m = String(v || '').trim().match(/^(\d+):([0-5]?\d)$/); if (m) return +m[1] * 60 + +m[2]; m = String(v || '').trim().match(/^\d+$/); return m ? +m[0] : null; }
     var pzMode = 'home', pzKey = null, pzSlide = -1, pzPlayer = null, pzTimer = null;
     function pzNow() { try { return pzPlayer && pzPlayer.getCurrentTime ? pzPlayer.getCurrentTime() : null; } catch (e) { return null; } }
-    function apOpen(k, h) { return '<div class="ap wz"><div class="ap-k">' + esc(k) + '</div><h2>' + esc(h) + '</h2>'; }
-    // One question at a time: is there one, which song, which slide, when does the singing come back.
-    function renderPauses(main) {
-      var list = pauseSongs();
+    function apOpen(k, h) { return '<div class="ap wz">' + (k ? '<div class="ap-k">' + esc(k) + '</div>' : '') + '<h2>' + esc(h) + '</h2>'; }
+    // A wait is marked from the song's own step: which slide is up when the music-only stretch starts, then when the
+    // singing comes back. Returns true when one of those two questions is on the screen.
+    function pauseFlow(main, it) {
       clearInterval(pzTimer); pzPlayer = null;
-      list.forEach(tidyWaits);
-      function go(mode) { pzMode = mode; renderMain(); }
-      function done() { touched(); go('home'); }
-      var head0 = '<div class="main-head"><span class="main-title">Pauses</span></div>';
-      if (!list.length) { main.innerHTML = head0 + apOpen('Pauses', 'The songs come first') + '<p>Come back to this step when the songs have their words.</p></div>'; return; }
-      var it = list.filter(function (x) { return x.key === pzKey; })[0];
-      if (pzMode !== 'home' && pzMode !== 'song' && !it) pzMode = 'home';
-      if (pzMode === 'home') {
-        var all = []; list.forEach(function (x) { (x.waits || []).forEach(function (w) { all.push({ it: x, w: w }); }); });
-        if (!all.length) {
-          main.innerHTML = head0 + apOpen('Pauses', 'Does any song have a long stretch of music with no singing?') +
-            '<p>If one does, Run Sunday tells whoever runs the slides to wait there.</p>' +
-            '<div class="ap-btns"><button class="btn" id="pzAdd" type="button">Yes. Mark where</button></div></div>';
-        } else {
-          main.innerHTML = head0 + apOpen('Pauses', all.length === 1 ? 'Run Sunday will say to wait here' : 'Run Sunday will say to wait in these places') +
-            '<div class="wz-words" id="pzAll"></div><div class="ap-btns"><button class="btn" id="pzAdd" type="button">Mark another</button></div></div>';
-          var box = document.getElementById('pzAll');
-          all.forEach(function (r) {
-            var row = el('div', 'wz-slide'); row.appendChild(el('div', 'k', itemTitle(r.it)));
-            row.appendChild(document.createTextNode('After “' + r.w.text + '”\n' + (r.w.until ? 'The singing comes back at ' + mmss(r.w.until) : 'No time set')));
-            var btns = el('div', 'row-btns'), tm = el('button', 'btn', r.w.until ? 'Change the time' : 'Set the time'), rm = el('button', 'btn quiet', 'Remove');
-            tm.type = rm.type = 'button';
-            tm.onclick = function () { pzKey = r.it.key; pzSlide = r.w.slide; go('time'); };
-            rm.onclick = function () { r.it.waits = (r.it.waits || []).filter(function (x) { return x !== r.w; }); if (!r.it.waits.length) delete r.it.waits; done(); };
-            btns.appendChild(tm); btns.appendChild(rm); row.appendChild(btns); box.appendChild(row);
-          });
-        }
-        document.getElementById('pzAdd').onclick = function () { if (list.length === 1) { pzKey = list[0].key; go('slide'); } else go('song'); };
-        return;
-      }
+      if (pzKey !== it.key || (pzMode !== 'slide' && pzMode !== 'time')) return false;
+      function go(mode) { pzMode = mode; renderMain(); paintWiz(); }
+      var head0 = '<div class="main-head"><span class="main-title"></span></div>';
       var cancel = '<div class="ap-btns"><button class="btn quiet" id="pzCancel" type="button">Never mind</button></div>';
-      if (pzMode === 'song') {
-        main.innerHTML = head0 + apOpen('Pauses', 'Which song?') + '<div class="wz-pick" id="pzPick"></div>' + cancel + '</div>';
-        list.forEach(function (x) { var b = el('button', '', itemTitle(x)); b.type = 'button'; b.onclick = function () { pzKey = x.key; go('slide'); }; document.getElementById('pzPick').appendChild(b); });
-        document.getElementById('pzCancel').onclick = function () { go('home'); };
-        return;
-      }
-      var slides = pauseSlides(it), waits = it.waits || [];
+      var slides = pauseSlides(it), waits = tidyWaits(it);
       if (pzMode === 'slide') {
         main.innerHTML = head0 + apOpen(itemTitle(it), 'Which slide is up when the music starts?') + '<div class="wz-pick" id="pzPick"></div>' + cancel + '</div>';
         slides.forEach(function (sl, i) {
@@ -2899,11 +2861,11 @@
           document.getElementById('pzPick').appendChild(b);
         });
         document.getElementById('pzCancel').onclick = function () { go('home'); };
-        return;
+        return true;
       }
       // when the singing comes back: played and stamped here, or typed
       var w = waits.filter(function (x) { return x.slide === pzSlide; })[0];
-      if (!w) { pzMode = 'home'; renderPauses(main); return; }
+      if (!w) { pzMode = 'home'; return false; }
       var vid = S.videoId(songOf(it.slug).youtube);
       main.innerHTML = head0 + apOpen(itemTitle(it), 'When does the singing come back?') +
         (vid ? '<p>Play the song. Press the button the moment the singing comes back.</p><div class="wz-player"><div id="pzPlayer"></div></div><div class="wz-clock" id="pzTime">0:00</div>' +
@@ -2911,7 +2873,7 @@
         '<div class="wz-lab">' + (vid ? 'Or type the time' : 'Type the time in the recording') + '</div><input class="wz-in small" id="pzTyped" placeholder="1:20" autocomplete="off" style="width:140px">' +
         '<div class="ap-btns"><button class="btn quiet" id="pzSkip" type="button">' + (w.until ? 'Keep ' + mmss(w.until) : 'Leave the time out') + '</button></div></div>';
       var typed = document.getElementById('pzTyped'); typed.value = w.until ? mmss(w.until) : '';
-      function setTime(t) { w.until = t; toast('Marked. Run Sunday will count down to ' + mmss(t) + '.', 'ok'); done(); }
+      function setTime(t) { w.until = t; touched(); toast('Marked. Run Sunday will count down to ' + mmss(t) + '.', 'ok'); go('home'); }
       typed.onchange = function () { var t = readTime(typed.value); if (!typed.value.trim()) return; if (t == null || t <= 0) { toast('Type the time like 1:20.', 'err'); return; } setTime(t); };
       typed.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); typed.blur(); } };
       document.getElementById('pzSkip').onclick = function () { go('home'); };
@@ -2929,6 +2891,7 @@
         else { loadScript('https://www.youtube.com/iframe_api').catch(function () {}); var tries = 0, wt = setInterval(function () { if (window.YT && YT.Player) { clearInterval(wt); boot(); } else if (++tries > 80) clearInterval(wt); }, 150); }
         pzTimer = setInterval(function () { var c = document.getElementById('pzTime'); if (!c) { clearInterval(pzTimer); return; } var n = pzNow(); if (n != null) c.textContent = mmss(n); }, 300);
       }
+      return true;
     }
 
     // ───────────────────────────── the blanks in a sermon outline
@@ -2995,9 +2958,9 @@
       }
 
       if (it.type === 'scripture') {
-        main.innerHTML = head0 + apOpen('Scripture Reading', 'What is the Scripture reading?') +
+        main.innerHTML = head0 + apOpen('', 'Scripture Reading') +
           '<input class="wz-in" id="wzRef" placeholder="Psalm 24 or John 3:16-21" autocomplete="off"><div class="wz-stat" id="wzStat"></div>' +
-          '<div class="wz-lab">Who is reading it?</div><input class="wz-in small" id="wzReader" placeholder="Type the name" autocomplete="off">' +
+          '<div class="wz-lab">Read by</div><input class="wz-in small" id="wzReader" placeholder="Type the name" autocomplete="off">' +
           '<div class="ap-btns"><button class="btn" id="wzSee" type="button">See the slides</button></div></div>';
         var ref = document.getElementById('wzRef'), reader = document.getElementById('wzReader'), stat = document.getElementById('wzStat');
         var say = function (text, cls) { stat.textContent = text; stat.className = 'wz-stat' + (cls ? ' ' + cls : ''); };
@@ -3026,26 +2989,37 @@
       if (it.type === 'song') {
         var slug = it.slug;
         if (it.after || swapKey === it.key || finding[slug] || found[slug] || pendingChecks[slug] || dirty[slug] || !isReady(slug)) return false;
+        if (pauseFlow(main, it)) return true;
+        var waits = tidyWaits(it);
         main.innerHTML = head0 + apOpen(st.title, '') +
-          '<p>Read the words. This is what the TV shows.</p>' +
-          '<div class="ap-btns"><button class="btn" id="wzFix" type="button">Fix the words</button><button class="btn" id="wzSwap" type="button">Choose a different song</button></div>' +
-          '<div class="wz-words" id="wzWords"></div></div>';
+          '<div class="ap-btns"><button class="btn" id="wzFix" type="button">Review the words</button><button class="btn" id="wzSwap" type="button">Choose a different song</button></div>' +
+          '<div class="wz-words" id="wzWaits"></div>' +
+          '<div class="ap-btns"><button class="btn quiet" id="wzPause" type="button">' + (waits.length ? 'Mark another long pause' : 'Mark a long pause in the music') + '</button></div></div>';
         main.querySelector('.ap h2').textContent = itemTitle(it); main.querySelector('.ap h2').className = 'ap-song';
-        var wbox = document.getElementById('wzWords');
-        S.buildSlides(songOf(slug).lyrics || []).forEach(function (sl) { wbox.appendChild(el('div', 'wz-slide', sl.lines.join('\n'))); });
+        var wb = document.getElementById('wzWaits');
+        waits.forEach(function (w) {
+          var row = el('div', 'wz-slide'); row.appendChild(el('div', 'k', 'Run Sunday says to wait'));
+          row.appendChild(document.createTextNode('After “' + w.text + '”\n' + (w.until ? 'The singing comes back at ' + mmss(w.until) : 'No time set')));
+          var btns = el('div', 'row-btns'), tm = el('button', 'btn', w.until ? 'Change the time' : 'Set the time'), rm = el('button', 'btn quiet', 'Remove');
+          tm.type = rm.type = 'button';
+          tm.onclick = function () { pzKey = it.key; pzSlide = w.slide; pzMode = 'time'; renderMain(); paintWiz(); };
+          rm.onclick = function () { it.waits = (it.waits || []).filter(function (x) { return x !== w; }); if (!it.waits.length) delete it.waits; touched(); renderMain(); };
+          btns.appendChild(tm); btns.appendChild(rm); row.appendChild(btns); wb.appendChild(row);
+        });
         document.getElementById('wzFix').onclick = function () { wizOpenFull(it); };
         document.getElementById('wzSwap').onclick = function () { swapKey = it.key; renderMain(); };
+        document.getElementById('wzPause').onclick = function () { pzKey = it.key; pzMode = 'slide'; renderMain(); paintWiz(); };
         return true;
       }
 
       if (it.type === 'sermon') {
         var hasOutline = !!((it.points && it.points.filter(String).length) || it.thesis);
         var blanks = blanksOf(it);
-        main.innerHTML = head0 + apOpen('Sermon', 'What is the sermon called?') +
-          '<input class="wz-in" id="wzTitle" placeholder="Type the title" autocomplete="off">' +
-          '<div class="wz-lab">The passage</div><input class="wz-in small" id="wzPass" placeholder="2 Corinthians 8:8-15" autocomplete="off">' +
-          (hasOutline ? '<div class="wz-lab">' + (blanks ? 'Type the missing words. They go on the TV only.' : 'The TV shows these one at a time.') + '</div><div class="wz-words" id="wzPts"></div>' : '') +
-          '<div class="ap-btns"><button class="btn" id="wzFix" type="button">' + (hasOutline ? 'Change the points' : 'Add the points') + '</button></div></div>';
+        main.innerHTML = head0 + apOpen('', 'Outline') +
+          '<div class="wz-lab">Title</div><input class="wz-in small" id="wzTitle" autocomplete="off">' +
+          '<div class="wz-lab">Passage</div><input class="wz-in small" id="wzPass" autocomplete="off">' +
+          (hasOutline ? '<div class="wz-words" id="wzPts"></div>' : '') +
+          '<div class="ap-btns"><button class="btn" id="wzFix" type="button">Edit the guide</button></div></div>';
         var ti = document.getElementById('wzTitle'), pa = document.getElementById('wzPass');
         ti.value = it.title || ''; pa.value = it.passage || '';
         ti.oninput = function () { it.title = ti.value.trim(); touched(); };
@@ -3065,9 +3039,9 @@
 
       if (it.type === 'words') {
         var w = saved[it.id], slides = w && w.lyrics && w.lyrics.length ? S.buildItem(plain(it)).slides : [];
-        main.innerHTML = head0 + apOpen('Lord’s Table', slides.length ? 'Are these still the words for the Lord’s Table?' : 'The Lord’s Table has no words yet') +
-          '<p>' + (slides.length ? 'They stay from week to week.' : 'Type what the TV shows during the Table. It is kept from week to week.') + '</p>' +
-          '<div class="ap-btns"><button class="btn" id="wzFix" type="button">' + (slides.length ? 'Change the words' : 'Type the words') + '</button></div>' +
+        main.innerHTML = head0 + apOpen('', 'Lord’s Table') +
+          '<p>' + (slides.length ? 'It is almost always this same passage.' : 'No passage yet. It is kept from week to week once it is in.') + '</p>' +
+          '<div class="ap-btns"><button class="btn" id="wzFix" type="button">' + (slides.length ? 'Edit the passage' : 'Type the passage') + '</button></div>' +
           '<div class="wz-words" id="wzWords"></div></div>';
         slides.forEach(function (sl) { document.getElementById('wzWords').appendChild(el('div', 'wz-slide', sl.lines.join('\n'))); });
         document.getElementById('wzFix').onclick = function () { wizOpenFull(it); };
@@ -3076,7 +3050,7 @@
 
       if (it.type === 'picture') {
         var n = (it.pics || []).length, busy = !!picBusy[it.key];
-        main.innerHTML = head0 + apOpen('Picture or Report', n ? (n === 1 ? 'This is what the TV shows' : 'These ' + n + ' slides are what the TV shows') : 'Choose the PDF or the picture') +
+        main.innerHTML = head0 + apOpen('', n ? (n === 1 ? 'This is what the TV shows' : 'These ' + n + ' slides are what the TV shows') : 'Choose the PDF or the picture') +
           '<p>' + (n ? 'It comes after the sermon.' : 'Each page of a PDF becomes one slide on the TV.') + '</p>' +
           '<div class="ap-btns"><button class="btn' + (n ? '' : ' ap-confirm') + '" id="wzPickFile" type="button"' + (busy ? ' disabled' : '') + '>' + (busy ? 'Putting it up…' : n ? 'Choose a different file' : 'Choose the file') + '</button>' +
           '<button class="btn quiet" id="wzNoPic" type="button">No picture after all</button></div>' +
@@ -3115,9 +3089,8 @@
     }
     function stWaiting(st) { return !!(st.item && st.item.type === 'song' && finding[st.item.slug]); }
     // a step that may be left empty: no picture, no After Prayer Song, only one closing song
-    function stEmptyOk(st) { return st.kind === 'item' && !st.item && (!!st.optional || st.title === 'Closing Song 2'); }
+    function stEmptyOk(st) { return st.kind === 'item' && !st.item && st.title !== AFTER_SLOT && (!!st.optional || st.title === 'Closing Song 2'); }
     function stReady(st) {
-      if (st.kind === 'pauses') return true;
       if (st.kind !== 'item') return !!st.done;
       var it = st.item; if (!it) return false;
       if (it.type === 'song') return itemReady(it) && !finding[it.slug] && !found[it.slug] && !dirty[it.slug] && !pendingChecks[it.slug];
@@ -3125,7 +3098,6 @@
     }
     function stSeen(st) {
       if (st.kind === 'print') return true;
-      if (st.kind === 'pauses') return seen.ok[st.title] === pauseSig();
       if (st.kind !== 'item') return !!st.done;
       if (stEmptyOk(st)) return seen.ok[st.title] === 'skip';
       return stReady(st) && seen.ok[st.title] === sigOf(st);
@@ -3140,7 +3112,7 @@
       var tst = document.getElementById('toast'); if (tst && /\berr\b/.test(tst.className)) tst.className = '';      // an old error does not follow to the next step
       if (!seen.begun) { seen.begun = true; keepSeen(); }
       if (st.kind === 'item' && st.item) { select(st.item.key); return; }
-      if (st.kind === 'pauses' || (st.kind === 'item' && st.title !== 'Picture or Report')) { st.go(); return; }     // its own screen
+      if (st.kind === 'item' && st.title !== 'Extra Media') { st.go(); return; }     // nothing there yet: its own question
       current = null; pick = null; swapKey = null; renderRail(); renderMain();
     }
     function wizNext() {
@@ -3148,7 +3120,6 @@
       if (st.kind === 'connect') { if (!st.done) { openConnect(); return; } }
       else if (st.kind === 'ready') { if (!st.done) { publish(); return; } }
       else if (st.kind === 'print') { if (steps.some(function (x) { return x.kind === 'ready' && x.done; })) openPrintCopy(); return; }
-      else if (st.kind === 'pauses') { seen.ok[st.title] = pauseSig(); keepSeen(); }
       else if (stWaiting(st)) { /* left behind on purpose: it is still being found */ }
       else if (stEmptyOk(st)) { seen.ok[st.title] = 'skip'; keepSeen(); }
       else if (stReady(st)) { seen.ok[st.title] = sigOf(st); keepSeen(); }
@@ -3172,7 +3143,7 @@
       var steps = buildSteps();
       // a Sunday that is already set was checked by whoever set it
       if (samePlan() && published.length && window.WORSHIP_FOR === seen.sunday && !Object.keys(seen.ok).length) {
-        steps.forEach(function (st) { if (st.kind === 'pauses') { seen.ok[st.title] = pauseSig(); return; } if (st.kind !== 'item') return; if (stEmptyOk(st)) seen.ok[st.title] = 'skip'; else if (stReady(st)) seen.ok[st.title] = sigOf(st); });
+        steps.forEach(function (st) { if (st.kind !== 'item') return; if (stEmptyOk(st)) seen.ok[st.title] = 'skip'; else if (stReady(st)) seen.ok[st.title] = sigOf(st); });
         seen.begun = true; keepSeen();
       }
       if (!hasWork() && !seen.begun) { wizAt = null; wizDrawn = ''; current = null; pick = null; swapKey = null; renderRail(); renderMain(); return; }
@@ -3187,23 +3158,17 @@
       'Closing Song 2': 'Type the song name. If there is only one closing song press the button below.',
       'Closing Prayer': 'Type the name of the person praying.'
     };
-    WIZ_HELP['Picture or Report'] = 'Most Sundays have none. If there is none press the button below.';
-    WIZ_HELP[AFTER_SLOT] = 'This song plays the moment the prayer ends. If there is none press the button below.';
+    WIZ_HELP['Extra Media'] = 'Most Sundays have none. If there is none press the button below.';
+    WIZ_HELP[AFTER_SLOT] = 'This song plays the moment the prayer ends.';
     // what the step says at the top and on its button
     function wizFace(st, steps) {
       var f = { title: st.title, help: '', note: '', next: 'This is right', off: false };
       if (st.kind === 'connect') { f.help = 'A one-time setup on this computer. It takes about two minutes.'; f.next = 'Connect this computer'; return f; }
       if (st.kind === 'ready') {
-        var open = steps.filter(function (x) { return (x.kind === 'item' || x.kind === 'pauses') && !stSeen(x); });
+        var open = steps.filter(function (x) { return x.kind === 'item' && !stSeen(x); });
         if (st.done) { f.title = 'Sunday is set'; f.help = 'Run Sunday and the TV show this service.'; f.next = 'Next'; }
         else if (open.length) { f.title = 'Almost there'; f.help = 'Check what is left. Then Sunday can be set.'; f.next = 'Set Sunday'; f.off = true; f.note = open.length + ' left to check'; }
         else { f.help = 'Everything is checked. Send it to Run Sunday and the TV.'; f.next = 'Set Sunday'; }
-        return f;
-      }
-      if (st.kind === 'pauses') {
-        f.title = 'Long pauses in the songs';
-        f.help = 'Is there a long stretch of music with no singing? Mark the slide that is up when it starts. Run Sunday then says to wait there.';
-        f.next = pauseCount() ? 'This is right' : 'No long pauses';
         return f;
       }
       if (st.kind === 'print') {
@@ -3215,8 +3180,8 @@
       var it = st.item;
       if (!it) {
         f.help = WIZ_HELP[st.title] || '';
-        if (stEmptyOk(st)) f.next = st.title === 'Closing Song 2' ? 'Only one closing song' : st.title === AFTER_SLOT ? 'No song after the prayer' : 'No picture this Sunday';
-        else { f.off = true; f.next = 'Next'; }
+        if (stEmptyOk(st)) f.next = st.title === 'Closing Song 2' ? 'Only one closing song' : 'Keep going';
+        else { f.off = true; f.next = 'Next'; f.note = st.title === AFTER_SLOT ? 'Type the song name' : ''; }
         return f;
       }
       if (stWaiting(st)) { f.help = 'This song is being found. That takes a few minutes. Keep going and come back to it.'; f.next = 'Keep going'; return f; }
@@ -3253,15 +3218,18 @@
           document.getElementById('wzType').onclick = function () { seen.begun = true; keepSeen(); wizGo(0); };
         };
       } else if (!st) return false;
-      else if (st.kind === 'item' && !st.item && st.title === 'Picture or Report') {
-        html = '<div class="ap wz"><div class="ap-k">Picture or Report</div><h2>Is there a picture or a report for the TV?</h2>' +
-          '<p>A graph or a report. A PDF works and each page becomes one slide. Most Sundays have none.</p>' +
-          '<button class="btn big" id="wzPic" type="button">Yes. Add one</button></div>';
-        wire = function () { document.getElementById('wzPic').onclick = function () { var n = addItem({ type: 'picture', title: '', pics: [] }); select(n.key); }; };
+      else if (st.kind === 'item' && !st.item && st.title === 'Extra Media') {
+        html = '<div class="ap wz"><h2>Extra Media</h2>' +
+          '<p>Anything else for the TV this Sunday. A graph or a report or a picture.</p>' +
+          '<div class="ap-btns"><button class="btn" id="wzPic" type="button">Yes. Add one</button><button class="btn" id="wzNoMedia" type="button">No. Keep going</button></div></div>';
+        wire = function () {
+          document.getElementById('wzPic').onclick = function () { var n = addItem({ type: 'picture', title: '', pics: [] }); select(n.key); };
+          document.getElementById('wzNoMedia').onclick = wizNext;
+        };
       } else if (st.kind === 'connect') {
         html = '<div class="ap wz"><div class="ap-k">One-time setup</div><h2>Connect this computer</h2><p>Saving Sunday to the church website needs a one-time setup on this computer. It takes about two minutes.</p></div>';
       } else if (st.kind === 'ready') {
-        var rows = steps.map(function (x, n) { return { x: x, n: n }; }).filter(function (r) { return r.x.kind === 'item' || r.x.kind === 'pauses'; });
+        var rows = steps.map(function (x, n) { return { x: x, n: n }; }).filter(function (r) { return r.x.kind === 'item'; });
         html = '<div class="ap wz"><div class="ap-k">Ready for Sunday</div><h2>' + (st.done ? 'Sunday is set' : rows.some(function (r) { return !stSeen(r.x); }) ? 'Almost there' : 'Everything is checked') + '</h2>' +
           '<p>' + (st.done ? 'Run Sunday and the TV show this service. Printing the guide is next.' : 'Click any row to go back to it.') + '</p><div class="wz-list" id="wzList"></div></div>';
         wire = function () {
@@ -3270,7 +3238,7 @@
             var ok = stSeen(r.x), b = document.createElement('button'); b.type = 'button'; b.className = 'ck' + (ok ? ' done' : '');
             b.appendChild(el('span', 'n', ok ? '✓' : String(r.n + 1)));
             var tx = el('span', 'tx'); tx.appendChild(el('b', '', r.x.title));
-            tx.appendChild(el('small', '', r.x.kind === 'pauses' ? (ok ? (pauseCount() ? r.x.note : 'None this Sunday') : 'Not checked yet') : stEmptyOk(r.x) ? (ok ? 'None this Sunday' : 'Not decided yet') : stWaiting(r.x) ? 'Still being found' : ok ? (r.x.item ? itemTitle(r.x.item) : '') : 'Not checked yet'));
+            tx.appendChild(el('small', '', stEmptyOk(r.x) ? (ok ? 'None this Sunday' : 'Not decided yet') : stWaiting(r.x) ? 'Still being found' : ok ? (r.x.item ? itemTitle(r.x.item) : '') : 'Not checked yet'));
             b.appendChild(tx); b.onclick = function () { wizGo(r.n); }; box.appendChild(b);
           });
         };
@@ -3296,7 +3264,7 @@
       } else if (wizAt !== null && wizIndex(steps) < 0 && !wizBusy) { wizBusy = true; try { wizGo(reach); } finally { wizBusy = false; } return; }
       var idx = wizIndex(steps), st = steps[idx] || null, start = wizAt === null;
       document.body.classList.toggle('wiz-open', start);
-      var bar = steps.map(function (x, n) { return (n === idx ? 'now' : (x.kind === 'item' || x.kind === 'pauses' ? stSeen(x) : x.done) ? 'seen' : stWaiting(x) ? 'wait' : 'todo') + (n > reach ? '!' : ''); }).join(',');
+      var bar = steps.map(function (x, n) { return (n === idx ? 'now' : (x.kind === 'item' ? stSeen(x) : x.done) ? 'seen' : stWaiting(x) ? 'wait' : 'todo') + (n > reach ? '!' : ''); }).join(',');
       if (bar !== wizBar) {
         wizBar = bar;
         var box = document.getElementById('wzBar'); box.innerHTML = '';
@@ -3312,12 +3280,15 @@
       var full = !!(wizFull && current === wizFull);
       document.body.classList.toggle('wiz-full', full);
       put('wzBack', full ? 'Close the editor' : 'Back');
+      // a screen that carries its own answers shows no second button at the bottom
+      var asking = !!(st && ((st.kind === 'item' && !st.item && st.title === 'Extra Media') || (st.item && pzMode !== 'home' && pzKey === st.item.key && !full)));
+      document.body.classList.toggle('wiz-ask', asking);
       put('wzT', start ? 'Set up Sunday' : f.title);
       put('wzP', start ? 'One step at a time. Each step tells you what to do.' : f.help);
       if (f) {
         put('wzNote', f.note || ''); put('wzNext', f.next);
         document.getElementById('wzNext').disabled = !!f.off;
-        document.getElementById('wzBack').disabled = !full && idx <= 0;
+        document.getElementById('wzBack').disabled = !full && !asking && idx <= 0;
       }
       document.getElementById('wzImportAgain').style.display = start ? 'none' : '';
       document.getElementById('wzOver').style.display = hasWork() ? '' : 'none';
@@ -3330,6 +3301,7 @@
     document.getElementById('wzNext').onclick = wizNext;
     document.getElementById('wzBack').onclick = function () {
       if (wizFull && current === wizFull) { wizFull = null; renderMain(); paintWiz(); return; }      // back to the plain question
+      if (pzMode !== 'home' && current && pzKey === current) { pzMode = 'home'; renderMain(); paintWiz(); return; }
       var i = wizIndex(buildSteps()); if (i > 0) wizGo(i - 1);
     };
     document.getElementById('wzAll').onclick = function () { wizSet(false); };

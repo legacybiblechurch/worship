@@ -103,21 +103,21 @@ window.WORSHIP_SAVED = {
       {
         "label": "",
         "lines": [
+          "23 For I received from the Lord that which I also delivered to you, that the Lord Jesus in the night in which He was betrayed took bread;",
+          "24 and when He had given thanks, He broke it and said, “This is My body, which is for you; do this in remembrance of Me.”",
+          "25 In the same way He took the cup also after supper, saying, “This cup is the new covenant in My blood; do this, as often as you drink it, in remembrance of Me.”",
+          "26 For as often as you eat this bread and drink the cup, you proclaim the Lord’s death until He comes."
+        ]
+      },
+      {
+        "label": "",
+        "lines": [
           "27 Therefore whoever eats the bread or drinks the cup of the Lord in an unworthy manner, shall be guilty of the body and the blood of the Lord.",
           "28 But a man must examine himself, and in so doing he is to eat of the bread and drink of the cup.",
           "29 For he who eats and drinks, eats and drinks judgment to himself if he does not judge the body rightly.",
           "30 For this reason many among you are weak and sick, and a number [s]sleep.",
           "31 But if we judged ourselves rightly, we would not be judged.",
           "32 But when we are judged, we are disciplined by the Lord so that we will not be condemned along with the world."
-        ]
-      },
-      {
-        "label": "",
-        "lines": [
-          "23 For I received from the Lord that which I also delivered to you, that the Lord Jesus in the night in which He was betrayed took bread;",
-          "24 and when He had given thanks, He broke it and said, “This is My body, which is for you; do this in remembrance of Me.”",
-          "25 In the same way He took the cup also after supper, saying, “This cup is the new covenant in My blood; do this, as often as you drink it, in remembrance of Me.”",
-          "26 For as often as you eat this bread and drink the cup, you proclaim the Lord’s death until He comes."
         ]
       }
     ]
