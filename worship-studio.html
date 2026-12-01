@@ -60,13 +60,18 @@
     .wz-bar button.wait { background: var(--warn); }
     .wz-bar button.now { background: var(--gold); }
     .wz-bar button:disabled { cursor: default; }
-    .wz-row { display: flex; align-items: flex-start; gap: 16px; }
+    .wz-row { display: flex; align-items: center; gap: 16px; }
     .wz-txt { flex: 1; min-width: 0; }
     .wz-k { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
     #wzT { font-size: 25px; font-weight: 600; line-height: 1.2; margin: 3px 0 4px; }
     #wzP { font-size: 14.5px; color: var(--ink-dim); max-width: 72ch; }
-    .wz-tools { display: flex; gap: 2px; flex-wrap: wrap; justify-content: flex-end; flex-shrink: 0; }
-    .wz-tools .btn { font-size: 12px; padding: 5px 9px; }
+    .wz-tools { position: relative; flex-shrink: 0; }
+    .wz-tools .btn { font-size: 12px; padding: 5px 10px; }
+    .wz-menu { position: absolute; right: 0; top: calc(100% + 6px); min-width: 220px; z-index: 40; display: none; flex-direction: column; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: 0 18px 40px -12px rgba(0,0,0,0.7); }
+    .wz-menu.open { display: flex; }
+    .wz-menu button { text-align: left; font: inherit; font-size: 13.5px; color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--line-soft); padding: 11px 14px; cursor: pointer; }
+    .wz-menu button:last-child { border-bottom: 0; }
+    .wz-menu button:hover, .wz-menu button:focus-visible { background: var(--line-soft); outline: none; }
     .wz-note { flex: 1; font-size: 13.5px; color: var(--ink-dim); text-align: right; min-width: 0; }
     #wzNext { font-size: 15px; padding: 12px 28px; }
     #wzBack { padding: 12px 18px; }
@@ -100,6 +105,26 @@
     .wz-player { width: min(480px, 100%); aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); margin-top: 24px; background: #000; position: relative; }
     .wz-player iframe, .wz-player > div { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .wz-clock { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 14px; }
+    /* a step arrives quickly, and a screen that only redraws itself does not arrive again */
+    .ap.wz > * { animation-duration: .42s; }
+    .ap.wz > :nth-child(1) { animation-delay: 0s; } .ap.wz > :nth-child(2) { animation-delay: .05s; } .ap.wz > :nth-child(3) { animation-delay: .1s; }
+    .ap.wz > :nth-child(4) { animation-delay: .15s; } .ap.wz > :nth-child(5) { animation-delay: .2s; } .ap.wz > :nth-child(n+6) { animation-delay: .25s; }
+    .ap.wz::before { animation-duration: .9s; animation-delay: 0s; }
+    .ap.still > *, .ap.still::before { animation: none !important; opacity: 1 !important; }
+    .wz-bar button { transition: background 0.3s, transform 0.2s; }
+    .wz-bar button:not(:disabled):hover { transform: scaleY(1.6); }
+    .wz-bar button.pop { animation: wzPop .6s cubic-bezier(.2,.8,.2,1); }
+    @keyframes wzPop { 0% { transform: scaleY(1); } 40% { transform: scaleY(2.4); } 100% { transform: scaleY(1); } }
+    #wzNext { transition: transform .15s ease, filter .2s ease, background .25s ease, color .25s ease; }
+    #wzNext:active:not(:disabled) { transform: scale(.97); }
+    body.wiz .btn:focus-visible, .wz-bar button:focus-visible, .wz-pick button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    body.wiz.wiz-full #wzBack { display: none; }
+    .wz-askline { text-align: center; padding: 24px 22px 8px; flex-shrink: 0; }
+    .wz-askline h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin-top: 10px; }
+    body.wiz .spinner { margin: 22px 0 0; }
+    /* a file held over the page: the whole page says where to let go */
+    body.wiz.filedrag::after { content: 'Drop the file anywhere on this page'; position: fixed; inset: 10px; z-index: 300; display: flex; align-items: center; justify-content: center; font-size: 21px; font-weight: 600; color: var(--gold); background: rgba(13,13,15,0.88); border: 2px dashed var(--gold); border-radius: 18px; pointer-events: none; }
+    @media (prefers-reduced-motion: reduce) { .ap.wz > *, .ap.wz::before, .wz-bar button.pop { animation: none !important; opacity: 1 !important; } .wz-bar button, #wzNext { transition: none; } }
     /* the top of the guided setup is the progress bar and the step number. The question is on the page itself */
     #wzT, #wzP { display: none; }
     body.wiz.wiz-ask #wzNext, body.wiz.wiz-ask .wz-note { visibility: hidden; }
@@ -110,8 +135,7 @@
     @media (max-width: 900px) {
       body.wiz #wizTop { padding: 11px 14px; }
       #wzT { font-size: 21px; }
-      .wz-row { flex-direction: column; gap: 6px; }
-      .wz-tools { justify-content: flex-start; margin-left: -9px; }
+      .wz-row { align-items: center; }
       body.wiz #wizFoot { flex-wrap: wrap; padding: 10px 14px; gap: 8px 10px; }
       .wz-note { order: -1; flex-basis: 100%; text-align: left; }
       .wz-note:empty { display: none; }
@@ -494,7 +518,8 @@
       <div class="wz-bar" id="wzBar"></div>
       <div class="wz-row">
         <div class="wz-txt"><div class="wz-k" id="wzK"></div><h1 id="wzT"></h1><p id="wzP"></p></div>
-        <div class="wz-tools"><button class="btn quiet" id="wzImportAgain" type="button">Import the guide</button><button class="btn quiet" id="wzOver" type="button">Start over</button><button class="btn quiet" id="wzAll" type="button">See everything at once</button></div>
+        <div class="wz-tools"><button class="btn quiet" id="wzMore" type="button" aria-haspopup="true" aria-expanded="false">More</button>
+          <div class="wz-menu" id="wzMenu"><button id="wzImportAgain" type="button">Import the guide again</button><button id="wzOver" type="button">Start this page over</button><button id="wzAll" type="button">See everything at once</button></div></div>
       </div>
     </div>
     <div class="rail" id="rail"></div>
@@ -1454,20 +1479,33 @@
     }
     function renderSwap(it) {
       var main = document.getElementById('main'), old = it.slug, was = itemTitle(it);
-      main.innerHTML = '<div class="main-head"><span class="main-title"></span><div class="main-actions">' +
+      main.innerHTML = wizOn
+        ? '<div class="main-head"><span class="main-title"></span></div>' + apOpen(stepTitleOf(it), 'Choose a different song') +
+          '<div class="add-wrap"><input id="addName" placeholder="Type the song name" autocomplete="off"><div class="sugg" id="sugg"></div></div>' +
+          '<p class="ap-note">Songs we have sung come up as you type. A new one is found for you.</p>' +
+          '<div class="ap-btns"><button class="btn" id="swapKeep" type="button">Keep “' + esc(was) + '”</button></div></div>'
+        : '<div class="main-head"><span class="main-title"></span><div class="main-actions">' +
         '<button class="btn quiet" id="swapKeep" type="button">Keep this song</button><button class="btn quiet" id="rmBtn" type="button">Remove from Sunday</button></div></div>' +
         '<div class="center"><h2>Choose a different song</h2>' +
         '<p>Type the song name. Songs we have sung come up as you type.</p>' +
         '<div class="add-wrap" style="width:min(460px,100%);text-align:left"><input id="addName" placeholder="Type the song name" autocomplete="off"><div class="sugg" id="sugg"></div></div></div>';
       main.querySelector('.main-title').textContent = was;
-      document.getElementById('swapKeep').onclick = function () { swapKey = null; renderMain(); };
+      document.getElementById('swapKeep').onclick = function () { swapKey = null; renderMain(); try { paintWiz(); } catch (e) {} };
       wireAdd(document.getElementById('addName'), document.getElementById('sugg'),
-        function (pickSlug, title) { swapKey = null; swapSong(it, pickSlug, title); forget(old); },
+        function (pickSlug, title) { swapKey = null; swapSong(it, pickSlug, title); forget(old); try { paintWiz(); } catch (e) {} },
         function (name) { swapKey = null; swapSongNew(it, name); forget(old); });
       setTimeout(function () { var a = document.getElementById('addName'); if (a) a.focus(); }, 30);
     }
 
+    var wizShown = '';
     function renderMain() {
+      renderMain0();
+      if (!wizOn) return;
+      var ap = document.querySelector('#main .ap'), key = [wizAt, current, pick, pzMode, pzSlide, wizFull, swapKey].join('|');
+      if (ap && key === wizShown) ap.classList.add('still');
+      wizShown = key;
+    }
+    function renderMain0() {
       var main = document.getElementById('main'), it = curItem();
       if (!it && !pick && wizOn && wizScreen(main)) return;
       if (it && wizOn && wizSimple(main, it)) return;
@@ -1506,6 +1544,15 @@
       if (swapKey === it.key) { renderSwap(it); return; }
       if (finding[slug]) {
         var listening = finding[slug].phase === 'listening';
+        if (wizOn) {
+          main.innerHTML = '<div class="main-head"><span class="main-title"></span></div>' + apOpen(stepTitleOf(it), '') +
+            '<div class="spinner"></div><p>' + (listening ? 'Listening to the recording so the words match it.' : 'Finding this song. It takes a few minutes. Keep going and come back to it.') + '</p>' +
+            '<p class="wz-small" id="elapsed"></p><div class="ap-btns">' + UNDO_BTNS + '</div></div>';
+          main.querySelector('.ap h2').textContent = songOf(slug).title; main.querySelector('.ap h2').className = 'ap-song';
+          main.querySelector('.main-title').textContent = songOf(slug).title;
+          paintElapsed(slug); wireChange(it);
+          return;
+        }
         main.innerHTML = '<div class="main-head"><span class="main-title"></span><div class="main-actions">' + UNDO_BTNS + '</div></div>' +
           '<div class="center"><div class="spinner"></div><h2>' + (listening ? 'Listening to the recording' : 'Finding the song') + '</h2>' +
           '<p>' + (listening
@@ -1516,7 +1563,12 @@
         paintElapsed(slug); wireChange(it);
         return;
       }
-      if (found[slug]) { renderCandidates(slug); wireChange(it); return; }
+      if (found[slug]) {
+        renderCandidates(slug); wireChange(it);
+        var mh = main.querySelector('.main-head');      // in the guided setup the list of recordings gets its question
+        if (wizOn && mh) { mh.insertAdjacentHTML('afterend', '<div class="wz-askline"><div class="ap-k"></div><h2>Which recording sounds like how we sing it?</h2></div>'); main.querySelector('.wz-askline .ap-k').textContent = stepTitleOf(it); }
+        return;
+      }
       if (it.after) { delete pendingChecks[slug]; renderAfter(it); return; }     // audio only: nothing to check, nothing to edit
       if (pendingChecks[slug]) { renderChecks(slug); return; }
       renderEditor(slug);
@@ -2420,6 +2472,7 @@
           setTimeout(function () { $('rsYes').focus(); }, 60);
         },
         stage: function (i, text) {
+          init();
           if (box.dataset.stage !== 'work') { shown = 0; target = 0.06; t0 = Date.now(); show('work'); cancelAnimationFrame(raf); last = 0; raf = requestAnimationFrame(tick); }
           ceil = CAPS[i] - 0.03; target = Math.max(target, i ? CAPS[i - 1] : 0.06);
           step.textContent = text;
@@ -2467,6 +2520,7 @@
       if (!connected) { openConnect('Publishing Sunday needs this computer connected first.'); return; }
       if (samePlan()) { toast('Sunday is already set. Control and Display are showing this service.', 'ok'); return; }
       var slugs = songSlugs();
+      if (wizOn) { sendSunday(slugs); return; }
       RS.ask(order.length + (order.length === 1 ? ' item' : ' items') + ' · ' + slugs.length + (slugs.length === 1 ? ' song' : ' songs'), function () { sendSunday(slugs); });
     }
     function sendSunday(slugs) {
@@ -2932,6 +2986,7 @@
     // Inside the guided setup every part of Sunday is asked the way the After Prayer Song is: a small gold name, one
     // question, the one thing to type. The full editor is one button away for the day something needs real fixing.
     var wizFull = null;      // the key of the item whose full editor is open inside the guided setup
+    function stepTitleOf(it) { var st = buildSteps().filter(function (x) { return x.item && x.item.key === it.key; })[0]; return st ? st.title : ''; }
     function wizOpenFull(it) { wizFull = it.key; renderMain(); paintWiz(); }
     function enterGoesOn(inp) { inp.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); wizNext(); } }; }
     function fetchReading(it, done) {
@@ -3007,7 +3062,7 @@
           btns.appendChild(tm); btns.appendChild(rm); row.appendChild(btns); wb.appendChild(row);
         });
         document.getElementById('wzFix').onclick = function () { wizOpenFull(it); };
-        document.getElementById('wzSwap').onclick = function () { swapKey = it.key; renderMain(); };
+        document.getElementById('wzSwap').onclick = function () { swapKey = it.key; renderMain(); paintWiz(); };
         document.getElementById('wzPause').onclick = function () { pzKey = it.key; pzMode = 'slide'; renderMain(); paintWiz(); };
         return true;
       }
@@ -3115,7 +3170,14 @@
       if (st.kind === 'item' && st.title !== 'Extra Media') { st.go(); return; }     // nothing there yet: its own question
       current = null; pick = null; swapKey = null; renderRail(); renderMain();
     }
+    function wizStepOut() {      // out of the full editor or a pause question, back to the step's plain screen. true when it did
+      if (wizFull && current === wizFull) { wizFull = null; renderMain(); paintWiz(); return true; }
+      if (pzMode !== 'home' && current && pzKey === current) { pzMode = 'home'; renderMain(); paintWiz(); return true; }
+      if (swapKey && current === swapKey) { swapKey = null; renderMain(); paintWiz(); return true; }
+      return false;
+    }
     function wizNext() {
+      if (wizFull && current === wizFull) { wizStepOut(); return; }      // Done: the editor closes and the step is still to be checked
       var steps = buildSteps(), i = wizIndex(steps), st = steps[i]; if (!st) return;
       if (st.kind === 'connect') { if (!st.done) { openConnect(); return; } }
       else if (st.kind === 'ready') { if (!st.done) { publish(); return; } }
@@ -3181,13 +3243,13 @@
       if (!it) {
         f.help = WIZ_HELP[st.title] || '';
         if (stEmptyOk(st)) f.next = st.title === 'Closing Song 2' ? 'Only one closing song' : 'Keep going';
-        else { f.off = true; f.next = 'Next'; f.note = st.title === AFTER_SLOT ? 'Type the song name' : ''; }
+        else { f.off = true; f.next = 'Next'; f.note = /Song/.test(st.title) ? 'Type the song name' : ''; }
         return f;
       }
       if (stWaiting(st)) { f.help = 'This song is being found. That takes a few minutes. Keep going and come back to it.'; f.next = 'Keep going'; return f; }
       if (!stReady(st)) {
         f.off = true; f.next = 'Next';
-        if (it.type === 'song' && found[it.slug]) f.help = 'Pick the recording that sounds like how we sing it. Its words come with it.';
+        if (it.type === 'song' && found[it.slug]) { f.help = 'Pick the recording that sounds like how we sing it. Its words come with it.'; f.note = 'Pick a recording first'; }
         else if (it.type === 'song' && pendingChecks[it.slug]) f.help = 'Answer the questions about this song.';
         else if (it.type === 'song' && dirty[it.slug]) { f.help = 'Save the song to keep your changes.'; f.note = 'Save the song first'; }
         else if (it.type === 'song') { f.help = it.after ? 'This song needs a recording. Choose a different song or add its YouTube link.' : 'This song has no words yet. Type them in or choose a different song.'; f.note = st.note; }
@@ -3266,11 +3328,12 @@
       document.body.classList.toggle('wiz-open', start);
       var bar = steps.map(function (x, n) { return (n === idx ? 'now' : (x.kind === 'item' ? stSeen(x) : x.done) ? 'seen' : stWaiting(x) ? 'wait' : 'todo') + (n > reach ? '!' : ''); }).join(',');
       if (bar !== wizBar) {
-        wizBar = bar;
+        var was = wizBar ? wizBar.split(',') : []; wizBar = bar;
         var box = document.getElementById('wzBar'); box.innerHTML = '';
         steps.forEach(function (x, n) {
           var b = document.createElement('button'); b.type = 'button'; b.title = x.title; b.setAttribute('aria-label', x.title);
           b.className = bar.split(',')[n].replace('!', ''); b.disabled = n > reach || start;
+          if (b.className === 'seen' && was.length === steps.length && /^(now|todo)/.test(was[n])) b.classList.add('pop');
           b.onclick = function () { wizGo(n); }; box.appendChild(b);
         });
       }
@@ -3281,14 +3344,15 @@
       document.body.classList.toggle('wiz-full', full);
       put('wzBack', full ? 'Close the editor' : 'Back');
       // a screen that carries its own answers shows no second button at the bottom
-      var asking = !!(st && ((st.kind === 'item' && !st.item && st.title === 'Extra Media') || (st.item && pzMode !== 'home' && pzKey === st.item.key && !full)));
+      var asking = !!(st && ((st.kind === 'item' && !st.item && st.title === 'Extra Media') || (st.item && !full && ((pzMode !== 'home' && pzKey === st.item.key) || swapKey === st.item.key))));
       document.body.classList.toggle('wiz-ask', asking);
       put('wzT', start ? 'Set up Sunday' : f.title);
       put('wzP', start ? 'One step at a time. Each step tells you what to do.' : f.help);
       if (f) {
-        put('wzNote', f.note || ''); put('wzNext', f.next);
-        document.getElementById('wzNext').disabled = !!f.off;
-        document.getElementById('wzBack').disabled = !full && !asking && idx <= 0;
+        var unsaved = !!(full && st.item && st.item.type === 'song' && dirty[st.item.slug]);
+        put('wzNote', full ? (unsaved ? 'Save the song first' : '') : (f.note || '')); put('wzNext', full ? 'Done' : f.next);
+        document.getElementById('wzNext').disabled = full ? unsaved : !!f.off;
+        document.getElementById('wzBack').disabled = !asking && idx <= 0;
       }
       document.getElementById('wzImportAgain').style.display = start ? 'none' : '';
       document.getElementById('wzOver').style.display = hasWork() ? '' : 'none';
@@ -3300,10 +3364,25 @@
     }
     document.getElementById('wzNext').onclick = wizNext;
     document.getElementById('wzBack').onclick = function () {
-      if (wizFull && current === wizFull) { wizFull = null; renderMain(); paintWiz(); return; }      // back to the plain question
-      if (pzMode !== 'home' && current && pzKey === current) { pzMode = 'home'; renderMain(); paintWiz(); return; }
+      if (wizStepOut()) return;
       var i = wizIndex(buildSteps()); if (i > 0) wizGo(i - 1);
     };
+    var wzMenu = document.getElementById('wzMenu'), wzMore = document.getElementById('wzMore');
+    function wzMenuOpen(on) { wzMenu.classList.toggle('open', on); wzMore.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+    wzMore.onclick = function (e) { e.stopPropagation(); wzMenuOpen(!wzMenu.classList.contains('open')); };
+    wzMenu.addEventListener('click', function () { wzMenuOpen(false); });
+    document.addEventListener('click', function (e) { if (!wzMenu.contains(e.target)) wzMenuOpen(false); });
+    document.addEventListener('keydown', function (e) {
+      if (!wizOn || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (document.getElementById('rs').classList.contains('open') || document.getElementById('connect').className === 'show' || document.getElementById('fresh')) return;
+      if (e.key === 'Escape') { if (wzMenu.classList.contains('open')) { wzMenuOpen(false); return; } wizStepOut(); return; }
+      if (e.key !== 'Enter') return;
+      var t = e.target, tag = t && t.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'BUTTON' || tag === 'A' || (t && t.isContentEditable)) return;
+      var nx = document.getElementById('wzNext');
+      if (nx.disabled || document.body.classList.contains('wiz-open') || document.body.classList.contains('wiz-ask')) return;
+      e.preventDefault(); wizNext();
+    });
     document.getElementById('wzAll').onclick = function () { wizSet(false); };
     document.getElementById('wzOver').onclick = function () { startOver(); };
     document.getElementById('wzImportAgain').onclick = function () { if (!importBusy) document.getElementById('guideFile').click(); };
