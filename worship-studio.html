@@ -44,6 +44,57 @@
 
     #work { flex: 1; display: grid; grid-template-columns: 290px 1fr; min-height: 0; }
 
+    /* ── THE GUIDED SETUP: one step fills the page. What to do is at the top, the one button that moves on is at the bottom. ── */
+    #wizTop, #wizFoot { display: none; }
+    body.wiz #work { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
+    body.wiz .rail { display: none; }
+    body.wiz #wizTop { display: block; padding: 14px 22px 13px; border-bottom: 1px solid var(--line); }
+    body.wiz #wizFoot { display: flex; align-items: center; gap: 14px; padding: 12px 22px; border-top: 1px solid var(--line); background: var(--panel); }
+    body.wiz.wiz-open #wizFoot { display: none; }
+    body.wiz .main { overflow: hidden; }
+    .btn.guided { width: 100%; justify-content: center; margin-bottom: 4px; font-size: 12.5px; }
+    body.wiz #toast { bottom: 86px; }
+    .wz-bar { display: flex; gap: 4px; margin-bottom: 13px; }
+    .wz-bar button { flex: 1; height: 7px; border-radius: 4px; border: 0; background: var(--line); padding: 0; cursor: pointer; transition: background 0.3s; }
+    .wz-bar button.seen { background: var(--good); }
+    .wz-bar button.wait { background: var(--warn); }
+    .wz-bar button.now { background: var(--gold); }
+    .wz-bar button:disabled { cursor: default; }
+    .wz-row { display: flex; align-items: flex-start; gap: 16px; }
+    .wz-txt { flex: 1; min-width: 0; }
+    .wz-k { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+    #wzT { font-size: 25px; font-weight: 600; line-height: 1.2; margin: 3px 0 4px; }
+    #wzP { font-size: 14.5px; color: var(--ink-dim); max-width: 72ch; }
+    .wz-tools { display: flex; gap: 2px; flex-wrap: wrap; justify-content: flex-end; flex-shrink: 0; }
+    .wz-tools .btn { font-size: 12px; padding: 5px 9px; }
+    .wz-note { flex: 1; font-size: 13.5px; color: var(--ink-dim); text-align: right; min-width: 0; }
+    #wzNext { font-size: 15px; padding: 12px 28px; }
+    #wzBack { padding: 12px 18px; }
+    .wz-screen { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; justify-content: safe center; text-align: center; gap: 13px; padding: 32px 22px; overflow-y: auto; min-height: 0; }
+    .wz-screen h2 { font-size: 29px; font-weight: 600; line-height: 1.2; max-width: 22ch; }
+    .wz-screen p { font-size: 15px; color: var(--ink-dim); max-width: 46ch; }
+    .wz-screen .btn.big { width: min(420px, 100%); }
+    .wz-screen .wz-small { font-size: 12.5px; color: var(--ink-faint); }
+    .wz-list { width: min(520px, 100%); display: flex; flex-direction: column; gap: 6px; margin-top: 6px; text-align: left; }
+    @media (max-width: 900px) {
+      body.wiz #wizTop { padding: 11px 14px; }
+      #wzT { font-size: 21px; }
+      .wz-row { flex-direction: column; gap: 6px; }
+      .wz-tools { justify-content: flex-start; margin-left: -9px; }
+      body.wiz #wizFoot { flex-wrap: wrap; padding: 10px 14px; gap: 8px 10px; }
+      .wz-note { order: -1; flex-basis: 100%; text-align: left; }
+      .wz-note:empty { display: none; }
+      #wzNext { flex: 1; justify-content: center; }
+      .wz-screen h2 { font-size: 24px; }
+      /* on a phone a step is one page that scrolls: the editor first, what the TV shows under it */
+      body.wiz .main { overflow-y: auto; }
+      body.wiz .panes { display: block; flex: none; }
+      body.wiz .pane, body.wiz .pane.scroll { overflow: visible; }
+      body.wiz .preview { overflow: visible; flex: none; }
+      body.wiz .pane.scroll .pane-head { position: static; }
+      body.wiz #lyricBox { min-height: 320px; }
+    }
+
     /* ── set up Sunday: a list that ticks itself. Each row goes green when that
        part is done and clicking it takes you to that part. ── */
     #check { display: flex; flex-direction: column; gap: 5px; margin-bottom: 6px; }
@@ -409,8 +460,16 @@
 
   <div id="work">
     <input type="file" id="guideFile" accept=".pdf,.docx,.dotx,.doc,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.wordprocessingml.template" style="display:none">
+    <div id="wizTop">
+      <div class="wz-bar" id="wzBar"></div>
+      <div class="wz-row">
+        <div class="wz-txt"><div class="wz-k" id="wzK"></div><h1 id="wzT"></h1><p id="wzP"></p></div>
+        <div class="wz-tools"><button class="btn quiet" id="wzImportAgain" type="button">Import the guide</button><button class="btn quiet" id="wzOver" type="button">Start over</button><button class="btn quiet" id="wzAll" type="button">See everything at once</button></div>
+      </div>
+    </div>
     <div class="rail" id="rail"></div>
     <div class="main" id="main"></div>
+    <div id="wizFoot"><button class="btn" id="wzBack" type="button">Back</button><span class="wz-note" id="wzNote"></span><button class="btn primary" id="wzNext" type="button"></button></div>
   </div>
 
   <div class="rs" id="rs" aria-hidden="true">
@@ -782,6 +841,7 @@
       }
       lbl.appendChild(el('span', 'sub', '')); lbl.lastChild.id = 'progText';
       rail.appendChild(lbl);
+      var gd = el('button', 'btn guided', 'Guided setup: one step at a time'); gd.type = 'button'; gd.onclick = function () { wizSet(true); }; rail.appendChild(gd);
       // the whole Sunday from the worship guide in one go
       var imp = el('div', 'import-btn'); imp.tabIndex = 0; imp.setAttribute('role', 'button');
       imp.title = 'The week\u2019s worship guide (Word or PDF). The reading, songs, sermon and prayer fill themselves in.';
@@ -848,9 +908,7 @@
       if (!it) it = addItem(make());
       select(it.key);
     }
-    function paintCheck() {
-      var box = document.getElementById('check'); if (!box) return;
-      box.innerHTML = '';
+    function buildSteps() {
       var songsIn = order.filter(function (it) { return it.type === 'song' && !it.after; });
       var opening = songsIn[0], closing = songsIn.slice(1), exit = order.filter(function (it) { return it.type === 'song' && it.after; })[0];
       var reading = firstOf('scripture'), sermon = firstOf('sermon'), table = firstOf('words'), prayer = firstOf('prayer');
@@ -860,7 +918,7 @@
       function rowFor(title, it, ok, needs, doneNote, make, where) {
         var self = title;
         var placed = !!it && inPlace(it);
-        return { title: title, done: ok && placed,
+        return { title: title, kind: 'item', item: it || null, done: ok && placed,
                  note: ok && placed ? doneNote : ok ? 'Out of order: click to move it ' + where : needs,
                  go: function () { if (it && ok && !placed) { placeItem(it); select(it.key); } else if (it) select(it.key); else if (make) { var n = addItem(make()); select(n.key); } else pickSong(self); } };
       }
@@ -881,7 +939,7 @@
       ];
       // a graph or a report for the TV: most Sundays have none, so the row is optional until one is added
       var picture = firstOf('picture'), picN = picture && picture.pics ? picture.pics.length : 0;
-      steps.splice(3, 0, { title: 'Picture or Report', optional: !picture, done: !!(picture && itemReady(picture)),
+      steps.splice(3, 0, { title: 'Picture or Report', kind: 'item', item: picture || null, optional: !picture, done: !!(picture && itemReady(picture)),
         note: !picture ? 'Optional. A graph or a report for the TV' : !picN ? 'Click here and choose the file' : (picture.title ? picture.title + ' · ' : '') + (picN === 1 ? '1 slide' : picN + ' slides'),
         go: function () { var it = picture || addItem({ type: 'picture', title: '', pics: [] }); select(it.key); } });
       // not every Sunday has one, so an empty row never holds Sunday up
@@ -890,12 +948,19 @@
       steps.push(afterRow);
       var allIn = steps.every(function (st) { return st.done || st.optional; });
       // the pill at the top right already says Connected, so this row only shows on a computer that still has to be
-      if (!connected) steps.push({ title: 'Connect this computer', done: false, note: connected ? 'It can save Sunday to the church website' : 'One-time setup, about two minutes', go: function () { if (!connected) openConnect(); } });
-      steps.push({ title: 'Ready for Sunday', done: set, note: set ? 'Control and the TV show this service' : allIn && connected ? 'Click here and Sunday is set' : 'Goes green when the rest is', go: publish });
+      if (!connected) steps.push({ title: 'Connect this computer', kind: 'connect', done: false, note: connected ? 'It can save Sunday to the church website' : 'One-time setup, about two minutes', go: function () { if (!connected) openConnect(); } });
+      steps.push({ title: 'Ready for Sunday', kind: 'ready', done: set, note: set ? 'Control and the TV show this service' : allIn && connected ? 'Click here and Sunday is set' : 'Goes green when the rest is', go: publish });
       // the last thing to do, and never in the way: it is not counted and it waits until Sunday is set
       var printed = set && wasPrinted();
-      steps.push({ title: 'Print the Worship Guide', optional: !printed, done: printed, note: !set ? 'After Sunday is set' : printed ? 'The print copy was downloaded. Click to get it again' : 'Click here to print it',
+      steps.push({ title: 'Print the Worship Guide', kind: 'print', optional: !printed, done: printed, note: !set ? 'After Sunday is set' : printed ? 'The print copy was downloaded. Click to get it again' : 'Click here to print it',
                    go: function () { if (set) openPrintCopy(); } });
+      return steps;
+    }
+    function paintCheck() {
+      try { paintWiz(); } catch (e) {}
+      var box = document.getElementById('check'); if (!box) return;
+      box.innerHTML = '';
+      var steps = buildSteps();
       steps.forEach(function (st, i) {
         var b = document.createElement('button');
         b.className = 'ck' + (st.done ? ' done' : '');
@@ -944,6 +1009,7 @@
       }
       persistOrder(); persistFinding();
       if (current === key) current = order[0] ? order[0].key : null;
+      if (wizOn && wizAt !== null) { var at = wizIndex(buildSteps()); if (at >= 0) { wizGo(at); return; } }
       renderRail(); renderMain();
     }
 
@@ -1373,6 +1439,7 @@
 
     function renderMain() {
       var main = document.getElementById('main'), it = curItem();
+      if (!it && !pick && wizOn && wizScreen(main)) return;
       if (!it) {
         if (pick === AFTER_SLOT) {
           main.innerHTML = '<div class="main-head"><span class="main-title"></span></div>' +
@@ -2601,7 +2668,8 @@
       var reading = firstOf('scripture');
       if (reading) autoFetch(reading);
       renderRail(); select(reading ? reading.key : (order[0] && order[0].key));
-      toast('Imported ' + report.join(', ') + '. Check each row, then Ready for Sunday.', 'ok', true);
+      if (wizOn) toast('The guide is in. Check each step.', 'ok');
+      else toast('Imported ' + report.join(', ') + '. Check each row, then Ready for Sunday.', 'ok', true);
     }
     function autoFetch(it) {
       var v = it.version || 'WEB', bible = bibleFor(v);
@@ -2641,6 +2709,7 @@
     // The import box. Idle it asks for the file, with a file over the window it asks for the drop, busy it says so.
     var importBusy = false, IMPORT_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5"/><path d="M7.5 9.5 12 5l4.5 4.5"/><path d="M5 15.5V18a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 18v-2.5"/></svg>';
     function paintImport() {
+      try { paintWiz(); } catch (e) {}
       var z = document.querySelector('.import-btn'); if (!z) return;
       var over = document.body.classList.contains('filedrag');
       z.classList.toggle('busy', importBusy);
@@ -2681,6 +2750,7 @@
           var g = readGuide(lines);
           if (!g.reading && !g.title && !g.songs1.length) throw new Error('That file doesn’t look like the worship guide. Nothing was changed.');
           applyGuide(g);
+          wizImported();
           publishGuideDoc(f);
         })
         .catch(function (e) { toast(/zip|central directory/i.test(e.message) ? 'That file could not be read. Nothing was changed.' : e.message, 'err', true); })
@@ -2720,6 +2790,235 @@
     document.addEventListener('keydown', function (e) {
       if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); var s = curSlug(); if (s && dirty[s]) saveSong(s); }
     });
+
+    // ───────────────────────────── the guided setup
+    // One thing at a time, the way a phone app walks a new person through signing in. Every step is one row of the
+    // set-up list (buildSteps). Its screen says what to do, the editor that already exists sits under it, and one
+    // button moves on. A step cannot be passed until it has been looked at, so after an import nobody skips the
+    // review of what the guide filled in. A song still being found is the one thing that can be left behind and
+    // come back to. The list view is one button away ("See everything at once").
+    var VIEW_KEY = 'lbc-studio-view', SEEN_KEY = 'lbc-studio-reviewed';
+    var wizOn = (function () { try { return localStorage.getItem(VIEW_KEY) !== 'all'; } catch (e) { return true; } })();
+    var wizAt = null;        // the title of the step on screen. null is the opening question
+    var wizBusy = false, wizDrawn = '', wizBar = '';
+    // what has been checked: step title -> a fingerprint of what was on the step when "This is right" was pressed
+    function newSeen() { return { sunday: targetSunday(new Date()), ok: {}, guide: false, begun: false }; }
+    var seen = (function () { try { var j = JSON.parse(localStorage.getItem(SEEN_KEY) || 'null'); return j && j.sunday === targetSunday(new Date()) && j.ok ? j : null; } catch (e) { return null; } })() || newSeen();
+    function keepSeen() { try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch (e) {} }
+    function hashOf(t) { var h = 5381; for (var i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+    function sigOf(st) {
+      var it = st.item; if (!it) return 'none';
+      if (it.type === 'song') { var sg = songOf(it.slug); return hashOf(it.slug + '|' + (sg.youtube || '') + '|' + (it.start || '') + '|' + JSON.stringify(sg.lyrics || [])); }
+      if (it.type === 'words') return hashOf(JSON.stringify(saved[it.id] || {}));
+      return hashOf(JSON.stringify(plain(it)));
+    }
+    function stWaiting(st) { return !!(st.item && st.item.type === 'song' && finding[st.item.slug]); }
+    // a step that may be left empty: no picture, no After Prayer Song, only one closing song
+    function stEmptyOk(st) { return st.kind === 'item' && !st.item && (!!st.optional || st.title === 'Closing Song 2'); }
+    function stReady(st) {
+      if (st.kind !== 'item') return !!st.done;
+      var it = st.item; if (!it) return false;
+      if (it.type === 'song') return itemReady(it) && !finding[it.slug] && !found[it.slug] && !dirty[it.slug] && !pendingChecks[it.slug];
+      return itemReady(it);                // a sermon with blanks left can go on: the words often arrive later
+    }
+    function stSeen(st) {
+      if (st.kind === 'print') return true;
+      if (st.kind !== 'item') return !!st.done;
+      if (stEmptyOk(st)) return seen.ok[st.title] === 'skip';
+      return stReady(st) && seen.ok[st.title] === sigOf(st);
+    }
+    function stPassed(st) { return stSeen(st) || stWaiting(st); }
+    function wizReach(steps) { for (var i = 0; i < steps.length; i++) if (!stPassed(steps[i])) return i; return steps.length - 1; }
+    function wizIndex(steps) { for (var i = 0; i < steps.length; i++) if (steps[i].title === wizAt) return i; return -1; }
+    function wizGo(i) {
+      var steps = buildSteps();
+      i = Math.max(0, Math.min(i, wizReach(steps)));
+      var st = steps[i]; wizAt = st.title; wizDrawn = '';
+      if (!seen.begun) { seen.begun = true; keepSeen(); }
+      if (st.kind === 'item' && st.item) { select(st.item.key); return; }
+      if (st.kind === 'item' && st.title !== 'Picture or Report') { st.go(); return; }     // nothing there yet: its own "type it in" screen
+      current = null; pick = null; swapKey = null; renderRail(); renderMain();
+    }
+    function wizNext() {
+      var steps = buildSteps(), i = wizIndex(steps), st = steps[i]; if (!st) return;
+      if (st.kind === 'connect') { if (!st.done) { openConnect(); return; } }
+      else if (st.kind === 'ready') { if (!st.done) { publish(); return; } }
+      else if (st.kind === 'print') { if (steps.some(function (x) { return x.kind === 'ready' && x.done; })) openPrintCopy(); return; }
+      else if (stWaiting(st)) { /* left behind on purpose: it is still being found */ }
+      else if (stEmptyOk(st)) { seen.ok[st.title] = 'skip'; keepSeen(); }
+      else if (stReady(st)) { seen.ok[st.title] = sigOf(st); keepSeen(); }
+      else return;
+      wizGo(i + 1);
+    }
+    function wizReset() { seen = newSeen(); keepSeen(); wizAt = null; wizDrawn = ''; }
+    function wizImported() {
+      if (!seen.guide || !seen.begun) { seen.guide = true; seen.begun = true; keepSeen(); }
+      if (wizOn) wizGo(wizReach(buildSteps()));
+    }
+    function wizSet(on) {
+      wizOn = !!on; try { localStorage.setItem(VIEW_KEY, wizOn ? 'guided' : 'all'); } catch (e) {}
+      if (wizOn) { wizBoot(); return; }
+      document.body.classList.remove('wiz', 'wiz-open');
+      if (!current && !pick) current = order[0] ? order[0].key : null;
+      renderRail(); renderMain();
+    }
+    function wizBoot() {
+      if (!wizOn) return;
+      var steps = buildSteps();
+      // a Sunday that is already set was checked by whoever set it
+      if (samePlan() && published.length && window.WORSHIP_FOR === seen.sunday && !Object.keys(seen.ok).length) {
+        steps.forEach(function (st) { if (st.kind !== 'item') return; if (stEmptyOk(st)) seen.ok[st.title] = 'skip'; else if (stReady(st)) seen.ok[st.title] = sigOf(st); });
+        seen.begun = true; keepSeen();
+      }
+      if (!hasWork() && !seen.begun) { wizAt = null; wizDrawn = ''; current = null; pick = null; swapKey = null; renderRail(); renderMain(); return; }
+      wizGo(wizReach(steps));
+    }
+    var WIZ_HELP = {
+      'Scripture Reading': 'Type the passage the way the guide has it. Psalm 24 or John 3:16-21. Then click Get the passage.',
+      'Opening Song': 'Type the song name. Songs we have sung come up as you type. A new one is found for you.',
+      'Sermon': 'Type the title and the passage. Then the points with one on each line.',
+      'Lord’s Table': 'Type what the TV shows during the Table. These words stay from week to week.',
+      'Closing Song 1': 'Type the song name. Songs we have sung come up as you type. A new one is found for you.',
+      'Closing Song 2': 'Type the song name. If there is only one closing song press the button below.',
+      'Closing Prayer': 'Type the name of the person praying.'
+    };
+    WIZ_HELP['Picture or Report'] = 'Most Sundays have none. If there is none press the button below.';
+    WIZ_HELP[AFTER_SLOT] = 'This song plays the moment the prayer ends. If there is none press the button below.';
+    // what the step says at the top and on its button
+    function wizFace(st, steps) {
+      var f = { title: st.title, help: '', note: '', next: 'This is right', off: false };
+      if (st.kind === 'connect') { f.help = 'A one-time setup on this computer. It takes about two minutes.'; f.next = 'Connect this computer'; return f; }
+      if (st.kind === 'ready') {
+        var open = steps.filter(function (x) { return x.kind === 'item' && !stSeen(x); });
+        if (st.done) { f.title = 'Sunday is set'; f.help = 'Run Sunday and the TV show this service.'; f.next = 'Next'; }
+        else if (open.length) { f.title = 'Almost there'; f.help = 'Check what is left. Then Sunday can be set.'; f.next = 'Set Sunday'; f.off = true; f.note = open.length + ' left to check'; }
+        else { f.help = 'Everything is checked. Send it to Run Sunday and the TV.'; f.next = 'Set Sunday'; }
+        return f;
+      }
+      if (st.kind === 'print') {
+        var set = steps.some(function (x) { return x.kind === 'ready' && x.done; });
+        f.help = !set ? 'Set Sunday first.' : st.done ? 'The print copy was downloaded. Sunday is done.' : 'The print copy downloads. Open it in Word and print it.';
+        f.next = st.done ? 'Download it again' : 'Print the Worship Guide'; f.off = !set;
+        return f;
+      }
+      var it = st.item;
+      if (!it) {
+        f.help = WIZ_HELP[st.title] || '';
+        if (stEmptyOk(st)) f.next = st.title === 'Closing Song 2' ? 'Only one closing song' : st.title === AFTER_SLOT ? 'No song after the prayer' : 'No picture this Sunday';
+        else { f.off = true; f.next = 'Next'; }
+        return f;
+      }
+      if (stWaiting(st)) { f.help = 'This song is being found. That takes a few minutes. Keep going and come back to it.'; f.next = 'Keep going'; return f; }
+      if (!stReady(st)) {
+        f.off = true; f.next = 'Next';
+        if (it.type === 'song' && found[it.slug]) f.help = 'Pick the recording that sounds like how we sing it. Its words come with it.';
+        else if (it.type === 'song' && pendingChecks[it.slug]) f.help = 'Answer the questions about this song.';
+        else if (it.type === 'song' && dirty[it.slug]) { f.help = 'Save the song to keep your changes.'; f.note = 'Save the song first'; }
+        else if (it.type === 'song') { f.help = it.after ? 'This song needs a recording. Choose a different song or add its YouTube link.' : 'This song has no words yet. Type them in or choose a different song.'; f.note = st.note; }
+        else if (it.type === 'picture') { f.help = 'Choose the PDF or the picture. Each page becomes one slide on the TV.'; f.note = 'No file yet'; }
+        else { f.help = WIZ_HELP[st.title] || ''; f.note = it.type === 'scripture' ? 'No passage yet' : it.type === 'sermon' ? 'It needs a title' : it.type === 'prayer' ? 'It needs a name' : it.type === 'words' ? 'No words yet' : ''; }
+        return f;
+      }
+      if (stSeen(st)) { f.help = 'Checked. If you change anything here you check it again.'; f.next = 'Next'; }
+      else f.help = (seen.guide && it.type !== 'words' && it.type !== 'picture' ? 'This came from the worship guide. ' : '') +
+        (it.type === 'song' ? (it.after ? 'Play it and make sure it is the right song.' : 'Read the words slide by slide. The TV shows them exactly like this.')
+          : it.type === 'words' ? 'These words stay from week to week. Read them over.'
+          : it.type === 'picture' ? 'Look at each slide on the right. That is what the TV shows.'
+          : seen.guide ? 'Check it against the guide. Fix anything that is off.' : 'Read it over. Fix anything that is off.');
+      if (it.type === 'sermon' && sermonBlanks(it)) f.note = 'The points still have blanks. Fill them when the words come in.';
+      return f;
+    }
+    // the screens that are the guided setup's own: the opening question, the picture question, connect, ready, print
+    function wizScreen(main) {
+      var steps = buildSteps(), idx = wizIndex(steps), st = steps[idx], html = '', wire = null;
+      if (wizAt === null) {
+        html = '<div class="wz-screen"><h2>Do you have the worship guide?</h2>' +
+          '<p>It fills in most of Sunday for you. Then you check each part.</p>' +
+          '<button class="btn primary big" id="wzImport" type="button"' + (importBusy ? ' disabled' : '') + '>' + (importBusy ? 'Reading the guide…' : 'Yes. Import the worship guide') + '</button>' +
+          '<button class="btn big" id="wzType" type="button">Not yet. I will type it in</button>' +
+          '<p class="wz-small">The guide can also be dragged onto this page.</p></div>';
+        wire = function () {
+          document.getElementById('wzImport').onclick = function () { if (!importBusy) document.getElementById('guideFile').click(); };
+          document.getElementById('wzType').onclick = function () { seen.begun = true; keepSeen(); wizGo(0); };
+        };
+      } else if (!st) return false;
+      else if (st.kind === 'item' && !st.item && st.title === 'Picture or Report') {
+        html = '<div class="wz-screen"><h2>Is there a picture or a report for the TV?</h2>' +
+          '<p>A graph or a report. A PDF works and each page becomes one slide. Most Sundays have none.</p>' +
+          '<button class="btn big" id="wzPic" type="button">Yes. Add one</button></div>';
+        wire = function () { document.getElementById('wzPic').onclick = function () { var n = addItem({ type: 'picture', title: '', pics: [] }); select(n.key); }; };
+      } else if (st.kind === 'connect') {
+        html = '<div class="wz-screen"><h2>Connect this computer</h2><p>Saving Sunday to the church website needs a one-time setup on this computer. It takes about two minutes.</p></div>';
+      } else if (st.kind === 'ready') {
+        var rows = steps.map(function (x, n) { return { x: x, n: n }; }).filter(function (r) { return r.x.kind === 'item'; });
+        html = '<div class="wz-screen"><h2>' + (st.done ? 'Sunday is set' : rows.some(function (r) { return !stSeen(r.x); }) ? 'Almost there' : 'Everything is checked') + '</h2>' +
+          '<p>' + (st.done ? 'Run Sunday and the TV show this service. Printing the guide is next.' : 'Click any row to go back to it.') + '</p><div class="wz-list" id="wzList"></div></div>';
+        wire = function () {
+          var box = document.getElementById('wzList');
+          rows.forEach(function (r) {
+            var ok = stSeen(r.x), b = document.createElement('button'); b.type = 'button'; b.className = 'ck' + (ok ? ' done' : '');
+            b.appendChild(el('span', 'n', ok ? '✓' : String(r.n + 1)));
+            var tx = el('span', 'tx'); tx.appendChild(el('b', '', r.x.title));
+            tx.appendChild(el('small', '', stEmptyOk(r.x) ? (ok ? 'None this Sunday' : 'Not decided yet') : stWaiting(r.x) ? 'Still being found' : ok ? (r.x.item ? itemTitle(r.x.item) : '') : 'Not checked yet'));
+            b.appendChild(tx); b.onclick = function () { wizGo(r.n); }; box.appendChild(b);
+          });
+        };
+      } else if (st.kind === 'print') {
+        var set = steps.some(function (x) { return x.kind === 'ready' && x.done; });
+        html = '<div class="wz-screen"><h2>' + (st.done ? 'Sunday is done' : 'Print the Worship Guide') + '</h2>' +
+          '<p>' + (!set ? 'Set Sunday first.' : st.done ? 'The print copy was downloaded. On Sunday morning open Run Sunday.' : 'The print copy downloads. Open it in Word and print it.') + '</p>' +
+          (set && st.done ? '<a class="btn big" href="worship-control.html" target="_blank" rel="noopener">Open Run Sunday</a>' : '') + '</div>';
+      } else return false;
+      main.innerHTML = html; if (wire) wire();
+      return true;
+    }
+    function paintWiz() {
+      document.body.classList.toggle('wiz', wizOn);
+      if (!wizOn) { document.body.classList.remove('wiz-open'); return; }
+      var steps = buildSteps(), i, hit = -1, reach = wizReach(steps);
+      // whatever is open in the main pane decides the step, so a song that selects itself keeps the top honest
+      if (current) { for (i = 0; i < steps.length; i++) if (steps[i].item && steps[i].item.key === current) hit = i; }
+      else if (pick) { for (i = 0; i < steps.length; i++) if (steps[i].title === pick) hit = i; }
+      if (hit >= 0) {
+        if (hit > reach && !wizBusy) { wizBusy = true; try { wizGo(reach); } finally { wizBusy = false; } return; }   // nothing jumps ahead of a step that is not checked
+        wizAt = steps[hit].title;
+      } else if (wizAt !== null && wizIndex(steps) < 0 && !wizBusy) { wizBusy = true; try { wizGo(reach); } finally { wizBusy = false; } return; }
+      var idx = wizIndex(steps), st = steps[idx] || null, start = wizAt === null;
+      document.body.classList.toggle('wiz-open', start);
+      var bar = steps.map(function (x, n) { return (n === idx ? 'now' : (x.kind === 'item' ? stSeen(x) : x.done) ? 'seen' : stWaiting(x) ? 'wait' : 'todo') + (n > reach ? '!' : ''); }).join(',');
+      if (bar !== wizBar) {
+        wizBar = bar;
+        var box = document.getElementById('wzBar'); box.innerHTML = '';
+        steps.forEach(function (x, n) {
+          var b = document.createElement('button'); b.type = 'button'; b.title = x.title; b.setAttribute('aria-label', x.title);
+          b.className = bar.split(',')[n].replace('!', ''); b.disabled = n > reach || start;
+          b.onclick = function () { wizGo(n); }; box.appendChild(b);
+        });
+      }
+      function put(id, text) { var e = document.getElementById(id); if (e.textContent !== text) e.textContent = text; }
+      var f = st ? wizFace(st, steps) : null;
+      put('wzK', start ? 'Sunday ' + dayName(seen.sunday) : 'Step ' + (idx + 1) + ' of ' + steps.length);
+      put('wzT', start ? 'Set up Sunday' : f.title);
+      put('wzP', start ? 'One step at a time. Each step tells you what to do.' : f.help);
+      if (f) {
+        put('wzNote', f.note || ''); put('wzNext', f.next);
+        document.getElementById('wzNext').disabled = !!f.off;
+        document.getElementById('wzBack').disabled = idx <= 0;
+      }
+      document.getElementById('wzImportAgain').style.display = start ? 'none' : '';
+      document.getElementById('wzOver').style.display = hasWork() ? '' : 'none';
+      // its own screens are redrawn when what they show has changed
+      if (!current && !pick) {
+        var sig = String(wizAt) + '|' + bar + '|' + importBusy + '|' + (st ? st.done : '') + '|' + connected;
+        if (sig !== wizDrawn) { var first = wizDrawn === ''; wizDrawn = sig; if (!first) renderMain(); }
+      } else wizDrawn = '';
+    }
+    document.getElementById('wzNext').onclick = wizNext;
+    document.getElementById('wzBack').onclick = function () { var i = wizIndex(buildSteps()); if (i > 0) wizGo(i - 1); };
+    document.getElementById('wzAll').onclick = function () { wizSet(false); };
+    document.getElementById('wzOver').onclick = function () { startOver(); };
+    document.getElementById('wzImportAgain').onclick = function () { if (!importBusy) document.getElementById('guideFile').click(); };
+    setInterval(function () { if (wizOn && !document.hidden) { try { paintWiz(); } catch (e) {} } }, 1500);
 
     // ───────────────────────────── boot
     order.forEach(function (it) { if (it.type === 'song') songOf(it.slug); });
@@ -2780,8 +3079,8 @@
       addItem({ type: 'words', id: 'lords-table' });
       finding = {}; found = {}; pendingChecks = {}; dirty = {}; persistFinding(); persistOrder();
       try { localStorage.removeItem('lbc-ap-confirmed'); localStorage.removeItem('lbc-guide-printed'); } catch (e) {}
-      current = null; pick = null; swapKey = null; renderRail(); renderMain();
-      toast(msg || 'A clean page. Import the worship guide when it is in.', 'ok', true);
+      current = null; pick = null; swapKey = null; wizReset(); renderRail(); renderMain();
+      toast(msg || (wizOn ? 'A clean page.' : 'A clean page. Import the worship guide when it is in.'), 'ok', !wizOn);
     }
     document.addEventListener('visibilitychange', function () { if (!document.hidden) maybeFresh(); });
 
@@ -2799,6 +3098,7 @@
     current = order[0] ? order[0].key : null;
     renderRail(); renderMain(); paintConn();
     maybeFresh();          // Sunday is over and nothing new has been started: open on a clean page
+    wizBoot();
     if (token()) {
       checkAccess().then(function () { connected = true; paintConn(); Object.keys(finding).forEach(pollFind); recoverFound(); fetchChurchKey(); })
         .catch(function () { connected = false; paintConn(); });
