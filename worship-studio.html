@@ -2888,7 +2888,7 @@
     function tidyWaits(it) {
       if (!it.waits) return [];
       var slides = pauseSlides(it), used = {};
-      it.waits = it.waits.map(function (w) { var i = S.resolveWait(slides, w); if (i < 0 || used[i]) return null; used[i] = 1; var o = { slide: i, text: S.lastLine(slides[i]), until: typeof w.until === 'number' && w.until > 0 ? w.until : null }; if (w.intro) o.intro = true; return o; }).filter(Boolean);
+      it.waits = it.waits.map(function (w) { var i = S.resolveWait(slides, w); if (i < 0 || used[i]) return null; used[i] = 1; var o = { slide: i, text: S.lastLine(slides[i]), until: typeof w.until === 'number' && w.until > 0 ? w.until : null }; if (w.intro) o.intro = true; return o; }).filter(Boolean).sort(function (a, b) { return a.slide - b.slide; });      // in the order they come in the song
       if (!it.waits.length) delete it.waits;
       return it.waits || [];
     }
