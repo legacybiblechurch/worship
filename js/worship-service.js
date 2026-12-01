@@ -120,7 +120,8 @@ window.WORSHIP_SAVED = {
           "32 But when we are judged, we are disciplined by the Lord so that we will not be condemned along with the world."
         ]
       }
-    ]
+    ],
+    "ref": "1 Corinthians 11:23-32"
   }
 };
 
