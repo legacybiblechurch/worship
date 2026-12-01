@@ -52,24 +52,6 @@
     body.wiz #wizFoot { display: flex; align-items: center; gap: 14px; padding: 12px 22px; border-top: 1px solid var(--line); background: var(--panel); }
     body.wiz.wiz-open #wizFoot { display: none; }
     body.wiz .main { overflow: hidden; }
-    /* ── pauses: the slides of a song, and where to wait ── */
-    .pz-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
-    .pz-tabs .btn { font-size: 12.5px; padding: 6px 11px; }
-    .pz-video { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; overflow: hidden; }
-    .pz-video iframe, .pz-video > div { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .pz-clock { font-size: 13px; color: var(--ink-dim); }
-    .pz-clock b { font-size: 20px; color: var(--ink); font-variant-numeric: tabular-nums; margin-left: 6px; }
-    .pz-list { padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
-    .pz-row { display: flex; gap: 14px; align-items: center; border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; background: var(--panel); }
-    .pz-row.on { border-color: var(--gold); background: rgba(201,168,76,0.06); }
-    .pz-tx { flex: 1; min-width: 0; }
-    .pz-k { font-size: 10.5px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 2px; }
-    .pz-line { font-size: 13.5px; color: var(--ink-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .pz-ctl { flex-shrink: 0; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; max-width: 60%; }
-    .pz-state { font-size: 12.5px; color: var(--gold); font-weight: 600; text-align: right; }
-    .pz-btns { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
-    .pz-in { width: 64px; font: inherit; font-size: 13px; text-align: center; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 7px; padding: 7px 6px; font-variant-numeric: tabular-nums; }
-    @media (max-width: 900px) { .pz-row { flex-direction: column; align-items: stretch; } .pz-ctl { align-items: flex-start; max-width: none; } .pz-state { text-align: left; } .pz-btns { justify-content: flex-start; } .pz-tabs { margin-left: 0; } }
     .btn.guided { width: 100%; justify-content: center; margin-bottom: 4px; font-size: 12.5px; }
     body.wiz #toast { bottom: 86px; }
     .wz-bar { display: flex; gap: 4px; margin-bottom: 13px; }
@@ -88,11 +70,41 @@
     .wz-note { flex: 1; font-size: 13.5px; color: var(--ink-dim); text-align: right; min-width: 0; }
     #wzNext { font-size: 15px; padding: 12px 28px; }
     #wzBack { padding: 12px 18px; }
-    .wz-screen { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; justify-content: safe center; text-align: center; gap: 13px; padding: 32px 22px; overflow-y: auto; min-height: 0; }
-    .wz-screen h2 { font-size: 29px; font-weight: 600; line-height: 1.2; max-width: 22ch; }
-    .wz-screen p { font-size: 15px; color: var(--ink-dim); max-width: 46ch; }
-    .wz-screen .btn.big { width: min(420px, 100%); }
-    .wz-screen .wz-small { font-size: 12.5px; color: var(--ink-faint); }
+    /* every step of the guided setup is one question in the middle of the page, like the After Prayer Song screen */
+    .ap.wz { justify-content: center; justify-content: safe center; overflow-x: hidden; overflow-y: auto; padding: 36px 24px 44px; min-height: 0; }
+    .ap.wz > * { flex-shrink: 0; }
+    .ap.wz > p { font-size: 14.5px; color: var(--ink-dim); max-width: 46ch; margin-top: 12px; }
+    .ap.wz .btn.big { width: min(420px, 100%); margin-top: 10px; border-radius: 12px; }
+    .ap.wz .ap-k + h2 + p + .btn.big, .ap.wz h2 + .btn.big { margin-top: 26px; }
+    .ap.wz .wz-small { font-size: 12.5px; color: var(--ink-faint); margin-top: 16px; }
+    .wz-in { width: min(480px, 100%); margin-top: 26px; font: inherit; font-size: 17px; text-align: center; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 15px 17px; outline: none; transition: border-color .25s ease, box-shadow .25s ease; }
+    .wz-in:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(201,168,76,0.13); }
+    .wz-in::placeholder { color: var(--ink-faint); }
+    .wz-in.small { margin-top: 9px; font-size: 15px; padding: 12px 14px; }
+    .wz-lab { font-size: 13px; color: var(--ink-dim); margin-top: 24px; }
+    .wz-stat { font-size: 13.5px; color: var(--ink-dim); margin-top: 12px; min-height: 20px; }
+    .wz-stat.good { color: var(--good); }
+    .wz-stat.bad { color: var(--bad); }
+    .wz-words { width: min(540px, 100%); margin-top: 22px; display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .wz-slide { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 11px 15px; font-size: 14.5px; line-height: 1.7; color: var(--ink); white-space: pre-wrap; }
+    .wz-slide .k { font-size: 10.5px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--gold); margin-bottom: 2px; white-space: normal; }
+    .wz-slide.sub { margin-left: 26px; }
+    .wz-slide .row-btns { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; white-space: normal; }
+    .wz-slide img { display: block; width: 100%; border-radius: 6px; }
+    .bl { font: inherit; font-weight: 600; text-transform: uppercase; background: var(--bg); color: var(--ink); border: 0; border-bottom: 2px solid var(--gold); border-radius: 5px 5px 0 0; padding: 1px 6px; margin: 0 3px; width: 9ch; text-align: center; outline: none; }
+    .bl:focus { background: rgba(201,168,76,0.14); }
+    .bl.full { border-bottom-color: var(--good); }
+    .wz-pick { width: min(540px, 100%); margin-top: 22px; display: flex; flex-direction: column; gap: 8px; }
+    .wz-pick button { text-align: left; font: inherit; font-size: 14.5px; line-height: 1.6; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 11px 15px; cursor: pointer; white-space: pre-wrap; transition: border-color .2s ease; }
+    .wz-pick button:hover { border-color: var(--gold); }
+    .wz-player { width: min(480px, 100%); aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); margin-top: 24px; background: #000; position: relative; }
+    .wz-player iframe, .wz-player > div { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .wz-clock { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 14px; }
+    /* the top of the guided setup is the progress bar and the step number. The question is on the page itself */
+    #wzT, #wzP { display: none; }
+    body.wiz .main-head:not(:has(button, a)) { display: none; }
+    .blanks .bl-rows { display: flex; flex-direction: column; gap: 6px; }
+    .blanks .wz-slide { background: var(--bg); }
     .wz-list { width: min(520px, 100%); display: flex; flex-direction: column; gap: 6px; margin-top: 6px; text-align: left; }
     @media (max-width: 900px) {
       body.wiz #wizTop { padding: 11px 14px; }
@@ -103,7 +115,6 @@
       .wz-note { order: -1; flex-basis: 100%; text-align: left; }
       .wz-note:empty { display: none; }
       #wzNext { flex: 1; justify-content: center; }
-      .wz-screen h2 { font-size: 24px; }
       /* on a phone a step is one page that scrolls: the editor first, what the TV shows under it */
       body.wiz .main { overflow-y: auto; }
       body.wiz .panes { display: block; flex: none; }
@@ -1461,6 +1472,7 @@
     function renderMain() {
       var main = document.getElementById('main'), it = curItem();
       if (!it && !pick && wizOn && wizScreen(main)) return;
+      if (it && wizOn && wizSimple(main, it)) return;
       if (!it) {
         if (pick === AFTER_SLOT) {
           main.innerHTML = '<div class="main-head"><span class="main-title"></span></div>' +
@@ -1474,9 +1486,10 @@
         }
         if (pick === PAUSE_SLOT) { renderPauses(main); return; }
         if (pick) {
-          main.innerHTML = head() + '<div class="center"><h2>' + esc(pick) + '</h2>' +
-            '<p>Type the song name. Songs we have sung come up as you type. A new one is found on YouTube and its words come with it.</p>' +
-            '<div class="add-wrap" style="width:min(460px,100%);text-align:left"><input id="addName" placeholder="Type the song name" autocomplete="off"><div class="sugg" id="sugg"></div></div></div>';
+          main.innerHTML = '<div class="main-head"><span class="main-title"></span></div>' +
+            '<div class="ap wz"><div class="ap-k">' + esc(pick) + '</div><h2>' + (pick === 'Opening Song' ? 'What is the opening song?' : 'What is the closing song?') + '</h2>' +
+            '<div class="add-wrap"><input id="addName" placeholder="Type the song name" autocomplete="off"><div class="sugg" id="sugg"></div></div>' +
+            '<p class="ap-note">Songs we have sung come up as you type. A new one is found for you.</p></div>';
           main.querySelector('.main-title').textContent = pick;
           wireAdd(document.getElementById('addName'), document.getElementById('sugg'));
           setTimeout(function () { document.getElementById('addName').focus(); }, 30);
@@ -2103,29 +2116,21 @@
         insertButtons(c, i, function (at) { it.points.splice(at, 0, ''); touched(); paint(at); });
         return c;
       }
-      // The words for the blanks arrive as a list (a text from the preacher). Pasted here, they fill the blanks in order.
-      function blankLabel(n) { return n === 1 ? '1 blank to fill' : n + ' blanks to fill'; }
+      // The blanks are typed straight into the sentence they belong to (blankRows).
+      function blankLabel(n) { return !n ? 'The blanks are filled' : n === 1 ? '1 blank to fill' : n + ' blanks to fill'; }
       function paintBlanks() {
         var box = document.getElementById('blanks'); if (!box) return;
-        var n = sermonBlanks(it);
-        if (!n) { box.innerHTML = ''; return; }
-        if (box.firstChild) { box.querySelector('b').textContent = blankLabel(n); return; }
-        box.innerHTML = '<b></b><textarea id="blankWords" spellcheck="false" placeholder="Paste the words for the blanks here, in order"></textarea>' +
-          '<button class="btn primary" id="blankFill" type="button">Fill the blanks</button><small>The printed guide keeps its blanks. These words go on the TV only.</small>';
-        box.querySelector('b').textContent = blankLabel(n);
-        document.getElementById('blankFill').onclick = function () {
-          var words = [];
-          document.getElementById('blankWords').value.split('\n').forEach(function (ln) {
-            ln.replace(/^\s*(?:\d+|[a-zA-Z])[.)]\s*/, '').split(/\s*[,;]\s*/).forEach(function (w) { w = w.trim(); if (w) words.push(w.toUpperCase()); });
-          });
-          var need = sermonBlanks(it);
-          if (!words.length) { toast('Paste the words first.', 'err'); return; }
-          if (words.length !== need) { toast('The points have ' + need + (need === 1 ? ' blank' : ' blanks') + ' and the list has ' + words.length + (words.length === 1 ? ' word' : ' words') + '. Nothing was changed.', 'err', true); return; }
-          var k = 0;
-          it.points = it.points.map(function (p) { return String(p).replace(/_{3,}/g, function () { return words[k++]; }); });
-          touched(); paint();
-          toast('The blanks are filled. Read each point once.', 'ok');
-        };
+        if (!blanksOf(it)) { box.innerHTML = ''; box.dataset.tpl = ''; return; }
+        var sig = it.tpl.join('\n');
+        if (box.firstChild && box.dataset.tpl === sig) { box.querySelector('b').textContent = blankLabel(sermonBlanks(it)); return; }
+        box.dataset.tpl = sig;
+        box.innerHTML = '<b></b><div class="bl-rows" id="blRows"></div><small>Type each missing word where it goes. The printed guide keeps its blanks. These words go on the TV only.</small>';
+        box.querySelector('b').textContent = blankLabel(sermonBlanks(it));
+        blankRows(it, document.getElementById('blRows'), function () {
+          touched(); paintItemPreview(it);
+          var tas = list.querySelectorAll('.pt textarea'); it.points.forEach(function (p, i) { if (tas[i]) tas[i].value = p; });
+          box.querySelector('b').textContent = blankLabel(sermonBlanks(it));
+        }, false);
       }
       function paint(focusIdx) {
         list.innerHTML = '';
@@ -2837,73 +2842,254 @@
     function pauseSig() { return hashOf(JSON.stringify(order.filter(function (it) { return it.type === 'song' && !it.after; }).map(function (it) { return [it.slug, it.waits || []]; }))); }
     function mmss(t) { t = Math.max(0, Math.round(t)); return Math.floor(t / 60) + ':' + (t % 60 < 10 ? '0' : '') + (t % 60); }
     function readTime(v) { var m = String(v || '').trim().match(/^(\d+):([0-5]?\d)$/); if (m) return +m[1] * 60 + +m[2]; m = String(v || '').trim().match(/^\d+$/); return m ? +m[0] : null; }
-    var pzKey = null, pzPlayer = null, pzTimer = null;
+    var pzMode = 'home', pzKey = null, pzSlide = -1, pzPlayer = null, pzTimer = null;
     function pzNow() { try { return pzPlayer && pzPlayer.getCurrentTime ? pzPlayer.getCurrentTime() : null; } catch (e) { return null; } }
+    function apOpen(k, h) { return '<div class="ap wz"><div class="ap-k">' + esc(k) + '</div><h2>' + esc(h) + '</h2>'; }
+    // One question at a time: is there one, which song, which slide, when does the singing come back.
     function renderPauses(main) {
       var list = pauseSongs();
       clearInterval(pzTimer); pzPlayer = null;
-      if (!list.length) {
-        main.innerHTML = '<div class="main-head"><span class="main-title">Pauses</span></div><div class="center"><h2>The songs come first</h2><p>Come back to this step when the songs have their words.</p></div>';
+      list.forEach(tidyWaits);
+      function go(mode) { pzMode = mode; renderMain(); }
+      function done() { touched(); go('home'); }
+      var head0 = '<div class="main-head"><span class="main-title">Pauses</span></div>';
+      if (!list.length) { main.innerHTML = head0 + apOpen('Pauses', 'The songs come first') + '<p>Come back to this step when the songs have their words.</p></div>'; return; }
+      var it = list.filter(function (x) { return x.key === pzKey; })[0];
+      if (pzMode !== 'home' && pzMode !== 'song' && !it) pzMode = 'home';
+      if (pzMode === 'home') {
+        var all = []; list.forEach(function (x) { (x.waits || []).forEach(function (w) { all.push({ it: x, w: w }); }); });
+        if (!all.length) {
+          main.innerHTML = head0 + apOpen('Pauses', 'Does any song have a long stretch of music with no singing?') +
+            '<p>If one does, Run Sunday tells whoever runs the slides to wait there.</p>' +
+            '<div class="ap-btns"><button class="btn" id="pzAdd" type="button">Yes. Mark where</button></div></div>';
+        } else {
+          main.innerHTML = head0 + apOpen('Pauses', all.length === 1 ? 'Run Sunday will say to wait here' : 'Run Sunday will say to wait in these places') +
+            '<div class="wz-words" id="pzAll"></div><div class="ap-btns"><button class="btn" id="pzAdd" type="button">Mark another</button></div></div>';
+          var box = document.getElementById('pzAll');
+          all.forEach(function (r) {
+            var row = el('div', 'wz-slide'); row.appendChild(el('div', 'k', itemTitle(r.it)));
+            row.appendChild(document.createTextNode('After “' + r.w.text + '”\n' + (r.w.until ? 'The singing comes back at ' + mmss(r.w.until) : 'No time set')));
+            var btns = el('div', 'row-btns'), tm = el('button', 'btn', r.w.until ? 'Change the time' : 'Set the time'), rm = el('button', 'btn quiet', 'Remove');
+            tm.type = rm.type = 'button';
+            tm.onclick = function () { pzKey = r.it.key; pzSlide = r.w.slide; go('time'); };
+            rm.onclick = function () { r.it.waits = (r.it.waits || []).filter(function (x) { return x !== r.w; }); if (!r.it.waits.length) delete r.it.waits; done(); };
+            btns.appendChild(tm); btns.appendChild(rm); row.appendChild(btns); box.appendChild(row);
+          });
+        }
+        document.getElementById('pzAdd').onclick = function () { if (list.length === 1) { pzKey = list[0].key; go('slide'); } else go('song'); };
         return;
       }
-      if (!list.some(function (it) { return it.key === pzKey; })) pzKey = list[0].key;
-      var it = list.filter(function (x) { return x.key === pzKey; })[0], vid = S.videoId(songOf(it.slug).youtube);
-      main.innerHTML = '<div class="main-head"><span class="main-title">Pauses</span><div class="pz-tabs" id="pzTabs"></div></div>' +
-        '<div class="panes"><div class="pane"><div class="fields">' +
-          (vid ? '<div class="pz-video"><div id="pzPlayer"></div></div><div class="pz-clock">In the recording <b id="pzTime">0:00</b></div>'
-               : '<div class="note">This song has no recording. A wait can still be marked. It will show with no countdown.</div>') +
-          '<div class="note">1. Press <b>Wait after this</b> on the slide that is up when the music-only stretch starts.<br>2. Play the song. The moment the singing comes back press <b>Singing starts now</b>.</div>' +
-        '</div></div><div class="pane scroll"><div class="pane-head">The slides of this song</div><div class="pz-list" id="pzList"></div></div></div>';
-      var tabs = document.getElementById('pzTabs');
-      list.forEach(function (x) {
-        var b = el('button', 'btn' + (x.key === pzKey ? ' primary' : ''), itemTitle(x)); b.type = 'button';
-        b.onclick = function () { if (pzKey !== x.key) { pzKey = x.key; renderMain(); } }; tabs.appendChild(b);
-      });
-      paintPauses();
+      var cancel = '<div class="ap-btns"><button class="btn quiet" id="pzCancel" type="button">Never mind</button></div>';
+      if (pzMode === 'song') {
+        main.innerHTML = head0 + apOpen('Pauses', 'Which song?') + '<div class="wz-pick" id="pzPick"></div>' + cancel + '</div>';
+        list.forEach(function (x) { var b = el('button', '', itemTitle(x)); b.type = 'button'; b.onclick = function () { pzKey = x.key; go('slide'); }; document.getElementById('pzPick').appendChild(b); });
+        document.getElementById('pzCancel').onclick = function () { go('home'); };
+        return;
+      }
+      var slides = pauseSlides(it), waits = it.waits || [];
+      if (pzMode === 'slide') {
+        main.innerHTML = head0 + apOpen(itemTitle(it), 'Which slide is up when the music starts?') + '<div class="wz-pick" id="pzPick"></div>' + cancel + '</div>';
+        slides.forEach(function (sl, i) {
+          if (i === slides.length - 1) return;                       // nothing comes after the last slide
+          var b = el('button', '', sl.lines.join('\n')); b.type = 'button';
+          b.onclick = function () {
+            if (!waits.some(function (w) { return w.slide === i; })) { (it.waits = it.waits || []).push({ slide: i, text: S.lastLine(sl), until: null }); touched(); }
+            pzSlide = i; go('time');
+          };
+          document.getElementById('pzPick').appendChild(b);
+        });
+        document.getElementById('pzCancel').onclick = function () { go('home'); };
+        return;
+      }
+      // when the singing comes back: played and stamped here, or typed
+      var w = waits.filter(function (x) { return x.slide === pzSlide; })[0];
+      if (!w) { pzMode = 'home'; renderPauses(main); return; }
+      var vid = S.videoId(songOf(it.slug).youtube);
+      main.innerHTML = head0 + apOpen(itemTitle(it), 'When does the singing come back?') +
+        (vid ? '<p>Play the song. Press the button the moment the singing comes back.</p><div class="wz-player"><div id="pzPlayer"></div></div><div class="wz-clock" id="pzTime">0:00</div>' +
+               '<div class="ap-btns"><button class="btn ap-confirm" id="pzStamp" type="button">The singing is back now</button></div>' : '') +
+        '<div class="wz-lab">' + (vid ? 'Or type the time' : 'Type the time in the recording') + '</div><input class="wz-in small" id="pzTyped" placeholder="1:20" autocomplete="off" style="width:140px">' +
+        '<div class="ap-btns"><button class="btn quiet" id="pzSkip" type="button">' + (w.until ? 'Keep ' + mmss(w.until) : 'Leave the time out') + '</button></div></div>';
+      var typed = document.getElementById('pzTyped'); typed.value = w.until ? mmss(w.until) : '';
+      function setTime(t) { w.until = t; toast('Marked. Run Sunday will count down to ' + mmss(t) + '.', 'ok'); done(); }
+      typed.onchange = function () { var t = readTime(typed.value); if (!typed.value.trim()) return; if (t == null || t <= 0) { toast('Type the time like 1:20.', 'err'); return; } setTime(t); };
+      typed.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); typed.blur(); } };
+      document.getElementById('pzSkip').onclick = function () { go('home'); };
       if (vid) {
+        document.getElementById('pzStamp').onclick = function () {
+          var t = pzNow();
+          if (t == null || t <= 0) { toast('Play the song first.', 'err'); return; }
+          setTime(Math.round(t * 10) / 10);
+        };
         var boot = function () {
-          if (!document.getElementById('pzPlayer') || pzKey !== it.key) return;
+          if (!document.getElementById('pzPlayer')) return;
           try { pzPlayer = new YT.Player('pzPlayer', { videoId: vid, width: '100%', height: '100%', playerVars: { playsinline: 1, rel: 0, modestbranding: 1 } }); } catch (e) {}
         };
         if (window.YT && YT.Player) boot();
-        else { loadScript('https://www.youtube.com/iframe_api').catch(function () {}); var tries = 0, w = setInterval(function () { if (window.YT && YT.Player) { clearInterval(w); boot(); } else if (++tries > 80) clearInterval(w); }, 150); }
-        pzTimer = setInterval(function () { var t = document.getElementById('pzTime'); if (!t) { clearInterval(pzTimer); return; } var n = pzNow(); if (n != null) t.textContent = mmss(n); }, 300);
+        else { loadScript('https://www.youtube.com/iframe_api').catch(function () {}); var tries = 0, wt = setInterval(function () { if (window.YT && YT.Player) { clearInterval(wt); boot(); } else if (++tries > 80) clearInterval(wt); }, 150); }
+        pzTimer = setInterval(function () { var c = document.getElementById('pzTime'); if (!c) { clearInterval(pzTimer); return; } var n = pzNow(); if (n != null) c.textContent = mmss(n); }, 300);
       }
     }
-    function paintPauses() {
-      var box = document.getElementById('pzList'); if (!box) return;
-      var it = order.filter(function (x) { return x.key === pzKey; })[0]; if (!it) return;
-      var slides = pauseSlides(it), waits = tidyWaits(it), n = 0;
-      function waitAt(i) { return waits.filter(function (w) { return w.slide === i; })[0] || null; }
-      function changed() { if (it.waits && !it.waits.length) delete it.waits; touched(); paintPauses(); }
+
+    // ───────────────────────────── the blanks in a sermon outline
+    // The printed guide leaves blanks for people to write in. The outline with its blanks is kept beside the points
+    // (it.tpl) with the word typed for each blank (it.words), so a word can be typed, changed or cleared in place.
+    function fillTpl(tpl, words) { var k = 0; return tpl.map(function (p) { return String(p).replace(/_{3,}/g, function (m) { var w = words[k++]; return w ? w : m; }); }); }
+    function blanksOf(it) {
+      if (it.tpl && it.words) {
+        if (fillTpl(it.tpl, it.words).join('\n') === (it.points || []).join('\n')) return true;
+        delete it.tpl; delete it.words;                       // the points were changed by hand: start from what is there now
+      }
+      if (!sermonBlanks(it)) return false;
+      it.tpl = it.points.slice(); it.words = [];
+      return true;
+    }
+    function blankRows(it, box, onChange, all) {
       box.innerHTML = '';
-      slides.forEach(function (sl, i) {
-        if (i === slides.length - 1) return;                       // nothing comes after the last slide
-        var w = waitAt(i), row = el('div', 'pz-row' + (w ? ' on' : ''));
-        var tx = el('div', 'pz-tx'); tx.appendChild(el('div', 'pz-k', sl.title ? 'Title' : 'Slide ' + (++n)));
-        sl.lines.forEach(function (l) { tx.appendChild(el('div', 'pz-line', l)); });
-        row.appendChild(tx);
-        var ctl = el('div', 'pz-ctl');
-        if (!w) {
-          var add = el('button', 'btn', 'Wait after this'); add.type = 'button';
-          add.onclick = function () { (it.waits = it.waits || []).push({ slide: i, text: S.lastLine(sl), until: null }); changed(); };
-          ctl.appendChild(add);
-        } else {
-          ctl.appendChild(el('div', 'pz-state', w.until ? 'Wait here. The next slide goes up at ' + mmss(w.until) : 'Wait here. No time set yet'));
-          var stampBtn = el('button', 'btn primary', 'Singing starts now'); stampBtn.type = 'button';
-          stampBtn.onclick = function () {
-            var t = pzNow();
-            if (t == null || t <= 0) { toast('Play the song first. Press this the moment the singing comes back.', 'err'); return; }
-            w.until = Math.round(t * 10) / 10; changed();
-          };
-          var typed = document.createElement('input'); typed.className = 'pz-in'; typed.placeholder = '1:20'; typed.value = w.until ? mmss(w.until) : ''; typed.setAttribute('aria-label', 'The time the singing comes back');
-          typed.onchange = function () { var t = readTime(typed.value); if (typed.value.trim() && t == null) { toast('Type the time like 1:20.', 'err'); typed.value = w.until ? mmss(w.until) : ''; return; } w.until = t || null; changed(); };
-          var rm = el('button', 'btn quiet', 'Remove'); rm.type = 'button';
-          rm.onclick = function () { it.waits = (it.waits || []).filter(function (x) { return x !== w; }); changed(); };
-          var line = el('div', 'pz-btns'); if (S.videoId(songOf(it.slug).youtube)) line.appendChild(stampBtn); line.appendChild(typed); line.appendChild(rm); ctl.appendChild(line);
-        }
-        row.appendChild(ctl); box.appendChild(row);
+      var k = 0, inputs = [];
+      it.tpl.forEach(function (p) {
+        var parts = String(p).split(/_{3,}/), row = el('div', 'wz-slide' + (/^\s*[a-h]\.\s/.test(p) ? ' sub' : ''));
+        if (parts.length === 1) { if (!all) return; row.textContent = p; box.appendChild(row); return; }
+        parts.forEach(function (t, j) {
+          if (t) row.appendChild(document.createTextNode(t));
+          if (j === parts.length - 1) return;
+          var idx = k++, inp = document.createElement('input');
+          inp.className = 'bl'; inp.autocomplete = 'off'; inp.spellcheck = false; inp.setAttribute('aria-label', 'Missing word');
+          inp.value = it.words[idx] || '';
+          function fit() { inp.style.width = Math.max(8, inp.value.length + 2) + 'ch'; inp.classList.toggle('full', !!inp.value.trim()); }
+          inp.oninput = function () { it.words[idx] = inp.value.trim().toUpperCase(); it.points = fillTpl(it.tpl, it.words); fit(); onChange(); };
+          inp.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); var nx = inputs[inputs.indexOf(inp) + 1]; if (nx) nx.focus(); else inp.blur(); } };
+          fit(); inputs.push(inp); row.appendChild(inp);
+        });
+        box.appendChild(row);
       });
+    }
+
+    // ───────────────────────────── a guided step as one plain question
+    // Inside the guided setup every part of Sunday is asked the way the After Prayer Song is: a small gold name, one
+    // question, the one thing to type. The full editor is one button away for the day something needs real fixing.
+    var wizFull = null;      // the key of the item whose full editor is open inside the guided setup
+    function wizOpenFull(it) { wizFull = it.key; renderMain(); paintWiz(); }
+    function enterGoesOn(inp) { inp.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); wizNext(); } }; }
+    function fetchReading(it, done) {
+      var v = it.version || defaultVersion(), bible = bibleFor(v);
+      if (!bible && v !== 'WEB' && v !== 'KJV') { v = 'WEB'; bible = null; }
+      (bible ? S.fetchPassageBible(it.ref, bible, bibleKey()) : S.fetchPassage(it.ref, v.toLowerCase())).then(function (p) {
+        it.ref = p.ref; it.verses = p.verses; it.version = p.version; persistOrder(); done(null);
+      }).catch(function (e) { done(e || new Error('')); });
+    }
+    function wizSimple(main, it) {
+      if (wizFull === it.key) return false;
+      var st = buildSteps().filter(function (x) { return x.item && x.item.key === it.key; })[0];
+      if (!st) return false;                       // a video or a logo is not one of the guided steps: it keeps its own editor
+      var head0 = '<div class="main-head"><span class="main-title"></span></div>';
+      function later(fn) { setTimeout(fn, 60); }
+
+      if (it.type === 'prayer') {
+        main.innerHTML = head0 + apOpen('Closing Prayer', 'Who is praying to close the service?') + '<input class="wz-in" id="wzWho" placeholder="Type the name" autocomplete="off"></div>';
+        var who = document.getElementById('wzWho'); who.value = it.who || '';
+        who.oninput = function () { it.who = who.value.trim(); touched(); };
+        enterGoesOn(who);
+        if (!it.who) later(function () { who.focus(); });
+        return true;
+      }
+
+      if (it.type === 'scripture') {
+        main.innerHTML = head0 + apOpen('Scripture Reading', 'What is the Scripture reading?') +
+          '<input class="wz-in" id="wzRef" placeholder="Psalm 24 or John 3:16-21" autocomplete="off"><div class="wz-stat" id="wzStat"></div>' +
+          '<div class="wz-lab">Who is reading it?</div><input class="wz-in small" id="wzReader" placeholder="Type the name" autocomplete="off">' +
+          '<div class="ap-btns"><button class="btn" id="wzSee" type="button">See the slides</button></div></div>';
+        var ref = document.getElementById('wzRef'), reader = document.getElementById('wzReader'), stat = document.getElementById('wzStat');
+        var say = function (text, cls) { stat.textContent = text; stat.className = 'wz-stat' + (cls ? ' ' + cls : ''); };
+        var show = function () { var n = (it.verses || []).length; say(n ? (n === 1 ? '1 verse is ready' : n + ' verses are ready') + (it.version ? ' · ' + it.version : '') : '', 'good'); };
+        ref.value = it.ref || ''; reader.value = it.who || ''; show();
+        ref.onchange = function () {
+          var v = ref.value.trim(); if (v === (it.ref || '') && (it.verses || []).length) return;
+          it.ref = v; it.verses = []; touched(); show();
+          if (!v) return;
+          say('Getting the passage…');
+          fetchReading(it, function (e) {
+            touched();
+            if (!document.body.contains(ref)) return;
+            if (e) { say(/key/i.test(e.message) ? 'The Bible key is missing on this computer. Press See the slides to add it.' : 'That passage could not be found. Check how it is typed.', 'bad'); return; }
+            ref.value = it.ref; show();
+          });
+        };
+        ref.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); ref.blur(); } };
+        reader.oninput = function () { it.who = reader.value.trim(); touched(); };
+        enterGoesOn(reader);
+        document.getElementById('wzSee').onclick = function () { wizOpenFull(it); };
+        if (!it.ref) later(function () { ref.focus(); });
+        return true;
+      }
+
+      if (it.type === 'song') {
+        var slug = it.slug;
+        if (it.after || swapKey === it.key || finding[slug] || found[slug] || pendingChecks[slug] || dirty[slug] || !isReady(slug)) return false;
+        main.innerHTML = head0 + apOpen(st.title, '') +
+          '<p>Read the words. This is what the TV shows.</p>' +
+          '<div class="ap-btns"><button class="btn" id="wzFix" type="button">Fix the words</button><button class="btn" id="wzSwap" type="button">Choose a different song</button></div>' +
+          '<div class="wz-words" id="wzWords"></div></div>';
+        main.querySelector('.ap h2').textContent = itemTitle(it); main.querySelector('.ap h2').className = 'ap-song';
+        var wbox = document.getElementById('wzWords');
+        S.buildSlides(songOf(slug).lyrics || []).forEach(function (sl) { wbox.appendChild(el('div', 'wz-slide', sl.lines.join('\n'))); });
+        document.getElementById('wzFix').onclick = function () { wizOpenFull(it); };
+        document.getElementById('wzSwap').onclick = function () { swapKey = it.key; renderMain(); };
+        return true;
+      }
+
+      if (it.type === 'sermon') {
+        var hasOutline = !!((it.points && it.points.filter(String).length) || it.thesis);
+        var blanks = blanksOf(it);
+        main.innerHTML = head0 + apOpen('Sermon', 'What is the sermon called?') +
+          '<input class="wz-in" id="wzTitle" placeholder="Type the title" autocomplete="off">' +
+          '<div class="wz-lab">The passage</div><input class="wz-in small" id="wzPass" placeholder="2 Corinthians 8:8-15" autocomplete="off">' +
+          (hasOutline ? '<div class="wz-lab">' + (blanks ? 'Type the missing words. They go on the TV only.' : 'The TV shows these one at a time.') + '</div><div class="wz-words" id="wzPts"></div>' : '') +
+          '<div class="ap-btns"><button class="btn" id="wzFix" type="button">' + (hasOutline ? 'Change the points' : 'Add the points') + '</button></div></div>';
+        var ti = document.getElementById('wzTitle'), pa = document.getElementById('wzPass');
+        ti.value = it.title || ''; pa.value = it.passage || '';
+        ti.oninput = function () { it.title = ti.value.trim(); touched(); };
+        pa.oninput = function () { it.passage = pa.value.trim(); touched(); };
+        ti.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); pa.focus(); } };
+        pa.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); pa.blur(); } };
+        if (hasOutline) {
+          var pbox = document.getElementById('wzPts');
+          if (blanks) blankRows(it, pbox, function () { touched(); }, true);
+          else (it.points || []).filter(String).forEach(function (p) { pbox.appendChild(el('div', 'wz-slide' + (/^\s*[a-h]\.\s/.test(p) ? ' sub' : ''), p)); });
+          if (it.thesis) { var so = el('div', 'wz-slide'); so.appendChild(el('div', 'k', 'So that')); so.appendChild(document.createTextNode(it.thesis)); pbox.insertBefore(so, pbox.firstChild); }
+        }
+        document.getElementById('wzFix').onclick = function () { wizOpenFull(it); };
+        if (!it.title) later(function () { ti.focus(); });
+        return true;
+      }
+
+      if (it.type === 'words') {
+        var w = saved[it.id], slides = w && w.lyrics && w.lyrics.length ? S.buildItem(plain(it)).slides : [];
+        main.innerHTML = head0 + apOpen('Lord’s Table', slides.length ? 'Are these still the words for the Lord’s Table?' : 'The Lord’s Table has no words yet') +
+          '<p>' + (slides.length ? 'They stay from week to week.' : 'Type what the TV shows during the Table. It is kept from week to week.') + '</p>' +
+          '<div class="ap-btns"><button class="btn" id="wzFix" type="button">' + (slides.length ? 'Change the words' : 'Type the words') + '</button></div>' +
+          '<div class="wz-words" id="wzWords"></div></div>';
+        slides.forEach(function (sl) { document.getElementById('wzWords').appendChild(el('div', 'wz-slide', sl.lines.join('\n'))); });
+        document.getElementById('wzFix').onclick = function () { wizOpenFull(it); };
+        return true;
+      }
+
+      if (it.type === 'picture') {
+        var n = (it.pics || []).length, busy = !!picBusy[it.key];
+        main.innerHTML = head0 + apOpen('Picture or Report', n ? (n === 1 ? 'This is what the TV shows' : 'These ' + n + ' slides are what the TV shows') : 'Choose the PDF or the picture') +
+          '<p>' + (n ? 'It comes after the sermon.' : 'Each page of a PDF becomes one slide on the TV.') + '</p>' +
+          '<div class="ap-btns"><button class="btn' + (n ? '' : ' ap-confirm') + '" id="wzPickFile" type="button"' + (busy ? ' disabled' : '') + '>' + (busy ? 'Putting it up…' : n ? 'Choose a different file' : 'Choose the file') + '</button>' +
+          '<button class="btn quiet" id="wzNoPic" type="button">No picture after all</button></div>' +
+          '<input type="file" id="wzFile" accept=".pdf,application/pdf,image/png,image/jpeg,image/webp,image/gif" style="display:none">' +
+          '<div class="wz-words" id="wzWords"></div></div>';
+        (it.pics || []).forEach(function (p) { var d = el('div', 'wz-slide'), im = document.createElement('img'); im.alt = ''; im.src = picLocal[p] || p; d.appendChild(im); document.getElementById('wzWords').appendChild(d); });
+        var file = document.getElementById('wzFile');
+        document.getElementById('wzPickFile').onclick = function () { file.click(); };
+        file.onchange = function () { var f = file.files && file.files[0]; file.value = ''; if (f) pickPicture(it, f); };
+        document.getElementById('wzNoPic').onclick = function () { remove(it.key); };
+        return true;
+      }
+      return false;
     }
 
     // ───────────────────────────── the guided setup
@@ -2950,7 +3136,8 @@
     function wizGo(i) {
       var steps = buildSteps();
       i = Math.max(0, Math.min(i, wizReach(steps)));
-      var st = steps[i]; wizAt = st.title; wizDrawn = '';
+      var st = steps[i]; wizAt = st.title; wizDrawn = ''; wizFull = null; pzMode = 'home';
+      var tst = document.getElementById('toast'); if (tst && /\berr\b/.test(tst.className)) tst.className = '';      // an old error does not follow to the next step
       if (!seen.begun) { seen.begun = true; keepSeen(); }
       if (st.kind === 'item' && st.item) { select(st.item.key); return; }
       if (st.kind === 'pauses' || (st.kind === 'item' && st.title !== 'Picture or Report')) { st.go(); return; }     // its own screen
@@ -3056,7 +3243,7 @@
     function wizScreen(main) {
       var steps = buildSteps(), idx = wizIndex(steps), st = steps[idx], html = '', wire = null;
       if (wizAt === null) {
-        html = '<div class="wz-screen"><h2>Do you have the worship guide?</h2>' +
+        html = '<div class="ap wz"><div class="ap-k">Sunday ' + esc(dayName(seen.sunday)) + '</div><h2>Do you have the worship guide?</h2>' +
           '<p>It fills in most of Sunday for you. Then you check each part.</p>' +
           '<button class="btn primary big" id="wzImport" type="button"' + (importBusy ? ' disabled' : '') + '>' + (importBusy ? 'Reading the guide…' : 'Yes. Import the worship guide') + '</button>' +
           '<button class="btn big" id="wzType" type="button">Not yet. I will type it in</button>' +
@@ -3067,15 +3254,15 @@
         };
       } else if (!st) return false;
       else if (st.kind === 'item' && !st.item && st.title === 'Picture or Report') {
-        html = '<div class="wz-screen"><h2>Is there a picture or a report for the TV?</h2>' +
+        html = '<div class="ap wz"><div class="ap-k">Picture or Report</div><h2>Is there a picture or a report for the TV?</h2>' +
           '<p>A graph or a report. A PDF works and each page becomes one slide. Most Sundays have none.</p>' +
           '<button class="btn big" id="wzPic" type="button">Yes. Add one</button></div>';
         wire = function () { document.getElementById('wzPic').onclick = function () { var n = addItem({ type: 'picture', title: '', pics: [] }); select(n.key); }; };
       } else if (st.kind === 'connect') {
-        html = '<div class="wz-screen"><h2>Connect this computer</h2><p>Saving Sunday to the church website needs a one-time setup on this computer. It takes about two minutes.</p></div>';
+        html = '<div class="ap wz"><div class="ap-k">One-time setup</div><h2>Connect this computer</h2><p>Saving Sunday to the church website needs a one-time setup on this computer. It takes about two minutes.</p></div>';
       } else if (st.kind === 'ready') {
         var rows = steps.map(function (x, n) { return { x: x, n: n }; }).filter(function (r) { return r.x.kind === 'item' || r.x.kind === 'pauses'; });
-        html = '<div class="wz-screen"><h2>' + (st.done ? 'Sunday is set' : rows.some(function (r) { return !stSeen(r.x); }) ? 'Almost there' : 'Everything is checked') + '</h2>' +
+        html = '<div class="ap wz"><div class="ap-k">Ready for Sunday</div><h2>' + (st.done ? 'Sunday is set' : rows.some(function (r) { return !stSeen(r.x); }) ? 'Almost there' : 'Everything is checked') + '</h2>' +
           '<p>' + (st.done ? 'Run Sunday and the TV show this service. Printing the guide is next.' : 'Click any row to go back to it.') + '</p><div class="wz-list" id="wzList"></div></div>';
         wire = function () {
           var box = document.getElementById('wzList');
@@ -3089,7 +3276,7 @@
         };
       } else if (st.kind === 'print') {
         var set = steps.some(function (x) { return x.kind === 'ready' && x.done; });
-        html = '<div class="wz-screen"><h2>' + (st.done ? 'Sunday is done' : 'Print the Worship Guide') + '</h2>' +
+        html = '<div class="ap wz"><div class="ap-k">Last step</div><h2>' + (st.done ? 'Sunday is done' : 'Print the Worship Guide') + '</h2>' +
           '<p>' + (!set ? 'Set Sunday first.' : st.done ? 'The print copy was downloaded. On Sunday morning open Run Sunday.' : 'The print copy downloads. Open it in Word and print it.') + '</p>' +
           (set && st.done ? '<a class="btn big" href="worship-control.html" target="_blank" rel="noopener">Open Run Sunday</a>' : '') + '</div>';
       } else return false;
@@ -3121,13 +3308,16 @@
       }
       function put(id, text) { var e = document.getElementById(id); if (e.textContent !== text) e.textContent = text; }
       var f = st ? wizFace(st, steps) : null;
-      put('wzK', start ? 'Sunday ' + dayName(seen.sunday) : 'Step ' + (idx + 1) + ' of ' + steps.length);
+      put('wzK', start ? 'Set up Sunday' : 'Step ' + (idx + 1) + ' of ' + steps.length);
+      var full = !!(wizFull && current === wizFull);
+      document.body.classList.toggle('wiz-full', full);
+      put('wzBack', full ? 'Close the editor' : 'Back');
       put('wzT', start ? 'Set up Sunday' : f.title);
       put('wzP', start ? 'One step at a time. Each step tells you what to do.' : f.help);
       if (f) {
         put('wzNote', f.note || ''); put('wzNext', f.next);
         document.getElementById('wzNext').disabled = !!f.off;
-        document.getElementById('wzBack').disabled = idx <= 0;
+        document.getElementById('wzBack').disabled = !full && idx <= 0;
       }
       document.getElementById('wzImportAgain').style.display = start ? 'none' : '';
       document.getElementById('wzOver').style.display = hasWork() ? '' : 'none';
@@ -3138,7 +3328,10 @@
       } else wizDrawn = '';
     }
     document.getElementById('wzNext').onclick = wizNext;
-    document.getElementById('wzBack').onclick = function () { var i = wizIndex(buildSteps()); if (i > 0) wizGo(i - 1); };
+    document.getElementById('wzBack').onclick = function () {
+      if (wizFull && current === wizFull) { wizFull = null; renderMain(); paintWiz(); return; }      // back to the plain question
+      var i = wizIndex(buildSteps()); if (i > 0) wizGo(i - 1);
+    };
     document.getElementById('wzAll').onclick = function () { wizSet(false); };
     document.getElementById('wzOver').onclick = function () { startOver(); };
     document.getElementById('wzImportAgain').onclick = function () { if (!importBusy) document.getElementById('guideFile').click(); };
