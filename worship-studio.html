@@ -63,7 +63,7 @@
     body.wiz #wizFoot { display: flex; align-items: center; gap: 14px; padding: 12px 22px; border-top: 1px solid var(--line); background: var(--panel); }
     body.wiz.wiz-open #wizFoot { display: none; }
     body.wiz .main { overflow: hidden; }
-    .btn.guided { width: 100%; justify-content: center; margin-bottom: 4px; font-size: 12.5px; }
+    .btn.guided { width: 100%; justify-content: center; margin-bottom: 8px; font-size: 13.5px; padding: 11px 12px; white-space: normal; text-align: center; }
     body.wiz #toast { bottom: 86px; }
     /* one plain bar: how far through the steps this is. What is done and what is not is listed on the Ready step */
     .wz-bar { height: 2px; border-radius: 2px; background: var(--line); margin-bottom: 15px; }
@@ -108,6 +108,17 @@
     .wz-slide { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 11px 15px; font-size: 14.5px; line-height: 1.7; color: var(--ink); white-space: pre-wrap; }
     .wz-slide .k { font-size: 10.5px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--gold); margin-bottom: 2px; white-space: normal; }
     .wz-slide.sub { margin-left: 26px; }
+    .wz-slide .row-btns { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; white-space: normal; }
+    .wz-slide img { display: block; width: 100%; border-radius: 6px; }
+    .bl { font: inherit; font-weight: 600; text-transform: uppercase; background: var(--bg); color: var(--ink); border: 0; border-bottom: 2px solid var(--gold); border-radius: 5px 5px 0 0; padding: 1px 6px; margin: 0 3px; width: 9ch; text-align: center; outline: none; }
+    .bl:focus { background: rgba(201,168,76,0.14); }
+    .bl.full { border-bottom-color: var(--good); }
+    .wz-pick { width: min(540px, 100%); margin-top: 22px; display: flex; flex-direction: column; gap: 8px; }
+    .wz-pick button { text-align: left; font: inherit; font-size: 14.5px; line-height: 1.6; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 11px 15px; cursor: pointer; white-space: pre-wrap; transition: border-color .2s ease; }
+    .wz-pick button:hover { border-color: var(--gold); }
+    .wz-player { width: min(480px, 100%); aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); margin-top: 24px; background: #000; position: relative; }
+    .wz-player iframe, .wz-player > div { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .wz-clock { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 14px; }
     /* a card of facts about a step: what it is, why it matters, the rows, and what to do if they are right */
     .wz-facts { width: min(540px, 100%); margin-top: 28px; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px 14px; }
     .wz-facts-h { font-size: 15px; font-weight: 600; color: var(--ink); }
@@ -908,7 +919,10 @@
       }
       lbl.appendChild(el('span', 'sub', '')); lbl.lastChild.id = 'progText';
       rail.appendChild(lbl);
-      var gd = el('button', 'btn guided', 'Guided setup: one step at a time'); gd.type = 'button'; gd.onclick = function () { wizSet(true); }; rail.appendChild(gd);
+      if (!wizOn) {
+        var back = wizBackTo(), gd = el('button', 'btn primary guided', back ? '← Back to step ' + (back.i + 1) + ' · ' + back.title : '← Back to the steps');
+        gd.type = 'button'; gd.onclick = function () { wizSet(true); }; rail.appendChild(gd);
+      }
       // the whole Sunday from the worship guide in one go
       var imp = el('div', 'import-btn'); imp.tabIndex = 0; imp.setAttribute('role', 'button');
       imp.title = 'The week\u2019s worship guide (Word or PDF). The reading, songs, sermon and prayer fill themselves in.';
@@ -3314,12 +3328,25 @@
     }
     function wizSet(on) {
       wizOn = !!on; try { localStorage.setItem(VIEW_KEY, wizOn ? 'guided' : 'all'); } catch (e) {}
-      if (wizOn) { wizBoot(); return; }
+      if (wizOn) { wizBoot(true); return; }
       document.body.classList.remove('wiz', 'wiz-open');
       if (!current && !pick) current = order[0] ? order[0].key : null;
+      wizLeftCur = current;                       // what the list opened on: if it is still open on the way back, the step that was left is the one to return to
       renderRail(); renderMain();
     }
-    function wizBoot() {
+    var wizLeftCur = null;
+    // Where "back to the steps" lands from the list: the step of whatever is open in the list, or else the step
+    // that was on screen when the list was opened. Never past a step that is not checked yet.
+    function wizBackTo() {
+      var steps = buildSteps(), want = -1, i;
+      if (current === wizLeftCur) want = wizAt ? wizIndex(steps) : wizReach(steps);      // nothing else was opened in the list: back to the step that was left, or the first one still to check
+      if (want < 0) for (i = 0; i < steps.length; i++) if ((current && steps[i].item && steps[i].item.key === current) || (!current && pick && steps[i].title === pick)) want = i;
+      if (want < 0 && wizAt) want = wizIndex(steps);
+      if (want < 0) return null;
+      want = Math.min(want, wizReach(steps));
+      return { i: want, title: steps[want].title === 'Extra Media' ? 'Extra media' : steps[want].title };
+    }
+    function wizBoot(fromList) {
       if (!wizOn) return;
       var steps = buildSteps();
       // a Sunday that is already set was checked by whoever set it
@@ -3328,7 +3355,8 @@
         seen.begun = true; keepSeen();
       }
       if (!hasWork() && !seen.begun) { wizAt = null; wizDrawn = ''; current = null; pick = null; swapKey = null; renderRail(); renderMain(); return; }
-      wizGo(wizReach(steps));
+      var back = fromList ? wizBackTo() : null;
+      wizGo(back ? back.i : wizReach(steps));
     }
     var WIZ_HELP = {
       'Scripture Reading': 'Type the passage the way the guide has it. Psalm 24 or John 3:16-21. Then click Get the passage.',
@@ -3582,6 +3610,7 @@
       });
     }
     current = order[0] ? order[0].key : null;
+    wizLeftCur = current;
     renderRail(); renderMain(); paintConn();
     maybeFresh();          // Sunday is over and nothing new has been started: open on a clean page
     wizBoot();
