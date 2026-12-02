@@ -35,19 +35,19 @@
     .btn:hover { border-color: var(--ink-faint); }
     .btn:disabled { opacity: 0.45; cursor: default; }
     /* THE GOLD LINE, from the church website's cards. Nothing is filled with flat gold. A main button is a dark plate
-       with a thin metallic gold line on its edge, and the one button that moves a step on has that line travelling
-       round it. */
+       with a thin metallic gold line that travels round its edge, the way it does on the website. It never sits still:
+       a line stuck in one place reads as broken. */
     @property --trace-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
     @keyframes trace-spin { to { --trace-angle: 360deg; } }
     .btn.primary, .ap-confirm, .rs-yes, .sheet a.open-gh { position: relative; background: #1f1f1f; color: var(--ink); border: 1px solid var(--edge); font-weight: 600; }
     .btn.primary::after, .ap-confirm::after, .rs-yes::after, .sheet a.open-gh::after { content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none;
-      background: linear-gradient(118deg, transparent 30%, rgba(201,168,76,0.38) 58%, var(--gold-hi) 80%, rgba(201,168,76,0.45) 100%);
+      background: conic-gradient(from var(--trace-angle), transparent 0deg, transparent 235deg, rgba(201,168,76,0.35) 295deg, var(--gold-hi) 345deg, transparent 360deg); animation: trace-spin 5s linear infinite;
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
     .btn.primary:hover, .ap-confirm:hover, .rs-yes:hover { background: #282828; box-shadow: 0 12px 30px -14px rgba(0,0,0,0.85); }
     .btn.primary:disabled { background: transparent; color: var(--ink-faint); border-color: var(--line); box-shadow: none; }
     .btn.primary:disabled::after, .ap-confirm.done::after { display: none; }
-    #wzNext::after { background: conic-gradient(from var(--trace-angle), transparent 0deg, transparent 235deg, rgba(201,168,76,0.35) 295deg, var(--gold-hi) 345deg, transparent 360deg); animation: trace-spin 5s linear infinite; }
-    @media (prefers-reduced-motion: reduce) { #wzNext::after { animation: none; } }
+    /* with motion turned off the line rests on the lower right edge */
+    @media (prefers-reduced-motion: reduce) { .btn.primary::after, .ap-confirm::after, .rs-yes::after, .sheet a.open-gh::after { animation: none; background: linear-gradient(118deg, transparent 30%, rgba(201,168,76,0.38) 58%, var(--gold-hi) 80%, rgba(201,168,76,0.45) 100%); } }
     .btn.big { font-size: 15px; padding: 13px 18px; width: 100%; justify-content: center; }
     .btn.good { background: var(--good); border-color: var(--good); color: #0f1a10; font-weight: 600; }
     .btn.quiet { background: none; border-color: transparent; color: var(--ink-dim); }
