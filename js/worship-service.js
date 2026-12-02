@@ -14,11 +14,11 @@ window.WORSHIP_SERVICE = [
     "verses": [
       {
         "n": 11,
-        "text": "And the Lord spoke to Moses, saying,"
+        "text": "And the LORD spoke to Moses, saying,"
       },
       {
         "n": 12,
-        "text": "“I have heard the grumblings of the sons of Israel; speak to them, saying, ‘At twilight you shall eat meat, and in the morning you shall be filled with bread; and you shall know that I am the Lord your God.’ ”"
+        "text": "“I have heard the grumblings of the sons of Israel; speak to them, saying, ‘At twilight you shall eat meat, and in the morning you shall be filled with bread; and you shall know that I am the LORD your God.’ ”"
       },
       {
         "n": 13,
@@ -30,11 +30,11 @@ window.WORSHIP_SERVICE = [
       },
       {
         "n": 15,
-        "text": "When the sons of Israel saw it, they said to one another, “What is it?” For they did not know what it was. And Moses said to them, “It is the bread which the Lord has given you to eat."
+        "text": "When the sons of Israel saw it, they said to one another, “What is it?” For they did not know what it was. And Moses said to them, “It is the bread which the LORD has given you to eat."
       },
       {
         "n": 16,
-        "text": "This is what the Lord has commanded, ‘Gather of it every man as much as he should eat; you shall take an omer apiece according to the number of persons each of you has in his tent.’ ”"
+        "text": "This is what the LORD has commanded, ‘Gather of it every man as much as he should eat; you shall take an omer apiece according to the number of persons each of you has in his tent.’ ”"
       },
       {
         "n": 17,
@@ -60,7 +60,26 @@ window.WORSHIP_SERVICE = [
   },
   {
     "type": "song",
-    "slug": "jesus-paid-it-all"
+    "slug": "take-my-life-and-let-it-be",
+    "waitsFor": "P6XnZ6KFv-g|c3ktre",
+    "waitsRead": true,
+    "waits": [
+      {
+        "slide": 1,
+        "text": "- Frances Ridley Havergal (1874)",
+        "until": 11,
+        "intro": true,
+        "auto": true,
+        "from": 0
+      },
+      {
+        "slide": 3,
+        "text": "Let them flow in ceaseless praise.",
+        "until": 42.8,
+        "auto": true,
+        "from": 35.8
+      }
+    ]
   },
   {
     "type": "sermon",
@@ -68,31 +87,102 @@ window.WORSHIP_SERVICE = [
     "passage": "2 Corinthians 8:8-15",
     "thesis": "Paul called the Corinthians and us to follow and lead with the example of sincere, loving giving, with the grace and sacrifice of Jesus, trusting God to abundantly supply all our needs.",
     "points": [
-      "1. FOLLOW and LEAD by example . . .",
-      "a. with SINCERITY (8a)",
-      "b. with LOVE (8b)",
-      "c. with GRACE (9a)",
-      "d. with SACRIFICE (9b)",
-      "2. Finish well what you BEGAN (10-11a) . . .",
-      "a. with EAGERNESS (11b)",
-      "b. with ABILITY (12)",
-      "3. In EQUALITY, share your ABUNDANCE and share your BURDENS (13-15).",
+      "1. __________ and ________ by example . . .",
+      "a. with GGG (8a)",
+      "b. with _______ (8b)",
+      "c. with ________ (9a)",
+      "d. with ___________ (9b)",
+      "2. Finish well what you ___________ (10-11a) . . .",
+      "a. with _______________ (11b)",
+      "b. with ____________ (12)",
+      "3. In ______________, share your _______________ and share your _________________ (13-15).",
       "STEWARDSHIP MINISTRY REPORT"
     ],
-    "who": "Todd Barnett"
+    "from": "19yava6",
+    "tpl": [
+      "1. __________ and ________ by example . . .",
+      "a. with ______________ (8a)",
+      "b. with _______ (8b)",
+      "c. with ________ (9a)",
+      "d. with ___________ (9b)",
+      "2. Finish well what you ___________ (10-11a) . . .",
+      "a. with _______________ (11b)",
+      "b. with ____________ (12)",
+      "3. In ______________, share your _______________ and share your _________________ (13-15).",
+      "STEWARDSHIP MINISTRY REPORT"
+    ],
+    "words": [
+      null,
+      null,
+      "GGG"
+    ]
+  },
+  {
+    "type": "words",
+    "id": "lords-table"
   },
   {
     "type": "song",
-    "slug": "thou-who-wast-rich-beyond-all-splendor"
+    "slug": "thou-who-wast-rich-beyond-all-splendor",
+    "waitsFor": "XCkjAjj8kxQ|rs3rt1",
+    "waitsRead": true,
+    "waits": [
+      {
+        "slide": 0,
+        "text": "Thou Who Wast Rich beyond All Splendor",
+        "until": 20.4,
+        "intro": true,
+        "auto": true,
+        "from": 0
+      },
+      {
+        "slide": 2,
+        "text": "All for love's sake becamest poor",
+        "until": 80.2,
+        "auto": true,
+        "from": 72.1
+      }
+    ]
   },
   {
     "type": "song",
-    "slug": "when-i-survey-the-wondrous-cross"
+    "slug": "when-i-survey-the-wondrous-cross",
+    "waitsFor": "tRfcehP0SLU|f2f94n",
+    "waitsRead": true,
+    "waits": [
+      {
+        "slide": 0,
+        "text": "When I Survey the Wondrous Cross",
+        "until": 39.9,
+        "intro": true,
+        "auto": true,
+        "from": 0
+      },
+      {
+        "slide": 2,
+        "text": "And poor content on all my pride",
+        "until": 80.7,
+        "auto": true,
+        "from": 72.8
+      },
+      {
+        "slide": 6,
+        "text": "Or thorns compose so rich a crown",
+        "until": 163.3,
+        "auto": true,
+        "from": 149.5
+      }
+    ]
+  },
+  {
+    "type": "prayer",
+    "who": "Quaid Barnett"
   },
   {
     "type": "song",
-    "slug": "amazing-grace",
-    "after": true
+    "slug": "the-king-of-glory-psalm-24",
+    "after": true,
+    "start": 40
   }
 ];
 
@@ -126,4 +216,4 @@ window.WORSHIP_SAVED = {
 };
 
 // the Sunday this service was set for
-window.WORSHIP_FOR = "2026-11-29";
+window.WORSHIP_FOR = "2026-12-06";
