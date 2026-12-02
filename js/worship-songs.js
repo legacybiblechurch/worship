@@ -5,8 +5,8 @@
  */
 
 window.WORSHIP_SETLIST = [
-  'jesus-paid-it-all',
+  'take-my-life-and-let-it-be',
   'thou-who-wast-rich-beyond-all-splendor',
   'when-i-survey-the-wondrous-cross',
-  'amazing-grace',
+  'the-king-of-glory-psalm-24',
 ];
