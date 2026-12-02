@@ -3346,7 +3346,9 @@
       want = Math.min(want, wizReach(steps));
       return { i: want, title: steps[want].title === 'Extra Media' ? 'Extra media' : steps[want].title };
     }
+    var wizReady = false;
     function wizBoot(fromList) {
+      wizReady = true;
       if (!wizOn) return;
       var steps = buildSteps();
       // a Sunday that is already set was checked by whoever set it
@@ -3466,6 +3468,10 @@
     function paintWiz() {
       document.body.classList.toggle('wiz', wizOn);
       if (!wizOn) { document.body.classList.remove('wiz-open'); return; }
+      // Until the guided setup has decided where to open (wizBoot), nothing here moves it. The page first draws with
+      // the first item of the order open, and on a clean page that is the Lord's Table: treating that as "someone
+      // jumped ahead" once skipped the opening question and started the type-it-in path by itself.
+      if (!wizReady) return;
       var steps = buildSteps(), i, hit = -1, reach = wizReach(steps);
       // whatever is open in the main pane decides the step, so a song that selects itself keeps the top honest
       if (current) { for (i = 0; i < steps.length; i++) if (steps[i].item && steps[i].item.key === current) hit = i; }
