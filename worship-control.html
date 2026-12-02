@@ -157,6 +157,9 @@
     .song-name .ty { font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
     .thumb-label .kick { color: var(--ink-faint); font-weight: 500; letter-spacing: 0.04em; text-transform: none; }
     .thumb-lines .cue { color: var(--ink-faint); font-style: italic; }
+    #stale-note { flex-shrink: 0; padding: 11px 16px; font-size: 13.5px; line-height: 1.5; color: #e2c46a; background: #17140a; border: 1px solid #3a3219; border-radius: 10px; }
+    #stale-note[hidden] { display: none; }
+    #stale-note a { color: #efefef; font-weight: 600; margin-left: 6px; }
     .wait-tag { display: inline-block; margin-left: 8px; padding: 1px 7px; border: 1px solid var(--gold); border-radius: 999px; color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; vertical-align: 1px; }
     /* the countdown beside Next: gold while the music plays on, green the moment to press */
     /* the timer for a long pause: large, right above the Next button it is about */
@@ -387,10 +390,12 @@
 
   <div id="layout">
     <aside id="sidebar">
-      <div class="sidebar-head">Today's service</div>
+      <div class="sidebar-head" id="svc-head">Today's service</div>
       <div id="song-list"></div>
     </aside>
     <main id="main">
+      <!-- shown only when the service on this page was set for a Sunday that has passed -->
+      <div id="stale-note" hidden></div>
       <div class="song-bar">
         <div class="main-song-title" id="main-song-title"></div>
         <button class="play-btn" id="play-btn" disabled>&#9654;&nbsp; Play</button>
@@ -629,7 +634,24 @@
       setInterval(function () { try { tick(); } catch (e) {} }, 200);
     })();
 
+    // Which Sunday is this? The Studio stamps the date when a Sunday is set. Starting a new week over in the Studio
+    // clears the Studio's page only: this page keeps the last service that was set, so a TV in the middle of a
+    // service can never be emptied by it. When that service is from a Sunday that has passed, this page says so.
+    function paintWhich() {
+      var head = document.getElementById('svc-head'), note = document.getElementById('stale-note'); if (!head || !note) return;
+      var was = typeof window.WORSHIP_FOR === 'string' ? window.WORSHIP_FOR : '';
+      var d = new Date(), add = (7 - d.getDay()) % 7; if (d.getDay() === 0 && d.getHours() >= 16) add = 7;
+      d.setDate(d.getDate() + add);
+      var target = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+      function day(t, long) { return new Date(t + 'T12:00:00').toLocaleDateString('en-US', { month: long ? 'long' : 'short', day: 'numeric' }); }
+      if (!was) { head.textContent = "Today's service"; note.hidden = true; return; }
+      head.textContent = 'Sunday ' + day(was, false);
+      if (was >= target) { note.hidden = true; return; }
+      note.hidden = false;
+      note.innerHTML = 'This is the service from Sunday ' + day(was, true) + '. Sunday ' + day(target, true) + ' has not been set yet.<a href="worship-studio.html">Set it in Worship Studio &rarr;</a>';
+    }
     function init(items) {
+      try { paintWhich(); } catch (e) {}
       songs = buildSongs(items);
       try {
         var saved = JSON.parse(localStorage.getItem('lbc-worship-state') || 'null');
