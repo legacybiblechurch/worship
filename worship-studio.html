@@ -519,6 +519,9 @@
     .lw-pct { font-size: 11.5px; font-weight: 600; color: var(--ink-faint); font-variant-numeric: tabular-nums; margin-top: 7px; }
     .lw-card .btn { margin-top: 22px; border-radius: 999px; padding: 9px 18px; }
     .lw-card.good p, .lw-card.bad p { font-size: 14px; margin-top: 8px; }
+    .lw-card.wait { padding: 30px 30px 26px; }
+    .lw-card.wait h3 { margin-top: 0; }
+    .lw-card.wait .lw-eq { margin-top: 26px; }
     .lw-ok { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(123,179,126,0.12); border: 1px solid rgba(123,179,126,0.45); color: var(--good); }
     .lw-ok svg { width: 20px; height: 20px; } .lw-ok svg path { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 22; stroke-dashoffset: 22; animation: rsDraw .45s cubic-bezier(.65,0,.35,1) .08s forwards; }
     .lw-card.good h3, .lw-card.bad h3 { margin-top: 18px; }
@@ -1359,9 +1362,9 @@
           if (box && box.parentNode) box.parentNode.removeChild(box);
           clearTimeout(lwEnd); lwEnd = null;
           box = el('div', 'lw'); box.id = 'lyWait'; box.setAttribute('role', 'alertdialog'); box.setAttribute('aria-live', 'polite');
-          box.innerHTML = '<div class="lw-card"><div class="lw-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
-            '<div class="lw-bar" aria-hidden="true"><i id="lwFill"></i></div><div class="lw-pct" id="lwPct">0%</div>' +
-            '<h3>Please wait</h3><p>New lyrics are generating. Do not refresh the page.</p></div>';
+          box.innerHTML = '<div class="lw-card wait"><h3>Please wait</h3><p>New lyrics are generating. Do not refresh the page.</p>' +
+            '<div class="lw-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
+            '<div class="lw-bar" aria-hidden="true"><i id="lwFill"></i></div><div class="lw-pct" id="lwPct">0%</div></div>';
           document.body.appendChild(box);
           box.onclick = function (e) { if (e.target === box) { r.put = true; lwClose(); } };      // a press on the dimmed page puts it away; the note in the editor stays
           lwSlug = slug; setTimeout(function () { box.classList.add('open'); }, 20);
