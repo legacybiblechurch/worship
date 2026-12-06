@@ -105,15 +105,16 @@ window.WORSHIP_SERVICE = [
     "type": "picture",
     "title": "",
     "pics": [
-      "pictures/2026-12-06-lnb3ex-1.jpg",
-      "pictures/2026-12-06-lnb3ex-2.jpg",
-      "pictures/2026-12-06-lnb3ex-3.jpg",
-      "pictures/2026-12-06-lnb3ex-4.jpg",
-      "pictures/2026-12-06-lnb3ex-5.jpg",
-      "pictures/2026-12-06-lnb3ex-6.jpg",
-      "pictures/2026-12-06-lnb3ex-7.jpg",
-      "pictures/2026-12-06-lnb3ex-8.jpg",
-      "pictures/2026-12-06-lnb3ex-9.jpg"
+      "pictures/2026-12-06-hdv1za-1.jpg",
+      "pictures/2026-12-06-hdv1za-2.jpg",
+      "pictures/2026-12-06-hdv1za-3.jpg",
+      "pictures/2026-12-06-hdv1za-4.jpg",
+      "pictures/2026-12-06-hdv1za-5.jpg",
+      "pictures/2026-12-06-hdv1za-6.jpg",
+      "pictures/2026-12-06-hdv1za-7.jpg",
+      "pictures/2026-12-06-hdv1za-8.jpg",
+      "pictures/2026-12-06-hdv1za-9.jpg",
+      "pictures/2026-12-06-hdv1za-10.jpg"
     ]
   },
   {
