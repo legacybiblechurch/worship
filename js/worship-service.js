@@ -89,7 +89,7 @@ window.WORSHIP_SERVICE = [
     "type": "sermon",
     "title": "God-Glorifying, Loving Generosity",
     "passage": "2 Corinthians 8:16-24",
-    "thesis": "This morning we’ll see how faithful Christians were trustworthy and generous with God’s money, so that we will glorify Him in our loving, generous grace-giving. BODY",
+    "thesis": "This morning we’ll see how faithful Christians were trustworthy and generous with God’s money, so that we will glorify Him in our loving, generous grace-giving.",
     "points": [
       "1. The God-Given, Intense Conviction and Care of Titus for the Corinthians and His Working Partnership (16-17, 23a)",
       "2. The Gospel-Fame and Gracious Work of a Christ-Glorifying Messenger of the Church (18-19a, 23b)",
