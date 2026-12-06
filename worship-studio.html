@@ -1327,9 +1327,9 @@
       box.innerHTML = '<span class="dot"></span><span class="m"></span>';
       var m = box.querySelector('.m');
       function btn(label, fn) { var b = el('button', 'btn quiet', label); b.type = 'button'; b.onclick = fn; box.appendChild(b); }
-      if (r.phase === 'finding') m.textContent = 'Pending new lyrics';
+      if (r.phase === 'finding') m.textContent = 'Pending new lyrics. This usually takes about 3 minutes. Keep this page open.';
       else if (r.phase === 'listening') {
-        m.textContent = 'Pending new lyrics';
+        m.textContent = 'Pending new lyrics. This usually takes about 3 minutes. Keep this page open.';
         if (r.cand) btn('Use the words found so far', function () { applyRematch(slug, r.cand, true); });
       }
       else if (r.phase === 'ready') {
