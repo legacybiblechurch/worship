@@ -502,6 +502,30 @@
       .song-row .ctl { display: inline-flex; }
     }
 
+    /* ── the wait for new lyrics ── */
+    .lw { position: fixed; inset: 0; z-index: 250; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(6,6,7,0.66); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: 0; pointer-events: none; transition: opacity .28s ease; }
+    .lw.open { opacity: 1; pointer-events: auto; }
+    .lw-card { width: 100%; max-width: 400px; background: #151515; border: 1px solid var(--line); border-radius: 18px; padding: 34px 30px 24px; text-align: center; box-shadow: 0 40px 80px -30px rgba(0,0,0,0.85); transform: translateY(12px) scale(.97); transition: transform .34s cubic-bezier(.2,.8,.2,1); display: flex; flex-direction: column; align-items: center; }
+    .lw.open .lw-card { transform: none; }
+    .lw-eq { display: flex; align-items: center; justify-content: center; gap: 6px; height: 46px; }
+    .lw-eq i { width: 3px; height: 100%; border-radius: 3px; background: linear-gradient(180deg, var(--gold-hi), var(--gold) 55%, rgba(201,168,76,0.25)); transform-origin: center; animation: lwEq 1.15s ease-in-out infinite; box-shadow: 0 0 10px rgba(240,213,133,0.22); }
+    .lw-eq i:nth-child(1) { animation-delay: -.9s; } .lw-eq i:nth-child(2) { animation-delay: -.55s; } .lw-eq i:nth-child(3) { animation-delay: -.2s; } .lw-eq i:nth-child(4) { animation-delay: -.75s; }
+    .lw-eq i:nth-child(5) { animation-delay: -.35s; } .lw-eq i:nth-child(6) { animation-delay: -1s; } .lw-eq i:nth-child(7) { animation-delay: -.6s; }
+    @keyframes lwEq { 0%, 100% { transform: scaleY(.18); opacity: .55; } 50% { transform: scaleY(1); opacity: 1; } }
+    .lw-k { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-top: 22px; }
+    .lw-card h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; margin-top: 8px; }
+    .lw-card p { font-size: 14.5px; line-height: 1.55; color: var(--ink-dim); margin-top: 8px; max-width: 32ch; }
+    .lw-bar { width: 100%; height: 2px; border-radius: 2px; background: var(--line); overflow: hidden; margin-top: 24px; position: relative; }
+    .lw-bar i { position: absolute; top: 0; bottom: 0; left: 0; width: 38%; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--gold) 45%, var(--gold-hi) 70%, transparent); animation: lwSweep 1.7s cubic-bezier(.5,0,.5,1) infinite; }
+    @keyframes lwSweep { from { transform: translateX(-110%); } to { transform: translateX(290%); } }
+    .lw-t { width: 100%; display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; color: var(--ink-faint); margin-top: 10px; }
+    .lw-t b { font-weight: 600; color: var(--ink-dim); font-variant-numeric: tabular-nums; }
+    .lw-card .btn { margin-top: 22px; border-radius: 999px; padding: 9px 18px; }
+    .lw-ok { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(123,179,126,0.12); border: 1px solid rgba(123,179,126,0.45); color: var(--good); }
+    .lw-ok svg { width: 20px; height: 20px; } .lw-ok svg path { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 22; stroke-dashoffset: 22; animation: rsDraw .45s cubic-bezier(.65,0,.35,1) .08s forwards; }
+    .lw-card.good h3, .lw-card.bad h3 { margin-top: 18px; }
+    @media (prefers-reduced-motion: reduce) { .lw-eq i, .lw-bar i { animation-duration: 3s; } }
+
     /* ── Ready for Sunday: ask, then a bar that follows the real save, then a check ── */
     .rs { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(6,6,7,0.62); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: 0; pointer-events: none; transition: opacity .28s ease; }
     .rs.open { opacity: 1; pointer-events: auto; }
@@ -1254,7 +1278,7 @@
       var vid = S.videoId(s.youtube); if (!vid) return;
       var prev = rematch[slug]; if (prev) clearTimeout(prev.timer);
       var old = prev && prev.old ? prev.old : { lyrics: JSON.parse(JSON.stringify(s.lyrics || [])), engineLines: s.engineLines || null };   // the words from before the first swap
-      var r = rematch[slug] = { vid: vid, startedAt: Date.now(), phase: 'finding', old: old };
+      var r = rematch[slug] = { vid: vid, startedAt: Date.now(), born: Date.now(), phase: 'finding', old: old };
       function json(url) { return fetch(url + '?cb=' + Date.now()).then(function (x) { return x.ok ? x.json() : null; }).catch(function () { return null; }); }
       // 1. a recording already checked by ear, or one the finder has seen: its words are on file, so the swap is instant
       json('verified/' + vid + '.json').then(function (v) {
@@ -1291,6 +1315,9 @@
           else { r.phase = 'failed'; r.msg = 'No words could be taken from this recording. The words shown are from the other one. Fix them by hand or pick another recording.'; paintRematch(slug); }
           return;
         }
+        // YouTube refused the recording to the server. Another computer may still listen to it, so a few minutes
+        // are given, not twenty
+        if (fresh && c && c.fetchError && Date.now() - Date.parse(d.generatedAt) > 3 * 60000) { r.phase = 'failed'; r.msg = 'YouTube would not let this recording be listened to. The words shown are from the other recording. Check them against this one or pick another recording.'; paintRematch(slug); return; }
         if (Date.now() - r.startedAt > 20 * 60000) { r.phase = 'failed'; r.msg = 'That took too long. The words shown are from the other recording.'; paintRematch(slug); return; }
         if (fresh) { r.phase = 'listening'; r.cand = has ? c : null; }
         r.timer = setTimeout(function () { pollRematch(slug); }, 6000);
@@ -1319,6 +1346,48 @@
       if (wasSaved && !pendingChecks[slug]) { saveSong(slug); toast('New lyrics are in for “' + s.title + '” and saved.', 'ok'); }
       else toast('New lyrics are in for “' + s.title + '”. Check the slides, then Save.', 'ok');
     }
+    // THE WAIT. While new lyrics are on their way a window says so, because a refresh loses them: the page is what
+    // picks the words up. It follows the real state twice a second. It closes itself when the words are in, says
+    // why when they could not be had, and can be put away to keep working (the note in the editor stays).
+    var lwSlug = null, lwEnd = null;
+    function lwClose() { var b = document.getElementById('lyWait'); if (b) { b.classList.remove('open'); setTimeout(function () { if (b.parentNode && !b.classList.contains('open')) b.parentNode.removeChild(b); }, 320); } lwSlug = null; clearTimeout(lwEnd); lwEnd = null; }
+    function lwTick() {
+      var slug = null;
+      Object.keys(rematch).some(function (k) { var r = rematch[k]; if (r && (r.phase === 'finding' || r.phase === 'listening') && !r.put && Date.now() - (r.born || 0) > 500) { slug = k; return true; } return false; });
+      var box = document.getElementById('lyWait');
+      if (slug) {
+        var r = rematch[slug];
+        if (!box || lwSlug !== slug) {
+          if (box && box.parentNode) box.parentNode.removeChild(box);
+          clearTimeout(lwEnd); lwEnd = null;
+          box = el('div', 'lw'); box.id = 'lyWait'; box.setAttribute('role', 'alertdialog'); box.setAttribute('aria-live', 'polite');
+          box.innerHTML = '<div class="lw-card"><div class="lw-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
+            '<div class="lw-k"></div><h3>Please wait</h3><p>New lyrics are generating. Do not refresh the page.</p>' +
+            '<div class="lw-bar" aria-hidden="true"><i></i></div><div class="lw-t"><span>This usually takes about 3 minutes</span><b id="lwClock">0:00</b></div>' +
+            '<button class="btn quiet" id="lwPut" type="button">Keep working</button></div>';
+          document.body.appendChild(box);
+          box.querySelector('.lw-k').textContent = songOf(slug).title || '';
+          box.querySelector('#lwPut').onclick = function () { r.put = true; lwClose(); };
+          lwSlug = slug; setTimeout(function () { box.classList.add('open'); }, 20);
+        }
+        var c = document.getElementById('lwClock'); if (c) c.textContent = mmss((Date.now() - (r.born || Date.now())) / 1000);
+        return;
+      }
+      if (!box || !lwSlug || lwEnd) return;
+      var r2 = rematch[lwSlug], card = box.querySelector('.lw-card');
+      if (r2 && r2.phase === 'done') {
+        card.className = 'lw-card good';
+        card.innerHTML = '<div class="lw-ok" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></div><h3>New lyrics are in</h3><p>Check the slides against the recording.</p>';
+        lwEnd = setTimeout(lwClose, 1900);
+      } else if (r2 && r2.phase === 'failed') {
+        card.className = 'lw-card bad';
+        card.innerHTML = '<h3>No new lyrics</h3><p></p><button class="btn" id="lwOk" type="button">OK</button>';
+        card.querySelector('p').textContent = r2.msg || 'The words shown are from the other recording.';
+        card.querySelector('#lwOk').onclick = lwClose;
+        lwEnd = setTimeout(function () {}, 0);
+      } else lwClose();
+    }
+    setInterval(function () { try { lwTick(); } catch (e) {} }, 500);
     function paintRematch(slug) {
       var box = document.getElementById('rematch'); if (!box || curSlug() !== slug) return;
       var r = rematch[slug];
@@ -3672,7 +3741,7 @@
     document.addEventListener('click', function (e) { if (!wzMenu.contains(e.target)) wzMenuOpen(false); });
     document.addEventListener('keydown', function (e) {
       if (!wizOn || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (document.getElementById('rs').classList.contains('open') || document.getElementById('connect').className === 'show' || document.getElementById('fresh')) return;
+      if (document.getElementById('rs').classList.contains('open') || document.getElementById('connect').className === 'show' || document.getElementById('fresh') || document.getElementById('lyWait')) return;
       if (e.key === 'Escape') { if (wzMenu.classList.contains('open')) { wzMenuOpen(false); return; } wizStepOut(); return; }
       if (e.key !== 'Enter') return;
       var t = e.target, tag = t && t.tagName;
