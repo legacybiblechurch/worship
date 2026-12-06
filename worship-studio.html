@@ -136,7 +136,10 @@
     .wz-facts-add:hover { background: #282828; border-color: #4a4a4a; }
     .wz-mark { display: flex; flex-direction: column; align-items: center; margin-top: 14px; }
     .wz-mark[hidden], .wz-ask[hidden] { display: none; }
-    .wz-stamp { font: inherit; font-size: 15.5px; font-weight: 600; color: var(--ink); background: #1f1f1f; border: 1px solid var(--edge); border-radius: 999px; padding: 13px 30px; min-width: 250px; cursor: pointer; transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .15s ease; }
+    .wz-stamps { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .wz-stamp:disabled { opacity: .38; cursor: default; }
+    .wz-stamp:disabled:hover { background: #1f1f1f; border-color: var(--edge); }
+    .wz-stamp { font: inherit; font-size: 15.5px; font-weight: 600; color: var(--ink); background: #1f1f1f; border: 1px solid var(--edge); border-radius: 999px; padding: 13px 30px; min-width: 200px; cursor: pointer; transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .15s ease; }
     .wz-stamp:hover { background: #282828; border-color: #4a4a4a; }
     .wz-stamp:active { transform: scale(.97); }
     .wz-stamp.live { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(201,168,76,0.12); }
@@ -3112,11 +3115,11 @@
         '<p>A break is a part of the song with music and no singing. On Sunday a countdown shows when the next lyrics go up.</p>' +
         '<p id="pzHow"></p>' +
         '<div class="wz-player"><div id="pzPlayer"></div></div><div class="wz-clock" id="pzTime">0:00</div>' +
-        '<div class="wz-mark" id="pzMark"><button class="wz-stamp" id="pzStamp" type="button">Break starts here</button><div class="wz-mark-note" id="pzNote"></div><button class="wz-first" id="pzFirst" type="button">First words start here</button></div>' +
+        '<div class="wz-mark" id="pzMark"><div class="wz-stamps"><button class="wz-stamp" id="pzStamp" type="button">Break starts here</button><button class="wz-stamp" id="pzEnd" type="button" disabled>Break ends here</button></div><div class="wz-mark-note" id="pzNote"></div><button class="wz-first" id="pzFirst" type="button">First words start here</button></div>' +
         '<div class="wz-ask" id="pzAsk" hidden></div>' +
         '<div class="wz-facts" id="pzList"></div>' +
         '<div class="ap-btns"><button class="btn primary" id="pzDone" type="button">Done</button></div></div>';
-      var stamp = byId('pzStamp'), note = byId('pzNote'), ask = byId('pzAsk'), mark = byId('pzMark'), firstBtn = byId('pzFirst');
+      var stamp = byId('pzStamp'), note = byId('pzNote'), ask = byId('pzAsk'), mark = byId('pzMark'), firstBtn = byId('pzFirst'), endBtn = byId('pzEnd');
       // the music before the first words is one press: it runs from the start of the recording to that moment
       function hasIntro() { return tidyWaits(it).some(function (w) { return w.intro; }); }
       firstBtn.onclick = function () {
@@ -3144,14 +3147,14 @@
         if (!ws.length) box.appendChild(el('div', 'wz-fact none', 'None yet.'));
       }
       function face() {
-        stamp.textContent = pzStart == null ? 'Break starts here' : 'Singing starts here';
-        stamp.classList.toggle('live', pzStart != null);
+        stamp.disabled = pzStart != null; endBtn.disabled = pzStart == null;
+        endBtn.classList.toggle('live', pzStart != null);
         var intro = hasIntro();
         firstBtn.hidden = pzStart != null || intro;
-        byId('pzHow').innerHTML = 'Play the song. ' + (intro ? '' : 'Press <b>First words start here</b> when the singing begins. After that press ') + (intro ? 'Press ' : '') + '<b>Break starts here</b> when a break starts and again when the singing starts.';
+        byId('pzHow').innerHTML = 'Play the song. ' + (intro ? '' : 'Press <b>First words start here</b> when the singing begins. After that press ') + (intro ? 'Press ' : '') + '<b>Break starts here</b> when the singing stops. Press <b>Break ends here</b> when the singing starts again.';
         note.innerHTML = '';
         if (pzStart == null) return;
-        note.appendChild(document.createTextNode('Break started at ' + mmss(pzStart) + '. '));
+        note.appendChild(document.createTextNode('Break started at ' + mmss(pzStart) + '. Press Break ends here when the singing starts again. '));
         var c = el('button', '', 'Cancel'); c.type = 'button'; c.onclick = function () { pzStart = null; face(); }; note.appendChild(c);
       }
       function askDone() { ask.hidden = true; ask.innerHTML = ''; mark.hidden = false; }
@@ -3167,8 +3170,13 @@
         var t = pzNow();
         if (t == null) { toast('The recording is still loading.', 'err'); return; }
         t = Math.round(t * 10) / 10;
-        if (pzStart == null) { pzStart = t; face(); return; }
-        if (t - pzStart < 2) { toast('Let the song play. Press when the singing starts.', 'err'); return; }
+        pzStart = t; face();
+      };
+      endBtn.onclick = function () {
+        var t = pzNow();
+        if (t == null || pzStart == null) return;
+        t = Math.round(t * 10) / 10;
+        if (t - pzStart < 2) { toast('Let the song play. Press when the singing starts again.', 'err'); return; }
         var f = pzStart, u = t; pzStart = null; face();
         pauseTimings(it.slug).then(function (lines) {
           if (!document.body.contains(stamp)) return;
