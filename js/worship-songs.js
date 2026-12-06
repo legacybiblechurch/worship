@@ -5,8 +5,8 @@
  */
 
 window.WORSHIP_SETLIST = [
+  'to-god-be-the-glory',
   'take-my-life-and-let-it-be',
-  'thou-who-wast-rich-beyond-all-splendor',
-  'when-i-survey-the-wondrous-cross',
+  'may-the-mind-of-christ-my-savior',
   'the-king-of-glory-psalm-24',
 ];
