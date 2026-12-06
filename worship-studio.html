@@ -132,8 +132,24 @@
     .wz-fact small { display: block; font-size: 12.5px; color: var(--ink-dim); font-variant-numeric: tabular-nums; margin-top: 2px; }
     .wz-fact button { font: inherit; font-size: 13px; color: var(--ink-dim); background: none; border: 0; padding: 4px 2px; cursor: pointer; flex-shrink: 0; }
     .wz-fact button:hover { color: var(--ink); text-decoration: underline; }
-    .wz-facts-add { display: block; font: inherit; font-size: 13.5px; font-weight: 500; color: var(--gold); background: none; border: 0; border-top: 1px solid var(--line-soft); padding: 12px 0 2px; width: 100%; text-align: left; cursor: pointer; }
-    .wz-facts-add:hover { text-decoration: underline; }
+    .wz-facts-add { display: inline-block; font: inherit; font-size: 13.5px; font-weight: 500; color: var(--ink); background: #1f1f1f; border: 1px solid var(--edge); border-radius: 999px; padding: 8px 16px; margin-top: 14px; cursor: pointer; transition: background .2s ease, border-color .2s ease; }
+    .wz-facts-add:hover { background: #282828; border-color: #4a4a4a; }
+    .wz-mark { display: flex; flex-direction: column; align-items: center; margin-top: 14px; }
+    .wz-mark[hidden], .wz-ask[hidden] { display: none; }
+    .wz-stamp { font: inherit; font-size: 15.5px; font-weight: 600; color: var(--ink); background: #1f1f1f; border: 1px solid var(--edge); border-radius: 999px; padding: 13px 30px; min-width: 250px; cursor: pointer; transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .15s ease; }
+    .wz-stamp:hover { background: #282828; border-color: #4a4a4a; }
+    .wz-stamp:active { transform: scale(.97); }
+    .wz-stamp.live { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(201,168,76,0.12); }
+    .wz-stamp:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .wz-mark-note { min-height: 20px; font-size: 13px; color: var(--ink-dim); margin-top: 10px; font-variant-numeric: tabular-nums; }
+    .wz-mark-note button { font: inherit; color: var(--ink-dim); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+    .wz-mark-note button:hover { color: var(--ink); }
+    .wz-ask { width: min(540px, 100%); margin-top: 18px; display: flex; flex-direction: column; align-items: center; }
+    .wz-ask-h { font-size: 16px; font-weight: 600; }
+    .wz-ask-p { font-size: 13px; color: var(--ink-dim); margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .wz-ask .wz-pick { margin-top: 14px; }
+    .wz-fact.fresh { animation: wzFresh 1.8s ease; }
+    @keyframes wzFresh { from { background: rgba(201,168,76,0.16); } to { background: transparent; } }
     .wz-facts-note { font-size: 12.5px; color: var(--ink-dim); margin-top: 8px; }
     /* a step arrives quickly, and a screen that only redraws itself does not arrive again */
     .ap.wz > * { animation-duration: .42s; }
@@ -2919,7 +2935,7 @@
     function pauseCount() { var n = 0; order.forEach(function (it) { if (it.type === 'song' && !it.after && it.waits) n += it.waits.length; }); return n; }
     function mmss(t) { t = Math.max(0, Math.round(t)); return Math.floor(t / 60) + ':' + (t % 60 < 10 ? '0' : '') + (t % 60); }
     function readTime(v) { var m = String(v || '').trim().match(/^(\d+):([0-5]?\d)$/); if (m) return +m[1] * 60 + +m[2]; m = String(v || '').trim().match(/^\d+$/); return m ? +m[0] : null; }
-    var pzMode = 'home', pzKey = null, pzSlide = -1, pzPlayer = null, pzTimer = null;
+    var pzMode = 'home', pzKey = null, pzSlide = -1, pzPlayer = null, pzTimer = null, pzStart = null;
     function pzNow() { try { return pzPlayer && pzPlayer.getCurrentTime ? pzPlayer.getCurrentTime() : null; } catch (e) { return null; } }
     function apOpen(k, h) { return '<div class="ap wz">' + (k ? '<div class="ap-k">' + esc(k) + '</div>' : '') + '<h2>' + esc(h) + '</h2>'; }
     // LONG PAUSES THE RECORDING ITSELF SHOWS. A saved song keeps the time each line is sung in its recording
@@ -2942,8 +2958,7 @@
           });
         }).catch(function () { return []; }));
     }
-    function pauseFind(slides, lines) {
-      var GAP = 6, INTRO = 8;
+    function pauseAlign(slides, lines) {
       function toks(t) { var seen = {}, out = []; String(t || '').toLowerCase().replace(/[‘’']/g, '').split(/[^a-z0-9]+/).forEach(function (w) { if (w.length >= 3 && !seen[w]) { seen[w] = 1; out.push(w); } }); return out; }
       function alike(a, b) { return a === b || (a.length >= 3 && b.indexOf(a) === 0) || (b.length >= 3 && a.indexOf(b) === 0); }
       function score(A, B) {
@@ -2972,8 +2987,13 @@
         at[i] = { a: a, b: b }; placed++; j = b + 1;
       });
       if (!words || placed / words < 0.7) return null;        // the words were changed too much to trust the times
-      var out = [], sungIdx = [];
+      var sungIdx = [];
       slides.forEach(function (sl, i) { if (sung(sl)) sungIdx.push(i); });
+      return { T: T, at: at, sungIdx: sungIdx };
+    }
+    function pauseFind(slides, lines) {
+      var GAP = 6, INTRO = 8, al = pauseAlign(slides, lines); if (!al) return null;
+      var T = al.T, at = al.at, sungIdx = al.sungIdx, out = [];
       sungIdx.forEach(function (i, n) {
         var me = at[i], nextI = sungIdx[n + 1], nx = nextI != null ? at[nextI] : null;
         if (!me || nextI == null || me.b + 1 >= T.length) return;
@@ -2988,6 +3008,29 @@
       var f = -1; sungIdx.some(function (i) { if (at[i]) { f = i; return true; } return false; });
       if (f > 0 && at[f].a === 0 && T[0].t0 >= INTRO) out.unshift({ slide: f - 1, text: S.lastLine(slides[f - 1]), until: Math.round(T[0].t0 * 10) / 10, from: 0, gap: Math.round(T[0].t0), intro: true });
       return out;
+    }
+    // A break marked by hand is two times in the recording. This says which slide is up while it plays: the last
+    // one sung before it. null when that cannot be told for sure, and then the person is asked. Never a guess.
+    function sungSlide(sl) { return !!(sl && !sl.title && !sl.logo && sl.lines && sl.lines.length); }
+    function pauseSlideFor(al, slides, f, u) {
+      var first = -1; slides.some(function (sl, i) { if (sungSlide(sl)) { first = i; return true; } return false; });
+      if (first < 0) return null;
+      if (f <= 5) {                                            // it starts as the recording starts: the opening
+        if (first === 0) return null;
+        if (al && al.at[first] && u > al.T[al.at[first].b].t1) return null;
+        return { slide: first - 1, intro: true };
+      }
+      if (!al) return null;
+      var T = al.T, at = al.at, I = al.sungIdx, m = (f + u) / 2, p = -1, n;
+      for (n = 0; n < I.length; n++) if (at[I[n]] && T[at[I[n]].a].t0 <= m) p = n;
+      if (p < 0) return null;
+      if (p === I.length - 1) return { none: true };            // after the last words: nothing to count down to
+      var me = at[I[p]], nx = at[I[p + 1]];
+      if (!nx) return null;                                    // the next slide was not found in the recording
+      if (T[me.a].t0 > f - 2) return null;                     // this slide had hardly begun when the break started
+      if (me.b > me.a && T[me.b].t0 >= m) return null;         // the break is in the middle of this slide
+      if (Math.abs(T[nx.a].t0 - u) > 8) return null;           // the next slide does not start where the break ends
+      return { slide: I[p] };
     }
 
     // Every song in the order has its long pauses found and put in, with nobody pressing anything. It is done once
@@ -3017,58 +3060,111 @@
       });
     }
 
-    // A wait is marked from the song's own step: which slide is up when the music-only stretch starts, then when the
-    // singing comes back. Returns true when one of those two questions is on the screen.
+    // Breaks are added and removed on one screen that belongs to the song. The recording plays there and each break
+    // is two presses: when it starts and when the singing starts. Any number can be marked in one listen, because
+    // the screen is not redrawn while the song plays. The slide a break belongs to is worked out from the recording's
+    // line times, and asked for only when it cannot be told. A song with no recording has no times: the slide alone.
+    // Returns true when one of these screens is up.
+    function breakRow(w, label, fn) {
+      var row = el('div', 'wz-fact'); row.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 12.2V3.6l7-1.6v8.6"/><circle cx="4.2" cy="12.2" r="1.8"/><circle cx="11.2" cy="10.6" r="1.8"/></svg>');
+      var tx = el('div', 'tx');
+      tx.appendChild(el('b', '', w.intro ? 'Beginning of the song' : 'After “' + w.text + '”'));
+      tx.appendChild(el('small', '', w.until ? (w.from != null ? mmss(w.from) + ' to ' + mmss(w.until) + ' · ' + Math.round(w.until - w.from) + ' seconds' : 'The singing starts at ' + mmss(w.until)) : 'No countdown. The slide is marked.'));
+      row.appendChild(tx);
+      if (label) { var bt = el('button', '', label); bt.type = 'button'; bt.onclick = fn; row.appendChild(bt); }
+      return row;
+    }
     function pauseFlow(main, it) {
       clearInterval(pzTimer); pzPlayer = null;
-      if (pzKey !== it.key || (pzMode !== 'slide' && pzMode !== 'time')) return false;
+      if (pzKey !== it.key || (pzMode !== 'slide' && pzMode !== 'mark')) return false;
       function go(mode) { pzMode = mode; renderMain(); paintWiz(); }
+      function byId(id) { return document.getElementById(id); }
       var head0 = '<div class="main-head"><span class="main-title"></span></div>';
-      var cancel = '<div class="ap-btns"><button class="btn quiet" id="pzCancel" type="button">Never mind</button></div>';
-      var slides = pauseSlides(it), waits = tidyWaits(it);
+      var slides = pauseSlides(it), vid = S.videoId(songOf(it.slug).youtube);
+      if (!vid) pzMode = 'slide';
+      function setBreak(i, from, until, intro) {
+        it.waits = (it.waits || []).filter(function (w) { return S.resolveWait(slides, w) !== i; });
+        var w = { slide: i, text: S.lastLine(slides[i]), until: until };
+        if (from != null && until != null && from < until) w.from = from;
+        if (intro) w.intro = true;
+        it.waits.push(w); tidyWaits(it); touched();
+      }
+      function pickList(box, onPick) {
+        var first = -1; slides.some(function (sl, i) { if (sungSlide(sl)) { first = i; return true; } return false; });
+        function add(text, i, intro) { var b = el('button', '', text); b.type = 'button'; b.onclick = function () { onPick(i, intro); }; box.appendChild(b); }
+        if (first > 0) add('Nothing. The break is at the beginning of the song.', first - 1, true);
+        slides.forEach(function (sl, i) { if (i === slides.length - 1 || !sungSlide(sl)) return; add(sl.lines.join('\n'), i, false); });   // nothing comes after the last slide
+      }
       if (pzMode === 'slide') {
-        main.innerHTML = head0 + apOpen(itemTitle(it), 'What is sung right before the instrumental break?') + '<div class="wz-pick" id="pzPick"></div>' + cancel + '</div>';
-        slides.forEach(function (sl, i) {
-          if (i === slides.length - 1) return;                       // nothing comes after the last slide
-          var b = el('button', '', sl.lines.join('\n')); b.type = 'button';
-          b.onclick = function () {
-            if (!waits.some(function (w) { return w.slide === i; })) { (it.waits = it.waits || []).push({ slide: i, text: S.lastLine(sl), until: null }); touched(); }
-            pzSlide = i; go('time');
-          };
-          document.getElementById('pzPick').appendChild(b);
-        });
-        document.getElementById('pzCancel').onclick = function () { go('home'); };
+        main.innerHTML = head0 + apOpen(itemTitle(it), 'What is sung right before the break?') +
+          '<p>This song has no recording so there is no countdown. On Sunday the slide you pick is marked so the person running the slides knows to wait.</p>' +
+          '<div class="wz-pick" id="pzPick"></div><div class="ap-btns"><button class="btn quiet" id="pzCancel" type="button">Cancel</button></div></div>';
+        pickList(byId('pzPick'), function (i, intro) { setBreak(i, null, null, intro); go('home'); });
+        byId('pzCancel').onclick = function () { go('home'); };
         return true;
       }
-      // when the singing comes back: played and stamped here, or typed
-      var w = waits.filter(function (x) { return x.slide === pzSlide; })[0];
-      if (!w) { pzMode = 'home'; return false; }
-      var vid = S.videoId(songOf(it.slug).youtube);
-      main.innerHTML = head0 + apOpen(itemTitle(it), 'When does the singing come back?') +
-        (vid ? '<p>Play the song. Press the button the moment the singing comes back.</p><div class="wz-player"><div id="pzPlayer"></div></div><div class="wz-clock" id="pzTime">0:00</div>' +
-               '<div class="ap-btns"><button class="btn ap-confirm" id="pzStamp" type="button">The singing is back now</button></div>' : '') +
-        '<div class="wz-lab">' + (vid ? 'Or type the time' : 'Type the time in the recording') + '</div><input class="wz-in small" id="pzTyped" placeholder="1:20" autocomplete="off" style="width:140px">' +
-        '<div class="ap-btns"><button class="btn quiet" id="pzSkip" type="button">' + (w.until ? 'Keep ' + mmss(w.until) : 'Leave the time out') + '</button><button class="btn quiet" id="pzGone" type="button">Remove this break</button></div></div>';
-      var typed = document.getElementById('pzTyped'); typed.value = w.until ? mmss(w.until) : '';
-      function setTime(t) { w.until = t; if (typeof w.from === 'number' && w.from >= t) delete w.from; touched(); go('home'); }
-      typed.onchange = function () { var t = readTime(typed.value); if (!typed.value.trim()) return; if (t == null || t <= 0) { toast('Type the time like 1:20.', 'err'); return; } setTime(t); };
-      typed.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); typed.blur(); } };
-      document.getElementById('pzSkip').onclick = function () { go('home'); };
-      document.getElementById('pzGone').onclick = function () { it.waits = (it.waits || []).filter(function (x) { return x.slide !== w.slide; }); if (!it.waits.length) delete it.waits; touched(); go('home'); };
-      if (vid) {
-        document.getElementById('pzStamp').onclick = function () {
-          var t = pzNow();
-          if (t == null || t <= 0) { toast('Play the song first.', 'err'); return; }
-          setTime(Math.round(t * 10) / 10);
-        };
-        var boot = function () {
-          if (!document.getElementById('pzPlayer')) return;
-          try { pzPlayer = new YT.Player('pzPlayer', { videoId: vid, width: '100%', height: '100%', playerVars: { playsinline: 1, rel: 0, modestbranding: 1 } }); } catch (e) {}
-        };
-        if (window.YT && YT.Player) boot();
-        else { loadScript('https://www.youtube.com/iframe_api').catch(function () {}); var tries = 0, wt = setInterval(function () { if (window.YT && YT.Player) { clearInterval(wt); boot(); } else if (++tries > 80) clearInterval(wt); }, 150); }
-        pzTimer = setInterval(function () { var c = document.getElementById('pzTime'); if (!c) { clearInterval(pzTimer); return; } var n = pzNow(); if (n != null) c.textContent = mmss(n); }, 300);
+      main.innerHTML = head0 + apOpen(itemTitle(it), 'Instrumental breaks') +
+        '<p>A break is a part of the song with music and no singing. On Sunday a countdown shows when the next lyrics go up.</p>' +
+        '<p>Play the song. Press the button when a break starts and again when the singing starts.</p>' +
+        '<div class="wz-player"><div id="pzPlayer"></div></div><div class="wz-clock" id="pzTime">0:00</div>' +
+        '<div class="wz-mark" id="pzMark"><button class="wz-stamp" id="pzStamp" type="button">Break starts here</button><div class="wz-mark-note" id="pzNote"></div></div>' +
+        '<div class="wz-ask" id="pzAsk" hidden></div>' +
+        '<div class="wz-facts" id="pzList"></div>' +
+        '<div class="ap-btns"><button class="btn primary" id="pzDone" type="button">Done</button></div></div>';
+      var stamp = byId('pzStamp'), note = byId('pzNote'), ask = byId('pzAsk'), mark = byId('pzMark');
+      pzStart = null;
+      function paintList(fresh) {
+        var box = byId('pzList'); if (!box) return;
+        var ws = tidyWaits(it);
+        box.innerHTML = '<div class="wz-facts-h">Breaks in this song</div>';
+        ws.forEach(function (w) {
+          var row = breakRow(w, 'Remove', function () { it.waits = (it.waits || []).filter(function (x) { return x.slide !== w.slide; }); if (!it.waits.length) delete it.waits; touched(); paintList(); });
+          if (fresh === w.slide) row.classList.add('fresh');
+          box.appendChild(row);
+        });
+        if (!ws.length) box.appendChild(el('div', 'wz-fact none', 'None yet.'));
       }
+      function face() {
+        stamp.textContent = pzStart == null ? 'Break starts here' : 'Singing starts here';
+        stamp.classList.toggle('live', pzStart != null);
+        note.innerHTML = '';
+        if (pzStart == null) return;
+        note.appendChild(document.createTextNode('Break started at ' + mmss(pzStart) + '. '));
+        var c = el('button', '', 'Cancel'); c.type = 'button'; c.onclick = function () { pzStart = null; face(); }; note.appendChild(c);
+      }
+      function askDone() { ask.hidden = true; ask.innerHTML = ''; mark.hidden = false; }
+      function askSlide(f, u) {
+        try { pzPlayer.pauseVideo(); } catch (e) {}
+        mark.hidden = true; ask.hidden = false;
+        ask.innerHTML = '<div class="wz-ask-h">What is sung right before this break?</div><div class="wz-ask-p">The break from ' + mmss(f) + ' to ' + mmss(u) + '</div><div class="wz-pick" id="pzPick"></div><div class="ap-btns"><button class="btn quiet" id="pzNo" type="button">Cancel this break</button></div>';
+        pickList(byId('pzPick'), function (i, intro) { setBreak(i, intro ? 0 : f, u, intro); askDone(); paintList(i); });
+        byId('pzNo').onclick = askDone;
+        try { ask.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+      }
+      stamp.onclick = function () {
+        var t = pzNow();
+        if (t == null) { toast('The recording is still loading.', 'err'); return; }
+        t = Math.round(t * 10) / 10;
+        if (pzStart == null) { pzStart = t; face(); return; }
+        if (t - pzStart < 2) { toast('Let the song play. Press when the singing starts.', 'err'); return; }
+        var f = pzStart, u = t; pzStart = null; face();
+        pauseTimings(it.slug).then(function (lines) {
+          if (!document.body.contains(stamp)) return;
+          var got = null; try { got = pauseSlideFor(pauseAlign(slides, lines), slides, f, u); } catch (e) {}
+          if (got && got.none) { toast('No lyrics come after that point. Nothing was added.', 'err'); return; }
+          if (got) { setBreak(got.slide, got.intro ? 0 : f, u, got.intro); paintList(got.slide); return; }
+          askSlide(f, u);
+        });
+      };
+      byId('pzDone').onclick = function () { go('home'); };
+      face(); paintList();
+      var boot = function () {
+        if (!byId('pzPlayer')) return;
+        try { pzPlayer = new YT.Player('pzPlayer', { videoId: vid, width: '100%', height: '100%', playerVars: { playsinline: 1, rel: 0, modestbranding: 1 } }); } catch (e) {}
+      };
+      if (window.YT && YT.Player) boot();
+      else { loadScript('https://www.youtube.com/iframe_api').catch(function () {}); var tries = 0, wt = setInterval(function () { if (window.YT && YT.Player) { clearInterval(wt); boot(); } else if (++tries > 80) clearInterval(wt); }, 150); }
+      pzTimer = setInterval(function () { var c = byId('pzTime'); if (!c) { clearInterval(pzTimer); return; } var n = pzNow(); if (n != null) c.textContent = mmss(n); }, 300);
       return true;
     }
 
@@ -3178,19 +3274,10 @@
           '<p class="wz-facts-p">These are parts of the song where nobody is singing. On Sunday a countdown shows the person running the slides when to put up the next lyrics.</p></div></div>';
         main.querySelector('.ap h2').textContent = itemTitle(it); main.querySelector('.ap h2').className = 'ap-song';
         var fb = document.getElementById('wzFacts');
-        waits.forEach(function (w) {
-          var row = el('div', 'wz-fact'); row.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 12.2V3.6l7-1.6v8.6"/><circle cx="4.2" cy="12.2" r="1.8"/><circle cx="11.2" cy="10.6" r="1.8"/></svg>');
-          var tx = el('div', 'tx');
-          tx.appendChild(el('b', '', w.intro ? 'Beginning of the song' : 'After “' + w.text + '”'));
-          tx.appendChild(el('small', '', w.until ? (w.from != null ? mmss(w.from) + ' to ' + mmss(w.until) + ' · ' + Math.round(w.until - w.from) + ' seconds' : 'The singing comes back at ' + mmss(w.until)) : 'No time set yet'));
-          row.appendChild(tx);
-          var ed = el('button', '', 'Edit'); ed.type = 'button';
-          ed.onclick = function () { pzKey = it.key; pzSlide = w.slide; pzMode = 'time'; renderMain(); paintWiz(); };
-          row.appendChild(ed); fb.appendChild(row);
-        });
+        waits.forEach(function (w) { fb.appendChild(breakRow(w)); });
         if (!waits.length) fb.appendChild(el('div', 'wz-fact none', !checked ? 'Checking the recording.' : !hasVid ? 'This song has no recording to check.' : it.waitsRead === false ? 'The recording could not be checked for breaks.' : 'This song has none.'));
-        var add = el('button', 'wz-facts-add', '+ Add an instrumental break'); add.type = 'button'; add.id = 'wzPause';
-        add.onclick = function () { pzKey = it.key; pzMode = 'slide'; renderMain(); paintWiz(); };
+        var add = el('button', 'wz-facts-add', waits.length ? 'Add or remove breaks' : 'Add a break'); add.type = 'button'; add.id = 'wzPause';
+        add.onclick = function () { pzKey = it.key; pzMode = 'mark'; renderMain(); paintWiz(); };
         fb.appendChild(add);
         if (waits.length) fb.appendChild(el('div', 'wz-facts-note', 'If these times are correct there is nothing to change.'));
         document.getElementById('wzFix').onclick = function () { wizOpenFull(it); };
