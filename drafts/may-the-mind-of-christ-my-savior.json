@@ -110,17 +110,9 @@
       "hasCaptions": false,
       "lyrics": [
         {
-          "label": "Verse 1",
+          "label": "Tag",
           "lines": [
-            "May the mind of Christ my Savior",
-            "Live in me from day to day"
-          ]
-        },
-        {
-          "label": "Verse 1",
-          "lines": [
-            "By His love and pow'r controlling All",
-            "I do and say"
+            "Christ my Savior Live in me from day to day By His love and pow'r controlling All I do and say"
           ]
         },
         {
@@ -136,7 +128,7 @@
           "lines": [
             "May the peace of God, my Father Rule my life in",
             "Every thing That I may be calm",
-            "to comfort Sick and sorrowing"
+            "To comfort Sick and sorrowing"
           ]
         },
         {
@@ -160,29 +152,341 @@
             "May His beauty rest upon me",
             "As I seek the lost to win",
             "And may they forget the channel",
-            "Seeing only Him"
+            "Seeing all the end"
           ]
         }
       ],
-      "transcriptSource": "reference",
-      "confidence": 55,
-      "notes": "This video has no captions, so these are the lyrics already in the library, in the song's standard order. Play the video through and check the verses and repeats match - note any change in Fixes.",
+      "transcriptSource": "engine",
+      "confidence": 87,
+      "notes": "2 line(s) need a quick check.",
       "order": "",
-      "fetchError": "ERROR: unable to download video data: HTTP Error 403: Forbidden",
       "engine": {
-        "verdict": "unverified",
-        "lines": [],
-        "checks": [],
+        "verdict": "check",
+        "lines": [
+          {
+            "text": "Christ my Savior Live in me from day to day By His love and pow'r controlling All I do and say",
+            "t0": 30.0,
+            "t1": 30.02,
+            "conf": 0.57,
+            "status": "check",
+            "alts": [
+              {
+                "text": "Music",
+                "sources": [
+                  "asr_large"
+                ]
+              }
+            ],
+            "why": "two listens agree; sources disagree",
+            "sources": {
+              "asr_large": "Music",
+              "asr_turbo": "May the mind of Christ my Savior live in me from day to day By His love and power controlling all I do and say",
+              "asr_prompted": "Christ my Savior Live in me from day to day By His love and pow'r controlling All I do and say"
+            },
+            "label": null,
+            "block": null
+          },
+          {
+            "text": "May the Word of God dwell richly In",
+            "t0": 40.04,
+            "t1": 45.64,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "May the Word of God dwell richly In",
+              "asr_large": "May the Word of God dwell richly in",
+              "asr_turbo": "May the word of God dwell richly in",
+              "asr_prompted": "May the Word of God dwell richly In"
+            },
+            "label": "Verse 2",
+            "block": 2
+          },
+          {
+            "text": "My heart from hour to hour",
+            "t0": 45.64,
+            "t1": 49.68,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "My heart from hour to hour",
+              "asr_large": "My heart from hour to hour",
+              "asr_turbo": "my heart from hour to hour",
+              "asr_prompted": "My heart from hour to hour"
+            },
+            "label": "Verse 2",
+            "block": 2
+          },
+          {
+            "text": "So that all may see I triumph Only through His pow'r",
+            "t0": 49.56,
+            "t1": 59.02,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "So that all may see I triumph Only through His pow'r",
+              "asr_large": "So that all may see I triumph only through His power",
+              "asr_turbo": "So that all may see I triumph only through His power",
+              "asr_prompted": "Sso that all may see I triumph Only through His pow'r"
+            },
+            "label": "Verse 2",
+            "block": 2
+          },
+          {
+            "text": "May the peace of God, my Father Rule my life in",
+            "t0": 68.46,
+            "t1": 76.24,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "May the peace of God, my Father Rule my life in",
+              "asr_large": "May the peace of God my Father Rule my life in",
+              "asr_turbo": "May the peace of God my Father rule my life in",
+              "asr_prompted": "May the peace of God, my Father Rule my life in"
+            },
+            "label": "Verse 2",
+            "block": 3
+          },
+          {
+            "text": "Every thing That I may be calm",
+            "t0": 76.24,
+            "t1": 81.86,
+            "conf": 0.85,
+            "status": "verified",
+            "alts": [],
+            "why": "two listens agree; sound-alike resolved by verified words",
+            "sources": {
+              "library": "Every thing That I may be calm",
+              "asr_large": "Everything That I may be calm",
+              "asr_turbo": "everything That I may be calm",
+              "asr_prompted": "Every thing That I may be calm"
+            },
+            "label": "Verse 2",
+            "block": 3
+          },
+          {
+            "text": "To comfort Sick and sorrowing",
+            "t0": 81.86,
+            "t1": 86.8,
+            "conf": 0.89,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand",
+            "sources": {
+              "library": "to comfort Sick and sorrowing",
+              "asr_large": "To comfort Sick and sorrowing",
+              "asr_turbo": "to comfort sick and sorrow-y sorrow-y",
+              "asr_prompted": "to comfort Sick and sorrowing"
+            },
+            "label": "Verse 2",
+            "block": 3
+          },
+          {
+            "text": "May the love of Jesus fill me As the waters fill the sea",
+            "t0": 96.8,
+            "t1": 106.478966,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "May the love of Jesus fill me As the waters fill the sea",
+              "asr_large": "May the love of Jesus fill me As the waters fill the sea",
+              "asr_turbo": "May the love of Jesus fill me As the waters fill the sea",
+              "asr_prompted": "May the love of Jesus fill me As the waters fill the sea"
+            },
+            "label": "Verse 3",
+            "block": 4
+          },
+          {
+            "text": "Him exalting, self abasing This is victory",
+            "t0": 107.21896,
+            "t1": 114.51897,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "Him exalting, self abasing This is victory",
+              "asr_large": "Him exalting, self-abasing, this is victory",
+              "asr_turbo": "Him exalting, self-abasing, self-abasing, this is victory",
+              "asr_prompted": "Him exalting, self abasing This is victory"
+            },
+            "label": "Verse 3",
+            "block": 4
+          },
+          {
+            "text": "May I run the race before me",
+            "t0": 135.31897,
+            "t1": 140.29897,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "May I run the race before me",
+              "asr_large": "May I run the race before me",
+              "asr_turbo": "May I run the race before me",
+              "asr_prompted": "May I run the race before me"
+            },
+            "label": "Verse 4",
+            "block": 5
+          },
+          {
+            "text": "Strong and brave to face the foe",
+            "t0": 140.09897,
+            "t1": 145.11896,
+            "conf": 0.89,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand",
+            "sources": {
+              "library": "Strong and brave to face the foe",
+              "asr_large": "Strong and brave to face the foe",
+              "asr_turbo": "Strong and brave to face the cold",
+              "asr_prompted": "Strong and brave to face the foe"
+            },
+            "label": "Verse 4",
+            "block": 5
+          },
+          {
+            "text": "Looking only unto Jesus As I onward go",
+            "t0": 145.71896,
+            "t1": 153.91896,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "Looking only unto Jesus As I onward go",
+              "asr_large": "Looking only unto Jesus As I upward go",
+              "asr_turbo": "Looking only unto Jesus As I upward go",
+              "asr_prompted": "Looking only unto Jesus As I onward go"
+            },
+            "label": "Verse 4",
+            "block": 5
+          },
+          {
+            "text": "May His beauty rest upon me",
+            "t0": 163.83896,
+            "t1": 169.05896,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "May His beauty rest upon me",
+              "asr_large": "May His beauty rest upon me",
+              "asr_turbo": "May His beauty rest upon me",
+              "asr_prompted": "May His beauty rest upon me"
+            },
+            "label": "Verse 5",
+            "block": 6
+          },
+          {
+            "text": "As I seek the lost to win",
+            "t0": 169.61896,
+            "t1": 174.35896,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "As I seek the lost to win",
+              "asr_large": "As I seek the lost to win",
+              "asr_turbo": "As I seek the lost to win",
+              "asr_prompted": "As I seek the lost to win"
+            },
+            "label": "Verse 5",
+            "block": 6
+          },
+          {
+            "text": "And may they forget the channel",
+            "t0": 175.05896,
+            "t1": 180.49896,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "And may they forget the channel",
+              "asr_large": "And may they forget the channel",
+              "asr_turbo": "And may they forget the channel",
+              "asr_prompted": "And may they forget the channel"
+            },
+            "label": "Verse 5",
+            "block": 6
+          },
+          {
+            "text": "Seeing all the end",
+            "t0": 181.13898,
+            "t1": 184.81897,
+            "conf": 0.31,
+            "status": "check",
+            "alts": [
+              {
+                "text": "Seeing only him",
+                "sources": [
+                  "asr_turbo"
+                ]
+              }
+            ],
+            "why": "one witness only; sources disagree",
+            "sources": {
+              "asr_large": "Seeing all the end",
+              "asr_turbo": "Seeing only him",
+              "asr_prompted": "Seeing only Him Subtitles"
+            },
+            "label": null,
+            "block": null
+          }
+        ],
+        "checks": [
+          {
+            "t0": 28.0,
+            "t1": 30.02,
+            "text": "Christ my Savior Live in me from day to day By His love and pow'r controlling All I do and say",
+            "options": [
+              "Christ my Savior Live in me from day to day By His love and pow'r controlling All I do and say",
+              "Music"
+            ],
+            "why": "two listens agree; sources disagree"
+          },
+          {
+            "t0": 179.13898,
+            "t1": 184.81897,
+            "text": "Seeing all the end",
+            "options": [
+              "Seeing all the end",
+              "Seeing only him"
+            ],
+            "why": "one witness only; sources disagree"
+          }
+        ],
         "report": {
           "videoId": "urM41uP8hVU",
           "sources": [
-            "library"
+            "library",
+            "asr_large",
+            "asr_turbo",
+            "asr_prompted"
           ],
           "missing": [
-            "captions",
-            "audio"
+            "captions"
           ],
-          "note": "no recording evidence: needs audio or captions"
+          "asr_seconds": 9.9,
+          "lines": 16,
+          "verified": 14,
+          "checks": 2,
+          "seconds": 10.1,
+          "generatedAt": "2026-12-06T14:59:52+00:00"
         }
       }
     },
@@ -1120,5 +1424,6 @@
       "order": ""
     }
   ],
-  "needsAudio": true
+  "needsAudio": false,
+  "listenedAt": "2026-12-06T14:59:52+00:00"
 }
