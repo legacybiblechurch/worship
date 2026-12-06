@@ -2,10 +2,10 @@
   "slug": "to-god-be-the-glory",
   "title": "To God Be the Glory",
   "input": "To God Be the Glory",
-  "isNew": true,
-  "forced": null,
-  "signature": "2afd3a956916ac18",
-  "generatedAt": "2026-11-01T16:41:54+00:00",
+  "isNew": false,
+  "forced": "Ye2-UlIRrYg",
+  "signature": "cdc036d2a1593d35",
+  "generatedAt": "2026-12-06T20:23:23+00:00",
   "titleKey": "to god be the glory",
   "searchCandidates": [
     {
@@ -98,6 +98,1234 @@
     }
   ],
   "candidates": [
+    {
+      "videoId": "Ye2-UlIRrYg",
+      "url": "https://www.youtube.com/watch?v=Ye2-UlIRrYg",
+      "title": "To God Be The Glory - The Worship Initiative (Lyric Video)",
+      "channel": "The Worship Initiative",
+      "publishedAt": "2026-03-06T16:00:50Z",
+      "durationSec": 239,
+      "duration": "3:59",
+      "views": 30924,
+      "hasCaptions": false,
+      "lyrics": [
+        {
+          "label": "Verse 1",
+          "lines": [
+            "To God be the glory",
+            "Great things He hath done",
+            "So loved He the world that",
+            "He gave us His Son"
+          ]
+        },
+        {
+          "label": "Verse 1",
+          "lines": [
+            "Who yielded His life an",
+            "Atonement for sin and",
+            "Opened the life-gate",
+            "That all may go in"
+          ]
+        },
+        {
+          "label": "Chorus",
+          "lines": [
+            "Praise the Lord Praise the Lord",
+            "Praise the Lord Praise the Lord",
+            "Let the earth hear his voice",
+            "Praise the Lord Praise the Lord",
+            "Praise the Lord Praise the Lord"
+          ]
+        },
+        {
+          "label": "Tag",
+          "lines": [
+            "Let the people rejoice"
+          ]
+        },
+        {
+          "label": "Chorus",
+          "lines": [
+            "Oh come to the Father through Jesus the Son",
+            "And give Him the glory",
+            "Great things He hath done"
+          ]
+        },
+        {
+          "label": "Verse 2",
+          "lines": [
+            "O perfect redemption the",
+            "Purchase of blood to",
+            "Ev'ry believer the",
+            "Promise of God"
+          ]
+        },
+        {
+          "label": "Verse 2",
+          "lines": [
+            "The vilest offender who",
+            "Truly believes",
+            "That moment from Jesus",
+            "A pardon receives"
+          ]
+        },
+        {
+          "label": "Chorus",
+          "lines": [
+            "Praise the Lord Praise the Lord",
+            "Praise the Lord Praise the Lord",
+            "Let the earth hear his voice",
+            "Praise the Lord Praise the Lord",
+            "Praise the Lord Praise the Lord"
+          ]
+        },
+        {
+          "label": "Chorus",
+          "lines": [
+            "Let the people rejoice",
+            "O come to the Father",
+            "Through Jesus the Son"
+          ]
+        },
+        {
+          "label": "Chorus",
+          "lines": [
+            "And give Him the glory",
+            "Great things He hath done"
+          ]
+        },
+        {
+          "label": "Verse 3",
+          "lines": [
+            "Great things He hath taught us",
+            "Great things He hath done",
+            "And great our rejoicing through Jesus the Son"
+          ]
+        },
+        {
+          "label": "Verse 3",
+          "lines": [
+            "But purer, and higher and greater will be",
+            "Our wonder, our transport",
+            "When Jesus we see"
+          ]
+        },
+        {
+          "label": "Chorus",
+          "lines": [
+            "Praise the Lord Praise the Lord",
+            "Let the earth hear his voice",
+            "Praise the Lord Praise the Lord"
+          ]
+        },
+        {
+          "label": "Tag",
+          "lines": [
+            "Let the people rejoice"
+          ]
+        },
+        {
+          "label": "Chorus",
+          "lines": [
+            "Oh come to the Father through Jesus the Son",
+            "And give Him the glory",
+            "Great things He hath done"
+          ]
+        },
+        {
+          "label": "Chorus",
+          "lines": [
+            "Let the earth hear his voice",
+            "Praise the Lord Praise the Lord"
+          ]
+        },
+        {
+          "label": "Chorus",
+          "lines": [
+            "Let the people rejoice",
+            "O come to the Father",
+            "Son",
+            "And give Him the glory",
+            "Great things He hath done",
+            "And give Him the glory",
+            "Great things He hath done"
+          ]
+        }
+      ],
+      "transcriptSource": "engine",
+      "confidence": 94,
+      "notes": "Auto‑generated captions were noisy but clearly showed the sequence: Verse 1, Chorus, Verse 2, Chorus, Verse 3, Chorus, then a final tag/outro. Wording follows the reference; minor phrasing differences in the transcript were aligned to the reference.",
+      "order": "Verse 1 · Chorus · Verse 2 · Chorus · Verse 3 · Chorus · Tag",
+      "engine": {
+        "verdict": "check",
+        "lines": [
+          {
+            "text": "To God be the glory",
+            "t0": 12.42,
+            "t1": 15.34,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "captions_auto": "To God be the glory, [singing]",
+              "library": "To God be the glory",
+              "asr_large": "To God be the glory,",
+              "asr_turbo": "To God be the glory,",
+              "asr_prompted": "To Gd be the glory Great things He hath done S o loved He the world that He gave us His S o who yielded His life an Atonement for sin and Opened the life-gate life-gate Thru Jesus the Son And give Him the glory"
+            },
+            "label": "Verse 1",
+            "block": 0
+          },
+          {
+            "text": "Great things He hath done",
+            "t0": 15.34,
+            "t1": 18.1,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 7x, 7 agree",
+            "sources": {
+              "captions_auto": "great [music] things he hath done.",
+              "library": "Great things He hath done",
+              "asr_large": "Great things He hath done",
+              "asr_turbo": "great things He hath done",
+              "asr_prompted": "Great things He hath done"
+            },
+            "label": "Verse 1",
+            "block": 0
+          },
+          {
+            "text": "So loved He the world that",
+            "t0": 17.68,
+            "t1": 21.84,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "captions_auto": "So loved he the world [music] that",
+              "library": "So loved He the world that",
+              "asr_large": "So loved He the world that",
+              "asr_turbo": "So loved He the world that",
+              "asr_prompted": "So loved He the world that"
+            },
+            "label": "Verse 1",
+            "block": 0
+          },
+          {
+            "text": "He gave us His Son",
+            "t0": 21.84,
+            "t1": 24.22,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "captions_auto": "he gave us his Son,",
+              "library": "He gave us His Son",
+              "asr_large": "He gave us His Son",
+              "asr_turbo": "He gave us His Son",
+              "asr_prompted": "He gave us His Son"
+            },
+            "label": "Verse 1",
+            "block": 0
+          },
+          {
+            "text": "Who yielded His life an",
+            "t0": 25.0,
+            "t1": 28.12,
+            "conf": 0.85,
+            "status": "verified",
+            "alts": [],
+            "why": "two listens agree; sound-alike resolved by verified words",
+            "sources": {
+              "captions_auto": "who yielded [singing] his [music] life and us",
+              "library": "Who yielded His life an",
+              "asr_large": "Who yielded His life in",
+              "asr_turbo": "Who yielded his life in",
+              "asr_prompted": "Who yielded His life an"
+            },
+            "label": "Verse 1",
+            "block": 1
+          },
+          {
+            "text": "Atonement for sin and",
+            "t0": 28.12,
+            "t1": 31.72,
+            "conf": 0.85,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand",
+            "sources": {
+              "captions_auto": "own for sin, and",
+              "library": "Atonement for sin and",
+              "asr_large": "Atonement for sin And",
+              "asr_turbo": "a song for sin He'll",
+              "asr_prompted": "Atonement for sin and"
+            },
+            "label": "Verse 1",
+            "block": 1
+          },
+          {
+            "text": "Opened the life-gate",
+            "t0": 31.72,
+            "t1": 34.06,
+            "conf": 0.85,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand",
+            "sources": {
+              "captions_auto": "opened [singing] the life gate [music]",
+              "library": "Opened the life-gate",
+              "asr_large": "Opened the life gate",
+              "asr_turbo": "open the life gate",
+              "asr_prompted": "Opened the life-gate life-gate"
+            },
+            "label": "Verse 1",
+            "block": 1
+          },
+          {
+            "text": "That all may go in",
+            "t0": 34.06,
+            "t1": 36.82,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "captions_auto": "that all may go in.",
+              "library": "That all may go in",
+              "asr_large": "That all may go in",
+              "asr_turbo": "that all may go in",
+              "asr_prompted": "Tthat all may go in"
+            },
+            "label": "Verse 1",
+            "block": 1
+          },
+          {
+            "text": "Praise the Lord Praise the Lord",
+            "t0": 37.46,
+            "t1": 39.08,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 11x, 11 agree",
+            "sources": {
+              "captions_auto": "Praise the Lord,",
+              "library": "Praise the Lord Praise the Lord",
+              "asr_large": "Praise the Lord,",
+              "asr_turbo": "Praise the Lord,",
+              "asr_prompted": "Praise the Lord"
+            },
+            "label": "Chorus",
+            "block": 2
+          },
+          {
+            "text": "Praise the Lord Praise the Lord",
+            "t0": 39.08,
+            "t1": 40.12,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 11x, 11 agree",
+            "sources": {
+              "captions_auto": "praise the Lord,",
+              "library": "Praise the Lord Praise the Lord",
+              "asr_large": "Praise the Lord",
+              "asr_turbo": "praise the Lord",
+              "asr_prompted": "Praise the Lord"
+            },
+            "label": "Chorus",
+            "block": 2
+          },
+          {
+            "text": "Let the earth hear his voice",
+            "t0": 39.94,
+            "t1": 43.34,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand; sung 4x, 4 agree",
+            "sources": {
+              "captions_auto": "let the earth [music and singing] hear his voice.",
+              "library": "Let the earth hear his voice",
+              "asr_large": "Let the earth hear His voice",
+              "asr_turbo": "Let the earth hear his voice",
+              "asr_prompted": "Let the earth hear his voice"
+            },
+            "label": "Chorus",
+            "block": 2
+          },
+          {
+            "text": "Praise the Lord Praise the Lord",
+            "t0": 43.18,
+            "t1": 45.3,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 11x, 11 agree",
+            "sources": {
+              "captions_auto": "Praise the Lord,",
+              "library": "Praise the Lord Praise the Lord",
+              "asr_large": "Praise the Lord,",
+              "asr_turbo": "Praise the Lord,",
+              "asr_prompted": "Praise the Lord"
+            },
+            "label": "Chorus",
+            "block": 2
+          },
+          {
+            "text": "Praise the Lord Praise the Lord",
+            "t0": 45.3,
+            "t1": 46.34,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 11x, 11 agree",
+            "sources": {
+              "captions_auto": "praise the Lord,",
+              "library": "Praise the Lord Praise the Lord",
+              "asr_large": "Praise the Lord",
+              "asr_turbo": "praise the Lord",
+              "asr_prompted": "Praise the Lord"
+            },
+            "label": "Chorus",
+            "block": 2
+          },
+          {
+            "text": "Let the people rejoice",
+            "t0": 46.08,
+            "t1": 49.58,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand; sung 4x, 4 agree",
+            "sources": {
+              "captions_auto": "let the people rejoice. [singing] O come Son, [singing] and give [music] him the glory, great things he hath done. [music] O [singing] perfect redemption, the purchase [music] of blood, to every believer the [music and singing] promise of God. The vile is [singing] defended who truly [music] believes, that moment [singing] from Jesus a pardon receives. [music] Praise the Lord, [singing] praise the Lord, let the earth hear his [music] voice. Praise the Lord, praise the Lord, [singing] let the people rejoice.",
+              "library": "Let the people rejoice",
+              "asr_large": "Let the people rejoice",
+              "asr_turbo": "Let the people rejoice",
+              "asr_prompted": "Let the people rejoice"
+            },
+            "label": "",
+            "block": 3
+          },
+          {
+            "text": "Oh come to the Father through Jesus the Son",
+            "t0": 49.94,
+            "t1": 55.76,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 2x, 2 agree",
+            "sources": {
+              "captions_auto": "O come to the Father through Jesus [music] the Son,",
+              "library": "Oh come to the Father through Jesus the Son",
+              "asr_large": "Oh, come to the Father through Jesus the son",
+              "asr_turbo": "O come to the Father through Jesus the Son",
+              "asr_prompted": "O come to the Father through Jesus the Son"
+            },
+            "label": "Chorus",
+            "block": 4
+          },
+          {
+            "text": "And give Him the glory",
+            "t0": 55.76,
+            "t1": 59.04,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 5x, 5 agree",
+            "sources": {
+              "captions_auto": "and give him the glory,",
+              "library": "And give Him the glory",
+              "asr_large": "And give him the glory",
+              "asr_turbo": "And give Him the glory,",
+              "asr_prompted": "And give Him the glory"
+            },
+            "label": "Chorus",
+            "block": 4
+          },
+          {
+            "text": "Great things He hath done",
+            "t0": 59.04,
+            "t1": 62.24,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand; sung 7x, 7 agree",
+            "sources": {
+              "captions_auto": "great things he hath done.",
+              "library": "Great things He hath done",
+              "asr_large": "Great things he had done",
+              "asr_turbo": "great things He hath done",
+              "asr_prompted": "Great things He hath done"
+            },
+            "label": "Chorus",
+            "block": 4
+          },
+          {
+            "text": "O perfect redemption the",
+            "t0": 73.42,
+            "t1": 77.02,
+            "conf": 0.86,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand",
+            "sources": {
+              "captions_auto": "[music] [singing] Great things he [music] hath taught us, great things he hath done, and great our rejoicing [music and singing] through Jesus the",
+              "library": "O perfect redemption the",
+              "asr_large": "Oh perfect redemption the",
+              "asr_turbo": "O perfect redemption, the",
+              "asr_prompted": "Gleam of the"
+            },
+            "label": "Verse 2",
+            "block": 5
+          },
+          {
+            "text": "Purchase of blood to",
+            "t0": 77.02,
+            "t1": 79.94,
+            "conf": 0.86,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand",
+            "sources": {
+              "captions_auto": "Son. But purer and",
+              "library": "Purchase of blood to",
+              "asr_large": "Purchase of blood to",
+              "asr_turbo": "purchase of blood To",
+              "asr_prompted": "Glyphs of G-d G-d"
+            },
+            "label": "Verse 2",
+            "block": 5
+          },
+          {
+            "text": "Ev'ry believer the",
+            "t0": 79.94,
+            "t1": 83.06,
+            "conf": 0.86,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand",
+            "sources": {
+              "captions_auto": "higher and",
+              "library": "Ev'ry believer the",
+              "asr_large": "Every believer the",
+              "asr_turbo": "every believer the",
+              "asr_prompted": "Tis the"
+            },
+            "label": "Verse 2",
+            "block": 5
+          },
+          {
+            "text": "Promise of God",
+            "t0": 83.06,
+            "t1": 85.66,
+            "conf": 0.88,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand",
+            "sources": {
+              "captions_auto": "greater will [music]",
+              "library": "Promise of God",
+              "asr_large": "Promise of God,",
+              "asr_turbo": "promise of God",
+              "asr_prompted": "day"
+            },
+            "label": "Verse 2",
+            "block": 5
+          },
+          {
+            "text": "The vilest offender who",
+            "t0": 85.66,
+            "t1": 89.42,
+            "conf": 0.85,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand",
+            "sources": {
+              "captions_auto": "be our [singing]",
+              "library": "The vilest offender who",
+              "asr_large": "The vilest offender who",
+              "asr_turbo": "The Bible is defender who"
+            },
+            "label": "Verse 2",
+            "block": 6
+          },
+          {
+            "text": "Truly believes",
+            "t0": 89.42,
+            "t1": 91.94,
+            "conf": 0.91,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand",
+            "sources": {
+              "captions_auto": "wonder, our",
+              "library": "Truly believes",
+              "asr_large": "Truly believes",
+              "asr_turbo": "truly believes"
+            },
+            "label": "Verse 2",
+            "block": 6
+          },
+          {
+            "text": "That moment from Jesus",
+            "t0": 91.94,
+            "t1": 95.36,
+            "conf": 0.85,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand",
+            "sources": {
+              "captions_auto": "transport, when Jesus",
+              "library": "That moment from Jesus",
+              "asr_large": "That moment from Jesus",
+              "asr_turbo": "That moment from Jesus",
+              "asr_prompted": "that G-d"
+            },
+            "label": "Verse 2",
+            "block": 6
+          },
+          {
+            "text": "A pardon receives",
+            "t0": 95.36,
+            "t1": 97.66,
+            "conf": 0.33,
+            "status": "check",
+            "alts": [],
+            "why": "one witness only",
+            "sources": {
+              "captions_auto": "we see.",
+              "library": "A pardon receives",
+              "asr_large": "Of pardon received",
+              "asr_turbo": "a pardon received"
+            },
+            "label": "Verse 2",
+            "block": 6
+          },
+          {
+            "text": "Praise the Lord Praise the Lord",
+            "t0": 98.56,
+            "t1": 99.92,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 11x, 11 agree",
+            "sources": {
+              "captions_auto": "Praise the Lord,",
+              "library": "Praise the Lord Praise the Lord",
+              "asr_large": "Praise the Lord,",
+              "asr_turbo": "Praise the Lord,"
+            },
+            "label": "Chorus",
+            "block": 2
+          },
+          {
+            "text": "Praise the Lord Praise the Lord",
+            "t0": 99.92,
+            "t1": 101.54,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 11x, 11 agree",
+            "sources": {
+              "captions_auto": "praise the Lord,",
+              "library": "Praise the Lord Praise the Lord",
+              "asr_large": "Praise the Lord,",
+              "asr_turbo": "praise the Lord",
+              "asr_prompted": "G-d"
+            },
+            "label": "Chorus",
+            "block": 2
+          },
+          {
+            "text": "Let the earth hear his voice",
+            "t0": 101.54,
+            "t1": 105.0,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand; sung 4x, 4 agree",
+            "sources": {
+              "captions_auto": "let the earth hear his voice. [music and singing]",
+              "library": "Let the earth hear his voice",
+              "asr_large": "Let the earth hear His voice",
+              "asr_turbo": "Let the earth hear His voice"
+            },
+            "label": "Chorus",
+            "block": 2
+          },
+          {
+            "text": "Praise the Lord Praise the Lord",
+            "t0": 104.84,
+            "t1": 106.02,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 11x, 11 agree",
+            "sources": {
+              "captions_auto": "Praise the Lord,",
+              "library": "Praise the Lord Praise the Lord",
+              "asr_large": "Praise the Lord,",
+              "asr_turbo": "Praise the Lord,",
+              "asr_prompted": "will"
+            },
+            "label": "Chorus",
+            "block": 2
+          },
+          {
+            "text": "Praise the Lord Praise the Lord",
+            "t0": 106.42,
+            "t1": 107.96,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 11x, 11 agree",
+            "sources": {
+              "captions_auto": "praise the Lord,",
+              "library": "Praise the Lord Praise the Lord",
+              "asr_large": "Praise the Lord,",
+              "asr_turbo": "praise the Lord"
+            },
+            "label": "Chorus",
+            "block": 2
+          },
+          {
+            "text": "Let the people rejoice",
+            "t0": 107.96,
+            "t1": 111.22,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 4x, 4 agree",
+            "sources": {
+              "captions_auto": "let the people rejoice.",
+              "library": "Let the people rejoice",
+              "asr_large": "Let the people rejoice",
+              "asr_turbo": "Let the people rejoice"
+            },
+            "label": "Chorus",
+            "block": 13
+          },
+          {
+            "text": "O come to the Father",
+            "t0": 111.06,
+            "t1": 114.26,
+            "conf": 0.95,
+            "status": "verified",
+            "alts": [],
+            "why": "two listens agree; sound-alike resolved by verified words; sung 2x, 2 agree",
+            "sources": {
+              "captions_auto": "[music]",
+              "library": "O come to the Father",
+              "asr_large": "So come to the Father,",
+              "asr_turbo": "So come to the Father",
+              "asr_prompted": "come through"
+            },
+            "label": "Chorus",
+            "block": 13
+          },
+          {
+            "text": "Through Jesus the Son",
+            "t0": 114.14,
+            "t1": 116.78,
+            "conf": 0.85,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand",
+            "sources": {
+              "library": "Through Jesus the Son",
+              "asr_large": "Grant Jesus the Son",
+              "asr_turbo": "Through Jesus the Son",
+              "asr_prompted": "Jesus the Son"
+            },
+            "label": "Chorus",
+            "block": 13
+          },
+          {
+            "text": "And give Him the glory",
+            "t0": 116.42,
+            "t1": 120.03056,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 5x, 5 agree",
+            "sources": {
+              "library": "And give Him the glory",
+              "asr_large": "And give Him the glory",
+              "asr_turbo": "And give Him the glory",
+              "asr_prompted": "And give Him the glory"
+            },
+            "label": "Chorus",
+            "block": 4
+          },
+          {
+            "text": "Great things He hath done",
+            "t0": 119.95056,
+            "t1": 123.290565,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 7x, 7 agree",
+            "sources": {
+              "library": "Great things He hath done",
+              "asr_large": "Great things He hath done",
+              "asr_turbo": "Great things He hath done",
+              "asr_prompted": "Great things He hath done"
+            },
+            "label": "Chorus",
+            "block": 4
+          },
+          {
+            "text": "Great things He hath taught us",
+            "t0": 126.71056,
+            "t1": 137.47057,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "Great things He hath taught us",
+              "asr_large": "Great things He hath taught us",
+              "asr_turbo": "Great things He hath taught us",
+              "asr_prompted": "Great things He hath taught us"
+            },
+            "label": "Verse 3",
+            "block": 10
+          },
+          {
+            "text": "Great things He hath done",
+            "t0": 137.25056,
+            "t1": 140.21057,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 7x, 7 agree",
+            "sources": {
+              "library": "Great things He hath done",
+              "asr_large": "Great things He hath done",
+              "asr_turbo": "Great things He hath done",
+              "asr_prompted": "Great things He hath done"
+            },
+            "label": "Verse 3",
+            "block": 10
+          },
+          {
+            "text": "And great our rejoicing through Jesus the Son",
+            "t0": 140.73056,
+            "t1": 146.37056,
+            "conf": 0.98,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "And great our rejoicing through Jesus the Son",
+              "asr_large": "And great are rejoicing Through Jesus the Son",
+              "asr_turbo": "And great heart rejoicing through Jesus the Son",
+              "asr_prompted": "And great are rejoicing O come to the Father through Jesus the Sons"
+            },
+            "label": "Verse 3",
+            "block": 10
+          },
+          {
+            "text": "But purer, and higher and greater will be",
+            "t0": 147.01056,
+            "t1": 152.81056,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "But purer, and higher and greater will be",
+              "asr_large": "But purer and higher and greater we'll be",
+              "asr_turbo": "But purer and higher and greater will be",
+              "asr_prompted": "But purer and higher and greater will be"
+            },
+            "label": "Verse 3",
+            "block": 11
+          },
+          {
+            "text": "Our wonder, our transport",
+            "t0": 152.61057,
+            "t1": 156.09056,
+            "conf": 0.43,
+            "status": "check",
+            "alts": [
+              {
+                "text": "Our wonder, our worship",
+                "sources": [
+                  "library"
+                ]
+              },
+              {
+                "text": "Our wonder, our transform,",
+                "sources": [
+                  "asr_turbo"
+                ]
+              }
+            ],
+            "why": "two listens agree; sources disagree",
+            "sources": {
+              "library": "Our wonder, our worship",
+              "asr_large": "Our wonder, our transport",
+              "asr_turbo": "Our wonder, our transform,",
+              "asr_prompted": "Our wonder our transport"
+            },
+            "label": "Verse 3",
+            "block": 11
+          },
+          {
+            "text": "When Jesus we see",
+            "t0": 156.09056,
+            "t1": 159.01056,
+            "conf": 0.85,
+            "status": "verified",
+            "alts": [],
+            "why": "two listens agree; sound-alike resolved by verified words",
+            "sources": {
+              "library": "When Jesus we see",
+              "asr_large": "In Jesus we see",
+              "asr_turbo": "in Jesus we see",
+              "asr_prompted": "in Jesus we see"
+            },
+            "label": "Verse 3",
+            "block": 11
+          },
+          {
+            "text": "Praise the Lord Praise the Lord",
+            "t0": 158.77057,
+            "t1": 160.95056,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 11x, 11 agree",
+            "sources": {
+              "library": "Praise the Lord Praise the Lord",
+              "asr_large": "Praise the Lord",
+              "asr_turbo": "Praise the Lord",
+              "asr_prompted": "Praise the Lord Praise the Lord"
+            },
+            "label": "Chorus",
+            "block": 2
+          },
+          {
+            "text": "Let the earth hear his voice",
+            "t0": 161.67056,
+            "t1": 164.71057,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 4x, 4 agree",
+            "sources": {
+              "library": "Let the earth hear his voice",
+              "asr_large": "Let the earth hear His voice",
+              "asr_prompted": "Let the earth hear his voice Praise the Lord"
+            },
+            "label": "Chorus",
+            "block": 2
+          },
+          {
+            "text": "Praise the Lord Praise the Lord",
+            "t0": 164.73056,
+            "t1": 167.29056,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 11x, 11 agree",
+            "sources": {
+              "library": "Praise the Lord Praise the Lord",
+              "asr_large": "Praise the Lord",
+              "asr_turbo": "Praise the Lord",
+              "asr_prompted": "Praise the Lord"
+            },
+            "label": "Chorus",
+            "block": 2
+          },
+          {
+            "text": "Let the people rejoice",
+            "t0": 167.49057,
+            "t1": 171.53056,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 4x, 4 agree",
+            "sources": {
+              "library": "Let the people rejoice",
+              "asr_large": "Let the people rejoice",
+              "asr_turbo": "Let the people rejoice",
+              "asr_prompted": "Let the people rejoice"
+            },
+            "label": "",
+            "block": 3
+          },
+          {
+            "text": "Oh come to the Father through Jesus the Son",
+            "t0": 172.15056,
+            "t1": 178.47057,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 2x, 2 agree",
+            "sources": {
+              "captions_auto": "O come to the Father through Jesus the Son,",
+              "library": "Oh come to the Father through Jesus the Son",
+              "asr_large": "Oh, come to the Father, through Jesus the Son,",
+              "asr_turbo": "Come to the Father Through Jesus the Son",
+              "asr_prompted": "O come to the Father through Jesus the Sons The Son"
+            },
+            "label": "Chorus",
+            "block": 4
+          },
+          {
+            "text": "And give Him the glory",
+            "t0": 178.47057,
+            "t1": 181.59056,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 5x, 5 agree",
+            "sources": {
+              "captions_auto": "and give [music] him the glory,",
+              "library": "And give Him the glory",
+              "asr_large": "And give Him the glory",
+              "asr_turbo": "And give Him the glory",
+              "asr_prompted": "and give him the glory"
+            },
+            "label": "Chorus",
+            "block": 4
+          },
+          {
+            "text": "Great things He hath done",
+            "t0": 181.55057,
+            "t1": 185.07056,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "two listens agree; sound-alike resolved by verified words; sung 7x, 7 agree",
+            "sources": {
+              "captions_auto": "great things he hath done. Praise the Lord, let",
+              "library": "Great things He hath done",
+              "asr_large": "Great things He has done",
+              "asr_turbo": "Great things He has done"
+            },
+            "label": "Chorus",
+            "block": 4
+          },
+          {
+            "text": "Let the earth hear his voice",
+            "t0": 188.03056,
+            "t1": 190.55057,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sound-alike resolved by verified words; sung 4x, 4 agree",
+            "sources": {
+              "captions_auto": "the earth [music] hear his voice.",
+              "library": "Let the earth hear his voice",
+              "asr_large": "The earth, hear His voice",
+              "asr_turbo": "The earth hear His voice"
+            },
+            "label": "Chorus",
+            "block": 2
+          },
+          {
+            "text": "Praise the Lord Praise the Lord",
+            "t0": 191.85056,
+            "t1": 193.61057,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 11x, 11 agree",
+            "sources": {
+              "captions_auto": "Praise the Lord,",
+              "library": "Praise the Lord Praise the Lord",
+              "asr_large": "Praise the Lord",
+              "asr_turbo": "Praise the Lord"
+            },
+            "label": "Chorus",
+            "block": 2
+          },
+          {
+            "text": "Let the people rejoice",
+            "t0": 194.07056,
+            "t1": 196.29056,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 4x, 4 agree",
+            "sources": {
+              "captions_auto": "let the people rejoice. [music]",
+              "library": "Let the people rejoice",
+              "asr_large": "Let the people rejoice",
+              "asr_turbo": "Let the people rejoice"
+            },
+            "label": "Chorus",
+            "block": 13
+          },
+          {
+            "text": "O come to the Father",
+            "t0": 198.15057,
+            "t1": 201.99057,
+            "conf": 0.95,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sound-alike resolved by verified words; sung 2x, 2 agree",
+            "sources": {
+              "captions_auto": "Come to the Father the [music]",
+              "library": "O come to the Father",
+              "asr_large": "Come to the Father. The",
+              "asr_turbo": "Come to the Father, the"
+            },
+            "label": "Chorus",
+            "block": 13
+          },
+          {
+            "text": "Son",
+            "t0": 201.99057,
+            "t1": 202.75056,
+            "conf": 0.7,
+            "status": "check",
+            "alts": [],
+            "why": "two listens agree",
+            "sources": {
+              "captions_auto": "Son, [singing]",
+              "asr_large": "Son",
+              "asr_turbo": "Son"
+            },
+            "label": null,
+            "block": null
+          },
+          {
+            "text": "And give Him the glory",
+            "t0": 202.75056,
+            "t1": 206.07056,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand; sung 5x, 5 agree",
+            "sources": {
+              "captions_auto": "and give him the glory, [music] great things he hath done. And give him [music] the glory,",
+              "library": "And give Him the glory",
+              "asr_large": "And give Him the glory",
+              "asr_turbo": "And give Him the glory",
+              "asr_prompted": "Give Him the glory"
+            },
+            "label": "Chorus",
+            "block": 4
+          },
+          {
+            "text": "Great things He hath done",
+            "t0": 206.43057,
+            "t1": 209.19055,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 7x, 7 agree",
+            "sources": {
+              "captions_auto": "great things he hath done.",
+              "library": "Great things He hath done",
+              "asr_large": "Great things He hath done",
+              "asr_turbo": "Great things He hath done",
+              "asr_prompted": "Great things He hath done"
+            },
+            "label": "Chorus",
+            "block": 4
+          },
+          {
+            "text": "And give Him the glory",
+            "t0": 208.97057,
+            "t1": 212.35056,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand; sung 5x, 5 agree",
+            "sources": {
+              "captions_auto": "[music]",
+              "library": "And give Him the glory",
+              "asr_large": "Give Him the glory",
+              "asr_turbo": "Give Him the glory",
+              "asr_prompted": "O"
+            },
+            "label": "Chorus",
+            "block": 4
+          },
+          {
+            "text": "Great things He hath done",
+            "t0": 211.97057,
+            "t1": 215.39056,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 7x, 7 agree",
+            "sources": {
+              "library": "Great things He hath done",
+              "asr_large": "Great things He hath done",
+              "asr_turbo": "Great things He hath done Thank",
+              "asr_prompted": "come"
+            },
+            "label": "Chorus",
+            "block": 4
+          }
+        ],
+        "checks": [
+          {
+            "t0": 93.36,
+            "t1": 97.66,
+            "text": "A pardon receives",
+            "options": [
+              "A pardon receives"
+            ],
+            "why": "one witness only"
+          },
+          {
+            "t0": 150.61057,
+            "t1": 156.09056,
+            "text": "Our wonder, our transport",
+            "options": [
+              "Our wonder, our transport",
+              "Our wonder, our worship",
+              "Our wonder, our transform,"
+            ],
+            "why": "two listens agree; sources disagree"
+          },
+          {
+            "t0": 199.99057,
+            "t1": 202.75056,
+            "text": "Son",
+            "options": [
+              "Son"
+            ],
+            "why": "two listens agree"
+          }
+        ],
+        "report": {
+          "videoId": "Ye2-UlIRrYg",
+          "sources": [
+            "captions_auto",
+            "library",
+            "asr_large",
+            "asr_turbo",
+            "asr_prompted"
+          ],
+          "missing": [],
+          "asr_seconds": 9.3,
+          "excluded": [
+            {
+              "t0": 229.91055,
+              "text": "You"
+            }
+          ],
+          "lines": 57,
+          "verified": 54,
+          "checks": 3,
+          "seconds": 26.2,
+          "generatedAt": "2026-12-06T20:24:35+00:00"
+        }
+      }
+    },
     {
       "videoId": "0IRrqCCkkFo",
       "url": "https://www.youtube.com/watch?v=0IRrqCCkkFo",
@@ -2247,5 +3475,5 @@
     }
   ],
   "needsAudio": false,
-  "listenedAt": "2026-11-01T16:44:57+00:00"
+  "listenedAt": "2026-12-06T20:24:35+00:00"
 }
