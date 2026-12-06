@@ -2141,11 +2141,11 @@ const LEGACY_SONGS = {
     title: "May the Mind of Christ My Savior",
     youtube: "https://www.youtube.com/watch?v=urM41uP8hVU",
     lyrics: [
-    { label: "Tag", lines: ["Christ my Savior Live in me from day", "to day By His love", "and pow'r controlling All I do and say"] },
-    { label: "Verse 2", lines: ["May the Word of God dwell richly In", "My heart from hour to hour", "So that all may see I triumph Only through His pow'r"] },
-    { label: "Verse 2", lines: ["May the peace of God, my Father Rule my life in", "Every thing That I may be calm", "To comfort Sick and sorrowing"] },
-    { label: "Verse 3", lines: ["May the love of Jesus fill me As the waters fill the sea", "Him exalting, self abasing This is victory"] },
-    { label: "Verse 4", lines: ["May I run the race before me", "Strong and brave to face the foe", "Looking only unto Jesus As I onward go"] },
+    { label: "Tag", lines: ["May the mind of Christ my Savior", "Live in me from day to day", "By His love and pow'r controlling all I do and say"] },
+    { label: "Verse 2", lines: ["May the Word of God dwell richly", "In my heart from hour to hour", "So that all may see I triumph only through His pow'r"] },
+    { label: "Verse 2", lines: ["May the peace of God, my Father", "Rule my life in every thing that I may be calm to comfort sick and sorrowing"] },
+    { label: "Verse 3", lines: ["May the love of Jesus fill me as the waters fill the sea", "Him exalting, self abasing this is victory"] },
+    { label: "Verse 4", lines: ["May I run the race before me", "Strong and brave to face the foe", "Looking only unto Jesus as I onward go"] },
     { label: "Verse 5", lines: ["May His beauty rest upon me", "As I seek the lost to win", "And may they forget the channel", "Seeing only him"] }
   ]
   },
