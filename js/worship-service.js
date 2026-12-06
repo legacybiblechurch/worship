@@ -61,27 +61,23 @@ window.WORSHIP_SERVICE = [
   {
     "type": "song",
     "slug": "to-god-be-the-glory",
-    "waitsFor": "0IRrqCCkkFo|1otd54h",
+    "waitsFor": "Ye2-UlIRrYg|hqo7w0",
     "waitsRead": true,
     "waits": [
       {
         "slide": 0,
         "text": "To God Be the Glory",
-        "until": 23.4,
+        "until": 12.4,
         "intro": true,
+        "auto": true,
         "from": 0
       },
       {
-        "slide": 5,
+        "slide": 6,
         "text": "Great things He hath done",
-        "until": 82.4,
-        "from": 77.1
-      },
-      {
-        "slide": 10,
-        "text": "Great things He hath done",
-        "until": 140.2,
-        "from": 135.2
+        "until": 73.4,
+        "auto": true,
+        "from": 62.2
       }
     ]
   },
@@ -98,23 +94,22 @@ window.WORSHIP_SERVICE = [
       "5. The Commendation of the Corinthians by Paul and His Call for them to Prove Their Loving Generosity (24)",
       "STEWARDSHIP MINISTRY REPORT"
     ],
-    "from": "1k88f4",
-    "who": "Todd Barnett"
+    "from": "1k88f4"
   },
   {
     "type": "picture",
     "title": "",
     "pics": [
-      "pictures/2026-12-06-hdv1za-1.jpg",
-      "pictures/2026-12-06-hdv1za-2.jpg",
-      "pictures/2026-12-06-hdv1za-3.jpg",
-      "pictures/2026-12-06-hdv1za-4.jpg",
-      "pictures/2026-12-06-hdv1za-5.jpg",
-      "pictures/2026-12-06-hdv1za-6.jpg",
-      "pictures/2026-12-06-hdv1za-7.jpg",
-      "pictures/2026-12-06-hdv1za-8.jpg",
-      "pictures/2026-12-06-hdv1za-9.jpg",
-      "pictures/2026-12-06-hdv1za-10.jpg"
+      "pictures/2026-12-06-xukp14-1.jpg",
+      "pictures/2026-12-06-xukp14-2.jpg",
+      "pictures/2026-12-06-xukp14-3.jpg",
+      "pictures/2026-12-06-xukp14-4.jpg",
+      "pictures/2026-12-06-xukp14-5.jpg",
+      "pictures/2026-12-06-xukp14-6.jpg",
+      "pictures/2026-12-06-xukp14-7.jpg",
+      "pictures/2026-12-06-xukp14-8.jpg",
+      "pictures/2026-12-06-xukp14-9.jpg",
+      "pictures/2026-12-06-xukp14-10.jpg"
     ]
   },
   {
@@ -138,8 +133,9 @@ window.WORSHIP_SERVICE = [
       {
         "slide": 3,
         "text": "Let them flow in ceaseless praise.",
-        "until": 40.5,
-        "from": 36.3
+        "until": 42.8,
+        "auto": true,
+        "from": 35.8
       }
     ]
   },
@@ -152,38 +148,44 @@ window.WORSHIP_SERVICE = [
       {
         "slide": 1,
         "text": "Live in me from day to day",
-        "until": 9,
+        "until": 30,
         "intro": true,
+        "auto": true,
         "from": 0
       },
       {
         "slide": 2,
         "text": "and pow'r controlling all I do and say",
-        "until": 38,
+        "until": 40,
+        "auto": true,
         "from": 30
       },
       {
         "slide": 3,
         "text": "So that all may see I triumph only through His pow'r",
-        "until": 68,
+        "until": 68.5,
+        "auto": true,
         "from": 59
       },
       {
         "slide": 4,
         "text": "to comfort sick and sorrowing",
-        "until": 96,
+        "until": 96.8,
+        "auto": true,
         "from": 86.8
       },
       {
         "slide": 5,
         "text": "Him exalting, self abasing this is victory",
-        "until": 134,
+        "until": 135.3,
+        "auto": true,
         "from": 114.5
       },
       {
         "slide": 6,
         "text": "Looking only unto Jesus as I onward go",
-        "until": 163,
+        "until": 163.8,
+        "auto": true,
         "from": 153.9
       }
     ]
@@ -194,9 +196,9 @@ window.WORSHIP_SERVICE = [
   },
   {
     "type": "song",
-    "slug": "only-a-holy-god",
+    "slug": "amazing-grace",
     "after": true,
-    "start": 17
+    "start": 81
   }
 ];
 
