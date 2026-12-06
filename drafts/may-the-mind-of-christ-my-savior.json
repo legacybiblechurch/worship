@@ -2,10 +2,10 @@
   "slug": "may-the-mind-of-christ-my-savior",
   "title": "May the Mind of Christ My Savior",
   "input": "May the Mind of Christ My Savior",
-  "isNew": true,
-  "forced": null,
-  "signature": "8f74e9bc488374c6",
-  "generatedAt": "2026-12-05T20:07:28+00:00",
+  "isNew": false,
+  "forced": "urM41uP8hVU",
+  "signature": "a718cd382718b399",
+  "generatedAt": "2026-12-06T14:55:55+00:00",
   "titleKey": "may the mind of christ my savior",
   "searchCandidates": [
     {
@@ -98,6 +98,94 @@
     }
   ],
   "candidates": [
+    {
+      "videoId": "urM41uP8hVU",
+      "url": "https://www.youtube.com/watch?v=urM41uP8hVU",
+      "title": "May the Mind of Christ My Savior",
+      "channel": "Norton Hall Band - Topic",
+      "publishedAt": "2021-04-20T10:48:32Z",
+      "durationSec": 208,
+      "duration": "3:28",
+      "views": 29342,
+      "hasCaptions": false,
+      "lyrics": [
+        {
+          "label": "Verse 1",
+          "lines": [
+            "May the mind of Christ my Savior",
+            "Live in me from day to day"
+          ]
+        },
+        {
+          "label": "Verse 1",
+          "lines": [
+            "By His love and pow'r controlling All",
+            "I do and say"
+          ]
+        },
+        {
+          "label": "Verse 2",
+          "lines": [
+            "May the Word of God dwell richly In",
+            "My heart from hour to hour",
+            "So that all may see I triumph Only through His pow'r"
+          ]
+        },
+        {
+          "label": "Verse 2",
+          "lines": [
+            "May the peace of God, my Father Rule my life in",
+            "Every thing That I may be calm",
+            "to comfort Sick and sorrowing"
+          ]
+        },
+        {
+          "label": "Verse 3",
+          "lines": [
+            "May the love of Jesus fill me As the waters fill the sea",
+            "Him exalting, self abasing This is victory"
+          ]
+        },
+        {
+          "label": "Verse 4",
+          "lines": [
+            "May I run the race before me",
+            "Strong and brave to face the foe",
+            "Looking only unto Jesus As I onward go"
+          ]
+        },
+        {
+          "label": "Verse 5",
+          "lines": [
+            "May His beauty rest upon me",
+            "As I seek the lost to win",
+            "And may they forget the channel",
+            "Seeing only Him"
+          ]
+        }
+      ],
+      "transcriptSource": "reference",
+      "confidence": 55,
+      "notes": "This video has no captions, so these are the lyrics already in the library, in the song's standard order. Play the video through and check the verses and repeats match - note any change in Fixes.",
+      "order": "",
+      "fetchError": "ERROR: unable to download video data: HTTP Error 403: Forbidden",
+      "engine": {
+        "verdict": "unverified",
+        "lines": [],
+        "checks": [],
+        "report": {
+          "videoId": "urM41uP8hVU",
+          "sources": [
+            "library"
+          ],
+          "missing": [
+            "captions",
+            "audio"
+          ],
+          "note": "no recording evidence: needs audio or captions"
+        }
+      }
+    },
     {
       "videoId": "Y_ZBhSxWots",
       "url": "https://www.youtube.com/watch?v=Y_ZBhSxWots",
@@ -1032,6 +1120,5 @@
       "order": ""
     }
   ],
-  "needsAudio": false,
-  "listenedAt": "2026-12-05T20:08:58+00:00"
+  "needsAudio": true
 }
