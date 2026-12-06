@@ -8,55 +8,90 @@
 window.WORSHIP_SERVICE = [
   {
     "type": "scripture",
-    "ref": "Exodus 16:11-21",
-    "who": "Michael Hooks",
+    "ref": "Philippians 4:10-20",
+    "who": "Dan Alley",
     "version": "NASB",
     "verses": [
       {
+        "n": 10,
+        "text": "But I rejoiced in the Lord greatly, that now at last you have revived your concern for me; indeed, you were concerned before, but you lacked opportunity."
+      },
+      {
         "n": 11,
-        "text": "And the LORD spoke to Moses, saying,"
+        "text": "Not that I speak from want, for I have learned to be content in whatever circumstances I am."
       },
       {
         "n": 12,
-        "text": "“I have heard the grumblings of the sons of Israel; speak to them, saying, ‘At twilight you shall eat meat, and in the morning you shall be filled with bread; and you shall know that I am the LORD your God.’ ”"
+        "text": "I know how to get along with humble means, and I also know how to live in prosperity; in any and every circumstance I have learned the secret of being filled and going hungry, both of having abundance and suffering need."
       },
       {
         "n": 13,
-        "text": "So it came about at evening that the quails came up and covered the camp, and in the morning there was a layer of dew around the camp."
+        "text": "I can do all things through Him who strengthens me."
       },
       {
         "n": 14,
-        "text": "When the layer of dew evaporated, behold, on the surface of the wilderness there was a fine flake-like thing, fine as the frost on the ground."
+        "text": "Nevertheless, you have done well to share with me in my affliction."
       },
       {
         "n": 15,
-        "text": "When the sons of Israel saw it, they said to one another, “What is it?” For they did not know what it was. And Moses said to them, “It is the bread which the LORD has given you to eat."
+        "text": "You yourselves also know, Philippians, that at the first preaching of the gospel, after I left Macedonia, no church shared with me in the matter of giving and receiving but you alone;"
       },
       {
         "n": 16,
-        "text": "This is what the LORD has commanded, ‘Gather of it every man as much as he should eat; you shall take an omer apiece according to the number of persons each of you has in his tent.’ ”"
+        "text": "for even in Thessalonica you sent a gift more than once for my needs."
       },
       {
         "n": 17,
-        "text": "The sons of Israel did so, and some gathered much and some little."
+        "text": "Not that I seek the gift itself, but I seek for the profit which increases to your account."
       },
       {
         "n": 18,
-        "text": "When they measured it with an omer, he who had gathered much had no excess, and he who had gathered little had no lack; every man gathered as much as he should eat."
+        "text": "But I have received everything in full and have an abundance; I am amply supplied, having received from Epaphroditus what you have sent, a fragrant aroma, an acceptable sacrifice, well-pleasing to God."
       },
       {
         "n": 19,
-        "text": "Moses said to them, “Let no man leave any of it until morning.”"
+        "text": "And my God will supply all your needs according to His riches in glory in Christ Jesus."
       },
       {
         "n": 20,
-        "text": "But they did not listen to Moses, and some left part of it until morning, and it bred worms and became foul; and Moses was angry with them."
-      },
-      {
-        "n": 21,
-        "text": "They gathered it morning by morning, every man as much as he should eat; but when the sun grew hot, it would melt."
+        "text": "Now to our God and Father be the glory forever and ever. Amen."
       }
     ]
+  },
+  {
+    "type": "song",
+    "slug": "to-god-be-the-glory",
+    "waitsFor": "0IRrqCCkkFo|4ncoqq",
+    "waitsRead": true,
+    "waits": [
+      {
+        "slide": 10,
+        "text": "Great things He hath done",
+        "until": 140.3,
+        "auto": true,
+        "from": 133.3
+      }
+    ]
+  },
+  {
+    "type": "sermon",
+    "title": "God-Glorifying, Loving Generosity",
+    "passage": "2 Corinthians 8:16-24",
+    "thesis": "This morning we’ll see how faithful Christians were trustworthy and generous with God’s money, so that we will glorify Him in our loving, generous grace-giving. BODY",
+    "points": [
+      "1. The God-Given, Intense Conviction and Care of Titus for the Corinthians and His Working Partnership (16-17, 23a)",
+      "2. The Gospel-Fame and Gracious Work of a Christ-Glorifying Messenger of the Church (18-19a, 23b)",
+      "3. The God-Glorifying, Man-Pleasing Eagerness and Honor of Paul in Administering Generosity (19b-21)",
+      "4. The Well-Tested, Increasing Diligence of a Christ-Glorifying Messenger, Greatly Influenced by the Corinthians (22, 23b)",
+      "5. The Commendation of the Corinthians by Paul and His Call for them to Prove Their Loving Generosity (24)",
+      "STEWARDSHIP MINISTRY REPORT"
+    ],
+    "from": "1k88f4",
+    "who": "Todd Barnett"
+  },
+  {
+    "type": "words",
+    "id": "lords-table"
   },
   {
     "type": "song",
@@ -82,107 +117,30 @@ window.WORSHIP_SERVICE = [
     ]
   },
   {
-    "type": "sermon",
-    "title": "The Poor Who Are Rich",
-    "passage": "2 Corinthians 8:8-15",
-    "thesis": "Paul called the Corinthians and us to follow and lead with the example of sincere, loving giving, with the grace and sacrifice of Jesus, trusting God to abundantly supply all our needs.",
-    "points": [
-      "1. __________ and ________ by example . . .",
-      "a. with GGG (8a)",
-      "b. with _______ (8b)",
-      "c. with ________ (9a)",
-      "d. with ___________ (9b)",
-      "2. Finish well what you ___________ (10-11a) . . .",
-      "a. with _______________ (11b)",
-      "b. with ____________ (12)",
-      "3. In ______________, share your _______________ and share your _________________ (13-15).",
-      "STEWARDSHIP MINISTRY REPORT"
-    ],
-    "from": "19yava6",
-    "tpl": [
-      "1. __________ and ________ by example . . .",
-      "a. with ______________ (8a)",
-      "b. with _______ (8b)",
-      "c. with ________ (9a)",
-      "d. with ___________ (9b)",
-      "2. Finish well what you ___________ (10-11a) . . .",
-      "a. with _______________ (11b)",
-      "b. with ____________ (12)",
-      "3. In ______________, share your _______________ and share your _________________ (13-15).",
-      "STEWARDSHIP MINISTRY REPORT"
-    ],
-    "words": [
-      null,
-      null,
-      "GGG"
-    ]
-  },
-  {
-    "type": "words",
-    "id": "lords-table"
-  },
-  {
     "type": "song",
-    "slug": "thou-who-wast-rich-beyond-all-splendor",
-    "waitsFor": "XCkjAjj8kxQ|rs3rt1",
+    "slug": "may-the-mind-of-christ-my-savior",
+    "waitsFor": "Y_ZBhSxWots|phrkd9",
     "waitsRead": true,
     "waits": [
       {
         "slide": 0,
-        "text": "Thou Who Wast Rich beyond All Splendor",
-        "until": 20.4,
+        "text": "May the Mind of Christ My Savior",
+        "until": 27.5,
         "intro": true,
         "auto": true,
         "from": 0
-      },
-      {
-        "slide": 2,
-        "text": "All for love's sake becamest poor",
-        "until": 80.2,
-        "auto": true,
-        "from": 72.1
-      }
-    ]
-  },
-  {
-    "type": "song",
-    "slug": "when-i-survey-the-wondrous-cross",
-    "waitsFor": "tRfcehP0SLU|f2f94n",
-    "waitsRead": true,
-    "waits": [
-      {
-        "slide": 0,
-        "text": "When I Survey the Wondrous Cross",
-        "until": 39.9,
-        "intro": true,
-        "auto": true,
-        "from": 0
-      },
-      {
-        "slide": 2,
-        "text": "And poor content on all my pride",
-        "until": 80.7,
-        "auto": true,
-        "from": 72.8
-      },
-      {
-        "slide": 6,
-        "text": "Or thorns compose so rich a crown",
-        "until": 163.3,
-        "auto": true,
-        "from": 149.5
       }
     ]
   },
   {
     "type": "prayer",
-    "who": "Quaid Barnett"
+    "who": "Michael Hooks"
   },
   {
     "type": "song",
     "slug": "the-king-of-glory-psalm-24",
     "after": true,
-    "start": 40
+    "start": 24
   }
 ];
 
