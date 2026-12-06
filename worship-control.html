@@ -623,11 +623,11 @@
         }
         if (rem != null && rem > 0) {
           var total = sl.waitFrom != null ? sl.waitUntil - LEAD - sl.waitFrom : 0;
-          show('hold', 'Instrumental break. Next lyrics in', clock(Math.ceil(rem)), false, total > 0 ? rem / total : null);
+          show('hold', sl.title ? 'The song is starting. First lyrics in' : 'Instrumental break. Next lyrics in', clock(Math.ceil(rem)), false, total > 0 ? rem / total : null);
           if (nx) nx.classList.add('holding'); return;
         }
         if (nx) nx.classList.remove('holding');
-        if (rem != null && rem > -4) { show('go', 'The break is over', 'Next lyrics now', true, null); return; }
+        if (rem != null && rem > -4) { show('go', sl.title ? 'The singing starts' : 'The break is over', sl.title ? 'First lyrics now' : 'Next lyrics now', true, null); return; }
         if (sl && sl.wait && rem == null) { show('hold', 'Instrumental break after this slide', 'Wait for the singing', true, null); return; }
         box.className = 'wait-timer'; box.dataset.k = '';
       }

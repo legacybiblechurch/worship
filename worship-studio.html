@@ -144,6 +144,11 @@
     .wz-mark-note { min-height: 20px; font-size: 13px; color: var(--ink-dim); margin-top: 10px; font-variant-numeric: tabular-nums; }
     .wz-mark-note button { font: inherit; color: var(--ink-dim); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
     .wz-mark-note button:hover { color: var(--ink); }
+    .wz-first { font: inherit; font-size: 13.5px; font-weight: 500; color: var(--ink); background: none; border: 1px solid var(--edge); border-radius: 999px; padding: 9px 20px; margin-top: 4px; cursor: pointer; transition: background .2s ease, border-color .2s ease; }
+    .wz-first:hover { background: #1f1f1f; border-color: #4a4a4a; }
+    .wz-first[hidden] { display: none; }
+    .wz-first:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .ap.wz > p b { color: var(--ink); font-weight: 600; }
     .wz-ask { width: min(540px, 100%); margin-top: 18px; display: flex; flex-direction: column; align-items: center; }
     .wz-ask-h { font-size: 16px; font-weight: 600; }
     .wz-ask-p { font-size: 13px; color: var(--ink-dim); margin-top: 4px; font-variant-numeric: tabular-nums; }
@@ -3105,20 +3110,34 @@
       }
       main.innerHTML = head0 + apOpen(itemTitle(it), 'Instrumental breaks') +
         '<p>A break is a part of the song with music and no singing. On Sunday a countdown shows when the next lyrics go up.</p>' +
-        '<p>Play the song. Press the button when a break starts and again when the singing starts.</p>' +
+        '<p id="pzHow"></p>' +
         '<div class="wz-player"><div id="pzPlayer"></div></div><div class="wz-clock" id="pzTime">0:00</div>' +
-        '<div class="wz-mark" id="pzMark"><button class="wz-stamp" id="pzStamp" type="button">Break starts here</button><div class="wz-mark-note" id="pzNote"></div></div>' +
+        '<div class="wz-mark" id="pzMark"><button class="wz-stamp" id="pzStamp" type="button">Break starts here</button><div class="wz-mark-note" id="pzNote"></div><button class="wz-first" id="pzFirst" type="button">First words start here</button></div>' +
         '<div class="wz-ask" id="pzAsk" hidden></div>' +
         '<div class="wz-facts" id="pzList"></div>' +
         '<div class="ap-btns"><button class="btn primary" id="pzDone" type="button">Done</button></div></div>';
-      var stamp = byId('pzStamp'), note = byId('pzNote'), ask = byId('pzAsk'), mark = byId('pzMark');
+      var stamp = byId('pzStamp'), note = byId('pzNote'), ask = byId('pzAsk'), mark = byId('pzMark'), firstBtn = byId('pzFirst');
+      // the music before the first words is one press: it runs from the start of the recording to that moment
+      function hasIntro() { return tidyWaits(it).some(function (w) { return w.intro; }); }
+      firstBtn.onclick = function () {
+        var t = pzNow();
+        if (t == null) { toast('The recording is still loading.', 'err'); return; }
+        t = Math.round(t * 10) / 10;
+        if (t < 3) { toast('Play the song. Press when the first words are sung.', 'err'); return; }
+        pauseTimings(it.slug).then(function (lines) {
+          if (!document.body.contains(stamp)) return;
+          var got = null; try { got = pauseSlideFor(pauseAlign(slides, lines), slides, 0, t); } catch (e) {}
+          if (!got || !got.intro) { toast('The first words are sung before that point. Nothing was added.', 'err'); return; }
+          setBreak(got.slide, 0, t, true); face(); paintList(got.slide);
+        });
+      };
       pzStart = null;
       function paintList(fresh) {
         var box = byId('pzList'); if (!box) return;
         var ws = tidyWaits(it);
         box.innerHTML = '<div class="wz-facts-h">Breaks in this song</div>';
         ws.forEach(function (w) {
-          var row = breakRow(w, 'Remove', function () { it.waits = (it.waits || []).filter(function (x) { return x.slide !== w.slide; }); if (!it.waits.length) delete it.waits; touched(); paintList(); });
+          var row = breakRow(w, 'Remove', function () { it.waits = (it.waits || []).filter(function (x) { return x.slide !== w.slide; }); if (!it.waits.length) delete it.waits; touched(); face(); paintList(); });
           if (fresh === w.slide) row.classList.add('fresh');
           box.appendChild(row);
         });
@@ -3127,6 +3146,9 @@
       function face() {
         stamp.textContent = pzStart == null ? 'Break starts here' : 'Singing starts here';
         stamp.classList.toggle('live', pzStart != null);
+        var intro = hasIntro();
+        firstBtn.hidden = pzStart != null || intro;
+        byId('pzHow').innerHTML = 'Play the song. ' + (intro ? '' : 'Press <b>First words start here</b> when the singing begins. After that press ') + (intro ? 'Press ' : '') + '<b>Break starts here</b> when a break starts and again when the singing starts.';
         note.innerHTML = '';
         if (pzStart == null) return;
         note.appendChild(document.createTextNode('Break started at ' + mmss(pzStart) + '. '));
@@ -3137,7 +3159,7 @@
         try { pzPlayer.pauseVideo(); } catch (e) {}
         mark.hidden = true; ask.hidden = false;
         ask.innerHTML = '<div class="wz-ask-h">What is sung right before this break?</div><div class="wz-ask-p">The break from ' + mmss(f) + ' to ' + mmss(u) + '</div><div class="wz-pick" id="pzPick"></div><div class="ap-btns"><button class="btn quiet" id="pzNo" type="button">Cancel this break</button></div>';
-        pickList(byId('pzPick'), function (i, intro) { setBreak(i, intro ? 0 : f, u, intro); askDone(); paintList(i); });
+        pickList(byId('pzPick'), function (i, intro) { setBreak(i, intro ? 0 : f, u, intro); askDone(); face(); paintList(i); });
         byId('pzNo').onclick = askDone;
         try { ask.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
       }
@@ -3152,7 +3174,7 @@
           if (!document.body.contains(stamp)) return;
           var got = null; try { got = pauseSlideFor(pauseAlign(slides, lines), slides, f, u); } catch (e) {}
           if (got && got.none) { toast('No lyrics come after that point. Nothing was added.', 'err'); return; }
-          if (got) { setBreak(got.slide, got.intro ? 0 : f, u, got.intro); paintList(got.slide); return; }
+          if (got) { setBreak(got.slide, got.intro ? 0 : f, u, got.intro); face(); paintList(got.slide); return; }
           askSlide(f, u);
         });
       };
