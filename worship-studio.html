@@ -154,6 +154,13 @@
     .wz-ask-p { font-size: 13px; color: var(--ink-dim); margin-top: 4px; font-variant-numeric: tabular-nums; }
     .wz-ask .wz-pick { margin-top: 14px; }
     .wz-fact.fresh { animation: wzFresh 1.8s ease; }
+    .wz-fact button + button { margin-left: 4px; }
+    .wz-fact button.strong { color: var(--ink); font-weight: 600; }
+    .wz-edit { display: flex; align-items: center; gap: 8px; margin-top: 7px; font-size: 12.5px; color: var(--ink-dim); flex-wrap: wrap; }
+    .wz-t { font: inherit; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--ink); background: var(--bg); border: 1px solid var(--edge); border-radius: 8px; padding: 6px 8px; width: 68px; text-align: center; }
+    .wz-t:focus { outline: none; border-color: var(--gold); }
+    .wz-t:disabled { opacity: .5; }
+    .wz-t + span { margin-left: 8px; }
     @keyframes wzFresh { from { background: rgba(201,168,76,0.16); } to { background: transparent; } }
     .wz-facts-note { font-size: 12.5px; color: var(--ink-dim); margin-top: 8px; }
     /* a step arrives quickly, and a screen that only redraws itself does not arrive again */
@@ -3132,12 +3139,42 @@
         });
       };
       pzStart = null;
+      var editing = -1;      // the slide of the break whose times are being typed
+      // a break's two times typed in place. Only a time that was really changed is written, so one that was
+      // found to the tenth of a second is not rounded by opening and saving it
+      function editRow(w) {
+        var row = el('div', 'wz-fact editing'); row.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 12.2V3.6l7-1.6v8.6"/><circle cx="4.2" cy="12.2" r="1.8"/><circle cx="11.2" cy="10.6" r="1.8"/></svg>');
+        var tx = el('div', 'tx'); tx.appendChild(el('b', '', w.intro ? 'Beginning of the song' : 'After “' + w.text + '”'));
+        var line = el('div', 'wz-edit');
+        function box(v, label, off) { var i = document.createElement('input'); i.className = 'wz-t'; i.autocomplete = 'off'; i.inputMode = 'numeric'; i.value = v; i.setAttribute('aria-label', label); i.disabled = !!off; return i; }
+        var f0 = w.from != null ? mmss(w.from) : '', u0 = w.until ? mmss(w.until) : '';
+        var fi = box(f0, 'Break starts', w.intro), ui = box(u0, 'Break ends');
+        line.appendChild(el('span', '', 'Starts')); line.appendChild(fi); line.appendChild(el('span', '', 'Ends')); line.appendChild(ui);
+        tx.appendChild(line); row.appendChild(tx);
+        function save() {
+          var f = fi.value.trim() === f0 ? (w.from != null ? w.from : null) : readTime(fi.value), u = ui.value.trim() === u0 ? (w.until || null) : readTime(ui.value);
+          if (w.intro) f = 0;
+          if (f == null || u == null) { toast('Type each time like 1:20.', 'err'); return; }
+          if (u - f < 1) { toast('The end has to come after the start.', 'err'); return; }
+          (it.waits || []).forEach(function (x) { if (x.slide === w.slide) { x.from = f; x.until = u; delete x.auto; } });
+          editing = -1; touched(); paintList(w.slide);
+        }
+        function keys(e) { if (e.key === 'Enter') { e.preventDefault(); save(); } else if (e.key === 'Escape') { e.preventDefault(); editing = -1; paintList(); } }
+        fi.onkeydown = keys; ui.onkeydown = keys;
+        var sv = el('button', 'strong', 'Save'); sv.type = 'button'; sv.onclick = save; row.appendChild(sv);
+        var cn = el('button', '', 'Cancel'); cn.type = 'button'; cn.onclick = function () { editing = -1; paintList(); }; row.appendChild(cn);
+        setTimeout(function () { var t = w.intro ? ui : fi; try { t.focus(); t.select(); } catch (e) {} }, 60);
+        return row;
+      }
       function paintList(fresh) {
         var box = byId('pzList'); if (!box) return;
         var ws = tidyWaits(it);
         box.innerHTML = '<div class="wz-facts-h">Breaks in this song</div>';
         ws.forEach(function (w) {
+          if (editing === w.slide) { box.appendChild(editRow(w)); return; }
           var row = breakRow(w, 'Remove', function () { it.waits = (it.waits || []).filter(function (x) { return x.slide !== w.slide; }); if (!it.waits.length) delete it.waits; touched(); face(); paintList(); });
+          var ed = el('button', '', 'Edit'); ed.type = 'button'; ed.onclick = function () { editing = w.slide; paintList(); };
+          row.insertBefore(ed, row.lastChild);
           if (fresh === w.slide) row.classList.add('fresh');
           box.appendChild(row);
         });
