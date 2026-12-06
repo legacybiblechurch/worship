@@ -190,6 +190,8 @@
 
   <div id="stage">
   <div id="plate"><div id="lines"></div></div>
+  <!-- a picture from the order of service (a report, a graph): it fills the stream the way it fills the TV -->
+  <div id="pic" style="position:fixed;inset:0;z-index:1;background:#000;opacity:0;pointer-events:none;transition:opacity .5s ease"><img alt="" style="width:100%;height:100%;object-fit:contain;display:block"></div>
 
   <div id="card">
     <div id="board">
@@ -299,7 +301,20 @@
       setTimeout(function () { document.body.classList.toggle('third', third); if (plate.classList.contains('on')) fit(); }, 290);
       return 300;
     }
+    // a picture slide: the people watching at home see the same page the room sees
+    var picEl = document.getElementById('pic'), picImg = picEl.querySelector('img'), picTry = null, picNow = '';
+    function picShow(src) {
+      clearTimeout(picTry);
+      if (!src) { picNow = ''; picEl.style.opacity = '0'; return; }
+      if (src !== picNow) { picNow = src; picImg.src = src; }
+      picEl.style.opacity = '1';
+    }
+    picImg.onerror = function () { var s = picNow; if (!s) return; picTry = setTimeout(function () { if (picNow === s) picImg.src = s + (s.indexOf('?') < 0 ? '?' : '&') + 'r=' + Date.now(); }, 4000); };
     function apply(st) {
+      var ps = null;
+      try { ps = st && !st.blank && st.songIndex != null && SONGS[st.songIndex] ? SONGS[st.songIndex].slides[st.slideIndex] : null; } catch (e) { ps = null; }
+      picShow(ps && ps.pic ? ps.pic : '');
+      if (ps && ps.pic) return hide();
       if (!st || st.blank || st.songIndex == null) return hide();
       var song = SONGS[st.songIndex], slide = song && song.slides[st.slideIndex];
       if (!slide || slide.logo || !slide.lines || !slide.lines.length) return hide();   // a video cue or logo slot: camera
