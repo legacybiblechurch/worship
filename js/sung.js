@@ -141,4 +141,5 @@ window.SUNG_SONGS = [
   'may-the-peoples-praise-you',
   'thou-who-wast-rich-beyond-all-splendor',
   'when-i-survey-the-wondrous-cross',
+  'may-the-mind-of-christ-my-savior',
 ];
