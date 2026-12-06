@@ -61,15 +61,27 @@ window.WORSHIP_SERVICE = [
   {
     "type": "song",
     "slug": "to-god-be-the-glory",
-    "waitsFor": "0IRrqCCkkFo|4ncoqq",
+    "waitsFor": "0IRrqCCkkFo|1otd54h",
     "waitsRead": true,
     "waits": [
       {
+        "slide": 0,
+        "text": "To God Be the Glory",
+        "until": 23.4,
+        "intro": true,
+        "from": 0
+      },
+      {
+        "slide": 5,
+        "text": "Great things He hath done",
+        "until": 82.4,
+        "from": 77.1
+      },
+      {
         "slide": 10,
         "text": "Great things He hath done",
-        "until": 140.3,
-        "auto": true,
-        "from": 133.3
+        "until": 140.2,
+        "from": 135.2
       }
     ]
   },
@@ -88,6 +100,21 @@ window.WORSHIP_SERVICE = [
     ],
     "from": "1k88f4",
     "who": "Todd Barnett"
+  },
+  {
+    "type": "picture",
+    "title": "",
+    "pics": [
+      "pictures/2026-12-06-lnb3ex-1.jpg",
+      "pictures/2026-12-06-lnb3ex-2.jpg",
+      "pictures/2026-12-06-lnb3ex-3.jpg",
+      "pictures/2026-12-06-lnb3ex-4.jpg",
+      "pictures/2026-12-06-lnb3ex-5.jpg",
+      "pictures/2026-12-06-lnb3ex-6.jpg",
+      "pictures/2026-12-06-lnb3ex-7.jpg",
+      "pictures/2026-12-06-lnb3ex-8.jpg",
+      "pictures/2026-12-06-lnb3ex-9.jpg"
+    ]
   },
   {
     "type": "words",
@@ -110,25 +137,53 @@ window.WORSHIP_SERVICE = [
       {
         "slide": 3,
         "text": "Let them flow in ceaseless praise.",
-        "until": 42.8,
-        "auto": true,
-        "from": 35.8
+        "until": 40.5,
+        "from": 36.3
       }
     ]
   },
   {
     "type": "song",
     "slug": "may-the-mind-of-christ-my-savior",
-    "waitsFor": "Y_ZBhSxWots|phrkd9",
+    "waitsFor": "urM41uP8hVU|1s1y652",
     "waitsRead": true,
     "waits": [
       {
-        "slide": 0,
-        "text": "May the Mind of Christ My Savior",
-        "until": 27.5,
+        "slide": 1,
+        "text": "Live in me from day to day",
+        "until": 9,
         "intro": true,
-        "auto": true,
         "from": 0
+      },
+      {
+        "slide": 2,
+        "text": "and pow'r controlling all I do and say",
+        "until": 38,
+        "from": 30
+      },
+      {
+        "slide": 3,
+        "text": "So that all may see I triumph only through His pow'r",
+        "until": 68,
+        "from": 59
+      },
+      {
+        "slide": 4,
+        "text": "to comfort sick and sorrowing",
+        "until": 96,
+        "from": 86.8
+      },
+      {
+        "slide": 5,
+        "text": "Him exalting, self abasing this is victory",
+        "until": 134,
+        "from": 114.5
+      },
+      {
+        "slide": 6,
+        "text": "Looking only unto Jesus as I onward go",
+        "until": 163,
+        "from": 153.9
       }
     ]
   },
@@ -138,9 +193,9 @@ window.WORSHIP_SERVICE = [
   },
   {
     "type": "song",
-    "slug": "the-king-of-glory-psalm-24",
+    "slug": "only-a-holy-god",
     "after": true,
-    "start": 24
+    "start": 17
   }
 ];
 
