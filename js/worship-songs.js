@@ -8,5 +8,5 @@ window.WORSHIP_SETLIST = [
   'to-god-be-the-glory',
   'take-my-life-and-let-it-be',
   'may-the-mind-of-christ-my-savior',
-  'only-a-holy-god',
+  'amazing-grace',
 ];
