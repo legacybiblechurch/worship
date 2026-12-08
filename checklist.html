@@ -265,8 +265,8 @@
       if (step === 0) {
         main.innerHTML = '<div class="k">New item</div><h2>Is it something to fix or something to do?</h2>' +
           '<p>Each kind has its own list so it is easy to find later.</p>' +
-          '<div class="pick"><button type="button" data-kind="fix" class="' + (k === 'fix' ? 'on' : '') + '"><b>Something to fix</b><small>It broke or it did not work the way it should.</small></button>' +
-          '<button type="button" data-kind="do" class="' + (k === 'do' ? 'on' : '') + '"><b>Something to do</b><small>A job that still needs doing.</small></button></div>';
+          '<div class="pick"><button type="button" data-kind="fix" class="' + (k === 'fix' ? 'on' : '') + '"><b>To fix</b></button>' +
+          '<button type="button" data-kind="do" class="' + (k === 'do' ? 'on' : '') + '"><b>To do</b></button></div>';
       } else if (step === 1) {
         main.innerHTML = '<div class="k">' + KIND[k] + '</div><h2>' + (k === 'fix' ? 'What needs fixing?' : 'What needs doing?') + '</h2>' +
           '<input class="in" id="qText" maxlength="200" autocomplete="off" enterkeyhint="next" aria-label="' + (k === 'fix' ? 'What needs fixing' : 'What needs doing') + '" value="' + esc(draft.text) + '">';
