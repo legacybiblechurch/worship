@@ -269,7 +269,6 @@
           '<button type="button" data-kind="do" class="' + (k === 'do' ? 'on' : '') + '"><b>Something to do</b><small>A job that still needs doing.</small></button></div>';
       } else if (step === 1) {
         main.innerHTML = '<div class="k">' + KIND[k] + '</div><h2>' + (k === 'fix' ? 'What needs fixing?' : 'What needs doing?') + '</h2>' +
-          '<p>Write it so it still makes sense when you read it next week.</p>' +
           '<input class="in" id="qText" maxlength="200" autocomplete="off" enterkeyhint="next" aria-label="' + (k === 'fix' ? 'What needs fixing' : 'What needs doing') + '" value="' + esc(draft.text) + '">';
         var q = el('qText'); q.oninput = function () { draft.text = q.value; nextB.disabled = !q.value.trim(); };
         focusSoon(q);
