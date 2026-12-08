@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>if (location.protocol === "http:" && /legacybiblechurch\.com$/.test(location.hostname)) location.replace("https:" + location.href.slice(5));</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Checklist · Legacy Bible Church</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="back.css">
+  <style>
+    /* THE CHECKLIST. Built from the Worship Studio's design system: the same neutrals, gold only as a thin line,
+       one question on a screen. The list is home. Adding a thing and going through the list are both guided,
+       one screen at a time, the way setting Sunday is. */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0e0e0e; --panel: #141414; --panel-2: #1c1c1c; --plate: #1f1f1f; --line: #2a2a2a; --line-soft: #202020; --edge: #363636;
+      --ink: #efefef; --ink-dim: #9a9a9a; --ink-faint: #6a6a6a;
+      --gold: #c9a84c; --gold-hi: #f0d585; --good: #7bb37e; --warn: #d8a657; --bad: #d98a7a;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    html { -webkit-text-size-adjust: 100%; height: 100%; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--font); line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100%; min-height: 100dvh; display: flex; flex-direction: column; }
+    button, input, textarea { font: inherit; }
+    [hidden] { display: none !important; }
+
+    /* the top: Home on the list. On a guided screen it is the progress line and the step's name */
+    #top { flex-shrink: 0; padding: 14px 22px 0; }
+    .bar { height: 2px; border-radius: 2px; background: var(--line); margin-bottom: 13px; }
+    .bar i { display: block; height: 100%; width: 0; border-radius: 2px; background: linear-gradient(90deg, rgba(201,168,76,0.25), var(--gold) 60%, var(--gold-hi)); box-shadow: 0 0 12px rgba(240,213,133,0.4); transition: width .5s cubic-bezier(.2,.8,.2,1); }
+    .count { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+    #top .lbc-back { margin-bottom: 0; }
+    body.is-ask #top { padding-bottom: 13px; border-bottom: 1px solid var(--line); }
+
+    /* one screen: everything centred in one column, the parts rising in one after another */
+    .ap { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 30px 20px 48px; position: relative; overflow-x: hidden; min-height: 0; }
+    body.is-ask .ap { justify-content: center; justify-content: safe center; padding-top: 36px; }
+    .ap::before { content: ''; position: absolute; left: 50%; top: 0; width: 720px; height: 360px; margin-left: -360px; background: radial-gradient(closest-side, rgba(201,168,76,0.14), transparent); pointer-events: none; opacity: 0; animation: glow .9s ease forwards; }
+    @keyframes glow { to { opacity: 1; } }
+    .ap > * { position: relative; flex-shrink: 0; opacity: 0; animation: rise .42s cubic-bezier(.2,.8,.2,1) forwards; }
+    .ap > :nth-child(1) { animation-delay: 0s; } .ap > :nth-child(2) { animation-delay: .05s; } .ap > :nth-child(3) { animation-delay: .1s; }
+    .ap > :nth-child(4) { animation-delay: .15s; } .ap > :nth-child(5) { animation-delay: .2s; } .ap > :nth-child(n+6) { animation-delay: .25s; }
+    @keyframes rise { from { opacity: 0; translate: 0 6px; } to { opacity: 1; translate: 0 0; } }
+    .ap.still > *, .ap.still::before { animation: none !important; opacity: 1 !important; }
+
+    .k { font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+    h2 { font-size: 24px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.32; max-width: 580px; margin-top: 14px; text-wrap: balance; overflow-wrap: anywhere; }
+    .ap > p { font-size: 14.5px; color: var(--ink-dim); max-width: 46ch; margin-top: 12px; }
+    .ap > p.note { font-size: 15.5px; color: var(--ink); max-width: 52ch; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .ap > p.stat { font-size: 13.5px; font-weight: 600; color: var(--good); }
+
+    /* buttons. Nothing is filled with flat gold: the main button is a dark plate with the gold line travelling round its edge */
+    .btn { font-size: 13px; font-weight: 500; background: var(--panel-2); color: var(--ink); border: 1px solid var(--edge); padding: 9px 18px; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: background .2s ease, border-color .2s ease, transform .15s ease; -webkit-tap-highlight-color: transparent; }
+    .btn:hover { background: #262626; border-color: #4a4a4a; }
+    .btn:active:not(:disabled) { transform: scale(.97); }
+    .btn:focus-visible, .tick:focus-visible, .pick button:focus-visible, .ed:focus-visible, .donehead:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .btn.plain { border-radius: 7px; padding: 12px 18px; }
+    .btn.quiet { background: none; border-color: transparent; color: var(--ink-dim); }
+    .btn.quiet:hover { color: var(--ink); border-color: var(--line); background: none; }
+    .btn.danger { color: var(--bad); }
+    .btn.danger:hover { color: var(--bad); border-color: rgba(217,138,122,0.4); }
+    @property --trace-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+    @keyframes trace-spin { to { --trace-angle: 360deg; } }
+    .btn.main { position: relative; font-size: 15px; font-weight: 600; background: var(--plate); padding: 13px 28px; border-radius: 9px; }
+    .btn.main::after { content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none;
+      background: conic-gradient(from var(--trace-angle), transparent 0deg, transparent 235deg, rgba(201,168,76,0.35) 295deg, var(--gold-hi) 345deg, transparent 360deg); animation: trace-spin 5s linear infinite;
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+    .btn.main:hover { background: #282828; box-shadow: 0 12px 30px -14px rgba(0,0,0,0.85); }
+    .btn.main:disabled { background: transparent; color: var(--ink-faint); border-color: var(--line); box-shadow: none; cursor: default; }
+    .btn.main:disabled::after { display: none; }
+    .btn.main.big { width: min(420px, 100%); margin-top: 26px; border-radius: 12px; }
+    .row { display: flex; gap: 10px; margin-top: 26px; flex-wrap: wrap; justify-content: center; }
+    .row .btn { font-size: 14.5px; padding: 12px 24px; }
+    .row .btn.strong { font-weight: 600; }
+    .ap > .btn.walk { margin-top: 22px; }
+
+    /* the lists: a small name, then one card of rows */
+    .grp { width: min(540px, 100%); margin-top: 30px; text-align: left; }
+    .grp + .grp { margin-top: 22px; }
+    .grp-h { display: flex; align-items: baseline; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); padding: 0 4px 8px; }
+    .grp-h span { margin-left: auto; font-weight: 600; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .it { display: flex; align-items: flex-start; gap: 6px; padding: 13px 16px 13px 12px; border-top: 1px solid var(--line-soft); }
+    .it:first-child { border-top: 0; }
+    .it .tx { flex: 1; min-width: 0; padding-top: 1px; }
+    .it b { display: block; font-size: 15px; font-weight: 600; line-height: 1.42; overflow-wrap: anywhere; transition: color .3s ease; }
+    .it small { display: block; font-size: 13px; line-height: 1.5; color: var(--ink-dim); margin-top: 3px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .ed { flex-shrink: 0; font-size: 13px; color: var(--ink-dim); background: none; border: 0; padding: 4px 2px; margin-top: 1px; cursor: pointer; border-radius: 4px; }
+    .ed:hover { color: var(--ink); text-decoration: underline; }
+    /* the tick: a ring that fills with a drawn check */
+    .tick { flex-shrink: 0; width: 40px; height: 40px; margin: -8px 0 -8px -4px; display: grid; place-items: center; background: none; border: 0; border-radius: 50%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .tick i { width: 23px; height: 23px; border-radius: 50%; border: 1.5px solid #4a4a4a; display: grid; place-items: center; transition: border-color .2s ease, transform .15s ease; }
+    .tick:hover i { border-color: var(--gold); }
+    .tick:active i { transform: scale(.9); }
+    .tick svg { width: 12px; height: 12px; fill: none; stroke: var(--good); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset .3s ease .04s; }
+    .it.done .tick i { border-color: var(--good); }
+    .it.done .tick svg { stroke-dashoffset: 0; }
+    .it.done b { color: var(--ink-dim); font-weight: 500; text-decoration: line-through; text-decoration-color: var(--ink-faint); }
+    .it.done small { color: var(--ink-faint); }
+    .it.fresh { animation: fresh 1.8s ease; }
+    @keyframes fresh { from { background: rgba(201,168,76,0.16); } to { background: transparent; } }
+
+    /* fields */
+    .in { width: min(480px, 100%); margin-top: 26px; font-size: 17px; text-align: center; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 15px 17px; outline: none; transition: border-color .25s ease, box-shadow .25s ease; }
+    .in:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(201,168,76,0.13); }
+    .in::placeholder { color: var(--ink-faint); }
+    textarea.in { resize: none; line-height: 1.5; }
+    /* two answers on the screen itself */
+    .pick { width: min(480px, 100%); margin-top: 26px; display: flex; flex-direction: column; gap: 8px; }
+    .pick button { text-align: left; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 14px 17px; cursor: pointer; transition: border-color .2s ease, background .2s ease; -webkit-tap-highlight-color: transparent; }
+    .pick button:hover { border-color: var(--gold); }
+    .pick button.on { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(201,168,76,0.12); }
+    .pick b { display: block; font-size: 15.5px; font-weight: 600; }
+    .pick small { display: block; font-size: 13px; color: var(--ink-dim); margin-top: 2px; }
+
+    /* a row being changed */
+    .it.editing { display: block; padding: 14px 16px 14px; background: #121212; }
+    .it.editing label { display: block; font-size: 12.5px; color: var(--ink-dim); margin: 12px 0 5px; }
+    .it.editing label:first-child { margin-top: 0; }
+    .it.editing .in { width: 100%; margin-top: 0; font-size: 15px; text-align: left; padding: 11px 13px; border-radius: 10px; background: var(--bg); border-color: var(--edge); }
+    .it.editing .in:focus { border-color: var(--gold); }
+    .seg { display: inline-flex; margin-top: 12px; border: 1px solid var(--edge); border-radius: 999px; padding: 3px; gap: 2px; }
+    .seg button { font-size: 13px; font-weight: 500; color: var(--ink-dim); background: none; border: 0; border-radius: 999px; padding: 6px 15px; cursor: pointer; }
+    .seg button.on { background: #2a2a2a; color: var(--ink); }
+    .edrow { display: flex; align-items: center; gap: 6px; margin-top: 14px; }
+    .edrow .sp { flex: 1; }
+
+    /* what is done already: closed until it is asked for */
+    .donehead { display: flex; align-items: center; gap: 8px; width: min(540px, 100%); margin-top: 30px; padding: 8px 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); background: none; border: 0; cursor: pointer; text-align: left; border-radius: 6px; }
+    .donehead:hover { color: var(--ink-dim); }
+    .donehead svg { width: 12px; height: 12px; margin-left: auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s ease; }
+    .donehead[aria-expanded="true"] svg { transform: rotate(180deg); }
+    .ap > .card.donecard { width: min(540px, 100%); text-align: left; }
+    .ap > .btn.clear { margin-top: 12px; }
+    .sync { min-height: 20px; max-width: 46ch; margin-top: 30px; font-size: 12.5px; color: var(--ink-faint); }
+    .sync.warn { color: var(--warn); }
+    .sync .btn { display: inline-block; margin-top: 12px; text-decoration: none; }
+
+    /* the bottom of a guided screen: Back on the left, the one button that moves on on the right */
+    #foot { flex-shrink: 0; display: none; align-items: center; gap: 12px; padding: 12px 22px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--panel); position: sticky; bottom: 0; }
+    body.is-ask #foot { display: flex; }
+    #foot .sp { flex: 1; }
+
+    #toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 16px); display: flex; align-items: center; gap: 14px; max-width: calc(100% - 28px); background: var(--panel-2); border: 1px solid var(--edge); border-radius: 10px; padding: 11px 16px; font-size: 13.5px; box-shadow: 0 18px 40px -12px rgba(0,0,0,0.7); opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease; z-index: 60; }
+    #toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+    #toast button { font-size: 13.5px; font-weight: 600; color: var(--gold-hi); background: none; border: 0; cursor: pointer; padding: 2px; }
+
+    @media (max-width: 520px) {
+      #top { padding: 12px 14px 0; }
+      .ap { padding: 22px 14px 40px; }
+      h2 { font-size: 22px; }
+      #foot { padding-left: 14px; padding-right: 14px; }
+      #next { flex: 1; }
+      #foot .sp { display: none; }
+      .row { width: 100%; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ap > *, .ap::before { animation: none !important; opacity: 1 !important; }
+      .bar i, .btn, .tick svg { transition: none; }
+      .btn.main::after { animation: none; background: linear-gradient(118deg, transparent 30%, rgba(201,168,76,0.38) 58%, var(--gold-hi) 80%, rgba(201,168,76,0.45) 100%); }
+    }
+  </style>
+</head>
+<body class="is-list">
+  <div id="top">
+    <div class="bar" id="bar" hidden><i id="barFill"></i></div>
+    <a class="lbc-back" id="home" href="worship.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>Home</a>
+    <div class="count" id="count" hidden></div>
+  </div>
+  <main class="ap" id="main"></main>
+  <div id="foot"><button type="button" class="btn plain" id="back">Back</button><button type="button" class="btn plain quiet" id="out" hidden>See the whole list</button><span class="sp"></span><button type="button" class="btn main" id="next"></button></div>
+  <div id="toast" role="status" aria-live="polite"><span id="toastT"></span><button type="button" id="toastU">Undo</button></div>
+
+  <script>
+  (function () {
+    'use strict';
+    // The list is one small file on its own branch of the worship repo, so ticking a thing never rebuilds the website.
+    // Every change is kept on this device first and then shared through the same connection the Studio uses.
+    var REPO = 'legacybiblechurch/worship', BRANCH = 'checklist', PATH = 'checklist.json', TOKEN_KEY = 'lbc-gh-token', LS = 'lbc-checklist';
+    var KIND = { fix: 'To fix', 'do': 'To do' };
+    var CHECK = '<i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.4 6.6 11.6 12.8 4.8"/></svg></i>';
+    var main = el('main'), nextB = el('next'), backB = el('back'), outB = el('out');
+    var items = [], view = 'list', draft = null, step = 0, walk = null, editing = null, showDone = false, fresh = null;
+
+    function el(id) { return document.getElementById(id); }
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function token() { try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; } }
+    function load() { try { var d = JSON.parse(localStorage.getItem(LS) || 'null'); items = d && Array.isArray(d.items) ? d.items : []; } catch (e) { items = []; } }
+    function keep() { try { localStorage.setItem(LS, JSON.stringify({ items: items })); } catch (e) {} }
+    function byId(id) { for (var i = 0; i < items.length; i++) if (items[i].id === id) return items[i]; return null; }
+    function live() { return items.filter(function (x) { return !x.gone; }); }
+    function openItems(kind) { return live().filter(function (x) { return !x.done && (!kind || x.kind === kind); }).sort(function (a, b) { return (a.made || 0) - (b.made || 0); }); }
+    function doneItems() { return live().filter(function (x) { return x.done; }).sort(function (a, b) { return b.done - a.done; }); }
+    function touch(it) { it.at = Date.now(); keep(); queueSync(); }
+    function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+    function things(n) { return n + (n === 1 ? ' thing' : ' things'); }
+
+    // ───────────── the frame every screen sits in
+    function frame(o) {
+      var ask = !!o.count;
+      document.body.className = ask ? 'is-ask' : 'is-list';
+      el('home').hidden = ask; el('bar').hidden = !ask; el('count').hidden = !ask;
+      el('count').textContent = o.count || '';
+      el('barFill').style.width = Math.round((o.pct || 0) * 100) + '%';
+      backB.hidden = !o.back; backB.textContent = o.back || '';
+      outB.hidden = !o.out;
+      nextB.hidden = !o.next; nextB.textContent = o.next || ''; nextB.disabled = !!o.off;
+      main.className = 'ap' + (o.still ? ' still' : '');
+      if (!o.still) { main.scrollTop = 0; window.scrollTo(0, 0); }
+    }
+
+    // ───────────── the list
+    function row(it) {
+      if (editing === it.id) return editor(it);
+      return '<div class="it' + (it.done ? ' done' : '') + (fresh === it.id ? ' fresh' : '') + '" data-id="' + it.id + '">' +
+        '<button type="button" class="tick" data-act="tick" aria-pressed="' + (it.done ? 'true' : 'false') + '" aria-label="' + (it.done ? 'Put back on the list: ' : 'Tick off: ') + esc(it.text) + '">' + CHECK + '</button>' +
+        '<div class="tx"><b>' + esc(it.text) + '</b>' + (it.note ? '<small>' + esc(it.note) + '</small>' : '') + '</div>' +
+        (it.done ? '' : '<button type="button" class="ed" data-act="edit">Edit</button>') + '</div>';
+    }
+    function editor(it) {
+      return '<div class="it editing" data-id="' + it.id + '">' +
+        '<label for="edText">What it is</label><input class="in" id="edText" maxlength="200" autocomplete="off" value="' + esc(it.text) + '">' +
+        '<label for="edNote">Note</label><textarea class="in" id="edNote" rows="2" maxlength="600">' + esc(it.note || '') + '</textarea>' +
+        '<div class="seg" role="group" aria-label="Which list it is on">' +
+          '<button type="button" data-seg="fix" class="' + (it.kind === 'fix' ? 'on' : '') + '">To fix</button>' +
+          '<button type="button" data-seg="do" class="' + (it.kind === 'do' ? 'on' : '') + '">To do</button></div>' +
+        '<div class="edrow"><button type="button" class="btn" data-act="save">Save</button><button type="button" class="btn quiet" data-act="cancel">Cancel</button><span class="sp"></span>' +
+        '<button type="button" class="btn quiet danger" data-act="remove">Remove</button></div></div>';
+    }
+    function group(kind, list) {
+      if (!list.length) return '';
+      return '<div class="grp"><div class="grp-h">' + KIND[kind] + '<span>' + list.length + '</span></div><div class="card">' + list.map(row).join('') + '</div></div>';
+    }
+    function paintList(still) {
+      view = 'list'; draft = null; walk = null;
+      var fix = openItems('fix'), todo = openItems('do'), dn = doneItems(), n = fix.length + todo.length;
+      frame({ still: still });
+      var html = '<div class="k">Checklist</div>' + (n
+        ? '<h2>' + things(n) + ' to fix or do</h2><p>Tick a thing when it is finished and add anything new you notice.</p>'
+        : '<h2>Nothing needs fixing or doing</h2><p>Add a thing the moment you notice it so it is not forgotten.</p>');
+      html += '<button type="button" class="btn main big" data-act="add">Add to the checklist</button>';
+      html += group('fix', fix) + group('do', todo);
+      if (n > 1) html += '<button type="button" class="btn walk" data-act="walk">Go through them one by one</button>';
+      if (dn.length) {
+        html += '<button type="button" class="donehead" data-act="done-toggle" aria-expanded="' + showDone + '">Done &middot; ' + dn.length +
+          '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6"/></svg></button>';
+        if (showDone) html += '<div class="card donecard">' + dn.map(row).join('') + '</div><button type="button" class="btn quiet danger clear" data-act="clear">Clear the done list</button>';
+      }
+      html += '<div class="sync" id="sync"></div>';
+      main.innerHTML = html;
+      fresh = null;
+      paintSync();
+      if (editing) { var t = el('edText'); if (t && !still) t.focus(); }
+    }
+
+    // ───────────── adding a thing: three screens, one question on each
+    var STEPS = ['Fix or do', 'What it is', 'Note'];
+    function paintAdd(still) {
+      view = 'add';
+      var k = draft.kind;
+      frame({ count: 'Step ' + (step + 1) + ' of 3 · ' + STEPS[step], pct: (step + 1) / 3, still: still,
+        back: step ? 'Back' : 'Cancel',
+        next: step === 1 ? 'Continue →' : step === 2 ? 'Add to the checklist' : '', off: step === 1 && !draft.text.trim() });
+      if (step === 0) {
+        main.innerHTML = '<div class="k">New item</div><h2>Is it something to fix or something to do?</h2>' +
+          '<p>Each kind has its own list so it is easy to find later.</p>' +
+          '<div class="pick"><button type="button" data-kind="fix" class="' + (k === 'fix' ? 'on' : '') + '"><b>Something to fix</b><small>It broke or it did not work the way it should.</small></button>' +
+          '<button type="button" data-kind="do" class="' + (k === 'do' ? 'on' : '') + '"><b>Something to do</b><small>A job that still needs doing.</small></button></div>';
+      } else if (step === 1) {
+        main.innerHTML = '<div class="k">' + KIND[k] + '</div><h2>' + (k === 'fix' ? 'What needs fixing?' : 'What needs doing?') + '</h2>' +
+          '<p>Write it so it still makes sense when you read it next week.</p>' +
+          '<input class="in" id="qText" maxlength="200" autocomplete="off" enterkeyhint="next" aria-label="' + (k === 'fix' ? 'What needs fixing' : 'What needs doing') + '" value="' + esc(draft.text) + '">';
+        var q = el('qText'); q.oninput = function () { draft.text = q.value; nextB.disabled = !q.value.trim(); };
+        focusSoon(q);
+      } else {
+        main.innerHTML = '<div class="k">' + KIND[k] + '</div><h2>Anything to add?</h2>' +
+          '<p>A note is optional and shows under the item on the checklist.</p>' +
+          '<textarea class="in" id="qNote" rows="3" maxlength="600" enterkeyhint="done" aria-label="Note">' + esc(draft.note) + '</textarea>';
+        var n = el('qNote'); n.oninput = function () { draft.note = n.value; };
+        focusSoon(n);
+      }
+    }
+    function focusSoon(f) { setTimeout(function () { try { f.focus(); var v = f.value.length; f.setSelectionRange(v, v); } catch (e) {} }, 60); }
+    function addNext() {
+      if (step === 1) { if (!draft.text.trim()) return; step = 2; return paintAdd(); }
+      if (step === 2) {
+        var now = Date.now(), it = { id: newId(), kind: draft.kind, text: draft.text.trim(), note: draft.note.trim(), made: now, done: 0, at: now };
+        items.push(it); fresh = it.id; keep(); queueSync();
+        paintList();
+      }
+    }
+    function addBack() { if (!step) return paintList(); step--; paintAdd(); }
+
+    // ───────────── going through the list: one thing on a screen
+    function startWalk() {
+      var ids = openItems('fix').concat(openItems('do')).map(function (x) { return x.id; });
+      if (!ids.length) return;
+      walk = { ids: ids, i: 0 }; paintWalk();
+    }
+    function paintWalk(still) {
+      view = 'walk';
+      var n = walk.ids.length;
+      while (walk.i < n && (!byId(walk.ids[walk.i]) || byId(walk.ids[walk.i]).gone)) walk.i++;
+      if (walk.i >= n) {
+        var t = walk.ids.filter(function (id) { var x = byId(id); return x && !x.gone && x.done; }).length, o = n - t;
+        frame({ count: 'Checklist', pct: 1, next: 'Back to the checklist', back: 'Back', still: still });
+        main.innerHTML = '<div class="k">Checklist</div><h2>That is every item</h2><p>' +
+          (o === 0 ? 'All ' + n + ' are ticked off.' : t === 0 ? 'Nothing was ticked off and ' + things(o) + ' still ' + (o === 1 ? 'needs' : 'need') + ' doing.'
+            : t + ' ticked off and ' + things(o) + ' still ' + (o === 1 ? 'needs' : 'need') + ' doing.') + '</p>';
+        return;
+      }
+      var it = byId(walk.ids[walk.i]);
+      frame({ count: (walk.i + 1) + ' of ' + n + ' · ' + KIND[it.kind], pct: walk.i / n, back: walk.i ? 'Back' : '', out: true, still: still });
+      main.innerHTML = '<div class="k">' + KIND[it.kind] + '</div><h2>' + esc(it.text) + '</h2>' +
+        (it.note ? '<p class="note">' + esc(it.note) + '</p>' : '') +
+        (it.done
+          ? '<p class="stat">Ticked off</p><div class="row"><button type="button" class="btn" data-act="w-undo">Put it back on the list</button><button type="button" class="btn strong" data-act="w-next">Next</button></div>'
+          : '<p>Tick it off only when it is finished.</p><div class="row"><button type="button" class="btn strong" data-act="w-done">Done. Tick it off</button><button type="button" class="btn" data-act="w-next">Not yet. Keep it</button></div>');
+    }
+
+    // ───────────── what a press does
+    function setDone(it, on) { it.done = on ? Date.now() : 0; touch(it); }
+    main.addEventListener('click', function (e) {
+      var pk = e.target.closest('[data-kind]');
+      if (pk && view === 'add') { draft.kind = pk.getAttribute('data-kind'); step = 1; return paintAdd(); }
+      var sg = e.target.closest('[data-seg]');
+      if (sg) { [].forEach.call(sg.parentNode.children, function (b) { b.className = b === sg ? 'on' : ''; }); return; }
+      var b = e.target.closest('[data-act]'); if (!b) return;
+      var act = b.getAttribute('data-act'), r = b.closest('.it'), it = r ? byId(r.getAttribute('data-id')) : null;
+      if (act === 'add') { editing = null; draft = { kind: '', text: '', note: '' }; step = 0; return paintAdd(); }
+      if (act === 'walk') { editing = null; return startWalk(); }
+      if (act === 'done-toggle') { showDone = !showDone; return paintList(true); }
+      if (act === 'clear') {
+        var gone = doneItems(), now = Date.now();
+        gone.forEach(function (x) { x.gone = true; x.at = now; });
+        keep(); queueSync(); showDone = false; paintList(true);
+        return say('Done list cleared', function () { var t = Date.now(); gone.forEach(function (x) { delete x.gone; x.at = t; }); keep(); queueSync(); showDone = true; paintList(true); });
+      }
+      if (act === 'w-done') { var w = byId(walk.ids[walk.i]); setDone(w, true); walk.i++; return paintWalk(); }
+      if (act === 'w-next') { walk.i++; return paintWalk(); }
+      if (act === 'w-undo') { setDone(byId(walk.ids[walk.i]), false); return paintWalk(true); }
+      if (!it) return;
+      if (act === 'tick') {
+        if (r.classList.contains('busy')) return;
+        var on = !it.done; setDone(it, on);
+        r.classList.add('busy'); r.classList.toggle('done', on);
+        setTimeout(function () { if (view === 'list') paintList(true); }, 460);
+        return say(on ? 'Ticked off' : 'Back on the list', function () { setDone(it, !on); if (view === 'list') paintList(true); });
+      }
+      if (act === 'edit') { editing = it.id; paintList(true); return el('edText').focus(); }
+      if (act === 'cancel') { editing = null; return paintList(true); }
+      if (act === 'save') return saveEdit(it);
+      if (act === 'remove') {
+        it.gone = true; touch(it); editing = null; paintList(true);
+        return say('Removed', function () { delete it.gone; touch(it); if (view === 'list') paintList(true); });
+      }
+    });
+    function saveEdit(it) {
+      var t = el('edText').value.trim(), on = main.querySelector('.seg .on');
+      if (!t) return el('edText').focus();
+      it.text = t; it.note = el('edNote').value.trim(); if (on) it.kind = on.getAttribute('data-seg');
+      touch(it); editing = null; fresh = it.id; paintList(true);
+    }
+    nextB.onclick = function () { if (view === 'add') addNext(); else if (view === 'walk') paintList(); };
+    backB.onclick = function () { if (view === 'add') addBack(); else if (view === 'walk') { walk.i = Math.max(0, walk.i - 1); paintWalk(); } };
+    outB.onclick = function () { paintList(); };
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        if (view === 'list' && editing) { editing = null; return paintList(true); }
+        if (view !== 'list') return paintList();
+      }
+      if (e.key !== 'Enter' || e.isComposing) return;
+      var id = e.target && e.target.id;
+      if (id === 'qText' || (id === 'qNote' && !e.shiftKey)) { e.preventDefault(); return addNext(); }
+      if (id === 'edText' || (id === 'edNote' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); var it = byId(editing); if (it) saveEdit(it); }
+    });
+
+    // ───────────── one line at the bottom, with Undo where something was just changed
+    var toastTimer = null, undo = null;
+    function say(text, fn) {
+      undo = fn || null;
+      el('toastT').textContent = text; el('toastU').hidden = !fn;
+      el('toast').className = 'show'; clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el('toast').className = ''; undo = null; }, 5000);
+    }
+    el('toastU').onclick = function () { var f = undo; undo = null; el('toast').className = ''; if (f) f(); };
+
+    // ───────────── sharing the list between devices
+    var busy = false, again = false, state = '', syncTimer = null, retryTimer = null;
+    function canon(list) { return JSON.stringify(list.slice().sort(function (a, b) { return a.id < b.id ? -1 : 1; })); }
+    function merge(a, b) {
+      var m = {};
+      a.concat(b).forEach(function (x) { if (!x || !x.id) return; var o = m[x.id]; if (!o || (x.at || 0) > (o.at || 0)) m[x.id] = x; });
+      return Object.keys(m).map(function (k) { return m[k]; });
+    }
+    // a removed thing is forgotten for good after ninety days
+    function prune(list) { var old = Date.now() - 90 * 86400000; return list.filter(function (x) { return !(x.gone && (x.at || 0) < old); }); }
+    function b64encode(str) { var bytes = new TextEncoder().encode(str), out = ''; for (var i = 0; i < bytes.length; i++) out += String.fromCharCode(bytes[i]); return btoa(out); }
+    function b64decode(b64) { var bin = atob(String(b64).replace(/\s/g, '')), bytes = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); return new TextDecoder().decode(bytes); }
+    function api(method, body) {
+      var h = { 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+      if (token()) h.Authorization = 'Bearer ' + token();
+      return fetch('https://api.github.com/repos/' + REPO + '/contents/' + PATH + (method === 'GET' ? '?ref=' + BRANCH + '&cb=' + Date.now() : ''), { method: method, headers: h, body: body })
+        .then(function (r) { return r.text().then(function (t) { var j = null; try { j = JSON.parse(t); } catch (e) {} if (!r.ok) { var er = new Error((j && j.message) || ('HTTP ' + r.status)); er.status = r.status; throw er; } return j; }); });
+    }
+    function remote() {
+      return api('GET').then(function (j) {
+        var d = {}; try { d = JSON.parse(b64decode(j.content)) || {}; } catch (e) {}
+        return { items: Array.isArray(d.items) ? d.items : [], sha: j.sha };
+      }, function (e) { if (e.status === 404) return { items: [], sha: undefined }; throw e; });
+    }
+    function setState(s) { state = s; paintSync(); }
+    function paintSync() {
+      var s = el('sync'); if (!s) return;
+      s.className = 'sync' + (state === 'error' ? ' warn' : '');
+      s.innerHTML = state === 'saving' ? 'Saving…'
+        : state === 'error' ? 'Not saved yet. Keep this page open and it will try again.'
+        : state === 'local' ? 'This device is not connected so changes made here stay here. Connect it in Prepare Sunday and every connected device shows the same list.<br><a class="btn" href="worship-studio.html">Open Prepare Sunday</a>'
+        : state === 'ok' ? 'Every connected device shows this list. Keep private things out of it.' : '';
+    }
+    function sync() {
+      if (busy) { again = true; return; }
+      busy = true; clearTimeout(retryTimer);
+      remote().then(function (r) {
+        var merged = merge(items, r.items), want = prune(merged);
+        if (canon(merged) !== canon(items)) { items = merged; keep(); if (view === 'list' && !editing) paintList(true); }
+        if (!token()) return setState('local');
+        if (canon(want) === canon(r.items)) return setState('ok');
+        setState('saving');
+        return api('PUT', JSON.stringify({ message: 'checklist: update', branch: BRANCH, sha: r.sha, content: b64encode(JSON.stringify({ v: 1, items: want }, null, 1) + '\n') }))
+          .then(function () { setState('ok'); });
+      }).catch(function (e) {
+        if (e && e.status === 409) { again = true; return; }
+        setState(token() ? 'error' : 'local');
+        if (token()) retryTimer = setTimeout(sync, 15000);
+      }).then(function () { busy = false; if (again) { again = false; sync(); } });
+    }
+    function queueSync() { if (token()) setState('saving'); clearTimeout(syncTimer); syncTimer = setTimeout(sync, 1200); }
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') sync(); });
+    setInterval(function () { if (document.visibilityState === 'visible' && view === 'list' && !editing) sync(); }, token() ? 45000 : 300000);
+    window.addEventListener('pagehide', function () { keep(); });
+
+    load(); paintList(); sync();
+  })();
+  </script>
+</body>
+</html>

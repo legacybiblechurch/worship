@@ -141,6 +141,14 @@
       </a>
     </div>
 
+    <!-- the checklist: what still needs fixing or doing. Mostly Quaid's, so it sits under the two Sunday cards -->
+    <a class="act setup rise" style="--i:6" id="act-list" href="checklist.html">
+      <span class="go" aria-hidden="true">&rarr;</span>
+      <div class="k">To fix and to do</div>
+      <h2>Checklist</h2>
+      <p id="list-p"></p>
+    </a>
+
     <div class="links rise" style="--i:7">
       <a href="songs.html">All songs</a>
       <a href="setlist.html">Song videos</a>
@@ -179,6 +187,25 @@
       var a = document.getElementById('act-setup'), p = document.getElementById('setup-p');
       if (done >= TOTAL) { a.classList.add('done'); p.textContent = 'All set. ' + TOTAL + ' of ' + TOTAL + ' done.'; }
       else { a.classList.add('going'); p.textContent = done + ' of ' + TOTAL + ' done. Keep going.'; }
+    })();
+    // The checklist: how many things are still open. What this device remembers shows at once, then the shared list
+    (function () {
+      var p = document.getElementById('list-p'), mine = [], t = '';
+      function show(list) {
+        var n = list.filter(function (x) { return x && !x.gone && !x.done; }).length;
+        p.textContent = n ? n + (n === 1 ? ' thing open' : ' things open') : '';
+      }
+      try { mine = (JSON.parse(localStorage.getItem('lbc-checklist') || 'null') || {}).items || []; t = localStorage.getItem('lbc-gh-token') || ''; } catch (e) {}
+      show(mine);
+      var h = { 'Accept': 'application/vnd.github.raw+json' }; if (t) h.Authorization = 'Bearer ' + t;
+      fetch('https://api.github.com/repos/legacybiblechurch/worship/contents/checklist.json?ref=checklist&cb=' + Date.now(), { headers: h })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !Array.isArray(d.items)) return;
+          var m = {};                                        // the newer copy of each thing wins, the same as on the checklist page
+          mine.concat(d.items).forEach(function (x) { if (x && x.id && (!m[x.id] || (x.at || 0) > (m[x.id].at || 0))) m[x.id] = x; });
+          show(Object.keys(m).map(function (k) { return m[k]; }));
+        }).catch(function () {});
     })();
     // the gold light on each card follows the pointer
     document.querySelectorAll('.act').forEach(function (a) {
