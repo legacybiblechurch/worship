@@ -1,13 +1,13 @@
 {
-  "sunday": "2026-12-06",
-  "label": "Sunday, December 6",
-  "slides": "Michael",
-  "stream": "Joel",
-  "table": "Cole",
+  "sunday": "2026-12-13",
+  "label": "Sunday, December 13",
+  "slides": "Joel",
+  "stream": "Quaid",
+  "table": "Marco",
   "off": false,
   "note": "",
   "guide": "https://drive.google.com/drive/folders/1c20gNrB0OHoh_AZVM74sEqZhTE2I2h67",
-  "msg_slides": "Hey Michael, reminder that you'll be doing the worship guide and slides this Sunday. Here's everything you need to know: https://worship.legacybiblechurch.com/jobs/slides/",
-  "msg_stream": "Hey Joel, reminder that you'll be doing the livestream this Sunday. Here's everything you need to know: https://worship.legacybiblechurch.com/jobs/stream/",
-  "msg_table": "Hey Cole, reminder that you'll be doing the Lord's Table this Sunday. Here's everything you need to know: https://worship.legacybiblechurch.com/jobs/table/"
+  "msg_slides": "Hey Joel, reminder that you'll be doing the worship guide and slides this Sunday. Here's everything you need to know: https://worship.legacybiblechurch.com/jobs/slides/",
+  "msg_stream": "Hey Quaid, reminder that you'll be doing the livestream this Sunday. Here's everything you need to know: https://worship.legacybiblechurch.com/jobs/stream/",
+  "msg_table": "Hey Marco, reminder that you'll be doing the Lord's Table this Sunday. Here's everything you need to know: https://worship.legacybiblechurch.com/jobs/table/"
 }
