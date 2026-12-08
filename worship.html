@@ -135,7 +135,7 @@
     (function () {
       var key = 'lbc-setup-' + new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date()), st = {};
       try { st = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) {}
-      var done = Object.keys(st).filter(function (k) { return st[k]; }).length, TOTAL = 32;
+      var done = Object.keys(st).filter(function (k) { return st[k]; }).length, TOTAL = 27;
       if (done >= TOTAL) { setupDone = true; el('setup-p').innerHTML = '<span class="good">All set</span>'; }
       else if (done) el('setup-p').innerHTML = '<span class="warn">' + done + ' of ' + TOTAL + ' done</span>';
     })();
