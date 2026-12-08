@@ -417,7 +417,7 @@
       s.innerHTML = state === 'saving' ? 'Saving…'
         : state === 'error' ? 'Not saved yet. Keep this page open and it will try again.'
         : state === 'local' ? 'This device is not connected so changes made here stay here. Connect it in Prepare Sunday and every connected device shows the same list.<br><a class="btn" href="worship-studio.html">Open Prepare Sunday</a>'
-        : state === 'ok' ? 'Every connected device shows this list. Keep it to jobs and fixes. No giving or tax details. No passwords or phone numbers. Nothing personal about anyone.' : '';
+        : state === 'ok' ? 'Exclude giving, tax, passwords, phone numbers, or personal details.' : '';
     }
     function sync() {
       if (busy) { again = true; return; }
