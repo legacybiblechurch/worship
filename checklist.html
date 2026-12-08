@@ -237,7 +237,7 @@
       var fix = openItems('fix'), todo = openItems('do'), dn = doneItems(), n = fix.length + todo.length;
       frame({ still: still });
       var html = '<div class="k">Checklist</div>' + (n
-        ? '<h2>' + things(n) + ' to fix or do</h2><p>Tick a thing when it is finished and add anything new you notice.</p>'
+        ? '<h2>' + n + (n === 1 ? ' item' : ' items') + '</h2>'
         : '<h2>You\u2019re all caught up</h2>');
       html += '<button type="button" class="btn main big" data-act="add">Add to the checklist</button>';
       html += group('fix', fix) + group('do', todo);
