@@ -193,7 +193,7 @@
       var p = document.getElementById('list-p'), mine = [], t = '';
       function show(list) {
         var n = list.filter(function (x) { return x && !x.gone && !x.done; }).length;
-        p.textContent = n ? n + (n === 1 ? ' thing open' : ' things open') : '';
+        p.textContent = n ? n + (n === 1 ? ' item' : ' items') : '';
       }
       try { mine = (JSON.parse(localStorage.getItem('lbc-checklist') || 'null') || {}).items || []; t = localStorage.getItem('lbc-gh-token') || ''; } catch (e) {}
       show(mine);
