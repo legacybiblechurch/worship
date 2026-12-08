@@ -3,156 +3,157 @@
 <head>
   <script>if (location.protocol === "http:" && /legacybiblechurch\.com$/.test(location.hostname)) location.replace("https:" + location.href.slice(5));</script>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Worship · Legacy Bible Church</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0e0e0e">
+  <title>Team · Legacy Bible Church</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    /* The team hub. Built from the Legacy Worship Studio design system in Claude Design:
+       neutral darks, gold only as a thin line, one gold-traced choice for right now. */
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    @font-face { font-family: 'Priestacy'; src: url('fonts/Priestacy.woff') format('woff'), url('fonts/Priestacy.otf') format('opentype'); font-display: swap; }
     :root {
-      --bg: #0d0d0f; --panel: #141416; --panel-2: #1b1b1e; --line: #2a2a2e; --line-soft: #202024;
-      --ink: #ececed; --ink-dim: #9a9a9e; --ink-faint: #62626a; --gold: #c9a84c; --good: #7bb37e; --warn: #d8a657;
+      --bg: #0e0e0e; --panel: #141414; --panel-2: #1c1c1c; --plate: #1f1f1f;
+      --line: #2a2a2a; --line-soft: #202020; --edge: #363636;
+      --ink: #efefef; --ink-dim: #9a9a9a; --ink-faint: #6a6a6a;
+      --gold: #c9a84c; --gold-hi: #f0d585; --good: #7bb37e; --warn: #d8a657;
       --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
     html { -webkit-text-size-adjust: 100%; }
-    body { background: var(--bg); color: var(--ink); font-family: var(--font); line-height: 1.5; -webkit-font-smoothing: antialiased; padding: 40px 20px 60px; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--font); line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100vh;
+      padding: 44px 22px 64px; padding-top: max(44px, env(safe-area-inset-top));
+      background-image: radial-gradient(520px 260px at 50% 0, rgba(201,168,76,0.14), transparent 70%); background-repeat: no-repeat; }
     .wrap { max-width: 560px; margin: 0 auto; }
-    .brand { font-family: 'Priestacy', var(--font); font-size: 40px; line-height: 1; }
-    .brand-sub { font-size: 12px; color: var(--ink-faint); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 22px; }   /* the script's descenders reach down this far */
 
-    .card { margin-top: 28px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); overflow: hidden; }
-    .card-head { padding: 13px 18px; border-bottom: 1px solid var(--line-soft); display: flex; align-items: center; gap: 10px; }
-    .card-title { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); }
-    .card-state { margin-left: auto; font-size: 12.5px; font-weight: 600; }
-    .card-state.good { color: var(--good); }
-    .card-state.warn { color: var(--warn); }
-    .row { display: flex; align-items: center; gap: 12px; padding: 11px 18px; font-size: 15px; border-bottom: 1px solid var(--line-soft); }
-    .row:last-child { border-bottom: 0; }
-    .row .n { color: var(--ink-faint); font-size: 12px; width: 14px; font-variant-numeric: tabular-nums; }
-    .row .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--good); flex-shrink: 0; }
-    .row .dot.warn { background: var(--warn); }
-    .row .t { flex: 1; min-width: 0; }
-    .row .s { font-size: 12px; color: var(--ink-faint); }
-    .empty { padding: 18px; font-size: 14px; color: var(--ink-dim); }
-    /* the jobs card: each row is a link to that job's checklist */
-    .jobs { margin-top: 12px; }
-    .jobs-head { text-decoration: none; }
-    .jobs-more { margin-left: auto; font-size: 12.5px; font-weight: 500; color: var(--ink-faint); transition: color .25s ease; }
-    .jobs-head:hover .jobs-more { color: var(--gold); }
-    .row.job { text-decoration: none; color: var(--ink); padding: 14px 18px; transition: background .25s ease; }
-    .row.job:hover { background: #17171a; }
-    .row.job .t { font-weight: 600; }
-    .row.job .s { font-size: 14px; color: var(--ink-dim); }
-    .row.job .arr { color: var(--ink-faint); transition: transform .3s cubic-bezier(.2,.8,.2,1), color .25s ease; }
-    .row.job:hover .arr { color: var(--gold); transform: translateX(3px); }
-    .row.job:focus-visible, .jobs-head:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+    /* the top: the logo, then the one question */
+    .top { text-align: center; }
+    .logo { display: block; width: 132px; height: auto; margin: 0 auto; }
+    h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; margin-top: 26px; }
 
-    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+    /* this Sunday in one line: the date, ready or not, and who is serving */
+    .sunday { display: block; margin-top: 18px; text-decoration: none; color: var(--ink-dim); font-size: 14.5px; text-align: center; }
+    .sunday b { color: var(--ink); font-weight: 600; }
+    .sunday .state { font-weight: 600; }
+    .sunday .state.good { color: var(--good); }
+    .sunday .state.warn { color: var(--warn); }
+    .sunday .who { display: block; margin-top: 4px; font-size: 13.5px; }
+    .sunday:hover .who { color: var(--ink); }
+
+    /* a group of choices under one small gold name */
+    .group { margin-top: 34px; }
+    .k { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin: 0 0 10px 4px; }
+    .list { display: grid; gap: 8px; }
+    .pair { grid-template-columns: 1fr 1fr; }
+
+    /* one choice: a name, one plain sentence, an arrow */
     @property --trace { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
-    .act { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: center; text-decoration: none; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; min-height: 104px; margin-top: 12px; overflow: hidden;
-      transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s ease, box-shadow .35s ease, background .35s ease; }
-    .actions .act { margin-top: 0; }
-    /* a soft gold light that follows the pointer */
-    .act::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .35s ease;
-      background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(201,168,76,0.11), transparent 65%); }
-    .act:hover::before { opacity: 1; }
-    .act:hover { transform: translateY(-2px); border-color: rgba(201,168,76,0.38); background: #17171a; box-shadow: 0 14px 32px -18px rgba(0,0,0,0.9), 0 0 0 1px rgba(201,168,76,0.06); }
-    .act:active { transform: translateY(0) scale(.99); transition-duration: .12s; }
-    .act:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-    /* the arrow slides in on hover */
-    .act .go { position: absolute; top: 18px; right: 20px; font-size: 16px; color: var(--gold); opacity: 0; transform: translateX(-8px); transition: opacity .3s ease, transform .35s cubic-bezier(.2,.8,.2,1); }
-    .act:hover .go, .act:focus-visible .go { opacity: 1; transform: translateX(0); }
-    /* the card for right now: same as the rest, with a gold sliver tracing its edge */
-    .act.primary { border-color: rgba(201,168,76,0.22); }
-    .act.primary .k { color: var(--gold); opacity: 1; }
-    .act.primary::after { content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none;
-      background: conic-gradient(from var(--trace), transparent 0deg, transparent 290deg, rgba(201,168,76,0.35) 320deg, #f0d585 350deg, transparent 360deg);
+    .choice { position: relative; display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 16px 18px; text-decoration: none; color: var(--ink);
+      background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+      transition: background .25s ease, border-color .25s ease, transform .3s cubic-bezier(.2,.8,.2,1); -webkit-tap-highlight-color: transparent; }
+    .choice:hover { background: var(--panel-2); border-color: var(--edge); }
+    .choice:active { transform: scale(.99); }
+    .choice:focus-visible { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(201,168,76,0.13); }
+    .choice .t { flex: 1; min-width: 0; }
+    .choice h2 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+    .choice p { font-size: 14px; color: var(--ink-dim); margin-top: 3px; line-height: 1.45; }
+    .choice p .good { color: var(--good); }
+    .choice p .warn { color: var(--warn); }
+    .choice .arr { color: var(--ink-faint); font-size: 18px; transition: transform .3s cubic-bezier(.2,.8,.2,1), color .25s ease; }
+    .choice:hover .arr { color: var(--gold); transform: translateX(3px); }
+    .pair .choice { min-height: 64px; }
+
+    /* the one thing to do right now: a dark plate with the gold sliver travelling round its edge */
+    .choice.now { background: var(--plate); border-color: var(--edge); }
+    .choice.now::after { content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none;
+      background: conic-gradient(from var(--trace), transparent 0deg, transparent 260deg, rgba(201,168,76,0.35) 305deg, var(--gold-hi) 345deg, transparent 360deg);
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
               mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
       animation: trace 6s linear infinite; }
+    .choice.now .arr { color: var(--gold); }
     @keyframes trace { to { --trace: 360deg; } }
-    .act.setup { flex-direction: row; flex-wrap: wrap; align-items: baseline; align-content: center; gap: 2px 12px; }
-    .act.setup .k { width: 100%; }
-    .act.setup p { margin: 0; margin-left: auto; font-size: 13px; text-align: right; }
-    .act.setup.going { border-color: rgba(201,168,76,0.45); }
-    .act.setup.going p { color: var(--gold); opacity: 1; }
-    .act.setup.done p { color: var(--good); opacity: 1; }
-    .act.who p b { color: var(--ink); font-weight: 600; }
-    .act h2 { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
-    .act p { font-size: 13px; margin-top: 6px; opacity: 0.8; }
-    .act .k { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 6px; transition: color .35s ease; }
-    .act:hover .k { color: var(--ink-dim); }
-    .act.primary:hover .k { color: #e2c46a; }
+
+    /* the three jobs: one card, one row each, with who has it this Sunday */
+    .jobs { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .job { display: flex; align-items: center; gap: 12px; padding: 15px 18px; text-decoration: none; color: var(--ink); border-top: 1px solid var(--line-soft); transition: background .25s ease; }
+    .job:first-child { border-top: 0; }
+    .job:hover { background: var(--panel-2); }
+    .job:focus-visible { outline: none; background: var(--panel-2); box-shadow: inset 0 0 0 1px var(--gold); }
+    .job .t { flex: 1; font-size: 15.5px; font-weight: 600; }
+    .job .who { font-size: 14px; color: var(--ink-dim); }
+    .job .arr { color: var(--ink-faint); transition: transform .3s cubic-bezier(.2,.8,.2,1), color .25s ease; }
+    .job:hover .arr { color: var(--gold); transform: translateX(3px); }
 
     /* everything rises in, one after another */
-    .rise { opacity: 0; animation: rise .7s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(var(--i, 0) * 70ms + 60ms); }
-    @keyframes rise { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+    .rise { opacity: 0; animation: rise .45s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(var(--i, 0) * 55ms); }
+    @keyframes rise { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
     @media (prefers-reduced-motion: reduce) {
       .rise { animation: none; opacity: 1; }
-      .act, .act .go { transition: none; }
-      .act:hover { transform: none; }
-      .act.primary::after { animation: none; }
+      .choice.now::after { animation: none; }
+      .choice, .choice .arr, .job .arr { transition: none; }
     }
-
-    .links { margin-top: 30px; display: flex; gap: 18px; font-size: 13px; }
-    .links a { color: var(--ink-dim); text-decoration: none; transition: color .25s ease; }
-    .links a:hover { color: var(--ink); }
-    @media (max-width: 480px) { .actions { grid-template-columns: 1fr; } body { padding: 24px 14px 44px; } .brand { font-size: 34px; } .act { min-height: 88px; padding: 18px; } }
+    @media (max-width: 480px) {
+      body { padding: 30px 16px 48px; }
+      h1 { font-size: 24px; margin-top: 22px; }
+      .logo { width: 112px; }
+      .group { margin-top: 28px; }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="brand rise" style="--i:0">Worship</div>
-    <div class="brand-sub rise" style="--i:0">Legacy Bible Church</div>
-
-    <div class="card rise" style="--i:1">
-      <div class="card-head"><span class="card-title">This Sunday</span><span class="card-state" id="state"></span></div>
-    </div>
-
-    <!-- the three jobs this Sunday: who has each, and one tap to its checklist. The head goes to the full rotation -->
-    <div class="card jobs rise" style="--i:2">
-      <a class="card-head jobs-head" href="rotation.html"><span class="card-title">Sunday Jobs<span id="who-date"></span></span><span class="jobs-more">Rotation &rarr;</span></a>
-      <a class="row job" href="jobs/slides/?from=hub"><span class="t">Guide &amp; Slides</span><span class="s" id="who-slides"></span><span class="arr" aria-hidden="true">&rarr;</span></a>
-      <a class="row job" href="jobs/stream/?from=hub"><span class="t">Stream</span><span class="s" id="who-stream"></span><span class="arr" aria-hidden="true">&rarr;</span></a>
-      <a class="row job" href="jobs/table/?from=hub"><span class="t">Table</span><span class="s" id="who-table"></span><span class="arr" aria-hidden="true">&rarr;</span></a>
-    </div>
-
-    <!-- the room checklist. Sunday morning it is the first thing to tap -->
-    <a class="act setup rise" style="--i:3" id="act-setup" href="worship-setup.html">
-      <span class="go" aria-hidden="true">&rarr;</span>
-      <div class="k">Sunday morning &middot; first</div>
-      <h2>Livestream Checklist</h2>
-      <p id="setup-p"></p>
-    </a>
-
-    <!-- two choices. On a Sunday the morning one comes first and is gold; the script below swaps them -->
-    <div class="actions" id="actions">
-      <a class="act rise" style="--i:4" id="act-prep" href="worship-studio.html">
-        <span class="go" aria-hidden="true">&rarr;</span>
-        <div class="k">Before Sunday</div>
-        <h2>Prepare Sunday</h2>
-      </a>
-      <a class="act rise" style="--i:5" id="act-run" href="worship-control.html">
-        <span class="go" aria-hidden="true">&rarr;</span>
-        <div class="k">Sunday morning</div>
-        <h2>Run Sunday</h2>
+    <div class="top rise" style="--i:0">
+      <img class="logo" src="images/logo-dark.png" alt="Legacy Bible Church" width="1501" height="651">
+      <h1>What would you like to do?</h1>
+      <a class="sunday" href="rotation.html" id="sunday">
+        <span><b id="sun-date">This Sunday</b> <span id="sun-sep"></span><span class="state" id="state"></span></span>
+        <span class="who" id="sun-who"></span>
       </a>
     </div>
 
-    <!-- the checklist: what still needs fixing or doing. Mostly Quaid's, so it sits under the two Sunday cards -->
-    <a class="act setup rise" style="--i:6" id="act-list" href="checklist.html">
-      <span class="go" aria-hidden="true">&rarr;</span>
-      <div class="k">To fix and to do</div>
-      <h2>Checklist</h2>
-      <p id="list-p"></p>
-    </a>
+    <section class="group rise" style="--i:1">
+      <div class="k">Sunday</div>
+      <div class="list" id="sunday-list">
+        <a class="choice" id="c-prep" href="worship-studio.html">
+          <span class="t"><h2>Prepare Sunday</h2><p>Set the passage, songs and sermon for the TV.</p></span><span class="arr" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="choice" id="c-setup" href="worship-setup.html">
+          <span class="t"><h2>Livestream Checklist</h2><p id="setup-p">Get the room and the stream ready before 10:30.</p></span><span class="arr" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="choice" id="c-run" href="worship-control.html">
+          <span class="t"><h2>Run Sunday</h2><p>Move the words on the TV during the service.</p></span><span class="arr" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </section>
 
-    <div class="links rise" style="--i:7">
-      <a href="songs.html">All songs</a>
-      <a href="setlist.html">Song videos</a>
-    </div>
+    <section class="group rise" style="--i:2">
+      <div class="k">How to do each job</div>
+      <div class="jobs">
+        <a class="job" href="jobs/slides/?from=hub"><span class="t">Guide &amp; Slides</span><span class="who" id="who-slides"></span><span class="arr" aria-hidden="true">&rarr;</span></a>
+        <a class="job" href="jobs/stream/?from=hub"><span class="t">Stream</span><span class="who" id="who-stream"></span><span class="arr" aria-hidden="true">&rarr;</span></a>
+        <a class="job" href="jobs/table/?from=hub"><span class="t">Lord's Table</span><span class="who" id="who-table"></span><span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </section>
+
+    <section class="group rise" style="--i:3">
+      <div class="k">The team</div>
+      <div class="list">
+        <a class="choice" href="rotation.html">
+          <span class="t"><h2>Rotation</h2><p>Who serves which Sunday. Find your next one.</p></span><span class="arr" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="choice" href="checklist.html">
+          <span class="t"><h2>Checklist</h2><p id="list-p">Things to fix and things to do.</p></span><span class="arr" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="group rise" style="--i:4">
+      <div class="k">Songs</div>
+      <div class="list pair">
+        <a class="choice" href="songs.html"><span class="t"><h2>All songs</h2></span><span class="arr" aria-hidden="true">&rarr;</span></a>
+        <a class="choice" href="setlist.html"><span class="t"><h2>Song videos</h2></span><span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </section>
   </div>
 
   <script src="js/songs-data.js"></script>
@@ -162,41 +163,54 @@
   <script src="js/rotation-data.js"></script>
   <script src="js/rotation.js"></script>
   <script>
+    function el(id) { return document.getElementById(id); }
+    var TZ = 'America/Los_Angeles';
+    var dayLA = new Intl.DateTimeFormat('en-US', { timeZone: TZ, weekday: 'short' }).format(new Date());
+    var hourLA = +new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', hourCycle: 'h23' }).format(new Date());
+    var isSunday = /sunday/.test(location.search) || dayLA === 'Sun';
+
     // who has each job this coming Sunday
     (function () {
       try {
         var w = LBCRotation.at();
-        document.getElementById('who-date').textContent = ' \u00b7 ' + LBCRotation.label(w.date) + (w.off ? ' \u00b7 No service' : '');
-        if (!w.off) ['slides', 'stream', 'table'].forEach(function (j) { document.getElementById('who-' + j).textContent = w[j]; });
+        el('sun-date').textContent = LBCRotation.longLabel(w.date);
+        if (w.off) { el('sun-who').textContent = w.note || 'No service'; return; }
+        el('sun-who').textContent = w.slides + ' has the guide and slides. ' + w.stream + ' streams. ' + w.table + ' has the Table.';
+        ['slides', 'stream', 'table'].forEach(function (j) { el('who-' + j).textContent = w[j]; });
       } catch (e) {}
     })();
-    // Sunday: the morning card comes first. Any other day the getting-ready one does.
+
+    // how far along this morning's room checklist is, on this device
+    var setupDone = false;
     (function () {
-      var sunday = /sunday/.test(location.search) ||
-        new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short' }).format(new Date()) === 'Sun';
-      if (!sunday) return;
-      var box = document.getElementById('actions'), prep = document.getElementById('act-prep'), run = document.getElementById('act-run');
-      box.appendChild(run); box.appendChild(prep);
-    })();
-    // How far along this morning's room checklist is, on this laptop
-    (function () {
-      var key = 'lbc-setup-' + new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date()), st = {};
+      var key = 'lbc-setup-' + new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(new Date()), st = {};
       try { st = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) { return; }
       var done = Object.keys(st).filter(function (k) { return st[k]; }).length, TOTAL = 32;
       if (!done) return;
-      var a = document.getElementById('act-setup'), p = document.getElementById('setup-p');
-      if (done >= TOTAL) { a.classList.add('done'); p.textContent = 'All set. ' + TOTAL + ' of ' + TOTAL + ' done.'; }
-      else { a.classList.add('going'); p.textContent = done + ' of ' + TOTAL + ' done. Keep going.'; }
+      if (done >= TOTAL) { setupDone = true; el('setup-p').innerHTML = '<span class="good">All ' + TOTAL + ' done.</span>'; }
+      else el('setup-p').innerHTML = '<span class="warn">' + done + ' of ' + TOTAL + ' done.</span> Keep going.';
     })();
-    // The checklist: how many things are still open. What this device remembers shows at once, then the shared list
+
+    // the one choice for right now carries the gold line.
+    // Sunday morning: the checklist until it is done, then Run Sunday. Any other time: Prepare Sunday.
     (function () {
-      var p = document.getElementById('list-p'), mine = [], t = '';
-      function show(list) {
-        var n = list.filter(function (x) { return x && !x.gone && !x.done; }).length;
-        p.textContent = n ? n + (n === 1 ? ' item' : ' items') : '';
+      var list = el('sunday-list'), prep = el('c-prep'), setup = el('c-setup'), run = el('c-run'), now;
+      if (isSunday && hourLA < 14) {
+        list.appendChild(setup); list.appendChild(run); list.appendChild(prep);
+        now = setupDone ? run : setup;
+      } else now = prep;
+      now.classList.add('now');
+    })();
+
+    // the checklist: how many things are still open
+    (function () {
+      var p = el('list-p'), mine = [], t = '';
+      function show(items) {
+        var n = items.filter(function (x) { return x && !x.gone && !x.done; }).length;
+        p.textContent = n ? n + (n === 1 ? ' thing' : ' things') + ' to fix or do.' : 'Nothing to fix or do.';
       }
       try { mine = (JSON.parse(localStorage.getItem('lbc-checklist') || 'null') || {}).items || []; t = localStorage.getItem('lbc-gh-token') || ''; } catch (e) {}
-      show(mine);
+      if (mine.length) show(mine);
       var h = { 'Accept': 'application/vnd.github.raw+json' }; if (t) h.Authorization = 'Bearer ' + t;
       fetch('https://api.github.com/repos/legacybiblechurch/worship/contents/checklist.json?ref=checklist&cb=' + Date.now(), { headers: h })
         .then(function (r) { return r.ok ? r.json() : null; })
@@ -207,24 +221,17 @@
           show(Object.keys(m).map(function (k) { return m[k]; }));
         }).catch(function () {});
     })();
-    // the gold light on each card follows the pointer
-    document.querySelectorAll('.act').forEach(function (a) {
-      a.addEventListener('pointermove', function (e) {
-        var r = a.getBoundingClientRect();
-        a.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        a.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      });
-    });
+
+    // is this Sunday set? A service set for a Sunday that has passed is not this Sunday's
     LBCSheet.loadService(function (songs) {
-      var st = document.getElementById('state');
-      // a service set for a Sunday that has passed is not this Sunday's (the Studio stamps the date when it is set)
+      var st = el('state'); el('sun-sep').textContent = '· ';
       var d = new Date(), add = (7 - d.getDay()) % 7; if (d.getDay() === 0 && d.getHours() >= 16) add = 7;
       d.setDate(d.getDate() + add);
       var target = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-      if (!songs.length || (typeof window.WORSHIP_FOR === 'string' && window.WORSHIP_FOR < target)) { st.textContent = 'Not ready'; st.className = 'card-state warn'; return; }
-      var bad = songs.filter(function (s) { return !s.ready; }).length;
-      st.textContent = bad ? 'Not ready' : 'Ready';
-      st.className = 'card-state ' + (bad ? 'warn' : 'good');
+      var stale = typeof window.WORSHIP_FOR === 'string' && window.WORSHIP_FOR < target;
+      var bad = !songs.length || stale || songs.some(function (s) { return !s.ready; });
+      st.textContent = bad ? 'Not set yet' : 'Ready';
+      st.className = 'state ' + (bad ? 'warn' : 'good');
     });
   </script>
 </body>
