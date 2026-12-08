@@ -78,7 +78,7 @@
     /* the lists: a small name, then one card of rows */
     .grp { width: min(540px, 100%); margin-top: 30px; text-align: left; }
     .grp + .grp { margin-top: 22px; }
-    .grp-h { display: flex; align-items: baseline; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); padding: 0 4px 8px; }
+    .grp-h { display: flex; align-items: baseline; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-dim); padding: 0 4px 8px; }
     .grp-h span { margin-left: auto; font-weight: 600; letter-spacing: 0; font-variant-numeric: tabular-nums; }
     .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
     .it { display: flex; align-items: flex-start; gap: 6px; padding: 13px 16px 13px 12px; border-top: 1px solid var(--line-soft); }
@@ -97,7 +97,7 @@
     .it.done .tick i { border-color: var(--good); }
     .it.done .tick svg { stroke-dashoffset: 0; }
     .it.done b { color: var(--ink-dim); font-weight: 500; text-decoration: line-through; text-decoration-color: var(--ink-faint); }
-    .it.done small { color: var(--ink-faint); }
+    .it.done small { color: var(--ink-dim); }
     .it.fresh { animation: fresh 1.8s ease; }
     @keyframes fresh { from { background: rgba(201,168,76,0.16); } to { background: transparent; } }
 
@@ -127,13 +127,13 @@
     .edrow .sp { flex: 1; }
 
     /* what is done already: closed until it is asked for */
-    .donehead { display: flex; align-items: center; gap: 8px; width: min(540px, 100%); margin-top: 30px; padding: 8px 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); background: none; border: 0; cursor: pointer; text-align: left; border-radius: 6px; }
-    .donehead:hover { color: var(--ink-dim); }
+    .donehead { display: flex; align-items: center; gap: 8px; width: min(540px, 100%); margin-top: 30px; padding: 8px 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-dim); background: none; border: 0; cursor: pointer; text-align: left; border-radius: 6px; }
+    .donehead:hover { color: var(--ink); }
     .donehead svg { width: 12px; height: 12px; margin-left: auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s ease; }
     .donehead[aria-expanded="true"] svg { transform: rotate(180deg); }
     .ap > .card.donecard { width: min(540px, 100%); text-align: left; }
     .ap > .btn.clear { margin-top: 12px; }
-    .sync { min-height: 20px; max-width: 46ch; margin-top: 30px; font-size: 12.5px; color: var(--ink-faint); }
+    .sync { min-height: 20px; max-width: 46ch; margin-top: 30px; font-size: 12.5px; color: var(--ink-dim); }
     .sync.warn { color: var(--warn); }
     .sync .btn { display: inline-block; margin-top: 12px; text-decoration: none; }
 
