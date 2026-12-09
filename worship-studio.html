@@ -1275,6 +1275,15 @@
     // A different link was pasted for a song: the words have to come from THAT recording, or the slides drift from
     // what the room hears. Ask the finder for this exact video, then put its words in. The old words can come back.
     var rematch = {};      // slug -> { vid, startedAt, phase: finding | listening | done | failed, msg, cand, old }
+    // No computer listens to a recording the server was refused: the Mac listener is off by Quaid's word (2026-12-08).
+    // So a draft that still wants a listen is final and the Studio says so at once. true brings the wait back.
+    var LISTENER = false;
+    // The paste box, any time. Words typed there are never replaced on their own (see applyRematch).
+    function pasteWords(slug) {
+      textMode[slug] = true;
+      if (curSlug() !== slug) select(slug); else renderEditor(slug);
+      var b = document.getElementById('lyricBox'); if (b) { b.focus(); b.select(); }
+    }
     function matchWords(slug, s) {
       var vid = S.videoId(s.youtube); if (!vid) return;
       var prev = rematch[slug]; if (prev) clearTimeout(prev.timer);
@@ -1313,12 +1322,17 @@
         var has = !!(c && c.lyrics && c.lyrics.length);
         if (fresh && !(d.needsAudio && !d.error)) {                                  // the finder is finished with it
           if (has) applyRematch(slug, c);
-          else { r.phase = 'failed'; r.msg = 'No words could be taken from this recording. The words shown are from the other one. Fix them by hand or pick another recording.'; paintRematch(slug); }
+          else { r.phase = 'failed'; r.paste = true; r.msg = 'No words could be taken from this recording. The words shown are from the other one. Paste the words in or pick another recording.'; paintRematch(slug); }
           return;
         }
-        // YouTube refused the recording to the server. Another computer may still listen to it, so a few minutes
-        // are given, not twenty
-        if (fresh && c && c.fetchError && Date.now() - Date.parse(d.generatedAt) > 3 * 60000) { r.phase = 'failed'; r.msg = 'YouTube would not let this recording be listened to. The words shown are from the other recording. Check them against this one or pick another recording.'; paintRematch(slug); return; }
+        // YouTube refused the recording to the server. With no listener nothing else will hear it, so say so now.
+        // With one, a few minutes are given, not twenty
+        if (fresh && (!LISTENER || (c && c.fetchError && Date.now() - Date.parse(d.generatedAt) > 3 * 60000))) {
+          var mine = has && c.transcriptSource !== 'reference' && c.transcriptSource !== 'fromtitle';
+          r.phase = 'failed'; r.paste = true; r.cand = mine ? c : null;
+          r.msg = (c && c.fetchError ? 'YouTube would not let this recording be listened to.' : 'This recording could not be listened to.') + ' The words shown are from the other recording. Check them against this one or paste the words in.';
+          paintRematch(slug); return;
+        }
         if (Date.now() - r.startedAt > 20 * 60000) { r.phase = 'failed'; r.msg = 'That took too long. The words shown are from the other recording.'; paintRematch(slug); return; }
         if (fresh) { r.phase = 'listening'; r.cand = has ? c : null; }
         r.timer = setTimeout(function () { pollRematch(slug); }, 6000);
@@ -1364,8 +1378,10 @@
           box = el('div', 'lw'); box.id = 'lyWait'; box.setAttribute('role', 'alertdialog'); box.setAttribute('aria-live', 'polite');
           box.innerHTML = '<div class="lw-card wait"><h3>Please wait</h3><p>New lyrics are generating. Do not refresh the page.</p>' +
             '<div class="lw-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
-            '<div class="lw-bar" aria-hidden="true"><i id="lwFill"></i></div><div class="lw-pct" id="lwPct">0%</div></div>';
+            '<div class="lw-bar" aria-hidden="true"><i id="lwFill"></i></div><div class="lw-pct" id="lwPct">0%</div>' +
+            '<button class="btn quiet" id="lwPaste" type="button">Paste the words myself</button></div>';
           document.body.appendChild(box);
+          box.querySelector('#lwPaste').onclick = function () { r.put = true; lwClose(); pasteWords(slug); };
           box.onclick = function (e) { if (e.target === box) { r.put = true; lwClose(); } };      // a press on the dimmed page puts it away; the note in the editor stays
           lwSlug = slug; setTimeout(function () { box.classList.add('open'); }, 20);
         }
@@ -1383,9 +1399,11 @@
         lwEnd = setTimeout(lwClose, 1900);
       } else if (r2 && r2.phase === 'failed') {
         card.className = 'lw-card bad';
-        card.innerHTML = '<h3>No new lyrics</h3><p></p><button class="btn" id="lwOk" type="button">OK</button>';
+        card.innerHTML = '<h3>No new lyrics</h3><p></p>' + (r2.paste ? '<button class="btn" id="lwPaste2" type="button">Paste the words</button><button class="btn quiet" id="lwOk" type="button" style="margin-top:8px">Not now</button>' : '<button class="btn" id="lwOk" type="button">OK</button>');
         card.querySelector('p').textContent = r2.msg || 'The words shown are from the other recording.';
         card.querySelector('#lwOk').onclick = lwClose;
+        var pasteSlug = lwSlug, p2 = card.querySelector('#lwPaste2');
+        if (p2) p2.onclick = function () { lwClose(); pasteWords(pasteSlug); };
         lwEnd = setTimeout(function () {}, 0);
       } else lwClose();
     }
@@ -1398,10 +1416,14 @@
       box.innerHTML = '<span class="dot"></span><span class="m"></span>';
       var m = box.querySelector('.m');
       function btn(label, fn) { var b = el('button', 'btn quiet', label); b.type = 'button'; b.onclick = fn; box.appendChild(b); }
-      if (r.phase === 'finding') m.textContent = 'Pending new lyrics. This usually takes about 3 minutes. Keep this page open.';
+      if (r.phase === 'finding') {
+        m.textContent = 'Pending new lyrics. This usually takes about 3 minutes. Keep this page open.';
+        if (!textMode[slug]) btn('Paste the words myself', function () { pasteWords(slug); });
+      }
       else if (r.phase === 'listening') {
         m.textContent = 'Pending new lyrics. This usually takes about 3 minutes. Keep this page open.';
         if (r.cand) btn('Use the words found so far', function () { applyRematch(slug, r.cand, true); });
+        if (!textMode[slug]) btn('Paste the words myself', function () { pasteWords(slug); });
       }
       else if (r.phase === 'ready') {
         m.textContent = 'New lyrics are ready. Your words were kept.';
@@ -1414,7 +1436,11 @@
           renderRail(); renderMain(); toast('The old words are back.', 'ok');
         });
       }
-      else m.textContent = r.msg || '';
+      else {
+        m.textContent = r.msg || '';
+        if (r.paste && r.cand) btn('Use the words found so far', function () { applyRematch(slug, r.cand, true); });
+        if (r.paste && !textMode[slug]) btn('Paste the words', function () { pasteWords(slug); });
+      }
     }
 
     // swap the song in this slot for another, same place in the order
@@ -1474,7 +1500,7 @@
         var d = JSON.parse(f.text);
         var when = Date.parse(d.generatedAt || 0);
         if (!(when > started - 60000)) throw new Error('old');     // a stale draft from before
-        if (d.needsAudio && !d.error) {
+        if (LISTENER && d.needsAudio && !d.error) {
           // videos found; the church computer still has to listen to the recording
           if (finding[slug].phase !== 'listening') {
             finding[slug].phase = 'listening'; persistFinding();
@@ -1486,7 +1512,8 @@
         found[slug] = d;
         renderRail();
         if (curSlug() === slug) renderMain();
-        toast(d.error ? 'Couldn’t find that song automatically.' : 'Found “' + (d.title || slug) + '”. Pick the video that sounds correct.', d.error ? 'err' : 'ok');
+        var gotWords = (d.candidates || []).some(function (c) { return c.lyrics && c.lyrics.length; });
+        toast(d.error ? 'Couldn’t find that song automatically.' : gotWords ? 'Found “' + (d.title || slug) + '”. Pick the video that sounds correct.' : 'No words could be taken for “' + (d.title || slug) + '”. Paste them in.', d.error || !gotWords ? 'err' : 'ok');
       }).catch(function () {
         if (Date.now() - started > 20 * 60000) {
           delete finding[slug]; persistFinding();
@@ -1764,7 +1791,7 @@
                  (audioOnly ? '' : '<button class="btn quiet" id="skipBtn">I’ll paste the words myself</button>') + UNDO_BTNS + '</div></div>';
       if (!cands.length) {
         html += '<div class="center"><h2>Couldn’t find good words for this one</h2>' +
-                '<p>' + (d.error === 'took too long' ? 'It took longer than usual and gave up.' : 'That title didn’t turn up a recording with usable words.') +
+                '<p>' + (d.error === 'took too long' ? 'It took longer than usual and gave up.' : d.needsAudio ? 'The recordings found could not be listened to.' : 'That title didn’t turn up a recording with usable words.') +
                 ' You can paste the YouTube link and the words in yourself. It is saved for good after that.</p>' +
                 '<button class="btn primary" id="blankBtn">Paste them in</button></div>';
       } else {
