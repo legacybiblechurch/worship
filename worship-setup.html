@@ -62,7 +62,7 @@
     .where { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0 4px; font-size: 13.5px; color: var(--ink-dim); }
     .where button { font: inherit; font-size: 13px; font-weight: 600; color: var(--ink-dim); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
     .where button.on { color: #16130a; background: var(--gold); border-color: var(--gold); }
-    .where small { flex-basis: 100%; font-size: 12.5px; color: var(--ink-faint); }
+    .where small { flex-basis: 100%; font-size: 12.5px; color: var(--ink-dim); }
     /* ?embed=1: just the list, for showing inside a job page */
     .embed, .embed body { background: transparent; }
     .embed body { padding: 0; }
@@ -81,9 +81,9 @@
     <p class="lede">Tap each line when it is done.</p>
 
     <div class="where" id="where">
-      <span>Where is church today?</span>
-      <button type="button" data-mode="home">Barnett home</button>
-      <button type="button" data-mode="away">Another house</button>
+      <span>Which computer is running Sunday?</span>
+      <button type="button" data-mode="home">The Mac</button>
+      <button type="button" data-mode="away">The media laptop</button>
       <small id="whereNote"></small>
     </div>
 
@@ -96,7 +96,7 @@
 
     <div class="fin" id="fin">Keep going.</div>
 
-    <p class="foot">At the Barnett home the scene switching during the service is on <a href="worship-obs.html">Run the stream</a>. Away, the stream runs itself once it is live. Screens act up? <a href="worship-control.html">Worship Control</a> says which window is missing. Questions: Quaid.</p>
+    <p class="foot">On the Mac the scene switching during the service is on <a href="worship-obs.html">Run the stream</a>. On the media laptop the stream runs itself once it is live. Screens act up? <a href="worship-control.html">Worship Control</a> says which window is missing. Questions: Quaid.</p>
   </div>
 
   <script>
@@ -144,7 +144,7 @@
         ['After the closing prayer: <b>Play</b> the After Prayer Song.']
       ]]
     ];
-    // Another house: no Mac and no OBS. The media laptop runs the words to the TV, the iPad streams with PRISM.
+    // The media laptop (Windows): no Mac and no OBS. It runs the words to the TV, the iPad streams with PRISM.
     var AWAY_GROUPS = [
       ['Power and cables', [
         ['<b>Media laptop</b> near the TV. <b>Charger in.</b>'],
@@ -185,19 +185,22 @@
     ];
     var HOME_GROUPS = GROUPS;
     var MODE = /[?&]away=1/.test(location.search) ? 'away' : '';
-    try { MODE = MODE || localStorage.getItem('lbc-setup-mode') || 'home'; } catch (e) { MODE = MODE || 'home'; }
+    // The list follows the computer it is opened on. A Windows computer is the media laptop. The two buttons change it by hand.
+    var WINDOWS = /Windows|Win32|Win64/i.test(navigator.userAgent + ' ' + (navigator.platform || ''));
+    try { MODE = MODE || localStorage.getItem('lbc-setup-computer') || ''; } catch (e) {}
+    if (MODE !== 'away' && MODE !== 'home') MODE = WINDOWS ? 'away' : 'home';
     GROUPS = MODE === 'away' ? AWAY_GROUPS : HOME_GROUPS;
     document.querySelectorAll('#where button').forEach(function (b) {
       b.className = b.getAttribute('data-mode') === MODE ? 'on' : '';
       b.onclick = function () {
-        try { localStorage.setItem('lbc-setup-mode', b.getAttribute('data-mode')); } catch (e) {}
+        try { localStorage.setItem('lbc-setup-computer', b.getAttribute('data-mode')); } catch (e) {}
         var q = new URLSearchParams(location.search); q.delete('away'); var qs = q.toString();
         location.href = location.pathname + (qs ? '?' + qs : '');
       };
     });
     document.getElementById('whereNote').textContent = MODE === 'away'
-      ? 'No Mac today. The media laptop runs the words to the TV and the iPad streams with PRISM.'
-      : 'The Mac, OBS and the iPhone camera at the media table.';
+      ? 'The media laptop runs the words to the TV and the iPad streams with PRISM.'
+      : 'OBS on the Mac with the iPhone as the camera.';
 
     var EMBED = /[?&]embed=1/.test(location.search) && window.parent !== window;
     if (EMBED) document.documentElement.className = 'embed';
@@ -226,6 +229,8 @@
       var done = 0, per = {};
       list.querySelectorAll('input').forEach(function (c) { var g = c.closest('label').getAttribute('data-g'); per[g] = per[g] || [0, 0]; per[g][1]++; if (c.checked) { done++; per[g][0]++; } });
       document.getElementById('count').textContent = done + ' of ' + total;
+      // the hub reads this to say how far along today's list is, whichever list it is
+      try { localStorage.setItem('lbc-setup-progress', JSON.stringify({ day: KEY.slice(-10), done: done, total: total })); } catch (e) {}
       document.getElementById('word').textContent = done === total ? 'done' : (total - done) + ' to go';
       var bar = document.getElementById('bar'); bar.querySelector('i').style.width = (100 * done / total) + '%'; bar.className = 'bar' + (done === total ? ' done' : '');
       list.querySelectorAll('h2 small').forEach(function (s) { var p = per[s.getAttribute('data-g')] || [0, 0]; s.textContent = p[0] === p[1] ? 'done' : p[0] + ' / ' + p[1]; });
