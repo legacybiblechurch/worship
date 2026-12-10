@@ -34,7 +34,9 @@ About half an hour, once, by someone who can sign in to the church YouTube.
 7. **Songs.** Double-click **Songs (Chrome audio)**: Window: any *chrome.exe* entry, Match Priority **Executable name must match**. Press Play on a song in Control; the Songs meter lights. Pull its fader to about −10 dB.
 8. **YouTube.** Settings → Stream → Service YouTube → **Connect Account**, sign in as the church.
 9. **Video.** Click the **Video** scene. Double-click **Video (the TV screen)**, pick the TV's display. **Video sound (desktop audio)** is already the laptop's output, so whatever plays on the laptop is heard. Gear under the mixer → **Advanced Audio Properties** → Video sound: Track **1** ticked, Monitoring **Monitor Off**. Click **Service**.
-10. **Test stream**, Unlisted. Picture, countdown, words, a song, the mic, the sermon bar. Stop.
+10. **Record as a backup.** Settings → General → Output: tick **Automatically record when streaming**. Settings → Output → Recording: Recording Path the Videos folder, Recording Quality **Same as stream** (no extra work for the processor), Format **mp4**. Every stream now leaves a file on the laptop with the untouched mic audio, in case Sound Recorder was forgotten.
+11. **Power.** Windows Settings → System → Power. Plugged in: Screen off **Never**, Sleep **Never**.
+12. **Test stream**, Private, through **Manage Broadcast**. Picture, countdown, words, a song, the mic, the sermon bar. Stop.
 
 Then the Sunday card at `/obs/` is the same on either laptop. The TV window works the same on Windows: drag it to the TV, click it once, it fills the TV.
 
