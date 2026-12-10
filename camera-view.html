@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Camera view · Legacy Bible Church</title>
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; background: #000; overflow: hidden; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+  video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
+  #hint { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; color: #9a9a9e; font-size: 34px; line-height: 1.5; padding: 60px; background: #000; transition: opacity .6s; }
+  #hint b { color: #ececed; font-weight: 600; }
+  body.on #hint { opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+  <video id="v" autoplay muted playsinline></video>
+  <div id="hint">No camera yet.<br>On the iPad open <b>worship.legacybiblechurch.com/camera</b><br>and press Start the camera.</div>
+<script src="js/sheet.js?v=40"></script>
+<script src="js/camera-link.js?v=1"></script>
+<script>
+  (function () {
+    var v = document.getElementById('v');
+    LBCCamera.viewer(v, function (s) { document.body.className = s === 'on' ? 'on' : ''; });
+    v.addEventListener('loadedmetadata', function () { document.title = 'Camera view ' + v.videoWidth + 'x' + v.videoHeight; });
+  })();
+</script>
+</body>
+</html>

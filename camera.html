@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Camera · Legacy Bible Church</title>
+<style>
+  :root { --bg: #0d0d0f; --ink: #ececed; --ink-dim: #9a9a9e; --gold: #c9a84c; --live: #3ec46d; --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font-family: var(--font); -webkit-user-select: none; user-select: none; }
+  body { display: flex; flex-direction: column; min-height: 100%; }
+  #stage { position: relative; flex: 1; background: #000; overflow: hidden; }
+  video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+  #start { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: var(--bg); padding: 24px; text-align: center; }
+  #start h1 { font-size: 22px; font-weight: 600; margin: 0; }
+  #start p { color: var(--ink-dim); margin: 0; font-size: 16px; max-width: 32em; line-height: 1.5; }
+  button.big { font: 600 22px/1 var(--font); color: #111; background: var(--gold); border: 0; border-radius: 16px; padding: 22px 40px; margin-top: 10px; }
+  #bar { display: flex; align-items: center; gap: 14px; padding: 14px 18px calc(14px + env(safe-area-inset-bottom)); background: #141416; border-top: 1px solid #2a2a2e; min-height: 64px; }
+  #dot { width: 12px; height: 12px; border-radius: 50%; background: var(--ink-dim); flex: none; }
+  #dot.on { background: var(--live); box-shadow: 0 0 10px var(--live); }
+  #status { flex: 1; font-size: 17px; }
+  #status small { display: block; color: var(--ink-dim); font-size: 14px; margin-top: 2px; }
+  .ctl { font: 500 15px var(--font); color: var(--ink); background: #222226; border: 1px solid #2a2a2e; border-radius: 10px; padding: 10px 14px; }
+  #zoom { width: 150px; accent-color: var(--gold); }
+  .hide { display: none !important; }
+</style>
+</head>
+<body>
+  <div id="stage">
+    <video id="v" autoplay muted playsinline></video>
+    <div id="start">
+      <h1>The camera for the stream</h1>
+      <p>Point the iPad at the pulpit, then press the button. Leave this screen open the whole service. The laptop running OBS finds it on its own.</p>
+      <button class="big" id="go">Start the camera</button>
+      <p id="err" class="hide"></p>
+    </div>
+  </div>
+  <div id="bar" class="hide">
+    <span id="dot"></span>
+    <div id="status">Waiting for OBS<small>Open the laptop's OBS. It connects by itself.</small></div>
+    <input id="zoom" class="hide" type="range" min="1" max="3" step="0.05" value="1" aria-label="Zoom">
+    <button class="ctl" id="flip">Flip</button>
+  </div>
+<script src="js/sheet.js?v=40"></script>
+<script src="js/camera-link.js?v=1"></script>
+<script>
+(function () {
+  var v = document.getElementById('v'), go = document.getElementById('go'), start = document.getElementById('start'), err = document.getElementById('err');
+  var bar = document.getElementById('bar'), dot = document.getElementById('dot'), status = document.getElementById('status'), zoom = document.getElementById('zoom'), flip = document.getElementById('flip');
+  var facing = 'environment', stream = null, link = null, lock = null;
+  var TEST = /[?&]test=1/.test(location.search);
+
+  function say(main, sub) { status.innerHTML = main + (sub ? '<small>' + sub + '</small>' : ''); }
+  function onState(s) {
+    dot.className = s === 'on' ? 'on' : '';
+    if (s === 'on') say('OBS is watching', 'Leave this screen open. Do not lock the iPad.');
+    else say('Waiting for OBS', 'Open the laptop’s OBS. It connects by itself.');
+  }
+
+  // a moving test picture when there is no camera to point (?test=1)
+  function fakeStream() {
+    var c = document.createElement('canvas'); c.width = 1280; c.height = 720; var g = c.getContext('2d'), t0 = Date.now();
+    (function draw() {
+      var t = (Date.now() - t0) / 1000;
+      g.fillStyle = '#123'; g.fillRect(0, 0, c.width, c.height);
+      g.fillStyle = '#c9a84c'; g.beginPath(); g.arc(640 + Math.sin(t) * 400, 360 + Math.cos(t * 1.3) * 200, 60, 0, 7); g.fill();
+      g.fillStyle = '#fff'; g.font = '48px sans-serif'; g.fillText('camera test ' + t.toFixed(1), 40, 80);
+      requestAnimationFrame(draw);
+    })();
+    return c.captureStream(30);
+  }
+
+  function open() {
+    if (TEST) return Promise.resolve(fakeStream());
+    return navigator.mediaDevices.getUserMedia({
+      audio: false,
+      video: { facingMode: { ideal: facing }, width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 30 } }
+    });
+  }
+  function wire(s) {
+    if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+    stream = s; v.srcObject = s;
+    var track = s.getVideoTracks()[0], caps = {};
+    try { caps = track.getCapabilities ? track.getCapabilities() : {}; } catch (e) {}
+    if (caps.zoom && caps.zoom.max > caps.zoom.min) {
+      zoom.min = caps.zoom.min; zoom.max = Math.min(caps.zoom.max, 5); zoom.step = caps.zoom.step || 0.05; zoom.value = caps.zoom.min; zoom.classList.remove('hide');
+      zoom.oninput = function () { track.applyConstraints({ advanced: [{ zoom: Number(zoom.value) }] }).catch(function () {}); };
+    } else zoom.classList.add('hide');
+    if (link) link.stop();
+    link = LBCCamera.camera(stream, onState);
+  }
+  function keepAwake() {
+    if (!navigator.wakeLock) return;
+    navigator.wakeLock.request('screen').then(function (l) { lock = l; }).catch(function () {});
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && stream) keepAwake(); });
+
+  go.onclick = function () {
+    go.disabled = true;
+    open().then(function (s) {
+      start.classList.add('hide'); bar.classList.remove('hide'); wire(s); keepAwake();
+    }).catch(function (e) {
+      go.disabled = false; err.classList.remove('hide');
+      err.textContent = 'The camera did not open. In Settings let Safari use the camera, then try again. (' + (e && e.name || 'error') + ')';
+    });
+  };
+  flip.onclick = function () {
+    facing = facing === 'environment' ? 'user' : 'environment';
+    open().then(wire).catch(function () { facing = facing === 'environment' ? 'user' : 'environment'; });
+  };
+})();
+</script>
+</body>
+</html>

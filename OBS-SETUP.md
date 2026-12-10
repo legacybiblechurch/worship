@@ -27,7 +27,9 @@ About half an hour, once, by someone who can sign in to the church YouTube.
 2. **Get the two files.** On GitHub open `obs/windows/Legacy_Stream.json`, click the download icon, and do the same for `obs/windows/profile/basic.ini` and `obs/windows/profile/service.json` (put those two in a folder called `Legacy_Stream`). In OBS: **Scene Collection → Import** → the json. **Profile → Import** → the folder. Then pick both from those menus so the top bar says Legacy Stream twice.
 3. **Chrome, once.** Chrome stops drawing a window that is completely covered by other windows, and OBS would stream a frozen frame. Right-click the Chrome icon on the taskbar → right-click **Google Chrome** → **Properties**. In **Target**, after the closing quote, add a space and `--disable-backgrounding-occluded-windows`. OK. Close every Chrome window and open Chrome from that taskbar icon from now on. (Same flag on the desktop shortcut if that is what gets used.)
 4. **The green window.** In Chrome, Worship Control → **Open the stream window**. It pops up as its own window. Leave it open; it can sit behind Control and OBS. Never minimize it. In OBS double-click **Lyrics (green window)**, Window: pick *[chrome.exe]: Stream lyrics — Legacy Bible Church - Google Chrome*, Capture Method **Windows 10 (1903 and up)**, Window Match Priority **Window title must match**. The main preview shows the countdown or the words over black with the green keyed out. (On Windows 10 a yellow border may show around a captured window on the laptop's own screen; it is not in the stream.)
-5. **Camera.** Double-click **Camera**, pick the device. A USB webcam, or the iPad through PRISM Lens for PC if that is what the church has. Resolution 1920x1080 if offered.
+5. **Camera.** Two ways in, and the scene holds both.
+   - **The iPad as the camera.** Nothing to install. On the iPad open **worship.legacybiblechurch.com/camera** in Safari and press **Start the camera**. The **Camera (iPad)** source in OBS is a web page at `/camera/view/` that finds the iPad on its own and shows its picture. Both devices sit on the same WiFi. The iPad page says *OBS is watching* when it is in. How it works is in its own section below.
+   - **A camera with HDMI** through a USB capture card: double-click **Camera**, pick the capture card, resolution 1920x1080. It sits over the iPad layer, so whichever one is plugged in is the one on the stream.
 6. **Mic.** Plug the Lark USB-C receiver in. Double-click **Mic (shirt mic)**, pick it. Speak; the Mic meter bounces.
 7. **Songs.** Double-click **Songs (Chrome audio)**: Window: any *chrome.exe* entry, Match Priority **Executable name must match**. Press Play on a song in Control; the Songs meter lights. Pull its fader to about −10 dB.
 8. **YouTube.** Settings → Stream → Service YouTube → **Connect Account**, sign in as the church.
@@ -35,6 +37,18 @@ About half an hour, once, by someone who can sign in to the church YouTube.
 10. **Test stream**, Unlisted. Picture, countdown, words, a song, the mic, the sermon bar. Stop.
 
 Then the Sunday card at `/obs/` is the same on either laptop. The TV window works the same on Windows: drag it to the TV, click it once, it fills the TV.
+
+## The iPad as the camera (`/camera` and `/camera/view/`)
+
+Two web pages and no app. The iPad opens `/camera` and presses one button. OBS has a Browser Source, **Camera (iPad)**, that opens `/camera/view/`. The pages find each other through the same relay the lyrics use (its own topic, a handful of small messages for the handshake) and then the picture itself goes straight across the room's WiFi with WebRTC, the way a video call does. 1080p at 30 frames, about 8 Mbps, nothing leaves the house.
+
+What to know:
+- **Same WiFi.** The iPad and the laptop must be on the same network. A guest network that walls devices off from each other will not connect. Phone hotspot with both devices on it works.
+- **Leave the page open.** The page keeps the iPad awake while it is in front. Set Auto-Lock to Never in Settings as a backstop. Switching apps stops the camera; coming back restarts it on its own.
+- **Flip** swaps the back and front cameras. The slider zooms where the iPad allows it.
+- **If OBS restarts** or the iPad page is reopened, the two find each other again within about ten seconds with nothing to click.
+- **Test without an iPad:** `/camera.html?test=1` sends a moving test picture from any computer.
+- The green dot and *OBS is watching* on the iPad mean the link is up. *Waiting for OBS* means the Browser Source is not open or the two are not on the same WiFi.
 
 ## How the words get in with no internet in the loop
 
