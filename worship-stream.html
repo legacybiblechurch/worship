@@ -353,12 +353,20 @@
       var fillHint = document.getElementById('fill'), WIN = /Win/.test(navigator.platform);
       // Windows too: full screen hides Chrome's title and address bars from the capture. The window then sits
       // behind OBS and Control, and Chrome keeps drawing it because of the flag on its shortcut (OBS-SETUP.md)
-      if (WIN) fillHint.textContent = 'Click once to fill the screen. Then click OBS to bring it back in front.';
-      var fill = function () { var el = document.documentElement; if (!document.fullscreenElement && el.requestFullscreen) el.requestFullscreen().catch(function () {}); };
-      var paintFill = function () { fillHint.style.display = document.fullscreenElement ? 'none' : 'block'; };
-      document.addEventListener('click', fill);
-      document.addEventListener('fullscreenchange', paintFill);
-      paintFill();
+      if (WIN) {
+        // the full screen a page asks for drops on Windows the moment OBS takes focus. Chrome's own (F11) holds
+        fillHint.textContent = 'Press F11 to fill the screen. Then click OBS to bring it back in front.';
+        var full = function () { return window.innerWidth >= screen.width - 2 && window.innerHeight >= screen.height - 2; };
+        var paintWin = function () { fillHint.style.display = full() ? 'none' : 'block'; };
+        window.addEventListener('resize', paintWin);
+        paintWin();
+      } else {
+        var fill = function () { var el = document.documentElement; if (!document.fullscreenElement && el.requestFullscreen) el.requestFullscreen().catch(function () {}); };
+        var paintFill = function () { fillHint.style.display = document.fullscreenElement ? 'none' : 'block'; };
+        document.addEventListener('click', fill);
+        document.addEventListener('fullscreenchange', paintFill);
+        paintFill();
+      }
     }
 
     // Control anywhere (the iPad, another browser): the relay the phone remote uses
