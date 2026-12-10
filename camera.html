@@ -44,7 +44,7 @@
     <button class="ctl" id="flip">Flip</button>
   </div>
 <script src="js/sheet.js?v=40"></script>
-<script src="js/camera-link.js?v=3"></script>
+<script src="js/camera-link.js?v=4"></script>
 <script>
 (function () {
   var v = document.getElementById('v'), go = document.getElementById('go'), start = document.getElementById('start'), err = document.getElementById('err');
@@ -53,10 +53,13 @@
   var TEST = /[?&]test=1/.test(location.search), ROOM = (location.search.match(/[?&]room=([\w-]+)/) || [])[1] || '';
 
   function say(main, sub) { status.innerHTML = main + (sub ? '<small>' + sub + '</small>' : ''); }
-  function onState(s) {
+  function onState(s, h) {
     dot.className = s === 'on' ? 'on' : '';
-    if (s === 'on') say('OBS is watching', 'Leave this screen open. Do not lock the iPad.');
-    else say('Waiting for OBS', 'Open the laptop’s OBS. It connects by itself.');
+    if (s !== 'on') { say('Waiting for OBS', 'Open the laptop’s OBS. It connects by itself.'); return; }
+    if (!h) { say('OBS is watching', 'Leave this screen open. Do not lock the iPad.'); return; }
+    var road = h.road === 'wifi' ? 'Across the WiFi' : h.road ? 'Through the internet. Put this and the laptop on the same WiFi' : 'Road unknown';
+    var pic = (h.h ? h.h + 'p' : '') + (h.fps ? ' at ' + h.fps + ' frames' : '') + (h.kbps > 0 ? ' ' + (h.kbps / 1000).toFixed(1) + ' Mbps' : ' 0 Mbps');
+    say('OBS is watching', road + ' · ' + pic.trim() + ' · Leave this screen open');
   }
 
   // a moving test picture when there is no camera to point (?test=1)
