@@ -62,13 +62,16 @@
   function health(pc, lastBytes, cb) {
     if (!pc || !pc.getStats) return;
     pc.getStats().then(function (report) {
-      var pair = null, cands = {}, bytes = 0, w = 0, h = 0, fps = 0;
+      var pair = null, cands = {}, bytes = 0, w = 0, h = 0, fps = 0, pairs = {}, selId = null;
       report.forEach(function (r) {
-        if (r.type === 'candidate-pair' && (r.selected || r.nominated) && r.state === 'succeeded') pair = r;
+        if (r.type === 'transport' && r.selectedCandidatePairId) selId = r.selectedCandidatePairId;
+        if (r.type === 'candidate-pair') { pairs[r.id] = r; if ((r.selected || r.nominated) && r.state === 'succeeded') pair = r; }
         if (r.type === 'local-candidate' || r.type === 'remote-candidate') cands[r.id] = r;
         if (r.type === 'outbound-rtp' && r.kind === 'video') { bytes = r.bytesSent || 0; w = r.frameWidth || 0; h = r.frameHeight || 0; fps = r.framesPerSecond || 0; }
         if (r.type === 'inbound-rtp' && r.kind === 'video') { bytes = r.bytesReceived || 0; w = r.frameWidth || 0; h = r.frameHeight || 0; fps = r.framesPerSecond || 0; }
       });
+      if (selId && pairs[selId]) pair = pairs[selId];   // Safari names the pair on the transport instead
+      if (!pair) for (var k in pairs) if (pairs[k].state === 'succeeded') pair = pairs[k];
       var road = '';
       if (pair) {
         var l = cands[pair.localCandidateId] || {}, r2 = cands[pair.remoteCandidateId] || {};
@@ -113,7 +116,7 @@
         pc.getSenders().forEach(function (s) {
           if (!s.track || s.track.kind !== 'video') return;
           var p = s.getParameters(); if (!p.encodings || !p.encodings.length) p.encodings = [{}];
-          p.encodings[0].maxBitrate = 8000000; p.degradationPreference = 'maintain-resolution';
+          p.encodings[0].maxBitrate = 5000000; p.degradationPreference = 'maintain-framerate';
           s.setParameters(p).catch(function () {});
         });
       } catch (e) {}
@@ -163,7 +166,7 @@
         };
         pc.setRemoteDescription(JSON.parse(whole))
           .then(function () { (early[myId] || []).forEach(function (c) { pc.addIceCandidate(c).catch(function () {}); }); early = {}; return pc.createAnswer(); })
-          .then(function (a) { a.sdp = a.sdp.replace(/(m=video.*\r\n)/, '$1b=AS:8000\r\n'); return pc.setLocalDescription(a); })
+          .then(function (a) { a.sdp = a.sdp.replace(/(m=video.*\r\n)/, '$1b=AS:5000\r\n'); return pc.setLocalDescription(a); })
           .then(function () { return gathered(pc, 1500); })
           .then(function () { if (pc && id === myId) sendSdp(bus, 'answer', myId, peer, pc.localDescription); })
           .catch(function () { state('wait'); });
