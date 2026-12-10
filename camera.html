@@ -44,13 +44,13 @@
     <button class="ctl" id="flip">Flip</button>
   </div>
 <script src="js/sheet.js?v=40"></script>
-<script src="js/camera-link.js?v=1"></script>
+<script src="js/camera-link.js?v=3"></script>
 <script>
 (function () {
   var v = document.getElementById('v'), go = document.getElementById('go'), start = document.getElementById('start'), err = document.getElementById('err');
   var bar = document.getElementById('bar'), dot = document.getElementById('dot'), status = document.getElementById('status'), zoom = document.getElementById('zoom'), flip = document.getElementById('flip');
   var facing = 'environment', stream = null, link = null, lock = null;
-  var TEST = /[?&]test=1/.test(location.search);
+  var TEST = /[?&]test=1/.test(location.search), ROOM = (location.search.match(/[?&]room=([\w-]+)/) || [])[1] || '';
 
   function say(main, sub) { status.innerHTML = main + (sub ? '<small>' + sub + '</small>' : ''); }
   function onState(s) {
@@ -89,7 +89,7 @@
       zoom.oninput = function () { track.applyConstraints({ advanced: [{ zoom: Number(zoom.value) }] }).catch(function () {}); };
     } else zoom.classList.add('hide');
     if (link) link.stop();
-    link = LBCCamera.camera(stream, onState);
+    link = LBCCamera.camera(stream, onState, ROOM);
   }
   function keepAwake() {
     if (!navigator.wakeLock) return;

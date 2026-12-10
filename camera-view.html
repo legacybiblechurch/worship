@@ -9,17 +9,24 @@
   #hint { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; color: #9a9a9e; font-size: 34px; line-height: 1.5; padding: 60px; background: #000; transition: opacity .6s; }
   #hint b { color: #ececed; font-weight: 600; }
   body.on #hint { opacity: 0; pointer-events: none; }
+  #dbg { position: absolute; left: 12px; bottom: 12px; color: #fff; background: rgba(0,0,0,.6); font: 16px monospace; padding: 6px 10px; border-radius: 6px; display: none; }
+  body.debug #dbg { display: block; }
 </style>
 </head>
 <body>
   <video id="v" autoplay muted playsinline></video>
+  <div id="dbg"></div>
   <div id="hint">No camera yet.<br>On the iPad open <b>worship.legacybiblechurch.com/camera</b><br>and press Start the camera.</div>
 <script src="js/sheet.js?v=40"></script>
-<script src="js/camera-link.js?v=1"></script>
+<script src="js/camera-link.js?v=3"></script>
 <script>
   (function () {
     var v = document.getElementById('v');
-    LBCCamera.viewer(v, function (s) { document.body.className = s === 'on' ? 'on' : ''; });
+    var debug = /[?&]debug=1/.test(location.search), dbg = document.getElementById('dbg'), ROOM = (location.search.match(/[?&]room=([\w-]+)/) || [])[1] || '';
+    LBCCamera.viewer(v, function (s, h) {
+      document.body.className = (s === 'on' ? 'on' : '') + (debug ? ' debug' : '');
+      if (h) dbg.textContent = (h.road || '?') + ' ' + h.w + 'x' + h.h + ' ' + h.fps + 'fps ' + (h.kbps / 1000).toFixed(1) + 'Mbps';
+    }, ROOM);
     v.addEventListener('loadedmetadata', function () { document.title = 'Camera view ' + v.videoWidth + 'x' + v.videoHeight; });
   })();
 </script>

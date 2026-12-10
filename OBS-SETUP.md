@@ -46,8 +46,9 @@ What to know:
 - **Same WiFi.** The iPad and the laptop must be on the same network. A guest network that walls devices off from each other will not connect. Phone hotspot with both devices on it works.
 - **Leave the page open.** The page keeps the iPad awake while it is in front. Set Auto-Lock to Never in Settings as a backstop. Switching apps stops the camera; coming back restarts it on its own.
 - **Flip** swaps the back and front cameras. The slider zooms where the iPad allows it.
-- **If OBS restarts** or the iPad page is reopened, the two find each other again within about ten seconds with nothing to click.
-- **Test without an iPad:** `/camera.html?test=1` sends a moving test picture from any computer.
+- **If OBS restarts** or the iPad page is reopened, the two find each other again within about thirty seconds with nothing to click. A second screen can open `/camera/view/` too and gets the same picture.
+- **The small line on the iPad** says *Across the WiFi* with the size and rate when all is well. *Through the internet* means the two are not on the same WiFi and the picture will be poor until they are.
+- **Test without an iPad:** `/camera.html?test=1` sends a moving test picture from any computer. Add `&room=test` on both pages to test on a side channel without touching the real one. `/camera/view/?debug=1` prints the road, size and rate in the corner.
 - The green dot and *OBS is watching* on the iPad mean the link is up. *Waiting for OBS* means the Browser Source is not open or the two are not on the same WiFi.
 
 ## How the words get in with no internet in the loop
