@@ -65,6 +65,13 @@
     .act p .warn { color: var(--warn); }
     .act p b { color: var(--ink); font-weight: 600; }
 
+    /* a folder opens in place: the grid shows only that folder's boxes and a Back box */
+    .act[data-in] { display: none; }
+    .grid.in .act:not([data-in]) { display: none; }
+    .grid.in-livestream .act[data-in="livestream"], .grid.in-jobs .act[data-in="jobs"], .grid.in-songs .act[data-in="songs"] { display: flex; }
+    .act.back { background: transparent; border-style: dashed; }
+    .act.back h2 { color: var(--ink-dim); font-weight: 500; }
+    .act.back:hover h2 { color: var(--ink); }
     /* the boxes rise in one after another once the question is there */
     .rise { opacity: 0; animation: rise .7s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(var(--i, 0) * 60ms + 900ms); }
     @keyframes rise { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
@@ -94,17 +101,27 @@
     <h1 id="q" aria-label="What would you like to do?"></h1>
     <div class="rule" aria-hidden="true"></div>
 
-    <div class="grid">
+    <div class="grid" id="grid">
       <a class="act rise" style="--i:0" id="act-prep" href="worship-studio.html"><span class="go" aria-hidden="true">&rarr;</span><h2>Prepare Sunday</h2><p id="prep-p"></p></a>
-      <a class="act rise" style="--i:1" id="act-setup" href="worship-setup.html"><span class="go" aria-hidden="true">&rarr;</span><h2>Livestream Checklist</h2><p id="setup-p"></p></a>
-      <a class="act rise" style="--i:2" id="act-run" href="worship-control.html"><span class="go" aria-hidden="true">&rarr;</span><h2>Run Sunday</h2><p></p></a>
-      <a class="act rise" style="--i:3" href="rotation.html"><span class="go" aria-hidden="true">&rarr;</span><h2>Rotation</h2><p id="rot-p"></p></a>
-      <a class="act rise" style="--i:4" href="jobs/slides/?from=hub"><span class="go" aria-hidden="true">&rarr;</span><h2>Guide &amp; Slides</h2><p id="who-slides"></p></a>
-      <a class="act rise" style="--i:5" href="jobs/stream/?from=hub"><span class="go" aria-hidden="true">&rarr;</span><h2>Stream</h2><p id="who-stream"></p></a>
-      <a class="act rise" style="--i:6" href="jobs/table/?from=hub"><span class="go" aria-hidden="true">&rarr;</span><h2>Table</h2><p id="who-table"></p></a>
-      <a class="act rise" style="--i:7" href="checklist.html"><span class="go" aria-hidden="true">&rarr;</span><h2>Checklist</h2><p id="list-p"></p></a>
-      <a class="act rise" style="--i:8" href="songs.html"><span class="go" aria-hidden="true">&rarr;</span><h2>All Songs</h2><p></p></a>
-      <a class="act rise" style="--i:9" href="setlist.html"><span class="go" aria-hidden="true">&rarr;</span><h2>Song Videos</h2><p></p></a>
+      <a class="act rise" style="--i:1" id="act-run" href="worship-control.html"><span class="go" aria-hidden="true">&rarr;</span><h2>Run Sunday</h2><p></p></a>
+      <a class="act rise folder" style="--i:2" id="fold-livestream" href="#livestream"><span class="go" aria-hidden="true">&rarr;</span><h2>Livestream</h2><p id="setup-p">Checklist &middot; Run the stream</p></a>
+      <a class="act rise folder" style="--i:3" id="fold-jobs" href="#jobs"><span class="go" aria-hidden="true">&rarr;</span><h2>Jobs</h2><p id="rot-p"></p></a>
+      <a class="act rise folder" style="--i:4" id="fold-songs" href="#songs"><span class="go" aria-hidden="true">&rarr;</span><h2>Songs</h2><p>All songs &middot; Song videos</p></a>
+      <a class="act rise" style="--i:5" href="checklist.html"><span class="go" aria-hidden="true">&rarr;</span><h2>Checklist</h2><p id="list-p"></p></a>
+
+      <a class="act back" data-in="livestream" href="#"><h2>&larr; Back</h2><p></p></a>
+      <a class="act" data-in="livestream" id="act-setup" href="worship-setup.html"><span class="go" aria-hidden="true">&rarr;</span><h2>Livestream Checklist</h2><p id="setup-p2"></p></a>
+      <a class="act" data-in="livestream" href="worship-obs.html"><span class="go" aria-hidden="true">&rarr;</span><h2>Run the stream</h2><p>The scenes during the service</p></a>
+
+      <a class="act back" data-in="jobs" href="#"><h2>&larr; Back</h2><p></p></a>
+      <a class="act" data-in="jobs" href="rotation.html"><span class="go" aria-hidden="true">&rarr;</span><h2>Rotation</h2><p id="rot-p2"></p></a>
+      <a class="act" data-in="jobs" href="jobs/slides/?from=hub"><span class="go" aria-hidden="true">&rarr;</span><h2>Guide &amp; Slides</h2><p id="who-slides"></p></a>
+      <a class="act" data-in="jobs" href="jobs/stream/?from=hub"><span class="go" aria-hidden="true">&rarr;</span><h2>Stream</h2><p id="who-stream"></p></a>
+      <a class="act" data-in="jobs" href="jobs/table/?from=hub"><span class="go" aria-hidden="true">&rarr;</span><h2>Table</h2><p id="who-table"></p></a>
+
+      <a class="act back" data-in="songs" href="#"><h2>&larr; Back</h2><p></p></a>
+      <a class="act" data-in="songs" href="songs.html"><span class="go" aria-hidden="true">&rarr;</span><h2>All Songs</h2><p></p></a>
+      <a class="act" data-in="songs" href="setlist.html"><span class="go" aria-hidden="true">&rarr;</span><h2>Song Videos</h2><p></p></a>
     </div>
   </div>
 
@@ -121,11 +138,26 @@
       var words = 'What would you like to do?'.split(' ');
       el('q').innerHTML = words.map(function (w, n) { return '<span class="w" aria-hidden="true" style="--n:' + n + '"><span class="sheen">' + w + '</span></span>'; }).join(' ');
     })();
+    // a folder opens from the hash and the question names it. Back is the plain hub again
+    var FOLDERS = { livestream: 'The livestream', jobs: 'Sunday jobs', songs: 'The songs' };
+    function question(text, plain) {
+      var words = text.split(' ');
+      el('q').innerHTML = words.map(function (w, n) { return '<span class="w" aria-hidden="true" style="--n:' + n + '"' + (plain ? ' data-plain' : '') + '><span class="sheen">' + w + '</span></span>'; }).join(' ');
+      el('q').setAttribute('aria-label', text);
+    }
+    function openFolder() {
+      var f = (location.hash || '').replace('#', ''), g = el('grid');
+      g.className = 'grid' + (FOLDERS[f] ? ' in in-' + f : '');
+      if (FOLDERS[f]) { document.documentElement.classList.add('seen'); question(FOLDERS[f]); }
+      else if (document.documentElement.classList.contains('seen')) question('What would you like to do?');
+    }
+    window.addEventListener('hashchange', openFolder);
+    openFolder();
     // who has each job this coming Sunday
     (function () {
       try {
         var w = LBCRotation.at();
-        el('rot-p').textContent = LBCRotation.longLabel(w.date);
+        el('rot-p').textContent = el('rot-p2').textContent = LBCRotation.longLabel(w.date);
         if (w.off) { el('who-slides').textContent = 'No service'; return; }
         ['slides', 'stream', 'table'].forEach(function (j) { el('who-' + j).innerHTML = 'This Sunday <b>' + w[j] + '</b>'; });
       } catch (e) {}
@@ -137,14 +169,16 @@
       var day = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date()), st = {};
       try { st = JSON.parse(localStorage.getItem('lbc-setup-progress') || '{}') || {}; } catch (e) {}
       var done = st.day === day ? (+st.done || 0) : 0, TOTAL = st.day === day ? (+st.total || 0) : 0;
-      if (TOTAL && done >= TOTAL) { setupDone = true; el('setup-p').innerHTML = '<span class="good">All set</span>'; }
-      else if (done) el('setup-p').innerHTML = '<span class="warn">' + done + ' of ' + TOTAL + ' done</span>';
+      if (TOTAL && done >= TOTAL) { setupDone = true; el('setup-p').innerHTML = el('setup-p2').innerHTML = '<span class="good">All set</span>'; }
+      else if (done) el('setup-p').innerHTML = el('setup-p2').innerHTML = '<span class="warn">' + done + ' of ' + TOTAL + ' done</span>';
     })();
     (function () {
       var tz = 'America/Los_Angeles';
       var sunday = /sunday/.test(location.search) || new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short' }).format(new Date()) === 'Sun';
       var hour = +new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', hourCycle: 'h23' }).format(new Date());
-      el(sunday && hour < 14 ? (setupDone ? 'act-run' : 'act-setup') : 'act-prep').classList.add('primary');
+      var id = sunday && hour < 14 ? (setupDone ? 'act-run' : 'act-setup') : 'act-prep';
+      el(id).classList.add('primary');
+      if (id === 'act-setup') el('fold-livestream').classList.add('primary');
     })();
     // the checklist: how many things are still open
     (function () {
