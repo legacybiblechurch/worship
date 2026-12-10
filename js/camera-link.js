@@ -139,7 +139,7 @@
 
   // the OBS side: video is a <video> element. onState('wait'|'on')
   function viewer(video, onState, room) {
-    var bus = LBCSheet.relay('camera' + (room || '')), asm = new Assembler(), pc = null, id = null, peer = null, connected = false, lastWant = 0, early = {}, lastBytes = {}, hiccup = null;
+    var bus = LBCSheet.relay('camera' + (room || '')), asm = new Assembler(), pc = null, id = null, peer = null, connected = false, lastWant = 0, early = {}, lastBytes = {}, hiccup = null, failedAt = {};
     function state(s, info) { try { onState(s, info); } catch (e) {} }
     setInterval(function () { if (connected && pc) health(pc, lastBytes, function (h) { state('on', h); }); }, 2000);
     function want() { if (connected) return; var now = Date.now(); if (now - lastWant < 4000) return; lastWant = now; bus.send({ type: 'cam-want' }); }
@@ -149,6 +149,10 @@
       if (d.to !== bus.me) return;
       if (d.type === 'cam-sdp' && d.kind === 'offer') {
         var whole = asm.take(d); if (!whole) return;
+        // two camera pages can both answer (an old tab left open). Keep the one we have while it is alive,
+        // and pass over one that just failed so the other gets its turn
+        if (pc && d.from !== peer && pc.connectionState !== 'failed' && pc.connectionState !== 'closed') return;
+        if (failedAt[d.from] && Date.now() - failedAt[d.from] < 60000) return;
         close();
         pc = new RTCPeerConnection(ICE); id = d.id; peer = d.from;
         var myId = id;
@@ -158,7 +162,7 @@
           if (!pc || id !== myId) return;
           clearTimeout(hiccup);
           if (pc.connectionState === 'connected') { connected = true; state('on'); }
-          else if (pc.connectionState === 'failed' || pc.connectionState === 'closed') { connected = false; state('wait'); lastWant = 0; want(); }
+          else if (pc.connectionState === 'failed' || pc.connectionState === 'closed') { failedAt[peer] = Date.now(); connected = false; state('wait'); lastWant = 0; want(); }
           else if (pc.connectionState === 'disconnected') {
             // a WiFi hiccup: most heal in a second or two. Only a long one earns a fresh connection
             hiccup = setTimeout(function () { if (pc && id === myId && pc.connectionState !== 'connected') { connected = false; state('wait'); lastWant = 0; want(); } }, 8000);
