@@ -351,18 +351,14 @@
     // window drawing; OBS-SETUP.md) and the hint says so, then goes away.
     if (bg) {
       var fillHint = document.getElementById('fill'), WIN = /Win/.test(navigator.platform);
-      if (WIN) {
-        fillHint.textContent = 'Leave this window open. Behind the others is fine. Never minimize it.';
-        fillHint.style.display = 'block';
-        setTimeout(function () { fillHint.style.display = 'none'; }, 12000);
-        document.addEventListener('click', function () { fillHint.style.display = 'none'; });
-      } else {
-        var fill = function () { var el = document.documentElement; if (!document.fullscreenElement && el.requestFullscreen) el.requestFullscreen().catch(function () {}); };
-        var paintFill = function () { fillHint.style.display = document.fullscreenElement ? 'none' : 'block'; };
-        document.addEventListener('click', fill);
-        document.addEventListener('fullscreenchange', paintFill);
-        paintFill();
-      }
+      // Windows too: full screen hides Chrome's title and address bars from the capture. The window then sits
+      // behind OBS and Control, and Chrome keeps drawing it because of the flag on its shortcut (OBS-SETUP.md)
+      if (WIN) fillHint.textContent = 'Click once to fill the screen. Then click OBS to bring it back in front.';
+      var fill = function () { var el = document.documentElement; if (!document.fullscreenElement && el.requestFullscreen) el.requestFullscreen().catch(function () {}); };
+      var paintFill = function () { fillHint.style.display = document.fullscreenElement ? 'none' : 'block'; };
+      document.addEventListener('click', fill);
+      document.addEventListener('fullscreenchange', paintFill);
+      paintFill();
     }
 
     // Control anywhere (the iPad, another browser): the relay the phone remote uses
