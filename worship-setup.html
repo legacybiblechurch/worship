@@ -96,7 +96,7 @@
 
     <div class="fin" id="fin">Keep going.</div>
 
-    <p class="foot">On the Mac the scene switching during the service is on <a href="worship-obs.html">Run the stream</a>. On the media laptop the stream runs itself once it is live. Screens act up? <a href="worship-control.html">Worship Control</a> says which window is missing. Questions: Quaid.</p>
+    <p class="foot">The scene switching during the service is on <a href="worship-obs.html">Run the stream</a>. Screens act up? <a href="worship-control.html">Worship Control</a> says which window is missing. Questions: Quaid.</p>
   </div>
 
   <script>
@@ -144,10 +144,10 @@
         ['After the closing prayer: <b>Play</b> the After Prayer Song.']
       ]]
     ];
-    // The media laptop (Windows): no Mac and no OBS. It runs the words to the TV, the iPad streams with PRISM.
+    // The media laptop (Windows): OBS on the laptop, the iPad is the camera through the camera page, the Lark receiver in the laptop.
     var AWAY_GROUPS = [
       ['Power and cables', [
-        ['<b>Media laptop</b> near the TV. <b>Charger in.</b>'],
+        ['<b>Media laptop</b> near the TV and <b>near the WiFi router</b>. <b>Charger in.</b>', 'Far from the router the camera picture goes blocky. An Ethernet cable into the laptop is better still.'],
         ['<b>HDMI</b> from the laptop to the TV.'],
         ['TV on. <b>Select the correct HDMI input.</b>'],
         ['Set the display to <b>Extend</b>.', 'Hold the Windows key and press P. Choose Extend.']
@@ -156,29 +156,34 @@
         ['<b>Bluetooth speaker</b> on and connected to the laptop.', 'Settings, Bluetooth. Then pick it as the output from the speaker icon.'],
         ['Play a song in Control. <b>The speaker plays.</b>'],
         ['Mic on and <b>connected to the podium</b>.'],
-        ['<b>Mic receiver</b> into the iPad.']
+        ['<b>Mic receiver</b> into the laptop.', 'The USB-C one. Use the adapter if the laptop has no USB-C port.']
       ]],
       ['Screens', [
         ['Open Chrome. <b>worship.legacybiblechurch.com</b>. Click <b>Run Sunday</b>.'],
         ['In Control: <b>Open the TV.</b> Drag it onto the TV. Click it once.'],
-        ['<b>Skip Open the stream window.</b> Click <b>Hide this</b>.'],
-        ['Control says <b>TV connected</b>.'],
-        ['<b>Do not refresh Control</b> once the service starts. It will unsync the stream.']
+        ['In Control: <b>Open the stream window.</b> Leave it open behind the others. <b>Never minimize it.</b>'],
+        ['The two big buttons in Control <b>go away</b>.', 'That means the TV and the stream window are both connected.']
       ]],
-      ['The iPad', [
-        ['iPad on the tripod <b>sideways</b> aimed at the pulpit.'],
-        ['Open <b>PRISM</b>.'],
-        ['Add a <b>Web widget</b>. Address: <b>worship.legacybiblechurch.com/stream/</b>'],
-        ['<b>Stretch it over the whole picture.</b> Lock the layer.'],
-        ['The countdown shows on the iPad over the room.']
+      ['The iPad is the camera', [
+        ['iPad on the tripod <b>sideways</b> aimed at the pulpit. <b>Charger in.</b>'],
+        ['iPad on the <b>same WiFi</b> as the laptop.'],
+        ['In Safari open <b>worship.legacybiblechurch.com/camera</b>. Press <b>Start the camera</b>.', 'Allow the camera if it asks.'],
+        ['<b>Leave that screen open</b> the whole service. Do not lock the iPad.', 'Settings, Display, Auto-Lock, Never.']
+      ]],
+      ['OBS', [
+        ['Open <b>OBS</b>.'],
+        ['Double-click <b>Lyrics (green window)</b>. In the <b>Window</b> list pick the one that says <b>Stream lyrics</b> and <b>chrome.exe</b>. Click OK.'],
+        ['<b>The room shows in the preview</b> with the countdown over it.', 'No room? The iPad says Across the WiFi under OBS is watching when it is in. Through the internet means the two are not on the same WiFi.'],
+        ['Double-click <b>Mic (shirt mic)</b>. Device: <b>the mic receiver</b>. OK.'],
+        ['Talk. <b>The Mic meter moves.</b>'],
+        ['Play a song. <b>The Songs meter moves</b> and the speaker plays.']
       ]],
       ['Practice run', [
-        ['In Control click <b>Next</b> a few times. The TV and the iPad follow.'],
-        ['Press <b>Blank</b> to hide the words. Press it again to show them.'],
-        ['Talk into the mic. <b>PRISM’s level moves.</b>']
+        ['In Control click <b>Next</b> a few times. OBS and the TV follow.'],
+        ['Click each scene. <b>Service. Songs. Video.</b>']
       ]],
       ['Go live', [
-        ['PRISM: <b>Go Live.</b>'],
+        ['<b>Start Streaming.</b>'],
         ['Check YouTube on your phone. <b>Picture and sound.</b>'],
         ['After the closing prayer: <b>Play</b> the After Prayer Song.']
       ]]
@@ -199,7 +204,7 @@
       };
     });
     document.getElementById('whereNote').textContent = MODE === 'away'
-      ? 'The media laptop runs the words to the TV and the iPad streams with PRISM.'
+      ? 'OBS on the media laptop with the iPad as the camera.'
       : 'OBS on the Mac with the iPhone as the camera.';
 
     var EMBED = /[?&]embed=1/.test(location.search) && window.parent !== window;
