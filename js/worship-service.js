@@ -97,22 +97,6 @@ window.WORSHIP_SERVICE = [
     "from": "1k88f4"
   },
   {
-    "type": "picture",
-    "title": "",
-    "pics": [
-      "pictures/2026-12-06-xukp14-1.jpg",
-      "pictures/2026-12-06-xukp14-2.jpg",
-      "pictures/2026-12-06-xukp14-3.jpg",
-      "pictures/2026-12-06-xukp14-4.jpg",
-      "pictures/2026-12-06-xukp14-5.jpg",
-      "pictures/2026-12-06-xukp14-6.jpg",
-      "pictures/2026-12-06-xukp14-7.jpg",
-      "pictures/2026-12-06-xukp14-8.jpg",
-      "pictures/2026-12-06-xukp14-9.jpg",
-      "pictures/2026-12-06-xukp14-10.jpg"
-    ]
-  },
-  {
     "type": "words",
     "id": "lords-table"
   },
@@ -196,9 +180,8 @@ window.WORSHIP_SERVICE = [
   },
   {
     "type": "song",
-    "slug": "amazing-grace",
-    "after": true,
-    "start": 81
+    "slug": "to-god-be-the-glory",
+    "after": true
   }
 ];
 
@@ -232,4 +215,4 @@ window.WORSHIP_SAVED = {
 };
 
 // the Sunday this service was set for
-window.WORSHIP_FOR = "2026-12-06";
+window.WORSHIP_FOR = "2026-12-13";
