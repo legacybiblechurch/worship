@@ -8,93 +8,76 @@
 window.WORSHIP_SERVICE = [
   {
     "type": "scripture",
-    "ref": "Philippians 4:10-20",
-    "who": "Dan Alley",
+    "ref": "Psalm 112:1-9",
+    "who": "Michael Hooks",
     "version": "NASB",
     "verses": [
       {
-        "n": 10,
-        "text": "But I rejoiced in the Lord greatly, that now at last you have revived your concern for me; indeed, you were concerned before, but you lacked opportunity."
+        "n": 1,
+        "text": "Praise the LORD! How blessed is the man who fears the LORD, Who greatly delights in His commandments."
       },
       {
-        "n": 11,
-        "text": "Not that I speak from want, for I have learned to be content in whatever circumstances I am."
+        "n": 2,
+        "text": "His descendants will be mighty on earth; The generation of the upright will be blessed."
       },
       {
-        "n": 12,
-        "text": "I know how to get along with humble means, and I also know how to live in prosperity; in any and every circumstance I have learned the secret of being filled and going hungry, both of having abundance and suffering need."
+        "n": 3,
+        "text": "Wealth and riches are in his house, And his righteousness endures forever."
       },
       {
-        "n": 13,
-        "text": "I can do all things through Him who strengthens me."
+        "n": 4,
+        "text": "Light arises in the darkness for the upright; He is gracious and compassionate and righteous."
       },
       {
-        "n": 14,
-        "text": "Nevertheless, you have done well to share with me in my affliction."
+        "n": 5,
+        "text": "It is well with the man who is gracious and lends; He will maintain his cause in judgment."
       },
       {
-        "n": 15,
-        "text": "You yourselves also know, Philippians, that at the first preaching of the gospel, after I left Macedonia, no church shared with me in the matter of giving and receiving but you alone;"
+        "n": 6,
+        "text": "For he will never be shaken; The righteous will be remembered forever."
       },
       {
-        "n": 16,
-        "text": "for even in Thessalonica you sent a gift more than once for my needs."
+        "n": 7,
+        "text": "He will not fear evil tidings; His heart is steadfast, trusting in the LORD."
       },
       {
-        "n": 17,
-        "text": "Not that I seek the gift itself, but I seek for the profit which increases to your account."
+        "n": 8,
+        "text": "His heart is upheld, he will not fear, Until he looks with satisfaction on his adversaries."
       },
       {
-        "n": 18,
-        "text": "But I have received everything in full and have an abundance; I am amply supplied, having received from Epaphroditus what you have sent, a fragrant aroma, an acceptable sacrifice, well-pleasing to God."
-      },
-      {
-        "n": 19,
-        "text": "And my God will supply all your needs according to His riches in glory in Christ Jesus."
-      },
-      {
-        "n": 20,
-        "text": "Now to our God and Father be the glory forever and ever. Amen."
+        "n": 9,
+        "text": "He has given freely to the poor, His righteousness endures forever; His horn will be exalted in honor."
       }
     ]
   },
   {
     "type": "song",
-    "slug": "to-god-be-the-glory",
-    "waitsFor": "Ye2-UlIRrYg|hqo7w0",
+    "slug": "praise-the-lord-psalm-150",
+    "waitsFor": "a4TEcG-cdyo|1hyy1b3",
     "waitsRead": true,
     "waits": [
       {
-        "slide": 0,
-        "text": "To God Be the Glory",
-        "until": 12.4,
-        "intro": true,
+        "slide": 12,
+        "text": "Praise the Lord",
+        "until": 130.7,
         "auto": true,
-        "from": 0
-      },
-      {
-        "slide": 6,
-        "text": "Great things He hath done",
-        "until": 73.4,
-        "auto": true,
-        "from": 62.2
+        "from": 119.2
       }
     ]
   },
   {
     "type": "sermon",
-    "title": "God-Glorifying, Loving Generosity",
-    "passage": "2 Corinthians 8:16-26",
-    "thesis": "This morning we’ll see how faithful Christians were trustworthy and generous with God’s money, so that we will glorify Him in our loving, generous grace-giving.",
+    "title": "God Loves a Cheerful Giver",
+    "passage": "2 Corinthians 9:1-9",
+    "thesis": "This morning we will see that God uses willing hearts to encourage willing hearts, so that we will trust Him and give generously, voluntarily, and cheerfully.",
     "points": [
-      "1. The God-Given, Intense Conviction and Care of Titus for the Corinthians and His Working Partnership (16-17, 23a)",
-      "2. The Gospel-Fame and Gracious Work of a Christ-Glorifying Messenger of the Church (18-19a, 23b)",
-      "3. The God-Glorifying, Man-Pleasing Eagerness and Honor of Paul in Administering Generosity (19b-21)",
-      "4. The Well-Tested, Increasing Diligence of a Christ-Glorifying Messenger, Greatly Influenced by the Corinthians (22, 23b)",
-      "5. The Commendation of the Corinthians by Paul and His Call for them to Prove Their Loving Generosity (24)",
+      "1. God uses giving hearts to stir others to give (1-2).",
+      "2. God uses faithful brothers to help fulfill the promise to give (3-5).",
+      "3. God generously blesses the generous, voluntary, cheerful giver (6-8).",
+      "4. God reproduces His character in the willing giver (9).",
       "STEWARDSHIP MINISTRY REPORT"
     ],
-    "from": "1k88f4"
+    "from": "em0f1e"
   },
   {
     "type": "words",
@@ -102,81 +85,19 @@ window.WORSHIP_SERVICE = [
   },
   {
     "type": "song",
-    "slug": "take-my-life-and-let-it-be",
-    "waitsFor": "P6XnZ6KFv-g|c3ktre",
-    "waitsRead": true,
-    "waits": [
-      {
-        "slide": 1,
-        "text": "- Frances Ridley Havergal (1874)",
-        "until": 11,
-        "intro": true,
-        "auto": true,
-        "from": 0
-      },
-      {
-        "slide": 3,
-        "text": "Let them flow in ceaseless praise.",
-        "until": 42.8,
-        "auto": true,
-        "from": 35.8
-      }
-    ]
+    "slug": "yet-not-i-but-through-christ-in-me",
+    "waitsFor": "hwc2d1Xt8gM|1jmp999",
+    "waitsRead": false
   },
   {
     "type": "song",
-    "slug": "may-the-mind-of-christ-my-savior",
-    "waitsFor": "urM41uP8hVU|1s1y652",
-    "waitsRead": true,
-    "waits": [
-      {
-        "slide": 1,
-        "text": "Live in me from day to day",
-        "until": 30,
-        "intro": true,
-        "auto": true,
-        "from": 0
-      },
-      {
-        "slide": 2,
-        "text": "and pow'r controlling all I do and say",
-        "until": 40,
-        "auto": true,
-        "from": 30
-      },
-      {
-        "slide": 3,
-        "text": "So that all may see I triumph only through His pow'r",
-        "until": 68.5,
-        "auto": true,
-        "from": 59
-      },
-      {
-        "slide": 4,
-        "text": "to comfort sick and sorrowing",
-        "until": 96.8,
-        "auto": true,
-        "from": 86.8
-      },
-      {
-        "slide": 5,
-        "text": "Him exalting, self abasing this is victory",
-        "until": 135.3,
-        "auto": true,
-        "from": 114.5
-      },
-      {
-        "slide": 6,
-        "text": "Looking only unto Jesus as I onward go",
-        "until": 163.8,
-        "auto": true,
-        "from": 153.9
-      }
-    ]
+    "slug": "jesus-thank-you",
+    "waitsFor": "tHp8eThI2qk|b8h97k",
+    "waitsRead": false
   },
   {
     "type": "prayer",
-    "who": "Michael Hooks"
+    "who": "Dan Alley"
   },
   {
     "type": "song",
