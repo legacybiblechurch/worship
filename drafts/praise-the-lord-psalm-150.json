@@ -1,0 +1,1043 @@
+{
+  "slug": "praise-the-lord-psalm-150",
+  "title": "Praise the Lord (Psalm 150)",
+  "input": "Praise the Lord (Psalm 150)",
+  "isNew": false,
+  "forced": "a4TEcG-cdyo",
+  "signature": "1486ed611793a2f2",
+  "generatedAt": "2026-12-12T03:06:40+00:00",
+  "titleKey": "praise the lord (psalm 150)",
+  "searchCandidates": [],
+  "candidates": [
+    {
+      "videoId": "a4TEcG-cdyo",
+      "url": "https://www.youtube.com/watch?v=a4TEcG-cdyo",
+      "title": "Psalm 150  (Praise the Lord) With Lyrics - Matt Papa & Matt Boswell",
+      "channel": "coram deo",
+      "publishedAt": "2021-10-06T21:38:42Z",
+      "durationSec": 253,
+      "duration": "4:13",
+      "views": 21929,
+      "hasCaptions": false,
+      "lyrics": [
+        {
+          "label": "Verse 1",
+          "lines": [
+            "You made the starry hosts",
+            "You traced the mountain peaks",
+            "You paint the evening skies with wonders"
+          ]
+        },
+        {
+          "label": "Verse 2",
+          "lines": [
+            "The earth, it is Your throne",
+            "From desert to the sea",
+            "All nature testifies Your splendor"
+          ]
+        },
+        {
+          "label": "Chorus",
+          "lines": [
+            "Praise the Lord",
+            "Praise the Lord",
+            "Sing His greatness",
+            "All creation",
+            "Praise the Lord"
+          ]
+        },
+        {
+          "label": "Chorus",
+          "lines": [
+            "Raise your voice",
+            "You heights and all you depths",
+            "From furthest east to west",
+            "Let everything that has breath",
+            "Praise the Lord"
+          ]
+        },
+        {
+          "label": "Verse 3",
+          "lines": [
+            "You reached into the dust",
+            "In love Your Spirit breathed",
+            "You formed us in Your very likeness"
+          ]
+        },
+        {
+          "label": "Verse 4",
+          "lines": [
+            "To know Your wondrous works",
+            "To tell Your mighty deeds",
+            "To join the everlasting chorus"
+          ]
+        },
+        {
+          "label": "Chorus",
+          "lines": [
+            "Praise the Lord",
+            "Praise the Lord",
+            "Sing His greatness",
+            "All creation",
+            "Praise the Lord"
+          ]
+        },
+        {
+          "label": "Chorus",
+          "lines": [
+            "Raise your voice",
+            "You heights and all you depths",
+            "From furthest east to west",
+            "Let everything that has breath",
+            "Praise the Lord"
+          ]
+        },
+        {
+          "label": "Verse 5",
+          "lines": [
+            "Let symphonies resound",
+            "Let drums and choirs ring out",
+            "All heaven hear the sound of worship"
+          ]
+        },
+        {
+          "label": "Verse 6",
+          "lines": [
+            "Let every nation bring",
+            "Its honors to the King",
+            "A roar of harmonies eternal"
+          ]
+        },
+        {
+          "label": "Chorus",
+          "lines": [
+            "Praise the Lord",
+            "Praise the Lord",
+            "Sing His greatness",
+            "All creation",
+            "Praise the Lord"
+          ]
+        },
+        {
+          "label": "Verse 7",
+          "lines": [
+            "Raise your voice",
+            "You heights and all you depths",
+            "From furthest east to west"
+          ]
+        },
+        {
+          "label": "Verse 8",
+          "lines": [
+            "You distant burning stars",
+            "All creatures near and far",
+            "From sky to sea to shore",
+            "Sing out forevermore"
+          ]
+        },
+        {
+          "label": "Verse 9",
+          "lines": [
+            "Let everything that has breath",
+            "Praise the Lord"
+          ]
+        }
+      ],
+      "transcriptSource": "engine",
+      "confidence": 100,
+      "notes": "This video has no captions, so these are the lyrics already in the library, in the song's standard order. Play the video through and check the verses and repeats match - note any change in Fixes.",
+      "order": "",
+      "engine": {
+        "verdict": "verified",
+        "lines": [
+          {
+            "text": "You made the starry hosts",
+            "t0": 6.1,
+            "t1": 9.28,
+            "conf": 0.85,
+            "status": "verified",
+            "alts": [],
+            "why": "two listens agree; sound-alike resolved by verified words",
+            "sources": {
+              "library": "You made the starry hosts",
+              "asr_large": "You made the starry host,",
+              "asr_turbo": "You made the starry host,",
+              "asr_prompted": "You made the starry hosts"
+            },
+            "label": "",
+            "block": 0
+          },
+          {
+            "text": "You traced the mountain peaks",
+            "t0": 9.28,
+            "t1": 11.94,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "You traced the mountain peaks",
+              "asr_large": "You traced the mountain peaks,",
+              "asr_turbo": "you traced the mountain peaks,",
+              "asr_prompted": "You traced the mountain peaks"
+            },
+            "label": "",
+            "block": 0
+          },
+          {
+            "text": "You paint the evening skies with wonders",
+            "t0": 11.94,
+            "t1": 17.58,
+            "conf": 0.85,
+            "status": "verified",
+            "alts": [],
+            "why": "two listens agree; sound-alike resolved by verified words",
+            "sources": {
+              "library": "You paint the evening skies with wonders",
+              "asr_large": "You paint the evening sky with wonders",
+              "asr_turbo": "you paint the evening sky with wonders.",
+              "asr_prompted": "You paint the evening skies with wonders"
+            },
+            "label": "",
+            "block": 0
+          },
+          {
+            "text": "The earth, it is Your throne",
+            "t0": 18.54,
+            "t1": 21.68,
+            "conf": 0.98,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "The earth, it is Your throne",
+              "asr_large": "The earth, it is your throne,",
+              "asr_turbo": "The earth, it is your throne",
+              "asr_prompted": "Tthe earth, it is Your throne"
+            },
+            "label": "",
+            "block": 1
+          },
+          {
+            "text": "From desert to the sea",
+            "t0": 21.68,
+            "t1": 24.88,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "From desert to the sea",
+              "asr_large": "From desert to the sea,",
+              "asr_turbo": "From desert to the sea",
+              "asr_prompted": "From desert to the sea"
+            },
+            "label": "",
+            "block": 1
+          },
+          {
+            "text": "All nature testifies Your splendor",
+            "t0": 24.88,
+            "t1": 30.08,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "All nature testifies Your splendor",
+              "asr_large": "All nature testifies your splendor",
+              "asr_turbo": "All nature testifies your splendor",
+              "asr_prompted": "All nature testifies Your splendor"
+            },
+            "label": "",
+            "block": 1
+          },
+          {
+            "text": "Praise the Lord",
+            "t0": 30.64,
+            "t1": 33.54,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 12x, 12 agree",
+            "sources": {
+              "library": "Praise the Lord",
+              "asr_large": "Praise the Lord,",
+              "asr_turbo": "Praise the Lord,"
+            },
+            "label": "",
+            "block": 2
+          },
+          {
+            "text": "Praise the Lord",
+            "t0": 33.54,
+            "t1": 36.72,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 12x, 12 agree",
+            "sources": {
+              "library": "Praise the Lord",
+              "asr_large": "Praise the Lord,",
+              "asr_turbo": "praise the Lord"
+            },
+            "label": "",
+            "block": 2
+          },
+          {
+            "text": "Sing His greatness",
+            "t0": 36.72,
+            "t1": 40.04,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 3x, 3 agree",
+            "sources": {
+              "library": "Sing His greatness",
+              "asr_large": "Sing His greatness,",
+              "asr_turbo": "Sing His greatness,"
+            },
+            "label": "",
+            "block": 2
+          },
+          {
+            "text": "All creation",
+            "t0": 40.04,
+            "t1": 42.82,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 3x, 3 agree",
+            "sources": {
+              "library": "All creation",
+              "asr_large": "All creation",
+              "asr_turbo": "all creation"
+            },
+            "label": "",
+            "block": 2
+          },
+          {
+            "text": "Praise the Lord",
+            "t0": 42.34,
+            "t1": 44.9,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand; sung 12x, 12 agree",
+            "sources": {
+              "library": "Praise the Lord",
+              "asr_large": "Raise the Lord",
+              "asr_turbo": "Praise the Lord,"
+            },
+            "label": "",
+            "block": 2
+          },
+          {
+            "text": "Raise your voice",
+            "t0": 46.02,
+            "t1": 47.82,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 3x, 3 agree",
+            "sources": {
+              "library": "Raise your voice",
+              "asr_large": "Raise your voice",
+              "asr_turbo": "raise your voice"
+            },
+            "label": "",
+            "block": 3
+          },
+          {
+            "text": "You heights and all you depths",
+            "t0": 48.12,
+            "t1": 50.76,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand; sung 3x, 3 agree",
+            "sources": {
+              "library": "You heights and all you depths",
+              "asr_large": "You heights and all you depths",
+              "asr_turbo": "You heights in all you depths",
+              "asr_prompted": "and all you depths"
+            },
+            "label": "",
+            "block": 3
+          },
+          {
+            "text": "From furthest east to west",
+            "t0": 51.12,
+            "t1": 53.82,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand; sung 3x, 3 agree",
+            "sources": {
+              "library": "From furthest east to west",
+              "asr_large": "From farthest east to west",
+              "asr_turbo": "From furthest east to west",
+              "asr_prompted": "From furthest east to west"
+            },
+            "label": "",
+            "block": 3
+          },
+          {
+            "text": "Let everything that has breath",
+            "t0": 54.12,
+            "t1": 57.56,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 3x, 3 agree",
+            "sources": {
+              "library": "Let everything that has breath",
+              "asr_large": "Let everything that has breath",
+              "asr_turbo": "Let everything that has breath",
+              "asr_prompted": "Let everything that has breath"
+            },
+            "label": "",
+            "block": 3
+          },
+          {
+            "text": "Praise the Lord",
+            "t0": 57.56,
+            "t1": 60.68,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 12x, 12 agree",
+            "sources": {
+              "library": "Praise the Lord",
+              "asr_large": "Praise the Lord",
+              "asr_turbo": "praise the Lord",
+              "asr_prompted": "Praise the Lord"
+            },
+            "label": "",
+            "block": 3
+          },
+          {
+            "text": "You reached into the dust",
+            "t0": 65.22,
+            "t1": 67.84472,
+            "conf": 0.92,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "You reached into the dust",
+              "asr_large": "You reached into the dust",
+              "asr_prompted": "You paint the evening"
+            },
+            "label": "",
+            "block": 4
+          },
+          {
+            "text": "In love Your Spirit breathed",
+            "t0": 68.44472,
+            "t1": 71.64472,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "In love Your Spirit breathed",
+              "asr_large": "In love your spirit breathed"
+            },
+            "label": "",
+            "block": 4
+          },
+          {
+            "text": "You formed us in Your very likeness",
+            "t0": 71.56472,
+            "t1": 76.98472,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "You formed us in Your very likeness",
+              "asr_large": "You formed us in your very likeness"
+            },
+            "label": "",
+            "block": 4
+          },
+          {
+            "text": "To know Your wondrous works",
+            "t0": 77.66472,
+            "t1": 80.82472,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "To know Your wondrous works",
+              "asr_large": "To know your wondrous works"
+            },
+            "label": "",
+            "block": 5
+          },
+          {
+            "text": "To tell Your mighty deeds",
+            "t0": 80.82472,
+            "t1": 84.02472,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "To tell Your mighty deeds",
+              "asr_large": "To tell your mighty deeds"
+            },
+            "label": "",
+            "block": 5
+          },
+          {
+            "text": "To join the everlasting chorus",
+            "t0": 83.74472,
+            "t1": 89.14472,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "To join the everlasting chorus",
+              "asr_large": "To join the everlasting chorus",
+              "asr_prompted": "skies"
+            },
+            "label": "",
+            "block": 5
+          },
+          {
+            "text": "Praise the Lord",
+            "t0": 88.84472,
+            "t1": 92.74472,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 12x, 12 agree",
+            "sources": {
+              "library": "Praise the Lord",
+              "asr_large": "Praise the Lord,",
+              "asr_turbo": "Praise the Lord,"
+            },
+            "label": "",
+            "block": 2
+          },
+          {
+            "text": "Praise the Lord",
+            "t0": 92.74472,
+            "t1": 94.84472,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 12x, 12 agree",
+            "sources": {
+              "library": "Praise the Lord",
+              "asr_large": "Praise the Lord",
+              "asr_turbo": "praise the Lord"
+            },
+            "label": "",
+            "block": 2
+          },
+          {
+            "text": "Sing His greatness",
+            "t0": 95.144714,
+            "t1": 99.16472,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 3x, 3 agree",
+            "sources": {
+              "library": "Sing His greatness",
+              "asr_large": "Sing His greatness,",
+              "asr_turbo": "Sing His greatness,"
+            },
+            "label": "",
+            "block": 2
+          },
+          {
+            "text": "All creation",
+            "t0": 99.16472,
+            "t1": 101.54472,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 3x, 3 agree",
+            "sources": {
+              "library": "All creation",
+              "asr_large": "All creation",
+              "asr_turbo": "all creation"
+            },
+            "label": "",
+            "block": 2
+          },
+          {
+            "text": "Praise the Lord",
+            "t0": 101.46472,
+            "t1": 105.144714,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 12x, 12 agree",
+            "sources": {
+              "library": "Praise the Lord",
+              "asr_large": "Praise the Lord,",
+              "asr_turbo": "Praise the Lord,"
+            },
+            "label": "",
+            "block": 2
+          },
+          {
+            "text": "Raise your voice",
+            "t0": 105.144714,
+            "t1": 106.82472,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 3x, 3 agree",
+            "sources": {
+              "library": "Raise your voice",
+              "asr_large": "Raise your voice",
+              "asr_turbo": "raise your voice"
+            },
+            "label": "",
+            "block": 3
+          },
+          {
+            "text": "You heights and all you depths",
+            "t0": 107.264725,
+            "t1": 109.88472,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 3x, 3 agree",
+            "sources": {
+              "library": "You heights and all you depths",
+              "asr_large": "You heights and all you depths",
+              "asr_turbo": "You heights and all you depths",
+              "asr_prompted": "and all you depths"
+            },
+            "label": "",
+            "block": 3
+          },
+          {
+            "text": "From furthest east to west",
+            "t0": 110.004715,
+            "t1": 113.06472,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand; sung 3x, 3 agree",
+            "sources": {
+              "library": "From furthest east to west",
+              "asr_large": "From farthest east to west",
+              "asr_turbo": "From furthest east to west",
+              "asr_prompted": "From furthest east to west"
+            },
+            "label": "",
+            "block": 3
+          },
+          {
+            "text": "Let everything that has breath",
+            "t0": 113.10472,
+            "t1": 116.764725,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 3x, 3 agree",
+            "sources": {
+              "library": "Let everything that has breath",
+              "asr_large": "Let everything that has breath",
+              "asr_turbo": "Let everything that has breath",
+              "asr_prompted": "Let everything that has breath"
+            },
+            "label": "",
+            "block": 3
+          },
+          {
+            "text": "Praise the Lord",
+            "t0": 116.764725,
+            "t1": 119.22472,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 12x, 12 agree",
+            "sources": {
+              "library": "Praise the Lord",
+              "asr_large": "Praise the Lord",
+              "asr_turbo": "Praise the Lord",
+              "asr_prompted": "Praise the Lord You traced the world around us"
+            },
+            "label": "",
+            "block": 3
+          },
+          {
+            "text": "Let symphonies resound",
+            "t0": 130.70944,
+            "t1": 133.14944,
+            "conf": 0.89,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand",
+            "sources": {
+              "library": "Let symphonies resound",
+              "asr_large": "Let symphonies resound",
+              "asr_turbo": "Let symphines resound",
+              "asr_prompted": "Let symphonies resound"
+            },
+            "label": "",
+            "block": 7
+          },
+          {
+            "text": "Let drums and choirs ring out",
+            "t0": 133.04944,
+            "t1": 136.44943,
+            "conf": 0.89,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand",
+            "sources": {
+              "library": "Let drums and choirs ring out",
+              "asr_large": "Let drums and choirs ring out",
+              "asr_turbo": "Let drums and choirs reound",
+              "asr_prompted": "Let drums and choirs ring out"
+            },
+            "label": "",
+            "block": 7
+          },
+          {
+            "text": "All heaven hear the sound of worship",
+            "t0": 136.06944,
+            "t1": 142.10944,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "All heaven hear the sound of worship",
+              "asr_large": "All heaven hear the sound Of worship",
+              "asr_turbo": "All heaven hear the sound of worship",
+              "asr_prompted": "All heaven hear the sound of worship"
+            },
+            "label": "",
+            "block": 7
+          },
+          {
+            "text": "Let every nation bring",
+            "t0": 141.68944,
+            "t1": 145.64944,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "Let every nation bring",
+              "asr_large": "Let every nation bring",
+              "asr_turbo": "Let every nation bring",
+              "asr_prompted": "Let every nation ring"
+            },
+            "label": "",
+            "block": 8
+          },
+          {
+            "text": "Its honors to the King",
+            "t0": 146.24944,
+            "t1": 148.82944,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "Its honors to the King",
+              "asr_large": "Its honors to the King",
+              "asr_turbo": "its honors to the King",
+              "asr_prompted": "its honors to the King"
+            },
+            "label": "",
+            "block": 8
+          },
+          {
+            "text": "A roar of harmonies eternal",
+            "t0": 149.42944,
+            "t1": 153.24944,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "A roar of harmonies eternal",
+              "asr_large": "A roar of harmonies eternal",
+              "asr_turbo": "A roar of harmonies eternal"
+            },
+            "label": "",
+            "block": 8
+          },
+          {
+            "text": "Praise the Lord",
+            "t0": 154.46944,
+            "t1": 158.10944,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 12x, 12 agree",
+            "sources": {
+              "library": "Praise the Lord",
+              "asr_large": "Praise the Lord,",
+              "asr_turbo": "Praise the Lord,"
+            },
+            "label": "",
+            "block": 2
+          },
+          {
+            "text": "Praise the Lord",
+            "t0": 158.10944,
+            "t1": 160.56944,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 12x, 12 agree",
+            "sources": {
+              "library": "Praise the Lord",
+              "asr_large": "Praise the Lord",
+              "asr_turbo": "praise the Lord"
+            },
+            "label": "",
+            "block": 2
+          },
+          {
+            "text": "Sing His greatness",
+            "t0": 160.68944,
+            "t1": 164.78944,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 3x, 3 agree",
+            "sources": {
+              "library": "Sing His greatness",
+              "asr_large": "Sing His greatness,",
+              "asr_turbo": "Sing His greatness,"
+            },
+            "label": "",
+            "block": 2
+          },
+          {
+            "text": "All creation",
+            "t0": 164.78944,
+            "t1": 166.98944,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 3x, 3 agree",
+            "sources": {
+              "library": "All creation",
+              "asr_large": "All creation",
+              "asr_turbo": "all creation"
+            },
+            "label": "",
+            "block": 2
+          },
+          {
+            "text": "Praise the Lord",
+            "t0": 166.90944,
+            "t1": 170.50943,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 12x, 12 agree",
+            "sources": {
+              "library": "Praise the Lord",
+              "asr_large": "Praise the Lord,",
+              "asr_turbo": "Praise the Lord,"
+            },
+            "label": "",
+            "block": 2
+          },
+          {
+            "text": "Raise your voice",
+            "t0": 170.50943,
+            "t1": 172.50943,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 3x, 3 agree",
+            "sources": {
+              "library": "Raise your voice",
+              "asr_large": "Raise your voice",
+              "asr_turbo": "raise your voice"
+            },
+            "label": "",
+            "block": 3
+          },
+          {
+            "text": "You heights and all you depths",
+            "t0": 172.72943,
+            "t1": 175.34944,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand; sung 3x, 3 agree",
+            "sources": {
+              "library": "You heights and all you depths",
+              "asr_large": "You heights and all your depths",
+              "asr_turbo": "You heights and all you depths",
+              "asr_prompted": "and all you depths"
+            },
+            "label": "",
+            "block": 3
+          },
+          {
+            "text": "From furthest east to west",
+            "t0": 175.12944,
+            "t1": 178.40944,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "two listens agree; sound-alike resolved by verified words; sung 3x, 3 agree",
+            "sources": {
+              "library": "From furthest east to west",
+              "asr_large": "From farthest east to west",
+              "asr_turbo": "From farthest east to west",
+              "asr_prompted": "From furthest east to west Lest the earth, it is"
+            },
+            "label": "",
+            "block": 3
+          },
+          {
+            "text": "You distant burning stars",
+            "t0": 178.48944,
+            "t1": 181.74944,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "You distant burning stars",
+              "asr_large": "You distant burning stars",
+              "asr_turbo": "You distant burning stars",
+              "asr_prompted": "You distant burning star"
+            },
+            "label": "",
+            "block": 11
+          },
+          {
+            "text": "All creatures near and far",
+            "t0": 182.10944,
+            "t1": 184.54944,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "All creatures near and far",
+              "asr_large": "All creatures near and far",
+              "asr_turbo": "All creatures near and far",
+              "asr_prompted": "All creatures near and far"
+            },
+            "label": "",
+            "block": 11
+          },
+          {
+            "text": "From sky to sea to shore",
+            "t0": 184.50943,
+            "t1": 187.54944,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "From sky to sea to shore",
+              "asr_large": "From sky to sea to shore",
+              "asr_turbo": "From sky to sea to shore",
+              "asr_prompted": "From sky to sea to shore"
+            },
+            "label": "",
+            "block": 11
+          },
+          {
+            "text": "Sing out forevermore",
+            "t0": 188.24944,
+            "t1": 191.09415,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "Sing out forevermore",
+              "asr_large": "Sing out forevermore",
+              "asr_turbo": "Sing out forevermore",
+              "asr_prompted": "Sing out forevermore"
+            },
+            "label": "",
+            "block": 11
+          },
+          {
+            "text": "Let everything that has breath",
+            "t0": 191.53415,
+            "t1": 194.79416,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 3x, 3 agree",
+            "sources": {
+              "library": "Let everything that has breath",
+              "asr_large": "Let everything that has breath",
+              "asr_turbo": "Let everything that has breath",
+              "asr_prompted": "Let everything that has breath You taste the harvest To this day Ximmy A, S-lark S-lark Ximmy A, C-lark C-lark Y'all light up where one another lies So Hret, now be my man Sing my name Yier exalt me The world sing my word You painted the world in Your splendor"
+            },
+            "label": "",
+            "block": 3
+          },
+          {
+            "text": "Praise the Lord",
+            "t0": 194.79416,
+            "t1": 197.05415,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 12x, 12 agree",
+            "sources": {
+              "library": "Praise the Lord",
+              "asr_large": "Praise the Lord",
+              "asr_turbo": "Praise the Lord",
+              "asr_prompted": "Praise the Lord"
+            },
+            "label": "",
+            "block": 3
+          }
+        ],
+        "checks": [],
+        "report": {
+          "videoId": "a4TEcG-cdyo",
+          "sources": [
+            "library",
+            "asr_large",
+            "asr_turbo",
+            "asr_prompted"
+          ],
+          "missing": [
+            "captions"
+          ],
+          "asr_seconds": 13.4,
+          "excluded": [
+            {
+              "t0": 214.61415,
+              "text": "Thank you"
+            },
+            {
+              "t0": 244.61415,
+              "text": "You"
+            }
+          ],
+          "lines": 52,
+          "verified": 52,
+          "checks": 0,
+          "seconds": 15.7,
+          "generatedAt": "2026-12-12T03:07:13+00:00"
+        }
+      }
+    }
+  ],
+  "needsAudio": false,
+  "listenedAt": "2026-12-12T03:07:13+00:00"
+}
