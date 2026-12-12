@@ -5,7 +5,8 @@
  */
 
 window.WORSHIP_SETLIST = [
+  'praise-the-lord-psalm-150',
+  'yet-not-i-but-through-christ-in-me',
+  'jesus-thank-you',
   'to-god-be-the-glory',
-  'take-my-life-and-let-it-be',
-  'may-the-mind-of-christ-my-savior',
 ];
