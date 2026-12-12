@@ -1,0 +1,418 @@
+{
+ "videoId": "a4TEcG-cdyo",
+ "slug": "praise-the-lord-psalm-150",
+ "title": "Praise the Lord (Psalm 150)",
+ "lyrics": [
+  {
+   "label": "Verse 1",
+   "lines": [
+    "You made the starry hosts",
+    "You traced the mountain peaks",
+    "You paint the evening skies with wonders"
+   ]
+  },
+  {
+   "label": "Verse 2",
+   "lines": [
+    "The earth, it is Your throne",
+    "From desert to the sea",
+    "All nature testifies Your splendor"
+   ]
+  },
+  {
+   "label": "Chorus",
+   "lines": [
+    "Praise the Lord",
+    "Praise the Lord"
+   ]
+  },
+  {
+   "label": "Chorus",
+   "lines": [
+    "Sing His greatness",
+    "All creation",
+    "Praise the Lord"
+   ]
+  },
+  {
+   "label": "Chorus",
+   "lines": [
+    "Raise your voice",
+    "You heights and all you depths",
+    "From furthest east to west"
+   ]
+  },
+  {
+   "label": "Chorus",
+   "lines": [
+    "Let everything that has breath",
+    "Praise the Lord"
+   ]
+  },
+  {
+   "label": "Verse 3",
+   "lines": [
+    "You reached into the dust",
+    "In love Your Spirit breathed",
+    "You formed us in Your very likeness"
+   ]
+  },
+  {
+   "label": "Verse 4",
+   "lines": [
+    "To know Your wondrous works",
+    "To tell Your mighty deeds",
+    "To join the everlasting chorus"
+   ]
+  },
+  {
+   "label": "Chorus",
+   "lines": [
+    "Praise the Lord",
+    "Praise the Lord"
+   ]
+  },
+  {
+   "label": "Chorus",
+   "lines": [
+    "Sing His greatness",
+    "All creation",
+    "Praise the Lord"
+   ]
+  },
+  {
+   "label": "Chorus",
+   "lines": [
+    "Raise your voice",
+    "You heights and all you depths",
+    "From furthest east to west"
+   ]
+  },
+  {
+   "label": "Chorus",
+   "lines": [
+    "Let everything that has breath",
+    "Praise the Lord"
+   ]
+  },
+  {
+   "label": "Verse 5",
+   "lines": [
+    "Let symphonies resound",
+    "Let drums and choirs ring out",
+    "All heaven hear the sound of worship"
+   ]
+  },
+  {
+   "label": "Verse 6",
+   "lines": [
+    "Let every nation bring",
+    "Its honors to the King",
+    "A roar of harmonies eternal"
+   ]
+  },
+  {
+   "label": "Chorus",
+   "lines": [
+    "Praise the Lord",
+    "Praise the Lord"
+   ]
+  },
+  {
+   "label": "Chorus",
+   "lines": [
+    "Sing His greatness",
+    "All creation",
+    "Praise the Lord"
+   ]
+  },
+  {
+   "label": "Verse 7",
+   "lines": [
+    "Raise your voice",
+    "You heights and all you depths",
+    "From furthest east to west"
+   ]
+  },
+  {
+   "label": "Verse 8",
+   "lines": [
+    "You distant burning stars",
+    "All creatures near and far",
+    "From sky to sea to shore",
+    "Sing out forevermore"
+   ]
+  },
+  {
+   "label": "Verse 9",
+   "lines": [
+    "Let everything that has breath",
+    "Praise the Lord"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "text": "You made the starry hosts",
+   "t0": 6.1,
+   "t1": 9.28
+  },
+  {
+   "text": "You traced the mountain peaks",
+   "t0": 9.28,
+   "t1": 11.94
+  },
+  {
+   "text": "You paint the evening skies with wonders",
+   "t0": 11.94,
+   "t1": 17.58
+  },
+  {
+   "text": "The earth, it is Your throne",
+   "t0": 18.54,
+   "t1": 21.68
+  },
+  {
+   "text": "From desert to the sea",
+   "t0": 21.68,
+   "t1": 24.88
+  },
+  {
+   "text": "All nature testifies Your splendor",
+   "t0": 24.88,
+   "t1": 30.08
+  },
+  {
+   "text": "Praise the Lord",
+   "t0": 30.64,
+   "t1": 33.54
+  },
+  {
+   "text": "Praise the Lord",
+   "t0": 33.54,
+   "t1": 36.72
+  },
+  {
+   "text": "Sing His greatness",
+   "t0": 36.72,
+   "t1": 40.04
+  },
+  {
+   "text": "All creation",
+   "t0": 40.04,
+   "t1": 42.82
+  },
+  {
+   "text": "Praise the Lord",
+   "t0": 42.34,
+   "t1": 44.9
+  },
+  {
+   "text": "Raise your voice",
+   "t0": 46.02,
+   "t1": 47.82
+  },
+  {
+   "text": "You heights and all you depths",
+   "t0": 48.12,
+   "t1": 50.76
+  },
+  {
+   "text": "From furthest east to west",
+   "t0": 51.12,
+   "t1": 53.82
+  },
+  {
+   "text": "Let everything that has breath",
+   "t0": 54.12,
+   "t1": 57.56
+  },
+  {
+   "text": "Praise the Lord",
+   "t0": 57.56,
+   "t1": 60.68
+  },
+  {
+   "text": "You reached into the dust",
+   "t0": 65.22,
+   "t1": 67.84472
+  },
+  {
+   "text": "In love Your Spirit breathed",
+   "t0": 68.44472,
+   "t1": 71.64472
+  },
+  {
+   "text": "You formed us in Your very likeness",
+   "t0": 71.56472,
+   "t1": 76.98472
+  },
+  {
+   "text": "To know Your wondrous works",
+   "t0": 77.66472,
+   "t1": 80.82472
+  },
+  {
+   "text": "To tell Your mighty deeds",
+   "t0": 80.82472,
+   "t1": 84.02472
+  },
+  {
+   "text": "To join the everlasting chorus",
+   "t0": 83.74472,
+   "t1": 89.14472
+  },
+  {
+   "text": "Praise the Lord",
+   "t0": 88.84472,
+   "t1": 92.74472
+  },
+  {
+   "text": "Praise the Lord",
+   "t0": 92.74472,
+   "t1": 94.84472
+  },
+  {
+   "text": "Sing His greatness",
+   "t0": 95.144714,
+   "t1": 99.16472
+  },
+  {
+   "text": "All creation",
+   "t0": 99.16472,
+   "t1": 101.54472
+  },
+  {
+   "text": "Praise the Lord",
+   "t0": 101.46472,
+   "t1": 105.144714
+  },
+  {
+   "text": "Raise your voice",
+   "t0": 105.144714,
+   "t1": 106.82472
+  },
+  {
+   "text": "You heights and all you depths",
+   "t0": 107.264725,
+   "t1": 109.88472
+  },
+  {
+   "text": "From furthest east to west",
+   "t0": 110.004715,
+   "t1": 113.06472
+  },
+  {
+   "text": "Let everything that has breath",
+   "t0": 113.10472,
+   "t1": 116.764725
+  },
+  {
+   "text": "Praise the Lord",
+   "t0": 116.764725,
+   "t1": 119.22472
+  },
+  {
+   "text": "Let symphonies resound",
+   "t0": 130.70944,
+   "t1": 133.14944
+  },
+  {
+   "text": "Let drums and choirs ring out",
+   "t0": 133.04944,
+   "t1": 136.44943
+  },
+  {
+   "text": "All heaven hear the sound of worship",
+   "t0": 136.06944,
+   "t1": 142.10944
+  },
+  {
+   "text": "Let every nation bring",
+   "t0": 141.68944,
+   "t1": 145.64944
+  },
+  {
+   "text": "Its honors to the King",
+   "t0": 146.24944,
+   "t1": 148.82944
+  },
+  {
+   "text": "A roar of harmonies eternal",
+   "t0": 149.42944,
+   "t1": 153.24944
+  },
+  {
+   "text": "Praise the Lord",
+   "t0": 154.46944,
+   "t1": 158.10944
+  },
+  {
+   "text": "Praise the Lord",
+   "t0": 158.10944,
+   "t1": 160.56944
+  },
+  {
+   "text": "Sing His greatness",
+   "t0": 160.68944,
+   "t1": 164.78944
+  },
+  {
+   "text": "All creation",
+   "t0": 164.78944,
+   "t1": 166.98944
+  },
+  {
+   "text": "Praise the Lord",
+   "t0": 166.90944,
+   "t1": 170.50943
+  },
+  {
+   "text": "Raise your voice",
+   "t0": 170.50943,
+   "t1": 172.50943
+  },
+  {
+   "text": "You heights and all you depths",
+   "t0": 172.72943,
+   "t1": 175.34944
+  },
+  {
+   "text": "From furthest east to west",
+   "t0": 175.12944,
+   "t1": 178.40944
+  },
+  {
+   "text": "You distant burning stars",
+   "t0": 178.48944,
+   "t1": 181.74944
+  },
+  {
+   "text": "All creatures near and far",
+   "t0": 182.10944,
+   "t1": 184.54944
+  },
+  {
+   "text": "From sky to sea to shore",
+   "t0": 184.50943,
+   "t1": 187.54944
+  },
+  {
+   "text": "Sing out forevermore",
+   "t0": 188.24944,
+   "t1": 191.09415
+  },
+  {
+   "text": "Let everything that has breath",
+   "t0": 191.53415,
+   "t1": 194.79416
+  },
+  {
+   "text": "Praise the Lord",
+   "t0": 194.79416,
+   "t1": 197.05415
+  }
+ ],
+ "verifiedAt": "2026-12-12T03:12:48.048Z",
+ "by": "worship studio"
+}
