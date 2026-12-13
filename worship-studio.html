@@ -110,6 +110,11 @@
     .wz-slide.sub { margin-left: 26px; }
     .wz-slide .row-btns { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; white-space: normal; }
     .wz-slide img { display: block; width: 100%; border-radius: 6px; }
+    .pic-slide { position: relative; }
+    .pic-x { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); background: rgba(14,14,14,.85); color: var(--ink); font-size: 15px; line-height: 1; cursor: pointer; }
+    .pic-x:hover { background: #2a2a2a; border-color: #4a4a4a; }
+    .pic-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin: 4px 0 8px; }
+    .pic-list .wz-slide { padding: 6px; }
     .bl { font: inherit; font-weight: 600; text-transform: uppercase; background: var(--bg); color: var(--ink); border: 0; border-bottom: 2px solid var(--gold); border-radius: 5px 5px 0 0; padding: 1px 6px; margin: 0 3px; width: 9ch; text-align: center; outline: none; }
     .bl:focus { background: rgba(201,168,76,0.14); }
     .bl.full { border-bottom-color: var(--good); }
@@ -2423,7 +2428,8 @@
         '<div class="panes"><div class="pane"><div class="fields">' +
           '<label>Name</label><input id="pTitle" placeholder="Stewardship report">' +
           '<label>The file</label>' +
-          '<button class="btn pick" id="pPick"' + (busy ? ' disabled' : '') + '>' + (busy ? 'Putting it up…' : n ? 'Choose a different file' : 'Choose a PDF or a picture') + '</button>' +
+          '<button class="btn pick" id="pPick"' + (busy ? ' disabled' : '') + '>' + (busy ? 'Putting it up…' : n ? 'Replace all' : 'Choose a PDF or a picture') + '</button>' +
+          (n && !busy ? '<button class="btn pick" id="pMore">Add more</button><div class="pic-list" id="pList"></div>' : '') +
           '<input type="file" id="pFile" accept=".pdf,application/pdf,image/png,image/jpeg,image/webp,image/gif" multiple style="display:none">' +
           '<div class="note">' + (n ? (n === 1 ? 'It is one slide on the TV.' : 'It is ' + n + ' slides on the TV. One for each page.') + ' ' : 'Each page of a PDF is one slide on the TV. You can choose several pictures at once. ') +
             'It comes after the sermon. To move it open Full order and extras on the left.</div>' +
@@ -2433,8 +2439,11 @@
       var t = document.getElementById('pTitle'), file = document.getElementById('pFile');
       t.value = it.title || '';
       t.oninput = function () { it.title = t.value.trim(); name(); touched(); paintItemPreview(it); };
-      document.getElementById('pPick').onclick = function () { file.click(); };
-      file.onchange = function () { var fs = Array.prototype.slice.call(file.files || []); file.value = ''; if (fs.length) pickPicture(it, fs); };
+      var addMode = false;
+      document.getElementById('pPick').onclick = function () { addMode = false; file.click(); };
+      var more = document.getElementById('pMore'); if (more) more.onclick = function () { addMode = true; file.click(); };
+      var list = document.getElementById('pList'); if (list) picThumbs(it, list);
+      file.onchange = function () { var fs = Array.prototype.slice.call(file.files || []); file.value = ''; if (fs.length) pickPicture(it, fs, addMode); };
       paintItemPreview(it);
     }
     // white paper around a graph is cut away, so the graph itself is as large as the TV allows
@@ -2510,7 +2519,15 @@
       });
     }
     // one file or several at once: several are shown in the order of their names (Slide_01, Slide_02 …)
-    function pickPicture(it, files) {
+    function picThumbs(it, box) {
+      (it.pics || []).forEach(function (p, i) {
+        var d = el('div', 'wz-slide pic-slide'), im = document.createElement('img'); im.alt = ''; im.src = picLocal[p] || p; d.appendChild(im);
+        var x = document.createElement('button'); x.type = 'button'; x.className = 'pic-x'; x.textContent = '\u2715'; x.title = 'Delete';
+        x.onclick = function () { it.pics.splice(i, 1); touched(); renderMain(); };
+        d.appendChild(x); box.appendChild(d);
+      });
+    }
+    function pickPicture(it, files, append) {
       if (picBusy[it.key]) return;
       files = [].concat(files).sort(function (a, b) { return a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }); });
       function isPdf(f) { return /\.pdf$/i.test(f.name) || f.type === 'application/pdf'; }
@@ -2523,7 +2540,8 @@
       read.then(function () {
         var pages = all;
         if (!pages.length) throw new Error('That file has no pages.');
-        if (pages.length > PIC_PAGES) throw new Error('That is ' + pages.length + ' slides. The TV takes ' + PIC_PAGES + ' at most.');
+        var have = append ? (it.pics || []).length : 0;
+        if (have + pages.length > PIC_PAGES) throw new Error('That is ' + (have + pages.length) + ' slides. The TV takes ' + PIC_PAGES + ' at most.');
         var stem = 'pictures/' + targetSunday(new Date()) + '-' + Math.random().toString(36).slice(2, 8), paths = [], chain = Promise.resolve();
         pages.forEach(function (url, i) {
           chain = chain.then(function () {
@@ -2534,7 +2552,7 @@
         });
         return chain.then(function () { return paths; });
       }).then(function (paths) {
-        it.pics = paths; picBusy[it.key] = false;
+        it.pics = append ? (it.pics || []).concat(paths) : paths; picBusy[it.key] = false;
         touched(); if (current === it.key) renderMain();
         toast(paths.length === 1 ? 'The picture is in. Press Ready for Sunday to send it to the TV.' : 'All ' + paths.length + ' pages are in. Press Ready for Sunday to send them to the TV.', 'ok');
       }).catch(function (e) {
@@ -3490,14 +3508,16 @@
         var n = (it.pics || []).length, busy = !!picBusy[it.key];
         main.innerHTML = head0 + apOpen('', n ? (n === 1 ? 'This is what the TV shows' : 'These ' + n + ' slides are what the TV shows') : 'Choose the PDF or the picture') +
           '<p>' + (n ? 'It comes after the sermon.' : 'Each page of a PDF becomes one slide on the TV. You can choose several pictures at once.') + '</p>' +
-          '<div class="ap-btns"><button class="btn' + (n ? '' : ' ap-confirm') + '" id="wzPickFile" type="button"' + (busy ? ' disabled' : '') + '>' + (busy ? 'Putting it up…' : n ? 'Choose a different file' : 'Choose the file') + '</button>' +
+          '<div class="ap-btns"><button class="btn' + (n ? '' : ' ap-confirm') + '" id="wzPickFile" type="button"' + (busy ? ' disabled' : '') + '>' + (busy ? 'Putting it up…' : n ? 'Replace all' : 'Choose the file') + '</button>' +
+          (n && !busy ? '<button class="btn" id="wzMore" type="button">Add more</button>' : '') +
           '<button class="btn quiet" id="wzNoPic" type="button">No picture after all</button></div>' +
           '<input type="file" id="wzFile" accept=".pdf,application/pdf,image/png,image/jpeg,image/webp,image/gif" multiple style="display:none">' +
           '<div class="wz-words" id="wzWords"></div></div>';
-        (it.pics || []).forEach(function (p) { var d = el('div', 'wz-slide'), im = document.createElement('img'); im.alt = ''; im.src = picLocal[p] || p; d.appendChild(im); document.getElementById('wzWords').appendChild(d); });
-        var file = document.getElementById('wzFile');
-        document.getElementById('wzPickFile').onclick = function () { file.click(); };
-        file.onchange = function () { var fs = Array.prototype.slice.call(file.files || []); file.value = ''; if (fs.length) pickPicture(it, fs); };
+        picThumbs(it, document.getElementById('wzWords'));
+        var file = document.getElementById('wzFile'), addMode = false;
+        document.getElementById('wzPickFile').onclick = function () { addMode = false; file.click(); };
+        var wm = document.getElementById('wzMore'); if (wm) wm.onclick = function () { addMode = true; file.click(); };
+        file.onchange = function () { var fs = Array.prototype.slice.call(file.files || []); file.value = ''; if (fs.length) pickPicture(it, fs, addMode); };
         document.getElementById('wzNoPic').onclick = function () { remove(it.key); };
         return true;
       }
