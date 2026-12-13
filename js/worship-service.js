@@ -53,7 +53,7 @@ window.WORSHIP_SERVICE = [
   {
     "type": "song",
     "slug": "praise-the-lord-psalm-150",
-    "waitsFor": "a4TEcG-cdyo|1hyy1b3",
+    "waitsFor": "a4TEcG-cdyo|1yqk8tb",
     "waitsRead": true,
     "waits": [
       {
