@@ -2424,8 +2424,8 @@
           '<label>Name</label><input id="pTitle" placeholder="Stewardship report">' +
           '<label>The file</label>' +
           '<button class="btn pick" id="pPick"' + (busy ? ' disabled' : '') + '>' + (busy ? 'Putting it up…' : n ? 'Choose a different file' : 'Choose a PDF or a picture') + '</button>' +
-          '<input type="file" id="pFile" accept=".pdf,application/pdf,image/png,image/jpeg,image/webp,image/gif" style="display:none">' +
-          '<div class="note">' + (n ? (n === 1 ? 'It is one slide on the TV.' : 'It is ' + n + ' slides on the TV. One for each page.') + ' ' : 'Each page of a PDF is one slide on the TV. ') +
+          '<input type="file" id="pFile" accept=".pdf,application/pdf,image/png,image/jpeg,image/webp,image/gif" multiple style="display:none">' +
+          '<div class="note">' + (n ? (n === 1 ? 'It is one slide on the TV.' : 'It is ' + n + ' slides on the TV. One for each page.') + ' ' : 'Each page of a PDF is one slide on the TV. You can choose several pictures at once. ') +
             'It comes after the sermon. To move it open Full order and extras on the left.</div>' +
         '</div></div>' + previewPane() + '</div>';
       function name() { main.querySelector('.main-title').textContent = 'Picture' + (it.title ? ' · ' + it.title : ''); }
@@ -2434,7 +2434,7 @@
       t.value = it.title || '';
       t.oninput = function () { it.title = t.value.trim(); name(); touched(); paintItemPreview(it); };
       document.getElementById('pPick').onclick = function () { file.click(); };
-      file.onchange = function () { var f = file.files && file.files[0]; file.value = ''; if (f) pickPicture(it, f); };
+      file.onchange = function () { var fs = Array.prototype.slice.call(file.files || []); file.value = ''; if (fs.length) pickPicture(it, fs); };
       paintItemPreview(it);
     }
     // white paper around a graph is cut away, so the graph itself is as large as the TV allows
@@ -2509,14 +2509,21 @@
         im.src = url;
       });
     }
-    function pickPicture(it, f) {
+    // one file or several at once: several are shown in the order of their names (Slide_01, Slide_02 …)
+    function pickPicture(it, files) {
       if (picBusy[it.key]) return;
-      var isPdf = /\.pdf$/i.test(f.name) || f.type === 'application/pdf';
-      if (!isPdf && !/^image\//.test(f.type || '')) { toast('That file is not a PDF or a picture.', 'err', true); return; }
+      files = [].concat(files).sort(function (a, b) { return a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }); });
+      function isPdf(f) { return /\.pdf$/i.test(f.name) || f.type === 'application/pdf'; }
+      var bad = files.filter(function (f) { return !isPdf(f) && !/^image\//.test(f.type || ''); });
+      if (bad.length) { toast((files.length > 1 ? bad[0].name + ' is' : 'That file is') + ' not a PDF or a picture.', 'err', true); return; }
       if (!connected) { openConnect('Putting a picture on the TV needs this computer connected first.'); return; }
       picBusy[it.key] = true; if (current === it.key) renderMain();
-      (isPdf ? pagesFromPdf(f) : pageFromImage(f)).then(function (pages) {
+      var all = [], read = Promise.resolve();
+      files.forEach(function (f) { read = read.then(function () { return (isPdf(f) ? pagesFromPdf(f) : pageFromImage(f)).then(function (pg) { all = all.concat(pg); }); }); });
+      read.then(function () {
+        var pages = all;
         if (!pages.length) throw new Error('That file has no pages.');
+        if (pages.length > PIC_PAGES) throw new Error('That is ' + pages.length + ' slides. The TV takes ' + PIC_PAGES + ' at most.');
         var stem = 'pictures/' + targetSunday(new Date()) + '-' + Math.random().toString(36).slice(2, 8), paths = [], chain = Promise.resolve();
         pages.forEach(function (url, i) {
           chain = chain.then(function () {
@@ -3482,15 +3489,15 @@
       if (it.type === 'picture') {
         var n = (it.pics || []).length, busy = !!picBusy[it.key];
         main.innerHTML = head0 + apOpen('', n ? (n === 1 ? 'This is what the TV shows' : 'These ' + n + ' slides are what the TV shows') : 'Choose the PDF or the picture') +
-          '<p>' + (n ? 'It comes after the sermon.' : 'Each page of a PDF becomes one slide on the TV.') + '</p>' +
+          '<p>' + (n ? 'It comes after the sermon.' : 'Each page of a PDF becomes one slide on the TV. You can choose several pictures at once.') + '</p>' +
           '<div class="ap-btns"><button class="btn' + (n ? '' : ' ap-confirm') + '" id="wzPickFile" type="button"' + (busy ? ' disabled' : '') + '>' + (busy ? 'Putting it up…' : n ? 'Choose a different file' : 'Choose the file') + '</button>' +
           '<button class="btn quiet" id="wzNoPic" type="button">No picture after all</button></div>' +
-          '<input type="file" id="wzFile" accept=".pdf,application/pdf,image/png,image/jpeg,image/webp,image/gif" style="display:none">' +
+          '<input type="file" id="wzFile" accept=".pdf,application/pdf,image/png,image/jpeg,image/webp,image/gif" multiple style="display:none">' +
           '<div class="wz-words" id="wzWords"></div></div>';
         (it.pics || []).forEach(function (p) { var d = el('div', 'wz-slide'), im = document.createElement('img'); im.alt = ''; im.src = picLocal[p] || p; d.appendChild(im); document.getElementById('wzWords').appendChild(d); });
         var file = document.getElementById('wzFile');
         document.getElementById('wzPickFile').onclick = function () { file.click(); };
-        file.onchange = function () { var f = file.files && file.files[0]; file.value = ''; if (f) pickPicture(it, f); };
+        file.onchange = function () { var fs = Array.prototype.slice.call(file.files || []); file.value = ''; if (fs.length) pickPicture(it, fs); };
         document.getElementById('wzNoPic').onclick = function () { remove(it.key); };
         return true;
       }
