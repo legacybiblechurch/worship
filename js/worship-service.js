@@ -80,6 +80,21 @@ window.WORSHIP_SERVICE = [
     "from": "em0f1e"
   },
   {
+    "type": "picture",
+    "title": "",
+    "pics": [
+      "pictures/2026-12-13-54y8pl-1.jpg",
+      "pictures/2026-12-13-54y8pl-2.jpg",
+      "pictures/2026-12-13-54y8pl-3.jpg",
+      "pictures/2026-12-13-54y8pl-4.jpg",
+      "pictures/2026-12-13-54y8pl-5.jpg",
+      "pictures/2026-12-13-54y8pl-6.jpg",
+      "pictures/2026-12-13-54y8pl-7.jpg",
+      "pictures/2026-12-13-54y8pl-8.jpg",
+      "pictures/2026-12-13-54y8pl-9.jpg"
+    ]
+  },
+  {
     "type": "words",
     "id": "lords-table"
   },
