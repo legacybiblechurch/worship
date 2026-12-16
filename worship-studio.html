@@ -2821,7 +2821,9 @@
       });
     }
     var HEADS = { 'SCRIPTURE READING': 'reading', 'SINGING': 'sing1', 'MESSAGE': 'message', 'INTRO': 'intro', 'SO THAT': 'sothat', 'OUTLINE': 'outline',
-                  "THE LORD'S TABLE": 'table', 'THE LORD’S TABLE': 'table', 'SINGING & GIVING': 'sing2', 'SINGING AND GIVING': 'sing2', 'PRAYER': 'prayer', 'FELLOWSHIP': 'end', 'MINISTRY MATTERS': 'mm' };
+                  "THE LORD'S TABLE": 'table', 'THE LORD’S TABLE': 'table', 'SINGING & GIVING': 'sing2', 'SINGING AND GIVING': 'sing2', 'PRAYER': 'prayer', 'FELLOWSHIP': 'end', 'MINISTRY MATTERS': 'mm',
+                  // BODY sits between the So That sentence and the numbered points; without it the word was added to the sentence
+                  'BODY': 'outline' };
     function headOf(t) { var k = t.toUpperCase().replace(/\s+/g, ' ').trim(); return HEADS[k] || null; }
     function readGuide(lines) {
       var g = { reading: null, reader: '', songs1: [], songs2: [], title: '', passage: '', thesis: '', points: [], prayer: '' };
