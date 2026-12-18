@@ -107,7 +107,7 @@
           if (!last || last.querySelector('.ccli-line')) return;
           var p = document.createElement('p');
           p.className = 'ccli-line';
-          p.style.cssText = 'margin:18px 0 0;text-align:center;font-size:9pt;opacity:.7;';
+          p.style.cssText = 'margin:14px 0 0;text-align:center;font-size:7pt;opacity:.6;';
           p.textContent = 'Songs used by permission. ' + LBCSheet.CCLI_LINE.replace(/\s+\u00b7\s+/, ' \u00b7 ');
           (last.querySelector('article') || last).appendChild(p);
         })();
