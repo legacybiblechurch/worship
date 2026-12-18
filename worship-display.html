@@ -120,6 +120,16 @@
       transition: opacity 0.5s ease;
     }
 
+    /* STRICT RULE: the CCLI license line on every song slide, small and quiet. Never hide it on a song. */
+    #ccli-credit {
+      position: fixed;
+      bottom: 28px; left: 40px;
+      font-size: clamp(11px, 1vw, 17px);
+      letter-spacing: 0.05em;
+      color: rgba(255,255,255,0.32);
+      z-index: 2;
+    }
+
     /* ── SCREENSAVER OVERLAY ────────────────────── */
     #blank {
       position: fixed; inset: 0;
@@ -196,6 +206,7 @@
 
   <!-- Song title, bottom-right -->
   <div id="song-title"></div>
+  <div id="ccli-credit"></div>
 
   <!-- until the window fills the screen -->
   <div id="fill-hint">Click once to fill the screen</div>
@@ -216,7 +227,7 @@
   <script src="js/songs-data.js"></script>
   <script src="js/worship-songs.js"></script>
   <script src="js/worship-service.js"></script>
-  <script src="js/sheet.js?v=45"></script>
+  <script src="js/sheet.js?v=46"></script>
   <script>
     var SONGS_BUILT = [];
     var songsReady  = false;
@@ -251,6 +262,7 @@
     var standby    = document.getElementById('standby');
     var slideWrap  = document.getElementById('slide-wrap');
     var slideLabel = document.getElementById('slideLabel');
+    var creditEl = document.getElementById('ccli-credit');
     var slideLines = document.getElementById('slideLines');
     var songTitle  = document.getElementById('song-title');
     var blankEl    = document.getElementById('blank');
@@ -284,7 +296,7 @@
     function showStandby() {
       standby.classList.remove('hidden');
       slideWrap.classList.remove('visible');
-      songTitle.textContent = '';
+      songTitle.textContent = ''; creditEl.textContent = '';
     }
 
     function renderState(state) {
@@ -308,10 +320,10 @@
       var slide = song && song.slides[slideIdx];
       if (!song || !slide) { showStandby(); return; }
 
-      if (slide.qr) { standby.classList.add('hidden'); slideWrap.classList.remove('visible'); songTitle.textContent = ''; return; }
-      if (slide.pic) { standby.classList.add('hidden'); slideWrap.classList.remove('visible'); songTitle.textContent = ''; return; }
+      if (slide.qr) { standby.classList.add('hidden'); slideWrap.classList.remove('visible'); songTitle.textContent = ''; creditEl.textContent = ''; return; }
+      if (slide.pic) { standby.classList.add('hidden'); slideWrap.classList.remove('visible'); songTitle.textContent = ''; creditEl.textContent = ''; return; }
       // a video cue or a logo slot in the order: the TV shows the logo, same as B
-      if (slide.logo) { blankEl.classList.add('active'); standby.classList.add('hidden'); songTitle.textContent = ''; return; }
+      if (slide.logo) { blankEl.classList.add('active'); standby.classList.add('hidden'); songTitle.textContent = ''; creditEl.textContent = ''; return; }
 
       // Fade out current content, swap, fade back in
       slideWrap.classList.remove('visible');
@@ -337,7 +349,8 @@
         } else {
           try { fitSlide(slide); } catch (e) {}
         }
-        songTitle.textContent = song.type === 'song' && !slide.title ? song.title : '';   // the title card says it already
+        songTitle.textContent = song.type === 'song' && !slide.title ? song.title : '';
+        creditEl.textContent = slide.credit || '';   // the title card says it already
         slideWrap.classList.add('visible');
       }, 340);
     }

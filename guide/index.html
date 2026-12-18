@@ -56,7 +56,7 @@
   <!-- this Sunday's songs, as set in the Studio: they are written in where the guide only says "Song" -->
   <script src="../js/songs-data.js"></script>
   <script src="../js/worship-service.js"></script>
-  <script src="../js/sheet.js?v=45"></script>
+  <script src="../js/sheet.js?v=46"></script>
   <script src="../js/vendor/jszip.min.js"></script>
   <script src="../js/vendor/docx-preview.min.js"></script>
   <script>
@@ -101,6 +101,16 @@
           if (parseFloat(c.marginRight) < 0) e.style.marginRight = '0';
         });
         songNames(); blanks();
+        // STRICT RULE (Quaid, 2026-12-18): wherever songs appear, the CCLI license line goes with them.
+        (function () {
+          var secs = doc.querySelectorAll('section.docx'), last = secs[secs.length - 1];
+          if (!last || last.querySelector('.ccli-line')) return;
+          var p = document.createElement('p');
+          p.className = 'ccli-line';
+          p.style.cssText = 'margin:18px 0 0;text-align:center;font-size:9pt;opacity:.7;';
+          p.textContent = 'Songs used by permission. ' + LBCSheet.CCLI_LINE.replace(/\s+\u00b7\s+/, ' \u00b7 ');
+          (last.querySelector('article') || last).appendChild(p);
+        })();
         // Pictures keep their own colours. Dark mode flips light and dark, which would turn them into negatives.
         // So each picture is put back to its true colours, and its white paper is made see-through so it sits on
         // the dark page instead of in a white box. The letterhead is the one exception: see below.
