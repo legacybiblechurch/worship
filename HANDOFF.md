@@ -49,8 +49,8 @@ The candidate card says why in plain words. Usual causes: the listener Mac is of
 ### Old pieces, kept for compatibility
 `worship-prep.html` redirects to the Studio. The Google-Sheet-driven schedule in `worship-prep.yml` is commented out; `scripts/prep/sheet.py` remains only because `run.py` reuses its `Row` type.
 
-## STRICT RULE: CCLI line on every song slide (Quaid, 2026-12-18)
-Every slide of every song, on the TV and the stream, carries "CCLI License #23579942 · CCLI Streaming License #23579928",
+## STRICT RULE: CCLI line on the last slide of every song (Quaid, 2026-12-18)
+The last slide of every song, on the TV and the stream, carries "CCLI License #23579942 · CCLI Streaming License #23579928",
 whatever the occasion. It is set in one place (`CCLI` in `js/sheet.js`, applied in `buildItem`) and drawn by
 `worship-display.html` (#ccli-credit) and `worship-stream.html` (#ccli). The worship guide page adds it at the bottom.
-Never remove it or limit it to some slides. Renew the licenses each December and change the numbers only in sheet.js.
+Never drop it. (Quaid first said every slide, then the same day: the last slide only.) Renew the licenses each December and change the numbers only in sheet.js.

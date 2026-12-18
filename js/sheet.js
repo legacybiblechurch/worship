@@ -15,8 +15,8 @@
   'use strict';
 
   var live = { songs: null };
-  // The church's CCLI licenses (bought 2026-12-18, renew each December). STRICT RULE: every song slide carries this
-  // line on the TV and the stream, whatever the occasion. Change the numbers here only.
+  // The church's CCLI licenses (bought 2026-12-18, renew each December). STRICT RULE: the last slide of every song carries
+  // this line on the TV and the stream, whatever the occasion. Change the numbers here only.
   var CCLI = { license: '23579942', streaming: '23579928' };
   var CCLI_LINE = 'CCLI License #' + CCLI.license + '  \u00b7  CCLI Streaming License #' + CCLI.streaming;
   // songs-data.js declares LEGACY_SONGS with `const`, so it is NOT a property of
@@ -348,7 +348,7 @@
   // No writer typed in means no writer shown. Nothing is guessed.
   function songTitleSlide(slug, d) {
     var by = d && d.writer ? String(d.writer).trim() : '';
-    return { label: 'Title', title: true, kicker: by ? 'Written by ' + by : '', lines: [titleOf(slug)], credit: CCLI_LINE };
+    return { label: 'Title', title: true, kicker: by ? 'Written by ' + by : '', lines: [titleOf(slug)] };
   }
 
   // WAITS. The person preparing Sunday marks a slide after which the band plays on with no words, so nobody
@@ -385,10 +385,10 @@
       // the song for after the Closing Prayer is audio only: the TV stays on the church logo and Play is pressed
       // the moment the prayer ends. No title card, no words.
       if (!it.after && out.ready && it.waits && it.waits.length) applyWaits(out.slides, it.waits);
-      // STRICT RULE (Quaid, 2026-12-18): the CCLI license line is on EVERY slide of EVERY song, every time, on the TV
-      // and the stream. Never remove it or limit it to some slides. Only the audio-only After Prayer Song, which shows
-      // the logo and no words, has no song slide to carry it.
-      out.slides.forEach(function (sl) { sl.credit = CCLI_LINE; });
+      // STRICT RULE (Quaid, 2026-12-18): the CCLI license line is on the LAST slide of EVERY song, every time, on the
+      // TV and the stream. Never drop it. Only the audio-only After Prayer Song, which shows the logo and no words,
+      // has no song slide to carry it.
+      if (out.ready && !it.after && out.slides.length) out.slides[out.slides.length - 1].credit = CCLI_LINE;
       if (it.after) {
         out.after = true; out.ready = !!out.youtube;
         out.start = Math.max(0, Math.round(+it.start || 0));               // seconds into the recording where it begins: a slow opening is skipped
