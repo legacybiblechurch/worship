@@ -42,7 +42,7 @@ const LEGACY_SONGS = {
   },
   "all-hail-the-power-of-jesus-name": {
     title: "All Hail the Power of Jesus&rsquo; Name",
-    youtube: "https://www.youtube.com/results?search_query=All+Hail+the+Power+of+Jesus+Name+worship+official",
+    youtube: "https://www.youtube.com/watch?v=Xr1ddOoi_QQ",
     lyrics: [
     { label: "", lines: ["All hail the pow'r of Jesus' name", "Let angels prostrate fall", "Bring forth the royal diadem", "And crown Him Lord of all", "Bring forth the royal diadem", "And crown Him Lord of all"] },
     { label: "", lines: ["Ye chosen seed of Israel's race", "Ye ransomed from the fall", "Hail Him who saves you by His grace", "And crown Him Lord of all", "Hail Him who saves you by His grace", "And crown Him Lord of all", "O that with yonder sacred throng", "We at His feet may fall", "We'll join the everlasting song", "And crown Him Lord of all", "We'll join the everlasting song", "And crown Him Lord of all"] },
@@ -69,7 +69,7 @@ const LEGACY_SONGS = {
   },
   "almost-home": {
     title: "Almost Home",
-    youtube: "https://www.youtube.com/results?search_query=Almost+Home+MercyMe+official",
+    youtube: "https://www.youtube.com/watch?v=aa3nij927Ig",
     lyrics: [
     { label: "", lines: ["Don't drop a single anchor", "We're almost home", "Through every toil and danger", "We're almost home"] },
     { label: "", lines: ["How many pilgrim saints", "Have before us gone?", "No stopping now", "We're almost home"] },
@@ -97,7 +97,7 @@ const LEGACY_SONGS = {
   },
   "amazing-love": {
     title: "Amazing Love",
-    youtube: "https://www.youtube.com/results?search_query=Amazing+Love+Chris+Tomlin+official",
+    youtube: "https://www.youtube.com/watch?v=fucTLAYZGls",
     lyrics: [
     { label: "", lines: ["I'm forgiven", "Because You were forsaken", "I'm accepted", "You were condemned"] },
     { label: "", lines: ["I'm alive and well", "Your Spirit dwells within me", "Because You died", "And rose again"] },
@@ -111,7 +111,7 @@ const LEGACY_SONGS = {
   },
   "amen-go-tell-it-on-the-mountain": {
     title: "Amen — Go Tell It on the Mountain",
-    youtube: "",
+    youtube: "https://www.youtube.com/watch?v=QpTZ1ibC3bM",
     lyrics: [
     { label: "", lines: ["Amen, amen, amen, amen, amen", "Sing it over!", "Amen, amen, amen, amen, amen"] },
     { label: "", lines: ["Go, tell it on the mountain", "Over the hills and ev'rywhere", "Go, tell it on the mountain", "That Jesus Christ is born!"] },
@@ -143,7 +143,7 @@ const LEGACY_SONGS = {
   },
   "angels-from-the-realms-of-glory": {
     title: "Angels from the Realms of Glory",
-    youtube: "https://www.youtube.com/results?search_query=Angels+from+the+Realms+of+Glory+hymn+official",
+    youtube: "https://www.youtube.com/watch?v=9zoiEiIiwRI",
     lyrics: [
     { label: "", lines: ["Angels from the realms of glory", "Wing your flight over all the earth", "Ye who sang creation's story", "Now proclaim Messiah's birth"] },
     { label: "", lines: ["Shepherds in the fields, abiding", "Watching o'er your flock by night", "God with us is now residing", "Yonder shines the infant light"] },
@@ -157,7 +157,7 @@ const LEGACY_SONGS = {
   },
   "angels-we-have-heard-on-high": {
     title: "Angels We Have Heard On High",
-    youtube: "https://www.youtube.com/results?search_query=Angels+We+Have+Heard+On+High+hymn+worship",
+    youtube: "https://www.youtube.com/watch?v=7lb3L7bgu6U",
     lyrics: [
     { label: "", lines: ["Angels we have heard on high", "Sweetly singing o'er the plains", "And the mountains in reply", "Echoing their joyous strains"] },
     { label: "", lines: ["Gloria", "In excelsis Deo!", "Gloria", "In excelsis Deo!"] },
@@ -168,7 +168,7 @@ const LEGACY_SONGS = {
   },
   "arise-my-soul-arise": {
     title: "Arise, My Soul, Arise",
-    youtube: "https://www.youtube.com/results?search_query=Arise+My+Soul+Arise+worship+official",
+    youtube: "https://www.youtube.com/watch?v=CYucwPeCmVA",
     lyrics: [
     { label: "", lines: ["Arise, my soul, arise", "Shake off your guilty fears", "The bleeding Sacrifice", "In my behalf appears"] },
     { label: "", lines: ["Before the throne my Surety stands", "Before the throne my Surety stands", "My name is written on His hands"] },
@@ -184,7 +184,7 @@ const LEGACY_SONGS = {
   },
   "arise-my-soul-arise-choral": {
     title: "Arise, My Soul, Arise (choral)",
-    youtube: "https://www.youtube.com/results?search_query=Arise+My+Soul+Arise+choral+official",
+    youtube: "https://www.youtube.com/watch?v=Cr6vMGPxYjI",
     lyrics: [
     { label: "", lines: ["Arise, my soul, arise", "Shake off thy guilty fears", "The bleeding Sacrifice", "In my behalf appears"] },
     { label: "", lines: ["Before the throne my Surety stands", "Before the throne my Surety stands", "My name is written on His hands", "My name is written on His hands"] },
@@ -197,7 +197,7 @@ const LEGACY_SONGS = {
   },
   "be-still-my-soul": {
     title: "Be Still My Soul",
-    youtube: "https://www.youtube.com/results?search_query=Be+Still+My+Soul+hymn+official+worship",
+    youtube: "https://www.youtube.com/watch?v=OZKVZ1dWZmU",
     lyrics: [
     { label: "", lines: ["Be still my soul", "The Lord is on thy side", "Bear patiently", "The cross of grief or pain"] },
     { label: "", lines: ["Leave to thy God", "To order and provide", "In ev'ry change", "He faithful will remain"] },
@@ -293,7 +293,7 @@ const LEGACY_SONGS = {
   },
   "beneath-the-cross-of-jesus": {
     title: "Beneath the Cross of Jesus",
-    youtube: "https://www.youtube.com/results?search_query=Beneath+the+Cross+of+Jesus+hymn+official+worship",
+    youtube: "https://www.youtube.com/watch?v=drrmyCBYjrE",
     lyrics: [
     { label: "", lines: ["Beneath the cross of Jesus", "I find a place to stand", "And wonder at such mercy", "That calls me as I am"] },
     { label: "", lines: ["For hands that should discard me", "Hold wounds which tell me, \"Come!\"", "Beneath the cross of Jesus", "My unworthy soul is won"] },
@@ -324,7 +324,7 @@ const LEGACY_SONGS = {
   },
   "by-grace-alone": {
     title: "By Grace Alone",
-    youtube: "https://www.youtube.com/results?search_query=By+Grace+Alone+worship+official",
+    youtube: "https://www.youtube.com/watch?v=lVdgwcpxJeE",
     lyrics: [
     { label: "", lines: ["Out of the depths I cry to You", "Lord, hear my voice of pleading", "Bend down Your gracious ear, I pray", "Your humble servant heeding"] },
     { label: "", lines: ["If You remember each misdeed", "And of each thought and word take heed", "Who can remain before You?", "Only by grace, by grace alone"] },
@@ -354,7 +354,7 @@ const LEGACY_SONGS = {
   },
   "christ-the-lord-is-risen-today": {
     title: "Christ the Lord Is Risen Today",
-    youtube: "https://www.youtube.com/results?search_query=Christ+the+Lord+Is+Risen+Today+hymn+official",
+    youtube: "https://www.youtube.com/watch?v=pEOgOdlwUJ8",
     lyrics: [
     { label: "", lines: ["Christ the Lord is risen today", "Alleluia!", "Sons of men and angels say", "Alleluia!"] },
     { label: "", lines: ["Raise your joys and triumphs high", "Alleluia!", "Sing, ye heavens and earth, reply", "Alleluia!"] },
@@ -368,7 +368,7 @@ const LEGACY_SONGS = {
   },
   "christus-victor": {
     title: "Christus Victor",
-    youtube: "https://www.youtube.com/results?search_query=Christus+Victor+worship+official",
+    youtube: "https://www.youtube.com/watch?v=KF5knxzkCVw",
     lyrics: [
     { label: "", lines: ["O most High, King of the ages", "Great I Am, God of wonders", "By the blood You have redeemed us", "Led us through mighty waters"] },
     { label: "", lines: ["Our strength, our song", "Our sure salvation"] },
@@ -389,7 +389,7 @@ const LEGACY_SONGS = {
   },
   "christ-will-be-my-hideaway": {
     title: "Christ Will Be My Hideaway",
-    youtube: "https://www.youtube.com/results?search_query=Christ+Will+Be+My+Hideaway+worship+official",
+    youtube: "https://www.youtube.com/watch?v=_LU8mVK_33Q",
     lyrics: [
     { label: "", lines: ["I will dwell within the shelter", "Of the God who reigns above", "I will rest beneath the shadow", "Of the mighty King of love"] },
     { label: "", lines: ["Though a sickness hides in darkness", "Though a plague destroys by day", "I will stand upon His promises", "Christ will be my hideaway"] },
@@ -433,7 +433,7 @@ const LEGACY_SONGS = {
   },
   "the-churchs-one-foundation": {
     title: "The Church&rsquo;s One Foundation",
-    youtube: "https://www.youtube.com/results?search_query=The+Church%27s+One+Foundation+hymn+official",
+    youtube: "https://www.youtube.com/watch?v=4uz_0RQL8Qo",
     lyrics: [
     { label: "", lines: ["The church's one foundation", "Is Jesus Christ her Lord", "She is His new creation", "By water and the Word"] },
     { label: "", lines: ["From heav'n He came and sought her", "To be His holy bride", "With His own blood He bought her", "And for her life He died"] },
@@ -466,7 +466,7 @@ const LEGACY_SONGS = {
   },
   "come-christians-join-to-sing": {
     title: "Come, Christians, Join to Sing",
-    youtube: "https://www.youtube.com/results?search_query=Come+Christians+Join+to+Sing+hymn+official",
+    youtube: "https://www.youtube.com/watch?v=aWLy0kp4mSU",
     lyrics: [
     { label: "", lines: ["Come, Christians, join to sing", "\"Alleluia, amen!\"", "Loud praise to Christ we bring", "\"Alleluia, amen!\""] },
     { label: "", lines: ["Let all, with heart and voice", "Before His throne rejoice", "Praise is His gracious choice", "\"Alleluia, amen!\""] },
@@ -527,7 +527,7 @@ const LEGACY_SONGS = {
   },
   "come-unto-jesus": {
     title: "Come Unto Jesus",
-    youtube: "https://www.youtube.com/results?search_query=Come+Unto+Jesus+worship+official",
+    youtube: "https://www.youtube.com/watch?v=xaW9vpKaQA0",
     lyrics: [
     { label: "", lines: ["Come unto Jesus", "All you who are weary", "Come to the mercy seat", "Fervently kneel"] },
     { label: "", lines: ["Here bring your wounded hearts", "Broken and needy", "Come unto Jesus", "mighty to heal"] },
@@ -611,7 +611,7 @@ const LEGACY_SONGS = {
   },
   "the-cup-was-not-removed": {
     title: "The Cup Was Not Removed",
-    youtube: "https://www.youtube.com/results?search_query=The+Cup+Was+Not+Removed+worship+official",
+    youtube: "https://www.youtube.com/watch?v=GgTDzlejI_A",
     lyrics: [
     { label: "", lines: ["The cup was not removed,", "He drank it all", "See Him hanging there", "Where I belong"] },
     { label: "", lines: ["His tears were as scarlet", "But there in the garden", "The cup was not removed"] },
@@ -636,7 +636,7 @@ const LEGACY_SONGS = {
   },
   "fairest-lord-jesus": {
     title: "Fairest Lord Jesus",
-    youtube: "https://www.youtube.com/results?search_query=Fairest+Lord+Jesus+hymn+official+worship",
+    youtube: "https://www.youtube.com/watch?v=3a4PEaNz1yQ",
     lyrics: [
     { label: "", lines: ["Fairest Lord Jesus", "Ruler of all nature", "O Thou of God and", "Man the Son"] },
     { label: "", lines: ["Thee will I cherish", "Thee will I honor", "Thou my soul's glory", "Joy and crown"] },
@@ -649,7 +649,7 @@ const LEGACY_SONGS = {
   },
   "the-first-noel": {
     title: "The First Noel",
-    youtube: "https://www.youtube.com/results?search_query=The+First+Noel+hymn+official+worship",
+    youtube: "https://www.youtube.com/watch?v=LnN27CB9h9s",
     lyrics: [
     { label: "", lines: ["The first Noel", "The angels did say", "Was to certain poor shepherds", "In fields where they lay"] },
     { label: "", lines: ["In fields where they", "Lay keeping their sheep", "On a cold winter's night", "That was so deep"] },
@@ -665,7 +665,7 @@ const LEGACY_SONGS = {
   },
   "give-us-clean-hands": {
     title: "Give Us Clean Hands",
-    youtube: "https://www.youtube.com/results?search_query=Give+Us+Clean+Hands+Charlie+Hall+official",
+    youtube: "https://www.youtube.com/watch?v=YXltkMg5MUE",
     lyrics: [
     { label: "", lines: ["We bow our hearts, we bend our knees", "O Spirit, come make us humble", "We turn our eyes from evil things", "O Lord, we cast down our idols"] },
     { label: "", lines: ["Give us clean hands, give us pure hearts", "Let us not lift our souls to another", "Give us clean hands, give us pure hearts", "Let us not lift our souls to another"] },
@@ -692,7 +692,7 @@ const LEGACY_SONGS = {
   },
   "god-rest-ye-merry-gentlemen": {
     title: "God Rest Ye Merry Gentlemen",
-    youtube: "https://www.youtube.com/results?search_query=God+Rest+Ye+Merry+Gentlemen+hymn+worship",
+    youtube: "https://www.youtube.com/watch?v=o0grjzmVKBM",
     lyrics: [
     { label: "", lines: ["God rest ye merry, gentlemen", "Let nothing you dismay", "Remember, Christ our Saviour", "Was born on Christmas Day"] },
     { label: "", lines: ["To save us all from Satan's pow'r", "When we were gone astray"] },
@@ -738,7 +738,7 @@ const LEGACY_SONGS = {
   },
   "hark-the-herald-angels-sing": {
     title: "Hark! The Herald Angels Sing",
-    youtube: "https://www.youtube.com/results?search_query=Hark+The+Herald+Angels+Sing+hymn+official",
+    youtube: "https://www.youtube.com/watch?v=Ceb8KBRTfAM",
     lyrics: [
     { label: "", lines: ["Hail, the Heav'nly Prince of Peace!", "Hail, the Sun of righteousness!", "Light and life to all, He brings", "Ris'n with healing in His wings"] },
     { label: "", lines: ["Mild, He lays His Glory by", "Born that man no more may die", "Born to raise the sons of Earth", "Born to give them second birth"] },
@@ -755,7 +755,7 @@ const LEGACY_SONGS = {
   },
   "he-knows-my-name": {
     title: "He Knows My Name",
-    youtube: "https://www.youtube.com/results?search_query=He+Knows+My+Name+worship+official",
+    youtube: "https://www.youtube.com/watch?v=RxbLobedkGo",
     lyrics: [
     { label: "", lines: ["I have a Maker", "He formed my heart", "Before even time began", "My life was in His hand"] },
     { label: "", lines: ["He knows my name", "He knows my ev'ry thought", "He sees each tear that falls", "And hears me when I call"] },
@@ -796,7 +796,7 @@ const LEGACY_SONGS = {
   },
   "help-us-see-christ": {
     title: "Help Us See Christ",
-    youtube: "https://www.youtube.com/results?search_query=Help+Us+See+Christ+worship+official",
+    youtube: "https://www.youtube.com/watch?v=SXFu_hx0nbU",
     lyrics: [
     { label: "", lines: ["Holy Spirit breath of God", "Witness to all that Christ has done", "Great Revealer radiant light", "One with the Father and the Son"] },
     { label: "", lines: ["Open our eyes, help us see Christ", "May we behold His majesty", "Open our eyes, Spirit we cry", "Show us the glory of our King", "Help us see Christ"] },
@@ -824,7 +824,7 @@ const LEGACY_SONGS = {
   },
   "his-glory-and-my-good": {
     title: "His Glory and My Good",
-    youtube: "https://www.youtube.com/results?search_query=His+Glory+and+My+Good+Matt+Boswell+official",
+    youtube: "https://www.youtube.com/watch?v=d5nUTO4m9oA",
     lyrics: [
     { label: "", lines: ["I have seen my Father's glory", "Revealed in Jesus Christ", "And the more that I behold Him", "The more He satisfies"] },
     { label: "", lines: ["When I gaze upon His beauty", "When I see Him as I should", "Then my eyes are lifted upward", "For His glory and my good"] },
@@ -859,7 +859,7 @@ const LEGACY_SONGS = {
   },
   "his-robes-for-mine-choral": {
     title: "His Robes for Mine (choral)",
-    youtube: "https://www.youtube.com/results?search_query=His+Robes+for+Mine+Chris+Anderson+choral+official",
+    youtube: "https://www.youtube.com/watch?v=N-Y4BmnpEQo",
     lyrics: [
     { label: "", lines: ["His robes for mine", "O wonderful exchange", "Clothed in my sin", "Christ suffered 'neath God's rage"] },
     { label: "", lines: ["Draped in His righteousness", "I'm justified", "In Christ I live", "For in my place He died"] },
@@ -893,7 +893,7 @@ const LEGACY_SONGS = {
   },
   "how-beautiful": {
     title: "How Beautiful",
-    youtube: "https://www.youtube.com/results?search_query=How+Beautiful+Twila+Paris+official",
+    youtube: "https://www.youtube.com/watch?v=8n5uXHE8b78",
     lyrics: [
     { label: "", lines: ["How beautiful, the hands that serve", "The wine and the bread", "And the children of earth"] },
     { label: "", lines: ["How beautiful, the feet that walked", "The long dusty roads", "And the hill to the cross"] },
@@ -970,7 +970,7 @@ const LEGACY_SONGS = {
   },
   "how-sweet-and-awful-is-the-place": {
     title: "How Sweet and Awful Is the Place",
-    youtube: "https://www.youtube.com/results?search_query=How+Sweet+and+Awful+Is+the+Place+worship+official",
+    youtube: "https://www.youtube.com/watch?v=TeZexmSUqO8",
     lyrics: [
     { label: "", lines: ["How sweet and aweful is the place", "With Christ within the doors", "While everlasting love displays", "The choicest of her stores"] },
     { label: "", lines: ["While all our hearts and all our songs", "Join to admire the feast", "Each of us cry with thankful tongues", "\"Lord, why was I a guest?\""] },
@@ -1000,7 +1000,7 @@ const LEGACY_SONGS = {
   },
   "i-see-the-lord": {
     title: "I See the Lord",
-    youtube: "https://www.youtube.com/results?search_query=I+See+the+Lord+worship+official",
+    youtube: "https://www.youtube.com/watch?v=ipCV3oCv-hA",
     lyrics: [
     { label: "", lines: ["I see the Lord", "Seated on His throne", "Exalted", "And the train of His robe", "Fills the temple with glory"] },
     { label: "", lines: ["And the whole Earth is filled", "And the whole Earth is filled", "And the whole Earth is filled", "With His glory"] },
@@ -1065,7 +1065,7 @@ const LEGACY_SONGS = {
   },
   "in-christ-alone-the-solid-rock": {
     title: "In Christ Alone, The Solid Rock",
-    youtube: "https://www.youtube.com/results?search_query=In+Christ+Alone+The+Solid+Rock+mashup+official",
+    youtube: "https://www.youtube.com/watch?v=qFgRRcf5tQ4",
     lyrics: [
     { label: "", lines: ["In Christ alone my hope is found", "He is my light, my strength, my song", "This Cornerstone, this solid ground", "Firm through the fiercest drought and storm"] },
     { label: "", lines: ["What heights of love, what depths of peace", "When fears are stilled, when strivings cease", "My Comforter, my All in All", "Here in the love of Christ I stand"] },
@@ -1082,7 +1082,7 @@ const LEGACY_SONGS = {
   },
   "in-remembrance-of-me": {
     title: "In Remembrance of Me",
-    youtube: "https://www.youtube.com/results?search_query=In+Remembrance+of+Me+worship+official",
+    youtube: "https://www.youtube.com/watch?v=OpZmbz1x0JI",
     lyrics: [
     { label: "", lines: ["This is My body, given for you", "This is the bread of life, a sign", "Of a new covenant", "This is forgiveness, simple and true", "This is the way that I have made for you"] },
     { label: "", lines: ["Before you eat, before you drink", "Take a long look inside", "And consider what you see", "He said, \"Do this in remembrance of Me\"", "\"Do this in remembrance of Me\""] },
@@ -1094,7 +1094,7 @@ const LEGACY_SONGS = {
   },
   "in-the-cross-alone-i-glory": {
     title: "In the Cross Alone, I Glory",
-    youtube: "https://www.youtube.com/results?search_query=In+the+Cross+Alone+I+Glory+worship+official",
+    youtube: "https://www.youtube.com/watch?v=lC1Kzul9LC0",
     lyrics: [
     { label: "", lines: ["In the cross alone, I glory", "Recognition laying down", "Greatest treasures count as worthless", "Standing next to Heaven's crowns", "Standing next to Heaven's crowns"] },
     { label: "", lines: ["In the cross alone, I glory", "Ever reaching for the prize", "Pressing on and laying hold of", "That for which my Savior died", "That for which my Savior died"] },
@@ -1151,7 +1151,7 @@ const LEGACY_SONGS = {
   },
   "jesus-shall-reign": {
     title: "Jesus Shall Reign",
-    youtube: "https://www.youtube.com/results?search_query=Jesus+Shall+Reign+hymn+official+worship",
+    youtube: "https://www.youtube.com/watch?v=-Vk93FTi-0E",
     lyrics: [
     { label: "", lines: ["Jesus shall reign where'er the sun", "Does its successive journeys run", "His kingdom spread from shore to shore", "Till sun shall rise and set no more"] },
     { label: "", lines: ["Blessings abound where'er He reigns", "The pris'ner leaps to lose his chains", "The weary find eternal rest", "And all the sons of want are blessed"] },
@@ -1164,7 +1164,7 @@ const LEGACY_SONGS = {
   },
   "jesus-i-come": {
     title: "Jesus, I Come",
-    youtube: "https://www.youtube.com/results?search_query=Jesus+I+Come+worship+official",
+    youtube: "https://www.youtube.com/watch?v=zja-Nx9Kb80",
     lyrics: [
     { label: "Verse 1", lines: ["Out of my bondage, sorrow and night", "Jesus, I come; Jesus, I come", "Into Thy freedom, gladness and light", "Jesus, I come to Thee", "Out of my sickness, into Thy health", "Out of my wanting and into Thy wealth", "Out of my sin and into Thyself", "Jesus, I come to Thee"] },
     { label: "Verse 2", lines: ["Out of my shameful failure and loss", "Jesus, I come; Jesus, I come", "Into the glorious gain of Thy cross", "Jesus, I come to Thee", "Out of earth's sorrows, into Thy balm", "Out of life's storms and into Thy calm", "Out of distress, into jubilant psalm", "Jesus, I come to Thee"] },
@@ -1174,7 +1174,7 @@ const LEGACY_SONGS = {
   },
   "jesus-i-my-cross-have-taken": {
     title: "Jesus, I My Cross Have Taken",
-    youtube: "https://www.youtube.com/results?search_query=Jesus+I+My+Cross+Have+Taken+worship+official",
+    youtube: "https://www.youtube.com/watch?v=qn-_bGNALU8",
     lyrics: [
     { label: "", lines: ["Jesus, I my cross have taken", "All to leave and follow Thee", "Destitute, despised, forsaken", "Thou from hence my all shall be"] },
     { label: "", lines: ["Perish every fond ambition", "All I've sought or hoped or known", "Yet how rich is my condition,", "God and heav'n are still my own"] },
@@ -1213,7 +1213,7 @@ const LEGACY_SONGS = {
   },
   "jesus-what-a-wonderful-child": {
     title: "Jesus, What a Wonderful Child",
-    youtube: "https://www.youtube.com/results?search_query=Jesus+What+a+Wonderful+Child+worship+official",
+    youtube: "https://www.youtube.com/watch?v=g8faG9oaWHM",
     lyrics: [
     { label: "", lines: ["Jesus, Jesus, oh, what a wonderful child", "Jesus, Jesus, so lowly, meek, and mild", "New life, new hope, new joy He brings", "Listen to the angels sing", "\"Glory, glory, glory to the newborn King!\""] },
     { label: "", lines: ["Jesus, my Jesus, oh, what a wonderful child", "Jesus, my Jesus, so lowly, meek, and mild", "New life, new hope, new joy He brings", "Won't you listen to the angels sing", "\"Glory, glory, glory to the newborn King!\""] },
@@ -1241,7 +1241,7 @@ const LEGACY_SONGS = {
   },
   "joy-to-the-world": {
     title: "Joy to the World",
-    youtube: "https://www.youtube.com/results?search_query=Joy+to+the+World+hymn+official+worship",
+    youtube: "https://www.youtube.com/watch?v=Gnoa9o2rrO0",
     lyrics: [
     { label: "", lines: ["Joy to the earth! the Savior reigns!", "Let men their songs employ", "While fields and floods,", "Rocks, hills, and plains"] },
     { label: "", lines: ["Repeat the sounding joy", "Repeat the sounding joy", "Repeat, repeat the sounding joy"] },
@@ -1273,7 +1273,7 @@ const LEGACY_SONGS = {
   },
   "lead-on-o-king-eternal": {
     title: "Lead On, O King Eternal",
-    youtube: "https://www.youtube.com/results?search_query=Lead+On+O+King+Eternal+hymn+official",
+    youtube: "https://www.youtube.com/watch?v=gAguwOK3KwU",
     lyrics: [
     { label: "", lines: ["Lead on, O King Eternal", "The day of march has come", "Henceforth in fields of conquest", "Thy tents shall be our home"] },
     { label: "", lines: ["Thru days of preparation", "Thy grace has made us strong", "And now, O King Eternal", "We lift our battle song"] },
@@ -1326,7 +1326,7 @@ const LEGACY_SONGS = {
   },
   "lift-high-the-cross": {
     title: "Lift High the Cross",
-    youtube: "https://www.youtube.com/results?search_query=Lift+High+the+Cross+hymn+official+worship",
+    youtube: "https://www.youtube.com/watch?v=ISDsSf-j7PI",
     lyrics: [
     { label: "", lines: ["Lift high the cross", "The love of Christ proclaim", "Till all the world adore", "His sacred name"] },
     { label: "", lines: ["O Lord once lifted", "On the glorious tree", "As Thou hast promised", "Draw men unto Thee"] },
@@ -1380,7 +1380,7 @@ const LEGACY_SONGS = {
   },
   "mary-did-you-know": {
     title: "Mary, Did You Know?",
-    youtube: "https://www.youtube.com/results?search_query=Mary+Did+You+Know+official+worship",
+    youtube: "https://www.youtube.com/watch?v=bXmfkFoX-PE",
     lyrics: [
     { label: "", lines: ["Mary, did you know that your baby boy", "Would one day walk on water?", "Mary, did you know that your baby boy", "Would save our sons and daughters?"] },
     { label: "", lines: ["Did you know that your baby boy", "Has come to make you new?", "This child that you delivered", "Will soon deliver you?"] },
@@ -1394,7 +1394,7 @@ const LEGACY_SONGS = {
   },
   "may-the-peace-of-god-benediction": {
     title: "May the Peace of God (Benediction)",
-    youtube: "https://www.youtube.com/results?search_query=May+the+Peace+of+God+Benediction+worship+official",
+    youtube: "https://www.youtube.com/watch?v=70E1cTaXaxE",
     lyrics: [
     { label: "Verse 1", lines: ["May the peace of God our heavenly Father", "And the grace of Christ the risen Son", "And the fellowship of God the Spirit", "Keep our hearts and minds within His love"] },
     { label: "Chorus", lines: ["And to Him be praise for His glorious reign", "From the depths of earth to the heights of heaven", "We declare the name of the Lamb once slain", "Christ eternal, the King of kings!"] },
@@ -1471,7 +1471,7 @@ const LEGACY_SONGS = {
   },
   "nothing-that-my-hands-can-do": {
     title: "Nothing That My Hands Can Do",
-    youtube: "https://www.youtube.com/results?search_query=Nothing+That+My+Hands+Can+Do+worship+official",
+    youtube: "https://www.youtube.com/watch?v=RbR2qvwL-Uw",
     lyrics: [
     { label: "", lines: ["There's nothing that my hands can do", "To save my guilty soul", "I cannot cleanse my filthy stains", "Or make my spirit whole"] },
     { label: "", lines: ["For nothing but the blood of Christ", "Can all my sins erase", "I dare not claim my righteousness", "But hide within His grace"] },
@@ -1486,7 +1486,7 @@ const LEGACY_SONGS = {
   },
   "now-why-this-fear": {
     title: "Now Why This Fear?",
-    youtube: "https://www.youtube.com/results?search_query=Now+Why+This+Fear+worship+official",
+    youtube: "https://www.youtube.com/watch?v=npzlQludGNU",
     lyrics: [
     { label: "", lines: ["Now why this fear and unbelief?", "Has not the Father put to grief", "His spotless Son for us?"] },
     { label: "", lines: ["And will the righteous Judge of men", "Condemn me for that debt of sin", "Now canceled at the cross?"] },
@@ -1519,7 +1519,7 @@ const LEGACY_SONGS = {
   },
   "o-come-all-ye-faithful": {
     title: "O Come, All Ye Faithful",
-    youtube: "https://www.youtube.com/results?search_query=O+Come+All+Ye+Faithful+hymn+official+worship",
+    youtube: "https://www.youtube.com/watch?v=SCQSFYde0is",
     lyrics: [
     { label: "", lines: ["O come, all ye faithful", "Joyful and triumphant", "O come ye, O come ye to Bethlehem", "Come and behold Him", "Born the King of Angels"] },
     { label: "", lines: ["O come, let us adore Him", "O come, let us adore Him", "O come, let us adore Him", "Christ, the Lord!"] },
@@ -1544,7 +1544,7 @@ const LEGACY_SONGS = {
   },
   "o-holy-night": {
     title: "O Holy Night",
-    youtube: "https://www.youtube.com/results?search_query=O+Holy+Night+hymn+official+worship",
+    youtube: "https://www.youtube.com/watch?v=SNSrNYlj5aA",
     lyrics: [
     { label: "", lines: ["O holy night, the stars are brightly shining", "It is the night of the dear Savior's birth", "Long lay the world in sin and error pining", "'Til He appeared and the soul felt its worth"] },
     { label: "", lines: ["A thrill of hope, the weary soul rejoices", "For yonder breaks a new and glorious morn"] },
@@ -1555,7 +1555,7 @@ const LEGACY_SONGS = {
   },
   "o-lord-my-rock-and-my-redeemer": {
     title: "O Lord, My Rock and My Redeemer",
-    youtube: "https://www.youtube.com/results?search_query=O+Lord+My+Rock+and+My+Redeemer+worship+official",
+    youtube: "https://www.youtube.com/watch?v=yx5BB2J7R-8",
     lyrics: [
     { label: "", lines: ["O Lord, my Rock and my Redeemer", "Greatest treasure of my longing soul", "My God, like You there is no other", "True delight is found in You alone"] },
     { label: "", lines: ["Your grace, a well too deep to fathom", "Your love exceeds the heavens' reach", "Your truth, a fount of perfect wisdom", "My highest good and my unending need"] },
@@ -1568,7 +1568,7 @@ const LEGACY_SONGS = {
   },
   "o-the-deep-deep-love-of-jesus": {
     title: "O, the Deep, Deep Love of Jesus",
-    youtube: "https://www.youtube.com/results?search_query=O+the+Deep+Deep+Love+of+Jesus+hymn+official",
+    youtube: "https://www.youtube.com/watch?v=xT7nBIt-QLk",
     lyrics: [
     { label: "", lines: ["O, the deep, deep love of Jesus", "Vast, unmeasured, boundless, free", "Rolling as a mighty ocean", "In its fullness over me"] },
     { label: "", lines: ["Underneath me, all around me", "Is the current of Thy love", "Leading onward, leading homeward", "To Thy glorious rest above"] },
@@ -1579,7 +1579,7 @@ const LEGACY_SONGS = {
   },
   "o-worship-the-king": {
     title: "O Worship the King",
-    youtube: "https://www.youtube.com/results?search_query=O+Worship+the+King+hymn+official+worship",
+    youtube: "https://www.youtube.com/watch?v=8fDM_b_VslM",
     lyrics: [
     { label: "", lines: ["O worship the King", "All glor'ous above", "O gratefully sing", "His power and His love"] },
     { label: "", lines: ["Our Shield and Defender", "The Ancient of Days", "Pavil'oned in splendor", "And girded with praise"] },
@@ -1605,7 +1605,7 @@ const LEGACY_SONGS = {
   },
   "our-great-god": {
     title: "Our Great God",
-    youtube: "https://www.youtube.com/results?search_query=Our+Great+God+Fernando+Ortega+official",
+    youtube: "https://www.youtube.com/watch?v=3AxYtx6Bkeg",
     lyrics: [
     { label: "", lines: ["Eternal God, unchanging", "Mysterious and unknown", "Your boundless love unfailing", "In grace and mercy shown"] },
     { label: "", lines: ["Bright seraphim in ceaseless flight", "Around your glorious throne", "They raise their voices day and night", "In praise to you alone"] },
@@ -1658,7 +1658,7 @@ const LEGACY_SONGS = {
   },
   "rejoice": {
     title: "Rejoice",
-    youtube: "https://www.youtube.com/results?search_query=Rejoice+Dustin+Kensrue+worship+official",
+    youtube: "https://www.youtube.com/watch?v=t19ISSmBQ-Q",
     lyrics: [
     { label: "", lines: ["Rejoice in the Lord, now and always", "Sing it again, we rejoice", "Delight in the love He has shown us", "Gratefully lift up your voice"] },
     { label: "", lines: ["His gentleness among us", "Will join our hearts with praise", "We gather in His goodness", "A family of grace"] },
@@ -1692,7 +1692,7 @@ const LEGACY_SONGS = {
   },
   "rock-of-ages": {
     title: "Rock of Ages",
-    youtube: "https://www.youtube.com/results?search_query=Rock+of+Ages+hymn+official+worship",
+    youtube: "https://www.youtube.com/watch?v=WGxC_e5UZN4",
     lyrics: [
     { label: "Verse 1", lines: ["Rock of Ages, cleft for me", "Let me hide myself in Thee", "Let the water and the blood", "From Thy wounded side which flowed", "Be of sin the double cure", "Save from wrath and make me pure"] },
     { label: "Verse 2", lines: ["Not the labors of my hands", "Can fulfill Thy law's demands", "Could my zeal no respite know", "Could my tears forever flow", "All, for sin, could not atone", "Thou must save, and Thou, alone"] },
@@ -1702,7 +1702,7 @@ const LEGACY_SONGS = {
   },
   "salvation-is-born": {
     title: "Salvation Is Born",
-    youtube: "https://www.youtube.com/results?search_query=Salvation+Is+Born+worship+official",
+    youtube: "https://www.youtube.com/watch?v=-bIXHR3EjfA",
     lyrics: [
     { label: "", lines: ["Come let us worship, come let us adore", "Jesus, Messiah, our Savior is born", "Carol His glory and sing His sweet Name", "Offer a life of thanksgiving and praise"] },
     { label: "", lines: ["Join with the angels proclaiming to earth", "Join with the shepherds in awe of His birth", "Join all creation rejoicing this morn", "The glory of God-become-man has been born"] },
@@ -1756,7 +1756,7 @@ const LEGACY_SONGS = {
   },
   "sing": {
     title: "Sing",
-    youtube: "https://www.youtube.com/results?search_query=Sing+worship+song+official",
+    youtube: "https://www.youtube.com/watch?v=DWzghvc72sg",
     lyrics: [
     { label: "", lines: ["Did you draw a breath as the dawn awoke", "And does your heart still beat?", "Is the mighty Word of the living God", "Upholding you? Then sing, O sing"] },
     { label: "", lines: ["Has the Father's love filled your longing heart", "With grace for every need?", "Come and lay your burdens at Jesus' feet", "And find new strength to sing, O sing"] },
@@ -1846,7 +1846,7 @@ const LEGACY_SONGS = {
   },
   "there-is-a-fountain": {
     title: "There Is a Fountain",
-    youtube: "https://www.youtube.com/results?search_query=There+Is+a+Fountain+hymn+official+worship",
+    youtube: "https://www.youtube.com/watch?v=U1QMxlHlWjE",
     lyrics: [
     { label: "Verse 1", lines: ["There is a fountain filled with blood", "Drawn from Immanuel's veins", "And sinners plunged beneath that flood", "Lose all their guilty stains"] },
     { label: "Verse 2", lines: ["The dying thief rejoiced to see", "That fountain in his day", "And there may I, though vile as he", "Wash all my sins away"] },
@@ -1873,7 +1873,7 @@ const LEGACY_SONGS = {
   },
   "thou-lovely-source-of-true-delight": {
     title: "Thou Lovely Source of True Delight",
-    youtube: "https://www.youtube.com/results?search_query=Thou+Lovely+Source+of+True+Delight+hymn+official",
+    youtube: "https://www.youtube.com/watch?v=nsdyE0gyoLg",
     lyrics: [
     { label: "", lines: ["Thou lovely source of true delight", "Whom I, unseen, adore", "Unveil Thy beauties to my sight", "That I might love Thee more", "Oh that I might love Thee more"] },
     { label: "", lines: ["Thy glory o'er creation shines", "But in Thy sacred Word", "I read in fairer, brighter lines", "My bleeding, dying Lord", "See my bleeding, dying Lord"] },
@@ -1897,7 +1897,7 @@ const LEGACY_SONGS = {
   },
   "we-receive": {
     title: "We Receive",
-    youtube: "https://www.youtube.com/results?search_query=We+Receive+worship+official",
+    youtube: "https://www.youtube.com/watch?v=na_oMhInEbw",
     lyrics: [
     { label: "", lines: ["Beautiful Savior", "Fullness of heaven", "Though we have nothing", "Here we receive"] },
     { label: "", lines: ["Jesus, You call us", "Now to remember", "You were the off'ring", "For all who believe"] },
@@ -1913,7 +1913,7 @@ const LEGACY_SONGS = {
   },
   "wonderful-merciful-savior": {
     title: "Wonderful, Merciful Savior",
-    youtube: "https://www.youtube.com/results?search_query=Wonderful+Merciful+Savior+Selah+official",
+    youtube: "https://www.youtube.com/watch?v=fK6sYVQCqhs",
     lyrics: [
     { label: "", lines: ["Wonderful, merciful Savior", "Precious redeemer and Friend", "Who would have thought that a Lamb could", "Rescue the souls of men?", "Oh, You rescue the souls of men"] },
     { label: "", lines: ["Counselor, comforter, Keeper", "Spirit we long to embrace", "You offer hope when our hearts have", "Hopelessly lost the way", "Oh, we've hopelessly lost the way"] },
@@ -2027,7 +2027,7 @@ const LEGACY_SONGS = {
   ]
   },
   "only-a-holy-god": {
-    title: "only a holy god",
+    title: "Only a Holy God",
     youtube: "https://youtu.be/BNsGW_EHIrw?si=eAx1CzcleGjQ-5OX",
     lyrics: [
     { label: "", lines: ["Who else commands all the hosts of heaven?", "Who else could make every king bow down?", "Who else can whisper and darkness trembles?", "Only a Holy God"] },
