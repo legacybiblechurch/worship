@@ -97,6 +97,8 @@
     .st-btn.done .ok { background: #7bb37e; }
     .st-btn.done .ok::before { content: 'Open ✓'; }
     .st-btn:not(.done) .ok::before { content: 'Click to open ↗'; }
+    #st-mic:not(.done) .ok::before { content: 'Click to allow'; }
+    #st-mic.done .ok::before { content: 'Ready ✓'; }
     #start .st-foot { display: flex; align-items: center; gap: 12px; margin-top: 8px; font-size: 12.5px; color: var(--ink-dim); }
     #start .st-foot b { color: var(--ink); }
     #start .st-skip, #start .st-min button { margin-left: auto; font: inherit; font-size: 12px; color: var(--ink-faint); background: none; border: 0; cursor: pointer; text-decoration: underline; }
@@ -383,6 +385,7 @@
     <div class="st-row">
       <button class="st-btn" id="st-tv" onclick="openTV()"><span class="n">1</span><span><b>Open the TV</b><small>A second Chrome window pops up. Drag it onto the TV and click it once. It fills the TV.</small></span><span class="ok"></span></button>
       <button class="st-btn" id="st-stream" onclick="openStream()"><span class="n">2</span><span><b>Open the stream window</b><small>A green Chrome window pops up. Click it once so it fills a screen, then leave it. OBS watches it.</small></span><span class="ok"></span></button>
+      <button class="st-btn" id="st-mic" style="display:none" onclick="if (window.SermonRec) SermonRec.allow()"><span class="n">3</span><span><b>Allow the sermon recorder</b><small>Chrome asks once to use the microphone. Click Allow. The sermon then records by itself while it is on the screen.</small></span><span class="ok"></span></button>
     </div>
     <div class="st-foot"><span>Then press <b>Next</b> when the service starts. <b>B</b> blanks the TV.</span><button class="st-skip" id="st-skip">Hide this</button></div>
     <div class="st-min"><span>The two buttons that open the TV and the stream window are hidden.</span><button id="st-show">Show again</button></div>
@@ -440,6 +443,7 @@
   <script src="js/worship-songs.js"></script>
   <script src="js/worship-service.js"></script>
   <script src="js/sheet.js?v=47"></script>
+  <script src="js/sermon-recorder.js?v=1"></script>
   <script>
 
     // `songs` is every item of the service in order - songs, readings, the
@@ -487,7 +491,16 @@
       var tvA = document.querySelector('#header a[target="lbc-display"]'), stA = document.querySelector('#header a[target="lbc-stream"]');
       if (tvA) tvA.innerHTML = on ? 'TV &nearr;' : 'Open the TV &nearr;';
       if (stA) stA.innerHTML = st ? 'Stream &nearr;' : 'Open the stream window &nearr;';
-      paintStart(on && st);
+      // the sermon recorder asks for the mic here, before the service, so Chrome's question never lands mid-sermon
+      var micOk = true;
+      try {
+        var hasSermon = songs.some(function (x) { return x && x.type === 'sermon'; }) && !(typeof Net !== 'undefined' && Net && Net.isRemote) && !!window.SermonRec;
+        var mb = document.getElementById('st-mic');
+        mb.style.display = hasSermon ? '' : 'none';
+        micOk = !hasSermon || SermonRec.startDone(songs);
+        mb.classList.toggle('done', micOk);
+      } catch (e) { micOk = true; }
+      paintStart(on && st && micOk);
     }, 1000);
     function paintStart(allOpen) {
       document.body.classList.toggle('start', !allOpen);
@@ -525,6 +538,11 @@
       broadcast();
     }
 
+    // the sermon item records the pastor's mic (js/sermon-recorder.js). Only the computer running the service records,
+    // never a phone remote. A failure there only ever shows a note.
+    function followSermon(item) {
+      try { if (window.SermonRec && !(typeof Net !== 'undefined' && Net && Net.isRemote)) SermonRec.follow(item); } catch (e) {}
+    }
     function esc(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
     function s_type(s) { return s && s.type !== 'song' ? ((LBCSheet.TYPE_NAMES || {})[s.type] || s.type) : ''; }
 
@@ -538,9 +556,11 @@
           '<a href="worship-studio.html" target="_blank" rel="noopener">Open Worship Studio</a> to add the songs, then come back here.</div>';
         document.getElementById('position-song').textContent = '';
         document.getElementById('position-slide').textContent = '';
+        followSermon(null);
         return;
       }
       var song = songs[songIdx];
+      followSermon(song);
       var TN = LBCSheet.TYPE_NAMES || {};
       document.getElementById('song-list').innerHTML = songs.map(function (s, i) {
         return '<div class="song-item' + (i === songIdx ? ' active' : '') + (s.ready ? '' : ' pending') + '" onclick="goTo(' + i + ',0)">' +
