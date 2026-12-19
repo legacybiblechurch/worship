@@ -151,7 +151,9 @@
         Object.keys(by).forEach(function (sid) {
           var parts = by[sid].sort(function (a, b) { return a.seq - b.seq; }), first = parts[0];
           var blob = new Blob(parts.map(function (p) { return p.blob; }), { type: first.mime || 'audio/mp4' });
-          if (blob.size > 64 * 1024) {
+          // under 30 seconds was someone clicking past the sermon: nothing is saved, the same as a normal stop
+          var span = parts[parts.length - 1].t - first.t + SLICE_MS;
+          if (blob.size > 64 * 1024 && !(span < MIN_MS)) {
             var name = (first.date || fileDate()) + ' Sermon before Control closed' + (first.ext || '.m4a');
             download(blob, name);
             note('recovered', name);
