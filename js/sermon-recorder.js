@@ -239,9 +239,17 @@
   }
 
   // ── what Control calls ──
+  // Control reopens on its last slide. If that is the sermon, recording waits for a click: going to the
+  // sermon from another item starts it, and so does the "Record now" button (for a mid-sermon reopen).
+  var firstFollow = true;
   var follow = safe(function (item) {
     S.want = !!(item && item.type === 'sermon');
+    if (firstFollow) {
+      firstFollow = false;
+      if (S.want && S.phase === 'idle') { note('waiting'); return; }
+    }
     if (S.want) {
+      if (noteKind === 'waiting') note('');
       if (S.phase === 'paused') resume();
       else if (S.phase === 'idle') start();
     } else if (S.phase === 'recording') pause();
@@ -317,18 +325,23 @@
     lost: ['bad', function () { return 'The microphone went away so the recording was saved as it was. Record the rest on the iPad with Voice Memos.'; }],
     short: ['', function () { return 'The sermon was up for only a few seconds so nothing was saved.'; }],
     saved: ['good', function (name) { return 'The sermon was saved to Downloads as <b>' + esc(name) + '</b>. Give it a quick listen and then put it in Ready to post.'; }],
+    waiting: ['', function () { return 'Control opened on the sermon so it is not recording yet. Click Record now if the sermon is going on. Otherwise click the first item and it records by itself when the sermon comes up.'; }],
     recovered: ['', function (name) { return 'A sermon recording was not saved before Control closed. It is saved now in Downloads as <b>' + esc(name) + '</b>.'; }]
   };
+  var pendingWaiting = false;
   function note(kind, arg) {
-    if (!noteEl) return;
+    if (!noteEl) { if (kind === 'waiting') pendingWaiting = true; return; }
     noteKind = kind || '';
     var n = NOTES[kind];
     if (!n) { noteEl.className = ''; noteEl.innerHTML = ''; return; }
     noteEl.className = 'on ' + n[0];
     noteEl.innerHTML = '<div>' + n[1](arg) + '</div><div class="row">' +
       (kind === 'saved' ? '<button type="button" id="rec-again">Save it again</button>' : '') +
+      (kind === 'waiting' ? '<button type="button" id="rec-now">Record now</button>' : '') +
       '<button type="button" class="main" id="rec-ok">OK</button></div>';
     document.getElementById('rec-ok').onclick = function () { note(''); };
+    var now = document.getElementById('rec-now');
+    if (now) now.onclick = safe(function () { note(''); if (S.want && S.phase === 'idle') start(); });
     var again = document.getElementById('rec-again');
     if (again) again.onclick = safe(function () { if (S.lastBlob) download(S.lastBlob, S.lastName); });
     if (kind === 'ready' || kind === 'short') setTimeout(function () { if (noteKind === kind) note(''); }, 8000);
@@ -352,6 +365,7 @@
   function boot() {
     try {
       build();
+      if (pendingWaiting && S.phase === 'idle' && S.want) note('waiting');
       if (navigator.permissions && navigator.permissions.query) {
         navigator.permissions.query({ name: 'microphone' }).then(function (p) {
           S.perm = p.state; changed();
