@@ -179,7 +179,7 @@
     .wait-tag { display: inline-block; margin-left: 8px; padding: 1px 7px; border: 1px solid var(--gold); border-radius: 999px; color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; vertical-align: 1px; }
     /* the countdown beside Next: gold while the music plays on, green the moment to press */
     /* the timer for a long pause: large, right above the Next button it is about */
-    #key-note { position: fixed; right: 24px; bottom: 84px; z-index: 59; max-width: 360px; padding: 8px 14px; border-radius: 10px; background: #2a1f12; border: 1px solid #8a6a2e; color: #f0d9a8; font-size: 13px; line-height: 1.35; }
+    #key-note { position: fixed; right: 16px; bottom: calc(var(--footer-h) + var(--deck-h, 0px) + 24px); z-index: 59; max-width: 360px; padding: 8px 14px; border-radius: 10px; background: #2a1f12; border: 1px solid #8a6a2e; color: #f0d9a8; font-size: 13px; line-height: 1.35; }
     #key-note[hidden] { display: none; }
     .wait-timer { display: none; position: fixed; right: 24px; bottom: 92px; z-index: 60; min-width: 320px; max-width: 92vw; text-align: center; padding: 14px 28px 16px; border-radius: 14px; background: #15130c; border: 1px solid var(--gold); color: var(--gold); box-shadow: 0 22px 60px -14px rgba(0,0,0,0.85); pointer-events: none; }
     .wait-timer.hold, .wait-timer.go { display: block; }
@@ -239,6 +239,19 @@
     #deck .bar { height: 3px; background: var(--line); border-radius: 2px; margin-top: 6px; overflow: hidden; cursor: pointer; padding: 5px 0; background-clip: content-box; box-sizing: content-box; }  /* a fat hit area, a thin line */
     #deck .bar i { display: block; height: 100%; width: 0; background: var(--gold); }
     #deck .fading { color: var(--warn); }
+    /* Hide tucks the music box into one slim line: the song name and Show (Quaid 2026-12-20, above all for the phone).
+       The music keeps playing; the players only move out of sight, never stop. */
+    #deck .deck-top { display: flex; justify-content: flex-end; margin: -2px 0 4px; }
+    #deck .deck-top button, #deck-mini button { font: inherit; font-size: 11.5px; padding: 3px 10px; border-radius: 4px; cursor: pointer; background: var(--panel-2); color: var(--ink-dim); border: 1px solid var(--line); }
+    #deck-mini { display: none; align-items: center; gap: 10px; }
+    #deck-mini span { flex: 1; min-width: 0; font-size: 12.5px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    body.deck-mini #deck-mini { display: flex; }
+    body.deck-mini #deck > :not(#deck-mini):not(.vids) { display: none !important; }
+    body.deck-mini #deck .vids { position: fixed; left: -9999px; top: 0; }
+    body.remote #deck .deck-top { margin: 0; order: 9; }
+    body.remote #deck .deck-top button, body.remote #deck-mini button { min-height: 40px; padding: 0 16px; font-size: 13.5px; }
+    body.remote #deck-mini span { font-size: 14px; }
+    body.deck-mini.remote #deck.on { display: block; }
     #deck .time { font-size: 11px; color: var(--ink-faint); font-variant-numeric: tabular-nums; margin-top: 5px; min-height: 13px; }
     #slide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 10px; }
 
@@ -447,6 +460,8 @@
   </div>
 
   <div id="deck">
+    <div id="deck-mini"><span id="deck-mini-name">Music</span><button id="deck-show" type="button">Show</button></div>
+    <div class="deck-top"><button id="deck-hide" type="button">Hide</button></div>
     <div class="vids"><div id="pA"></div><div id="pB"></div></div>
     <div class="bar"><i id="deck-bar"></i></div>
     <div class="now" id="deck-now"></div>
@@ -713,7 +728,8 @@
     // When the keyboard is in another program (OBS) or window, say so beside Next, so nobody presses keys into nothing.
     setInterval(function () {
       var n = document.getElementById('key-note'); if (!n) return;
-      var away = !document.hasFocus() && songs.length > 0;
+      // never on the phone remote or a touch screen: there is no keyboard to lose
+      var away = !document.hasFocus() && songs.length > 0 && !Net.isRemote && !(navigator.maxTouchPoints > 0);
       if (n.hidden === !away) return;
       n.hidden = !away;
     }, 500);
@@ -911,6 +927,22 @@
         if (h !== last) { last = h; document.documentElement.style.setProperty('--deck-h', h + 'px'); }
       }
       setInterval(fit, 400); window.addEventListener('resize', fit);
+      // Hide and Show, remembered on this device
+      var KEY = 'lbc-deck-mini';
+      function setMini(on) {
+        document.body.classList.toggle('deck-mini', on);
+        try { on ? localStorage.setItem(KEY, '1') : localStorage.removeItem(KEY); } catch (e) {}
+        fit();
+      }
+      try { if (localStorage.getItem(KEY) === '1') document.body.classList.add('deck-mini'); } catch (e) {}
+      document.getElementById('deck-hide').onclick = function () { setMini(true); };
+      document.getElementById('deck-show').onclick = function () { setMini(false); };
+      // the slim line names the song that is playing
+      setInterval(function () {
+        var b = document.querySelector('#deck-now b'), n = document.getElementById('deck-mini-name');
+        var t = b && b.textContent ? b.textContent : 'Music';
+        if (n.textContent !== t) n.textContent = t;
+      }, 500);
     })();
 
     var Deck = (function () {
