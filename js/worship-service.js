@@ -8,91 +8,51 @@
 window.WORSHIP_SERVICE = [
   {
     "type": "scripture",
-    "ref": "Psalm 112:1-9",
-    "who": "Michael Hooks",
+    "ref": "Deuteronomy 15:7-11",
     "version": "NASB",
     "verses": [
       {
-        "n": 1,
-        "text": "Praise the LORD! How blessed is the man who fears the LORD, Who greatly delights in His commandments."
-      },
-      {
-        "n": 2,
-        "text": "His descendants will be mighty on earth; The generation of the upright will be blessed."
-      },
-      {
-        "n": 3,
-        "text": "Wealth and riches are in his house, And his righteousness endures forever."
-      },
-      {
-        "n": 4,
-        "text": "Light arises in the darkness for the upright; He is gracious and compassionate and righteous."
-      },
-      {
-        "n": 5,
-        "text": "It is well with the man who is gracious and lends; He will maintain his cause in judgment."
-      },
-      {
-        "n": 6,
-        "text": "For he will never be shaken; The righteous will be remembered forever."
-      },
-      {
         "n": 7,
-        "text": "He will not fear evil tidings; His heart is steadfast, trusting in the LORD."
+        "text": "“If there is a poor man with you, one of your brothers, in any of your towns in your land which the LORD your God is giving you, you shall not harden your heart, nor close your hand from your poor brother;"
       },
       {
         "n": 8,
-        "text": "His heart is upheld, he will not fear, Until he looks with satisfaction on his adversaries."
+        "text": "but you shall freely open your hand to him, and shall generously lend him sufficient for his need in whatever he lacks."
       },
       {
         "n": 9,
-        "text": "He has given freely to the poor, His righteousness endures forever; His horn will be exalted in honor."
+        "text": "Beware that there is no base thought in your heart, saying, ‘The seventh year, the year of remission, is near,’ and your eye is hostile toward your poor brother, and you give him nothing; then he may cry to the LORD against you, and it will be a sin in you."
+      },
+      {
+        "n": 10,
+        "text": "You shall generously give to him, and your heart shall not be grieved when you give to him, because for this thing the LORD your God will bless you in all your work and in all your undertakings."
+      },
+      {
+        "n": 11,
+        "text": "For the poor will never cease to be in the land; therefore I command you, saying, ‘You shall freely open your hand to your brother, to your needy and poor in your land.’"
       }
-    ]
+    ],
+    "who": "Dan Alley"
   },
   {
     "type": "song",
-    "slug": "praise-the-lord-psalm-150",
-    "waitsFor": "a4TEcG-cdyo|1yqk8tb",
-    "waitsRead": true,
-    "waits": [
-      {
-        "slide": 12,
-        "text": "Praise the Lord",
-        "until": 130.7,
-        "auto": true,
-        "from": 119.2
-      }
-    ]
+    "slug": "great-is-thy-faithfulness",
+    "waitsFor": "JEJrlhquUKI|18j5vqi",
+    "waitsRead": false
   },
   {
     "type": "sermon",
-    "title": "God Loves a Cheerful Giver",
-    "passage": "2 Corinthians 9:1-9",
-    "thesis": "This morning we will see that God uses willing hearts to encourage willing hearts, so that we will trust Him and give generously, voluntarily, and cheerfully.",
+    "title": "The Indescribable Gift",
+    "passage": "2 Corinthians 9:10-16",
+    "thesis": "This morning we will see that God generously supplies the necessary resources for a life of ministry and increasing spiritual growth to those who obey Him with generosity, so that we will be thankful for Jesus.",
     "points": [
-      "1. God uses giving hearts to stir others to give (1-2).",
-      "2. God uses faithful brothers to help fulfill the promise to give (3-5).",
-      "3. God generously blesses the generous, voluntary, cheerful giver (6-8).",
-      "4. God reproduces His character in the willing giver (9).",
+      "1. God’s lavish generosity multiplies righteousness and produces overflowing thanksgiving (10-12).",
+      "2. God’s surpassing grace produces His glory in generous obedience to the gospel and a personal affection (13-14).",
+      "3. God’s indescribable gift deserves intentional thanksgiving (15).",
       "STEWARDSHIP MINISTRY REPORT"
     ],
-    "from": "em0f1e"
-  },
-  {
-    "type": "picture",
-    "title": "",
-    "pics": [
-      "pictures/2026-12-13-54y8pl-1.jpg",
-      "pictures/2026-12-13-54y8pl-2.jpg",
-      "pictures/2026-12-13-54y8pl-3.jpg",
-      "pictures/2026-12-13-54y8pl-4.jpg",
-      "pictures/2026-12-13-54y8pl-5.jpg",
-      "pictures/2026-12-13-54y8pl-6.jpg",
-      "pictures/2026-12-13-54y8pl-7.jpg",
-      "pictures/2026-12-13-54y8pl-8.jpg",
-      "pictures/2026-12-13-54y8pl-9.jpg"
-    ]
+    "from": "q7vs4n",
+    "who": "Todd Barnett"
   },
   {
     "type": "words",
@@ -100,23 +60,23 @@ window.WORSHIP_SERVICE = [
   },
   {
     "type": "song",
-    "slug": "yet-not-i-but-through-christ-in-me",
-    "waitsFor": "hwc2d1Xt8gM|1jmp999",
+    "slug": "thou-who-wast-rich-beyond-all-splendor",
+    "waitsFor": "XCkjAjj8kxQ|rs3rt1",
     "waitsRead": false
   },
   {
     "type": "song",
-    "slug": "jesus-thank-you",
-    "waitsFor": "tHp8eThI2qk|b8h97k",
+    "slug": "my-worth-is-not-in-what-i-own",
+    "waitsFor": "05jKxv8ApuI|1nvs5br",
     "waitsRead": false
   },
   {
     "type": "prayer",
-    "who": "Dan Alley"
+    "who": "Todd Barnett"
   },
   {
     "type": "song",
-    "slug": "to-god-be-the-glory",
+    "slug": "my-worth-is-not-in-what-i-own",
     "after": true
   }
 ];
@@ -151,4 +111,4 @@ window.WORSHIP_SAVED = {
 };
 
 // the Sunday this service was set for
-window.WORSHIP_FOR = "2026-12-13";
+window.WORSHIP_FOR = "2026-12-20";
