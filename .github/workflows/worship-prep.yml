@@ -67,12 +67,16 @@ jobs:
           SUPADATA_API_KEY: ${{ secrets.SUPADATA_API_KEY }}
           YT_PROXY: ${{ secrets.YT_PROXY }}
           LBC_ONLY_FORCED: ${{ github.event.inputs.only }}
+          # What was typed reaches the shell as a value, never as part of the command, so a song name cannot run anything.
+          LBC_SONG: ${{ github.event.inputs.song }}
+          LBC_VIDEO: ${{ github.event.inputs.video }}
+          LBC_MODE: ${{ github.event.inputs.mode || 'both' }}
         working-directory: scripts/prep
         run: |
-          if [ -n "${{ github.event.inputs.song }}" ]; then
-            python run.py --song "${{ github.event.inputs.song }}" "${{ github.event.inputs.video }}"
+          if [ -n "$LBC_SONG" ]; then
+            python run.py --song "$LBC_SONG" "$LBC_VIDEO"
           else
-            python run.py "${{ github.event.inputs.mode || 'both' }}"
+            python run.py "$LBC_MODE"
           fi
 
       - name: Commit changes
