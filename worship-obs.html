@@ -39,6 +39,10 @@
     .box .row span:last-child b { color: var(--ink); font-weight: 600; }
     .foot { margin-top: 36px; font-size: 13px; color: var(--ink-faint); }
     .foot a { color: var(--ink-dim); }
+    .desc { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 16px 18px; }
+    .desc pre { margin: 0 0 14px; white-space: pre-wrap; word-break: break-word; font: 14px/1.55 Inter, system-ui, sans-serif; color: var(--ink); }
+    .desc button { font: inherit; font-size: 15px; font-weight: 600; padding: 11px 26px; border-radius: 10px; cursor: pointer; background: var(--gold, #d8a657); color: #111; border: 0; }
+    .desc button:disabled { opacity: 0.4; cursor: default; }
     @media (max-width: 480px) { body { padding: 24px 14px 44px; } .brand { font-size: 34px; } .box .when { width: 92px; } }
   </style>
   <link rel="stylesheet" href="back.css?v=1">
@@ -56,7 +60,14 @@
     <div class="step"><div class="n">1</div><div class="t">On the laptop, <b>Worship Control</b> is open and its two buttons at the top, <b>Open the TV</b> and <b>Open the stream window</b>, have been clicked. On the Mac the green window says <i>click once to fill the screen</i>; click it once. On the Windows laptop click in it and press <b>F11</b>. Then click OBS to come back in front. It stays open behind OBS all service, never minimized.<small>Whoever runs the words usually does this. If the green window is open with the countdown on it, you are good.</small></div></div>
     <div class="step"><div class="n">2</div><div class="t">Open <b>OBS</b>. Look at the big preview. You should see the room, with the countdown over it.<small>No room? On the Windows laptop the iPad is the camera: on it open <b>worship.legacybiblechurch.com/camera</b> in Safari and press Start the camera. It says <i>OBS is watching</i> when it is in. On the Mac it is the camera cable. No countdown? The green window from step 1.</small></div></div>
     <div class="step"><div class="n">3</div><div class="t">Say a word near the shirt mic and watch the <b>Mic</b> meter at the bottom bounce green.</div></div>
-    <div class="step"><div class="n">4</div><div class="t">Click <b>Start Streaming</b>. Bottom right. That's it.</div></div>
+    <div class="step"><div class="n">4</div><div class="t">Click <b>Copy</b> under <b>This Sunday's description</b> below and paste it into the stream's description in OBS.</div></div>
+    <div class="step"><div class="n">5</div><div class="t">Click <b>Start Streaming</b>. Bottom right. That's it.</div></div>
+
+    <h2>This Sunday's description</h2>
+    <div class="desc">
+      <pre id="desc-text">Loading this Sunday…</pre>
+      <button type="button" id="desc-copy" disabled>Copy</button>
+    </div>
 
     <h2>During the service</h2>
     <div class="box">
@@ -72,5 +83,48 @@
 
     <p class="foot">If OBS is not on this laptop yet, or something looks wrong, the one-time setup is in <a href="https://github.com/legacybiblechurch/worship/blob/main/OBS-SETUP.md">OBS-SETUP.md</a>. Questions: Quaid.</p>
   </div>
+  <script>
+    // The description writes itself from the order of service set for Sunday (Set up Sunday or the Studio),
+    // in the layout given on 2026-12-20. Only the date, the sermon title and the passage change each week.
+    (function () {
+      var pre = document.getElementById('desc-text'), btn = document.getElementById('desc-copy');
+      var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      function build() {
+        var order = window.WORSHIP_SERVICE || [], day = String(window.WORSHIP_FOR || '');
+        var sermon = order.filter(function (it) { return it && it.type === 'sermon'; })[0];
+        var m = day.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        var date = m ? MONTHS[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1] : '';
+        var lines = ['Sunday worship at Legacy Bible Church'];
+        if (date) lines.push(date);
+        if (sermon && (sermon.title || sermon.passage)) {
+          lines.push('');
+          if (sermon.title) lines.push('\u201c' + sermon.title + '\u201d');
+          if (sermon.passage) lines.push(sermon.passage);
+          var who = String(sermon.who || 'Todd Barnett');
+          lines.push(/^(pastor )?todd barnett$/i.test(who) ? 'Pastor Todd Barnett' : who);   // a guest keeps their own name
+        }
+        lines.push('', 'Worship guide: https://worship.legacybiblechurch.com/guide', 'Give: https://worship.legacybiblechurch.com/give',
+          '', 'Songs used by permission. CCLI License #23579942 \u00b7 CCLI Streaming License #23579928');
+        pre.textContent = lines.join('\n');
+        btn.disabled = false;
+      }
+      var s = document.createElement('script');
+      s.src = 'js/worship-service.js?cb=' + Date.now();
+      s.onload = build;
+      s.onerror = function () { build(); };
+      document.head.appendChild(s);
+      btn.onclick = function () {
+        var text = pre.textContent;
+        function done() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 2000); }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+        else fallback();
+        function fallback() {
+          var r = document.createRange(); r.selectNodeContents(pre);
+          var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+          try { document.execCommand('copy'); done(); } catch (e) {}
+        }
+      };
+    })();
+  </script>
 </body>
 </html>
