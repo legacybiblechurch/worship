@@ -2141,12 +2141,11 @@ const LEGACY_SONGS = {
     lyrics: [
     { label: "Verse 1", lines: ["Thou who was rich beyond all splendor", "All for love's sake becamest poor", "Thrones for a manger did surrender"] },
     { label: "Verse 1", lines: ["Sapphire paved courts for stable floor", "Thou who was rich beyond all splendor,", "All for love's sake becamest poor"] },
-    { label: "Verse 2", lines: ["Thou who art God beyond all praising", "All for love's sake becamest man"] },
-    { label: "Verse 2", lines: ["Stooping so low", "But sinners raising heavenward by thine eternal plan"] },
-    { label: "Verse 4", lines: ["Thou who art God beyond all praising", "All for loves sake becamest man"] },
     { label: "Verse 3", lines: ["Thou who art love, beyond all telling, Savior", "And King, we worship Thee", "Emmanuel, within us dwelling,"] },
     { label: "Verse 3", lines: ["Make us what thou wouldst have us be", "Thou who art love beyond all telling,", "Savior and King, we worship Thee"] },
-    { label: "", lines: ["Thou who was rich beyond all splendor", "All for love's sake becamest poor"] }
+    { label: "Verse 2", lines: ["Thou who art love beyond all praising", "All for love's sake becamest man"] },
+    { label: "Verse 2", lines: ["Stooping so low", "But sinners raising heavenward by thine eternal plan"] },
+    { label: "Verse 4", lines: ["Thou who art God beyond all praising", "All for loves sake becamest man"] }
   ]
   },
   "when-i-survey-the-wondrous-cross": {
