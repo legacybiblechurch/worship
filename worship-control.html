@@ -1101,6 +1101,7 @@
         }
         else now.textContent = 'Nothing playing';
         el('deck-pause').textContent = isPlaying() ? 'Pause' : 'Play';
+        tellPhone();
         var nx = el('deck-next'), from = playingIdx >= 0 ? playingIdx : songIdx;
         nx.disabled = from + 1 >= songs.length;
         var after = songs[from + 1];
@@ -1133,6 +1134,45 @@
         bar.title = 'Click or drag to move within the song';
       });
 
+      // The phone remote cannot hear the music, so the computer tells it what is playing each time that changes
+      // (2026-12-20: after Pause the phone still said Pause, because it never knew the song had stopped).
+      var toldPhone = '';
+      function tellPhone(force) {
+        if (Net.isRemote) return;
+        var d = { type: 'deck', idx: playingIdx, playing: isPlaying(), title: playingIdx >= 0 && songs[playingIdx] ? (tailOn() ? tail[tailAt].title : songs[playingIdx].title) : '' };
+        var k = JSON.stringify(d);
+        if (!force && k === toldPhone) return;
+        toldPhone = k;
+        try { Net.send(d); } catch (x) {}
+      }
+      if (!Net.isRemote) {
+        setInterval(function () { try { tellPhone(); } catch (x) {} }, 1000);   // a song that ends on its own
+        Net.listen(function (d) { if (d && d.type === 'hello') setTimeout(function () { tellPhone(true); }, 300); });
+      }
+      // the phone's picture of the music: what the computer last said, flipped at once when a button is tapped
+      var heard = { idx: -1, playing: false, title: '' };
+      function paintPhone() {
+        el('deck-pause').textContent = heard.playing ? 'Pause' : 'Play';
+        var now = el('deck-now');
+        if (heard.idx >= 0) { now.innerHTML = (heard.playing ? 'Playing ' : 'Paused ') + '<b></b>'; now.querySelector('b').textContent = heard.title; el('deck').className = 'on'; }
+        else now.textContent = 'Nothing playing';
+        var pb = el('play-btn');
+        if (pb) {
+          var here = heard.idx === songIdx && heard.playing, pausedHere = heard.idx === songIdx && !heard.playing;
+          pb.className = 'play-btn' + (here ? ' playing' : '');
+          pb.innerHTML = here ? '&#9646;&#9646;&nbsp; Pause' : pausedHere ? '&#9654;&nbsp; Resume' : (heard.idx >= 0 && heard.playing ? '&#9654;&nbsp; Switch to this' : '&#9654;&nbsp; Play');
+          pb.onclick = (here || pausedHere) ? function () { api.toggle(); } : function () { api.playSong(songIdx); };
+        }
+        var nx = el('deck-next'); if (nx) nx.disabled = songIdx + 1 >= songs.length;
+      }
+      if (Net.isRemote) {
+        Net.listen(function (d) {
+          if (!d || d.type !== 'deck') return;
+          heard = { idx: typeof d.idx === 'number' ? d.idx : -1, playing: !!d.playing, title: String(d.title || '') };
+          paintPhone();
+        });
+      }
+
       // the buttons call whichever API this device gets (laptop: real, phone: commands)
       var api;
       document.addEventListener('DOMContentLoaded', function () {
@@ -1151,10 +1191,17 @@
       }
 
       if (Net.isRemote) {
-        var cmd = function (action) { return function (song) { Net.send({ type: 'cmd', action: action, song: typeof song === 'number' ? song : undefined }); el('deck').className = 'on'; el('deck-now').textContent = 'Sent to the computer'; }; };
+        var cmd = function (action) { return function (song) {
+          Net.send({ type: 'cmd', action: action, song: typeof song === 'number' ? song : undefined });
+          // show the press at once; the computer's answer a moment later corrects it if anything differs
+          if (action === 'toggle' && heard.idx >= 0) heard.playing = !heard.playing;
+          if (action === 'play') { heard.idx = typeof song === 'number' ? song : songIdx; heard.playing = true; heard.title = songs[heard.idx] ? songs[heard.idx].title : ''; }
+          if (action === 'fadeOut') heard.playing = false;
+          paintPhone();
+        }; };
         api = { playSong: cmd('play'), fadeOut: cmd('fadeOut'), fadeNext: cmd('fadeNext'), toggle: cmd('toggle'),
-                isPlaying: function () { return false; },
-                paintButton: function () { var nx = el('deck-next'); if (nx) nx.disabled = songIdx + 1 >= songs.length; } };
+                isPlaying: function () { return heard.playing; },
+                paintButton: paintPhone };
       } else {
         api = { playSong: function (i) { playSong(i); }, resumeAt: function (i, at) { playSong(i, at); }, fadeOut: fadeOut, fadeNext: fadeNext, toggle: toggle, isPlaying: isPlaying, paintButton: paint,
                 // where the recording is right now, for the countdown before a music-only stretch
