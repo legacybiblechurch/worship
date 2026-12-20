@@ -27,7 +27,10 @@
       --ink:       #ececed;
       --ink-dim:   #9a9a9e;
       --ink-faint: #62626a;
-      --gold:      #c9a84c;
+      --gold:      #f0d585;   /* the bright gold of the church app's moving line */
+      --gold-rgb:  240, 213, 133;
+      --plate:     #1c1c1e;
+      --plate-line:#363639;
       --live:      #d9534f;
       --warn:      #d8a657;
       --header-h:  52px;
@@ -70,6 +73,7 @@
       color: var(--ink); text-decoration: none;
       border: 1px solid var(--line); border-radius: 6px;
       padding: 6px 12px;
+      background: none; font-family: inherit; cursor: pointer;   /* Phone remote is a button: without this Chrome paints it white */
     }
     .display-link:hover { border-color: var(--ink-faint); background: var(--panel-2); }
     .disp-pill { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--ink-dim); margin-right: 6px; }
@@ -85,16 +89,16 @@
     body.start #layout { top: calc(var(--header-h) + var(--start-h, 128px)); }   /* --start-h is measured */
     #start .st-row { display: flex; gap: 12px; align-items: stretch; }
     #start .st-title { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 8px; }
-    .st-btn { flex: 1; display: flex; align-items: center; gap: 14px; text-align: left; font: inherit; color: var(--ink); background: rgba(201,168,76,0.10); border: 1.5px solid var(--gold); border-radius: 10px; padding: 12px 14px; cursor: pointer; transition: background 0.15s; }
-    .st-btn:hover { background: rgba(201,168,76,0.22); }
-    .st-btn:active { background: rgba(201,168,76,0.32); }
-    .st-btn .n { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--gold); color: var(--bg); font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+    .st-btn { flex: 1; display: flex; align-items: center; gap: 14px; text-align: left; font: inherit; color: var(--ink); background: var(--plate); border: 1px solid var(--plate-line); border-radius: 12px; padding: 12px 14px; min-height: 64px; cursor: pointer; transition: background 0.15s; }
+    .st-btn:hover { background: var(--panel-3); }
+    .st-btn:active { background: #2c2c30; }
+    .st-btn .n { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(240,213,133,0.6); color: var(--gold); font-weight: 600; font-size: 14px; display: flex; align-items: center; justify-content: center; }
     .st-btn b { display: block; font-size: 15px; font-weight: 600; }
     .st-btn small { display: block; font-size: 12.5px; color: var(--ink-dim); margin-top: 2px; line-height: 1.4; }
-    .st-btn .ok { margin-left: auto; flex-shrink: 0; font-size: 13px; font-weight: 700; color: var(--bg); background: var(--gold); border-radius: 999px; padding: 8px 16px; white-space: nowrap; }
-    .st-btn.done { border-color: #3d5a3f; background: var(--panel-2); }
-    .st-btn.done .n { background: #7bb37e; }
-    .st-btn.done .ok { background: #7bb37e; }
+    .st-btn .ok { margin-left: auto; flex-shrink: 0; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--panel-3); border: 1px solid var(--plate-line); border-radius: 999px; padding: 8px 16px; white-space: nowrap; }
+    .st-btn.done { border-color: #2f4a32; background: var(--panel); }
+    .st-btn.done .n { border-color: #7bb37e; color: #7bb37e; }
+    .st-btn.done .ok { color: #7bb37e; background: none; border-color: transparent; }
     .st-btn.done .ok::before { content: 'Open ✓'; }
     .st-btn:not(.done) .ok::before { content: 'Click to open ↗'; }
     #st-mic:not(.done) .ok::before { content: 'Click to allow'; }
@@ -106,6 +110,16 @@
     #start.min { padding: 8px 16px; }
     #start.min .st-title, #start.min .st-row, #start.min .st-foot { display: none; }
     #start.min .st-min { display: flex; }
+    @property --gold-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+    .plate { position: relative; isolation: isolate; }
+    .plate::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; opacity: 0; transition: opacity 0.4s; pointer-events: none;
+      background: conic-gradient(from var(--gold-angle), transparent 0deg, transparent 200deg, rgba(240,213,133,0.35) 280deg, #f0d585 330deg, rgba(240,213,133,0.35) 345deg, transparent 360deg);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+      animation: gold-travel 6s linear infinite; }
+    .plate.go::before { opacity: 1; }
+    @keyframes gold-travel { to { --gold-angle: 360deg; } }
+    @media (prefers-reduced-motion: reduce) { .plate::before { animation: none; --gold-angle: 120deg; } }
     .remote-pill { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--gold); margin-right: 6px; }
     .remote-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
     #phone-panel { position: fixed; top: calc(var(--header-h) + 8px); right: 16px; width: 320px; z-index: 120; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: none; font-size: 13px; color: var(--ink-dim); line-height: 1.55; }
@@ -115,7 +129,7 @@
     #phone-panel b { color: var(--ink); }
     #phone-panel .qr { background: #fff; border-radius: 8px; padding: 10px; width: 196px; height: 196px; margin: 10px auto 12px; }
     #phone-panel .qr svg { display: block; width: 176px; height: 176px; }
-    body.remote #deck .vids, body.remote #deck .bar, body.remote #deck input[type=range] { display: none; }
+    body.remote #deck .vids, body.remote #deck .bar, body.remote #deck .time, body.remote #deck input[type=range] { display: none; }
 
     /* ── layout ─────────────────────────────── */
     #layout {
@@ -165,12 +179,12 @@
     .wait-tag { display: inline-block; margin-left: 8px; padding: 1px 7px; border: 1px solid var(--gold); border-radius: 999px; color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; vertical-align: 1px; }
     /* the countdown beside Next: gold while the music plays on, green the moment to press */
     /* the timer for a long pause: large, right above the Next button it is about */
-    .wait-timer { display: none; position: fixed; right: 24px; bottom: 92px; z-index: 60; min-width: 320px; max-width: 92vw; text-align: center; padding: 14px 28px 16px; border-radius: 14px; background: #17140a; border: 2px solid var(--gold); color: var(--gold); box-shadow: 0 22px 60px -14px rgba(0,0,0,0.85); pointer-events: none; }
+    .wait-timer { display: none; position: fixed; right: 24px; bottom: 92px; z-index: 60; min-width: 320px; max-width: 92vw; text-align: center; padding: 14px 28px 16px; border-radius: 14px; background: #15130c; border: 1px solid var(--gold); color: var(--gold); box-shadow: 0 22px 60px -14px rgba(0,0,0,0.85); pointer-events: none; }
     .wait-timer.hold, .wait-timer.go { display: block; }
     .wait-timer .wt-k { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
     .wait-timer .wt-n { font-size: 52px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; margin-top: 2px; }
     .wait-timer .wt-n.txt { font-size: 26px; line-height: 1.5; }
-    .wait-timer .wt-bar { height: 5px; border-radius: 3px; background: rgba(201,168,76,0.25); margin-top: 9px; overflow: hidden; }
+    .wait-timer .wt-bar { height: 2px; border-radius: 2px; background: rgba(240,213,133,0.25); margin-top: 9px; overflow: hidden; }
     .wait-timer .wt-bar i { display: block; height: 100%; background: var(--gold); transform-origin: left center; }
     .wait-timer.go { background: #2e7d4f; border-color: #2e7d4f; color: #fff; }
     #btn-next.holding { opacity: 0.4; }
@@ -193,9 +207,10 @@
     .yt-link.missing { display: none; }
     .play-btn {
       font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
-      color: var(--bg); background: var(--gold); border: 1px solid var(--gold);
-      padding: 4px 12px; border-radius: 5px; white-space: nowrap;
+      color: var(--ink); background: var(--plate); border: 1px solid rgba(240,213,133,0.55);
+      padding: 6px 14px; border-radius: 8px; white-space: nowrap;
     }
+    .play-btn:hover:not(:disabled) { background: var(--panel-3); }
     .play-btn.playing { background: transparent; color: var(--gold); }
     .play-btn:disabled { opacity: 0.35; cursor: default; }
 
@@ -212,16 +227,17 @@
     #deck .vids iframe.back { opacity: 0; pointer-events: none; }
     #deck .now { font-size: 11.5px; color: var(--ink-dim); margin-top: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     #deck .now b { color: var(--ink); font-weight: 500; }
-    #deck .now span { display: block; margin-top: 3px; color: var(--gold, #c9a961); }
+    #deck .now span { display: block; margin-top: 3px; color: var(--gold); }
     #deck .row { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
     #deck .row button { font: inherit; font-size: 11.5px; padding: 4px 8px; border-radius: 4px; cursor: pointer; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); }
     #deck .row button:hover { border-color: var(--ink-faint); }
-    #deck .row button.gold { background: var(--gold); color: var(--bg); border-color: var(--gold); font-weight: 600; flex: 1; }
+    #deck .row button.gold { background: var(--plate); color: var(--ink); border-color: rgba(240,213,133,0.55); font-weight: 600; flex: 1; }
     #deck .row button:disabled { opacity: 0.35; cursor: default; }
     #deck input[type=range] { flex: 1; accent-color: var(--gold); }
     #deck .bar { height: 3px; background: var(--line); border-radius: 2px; margin-top: 6px; overflow: hidden; cursor: pointer; padding: 5px 0; background-clip: content-box; box-sizing: content-box; }  /* a fat hit area, a thin line */
     #deck .bar i { display: block; height: 100%; width: 0; background: var(--gold); }
     #deck .fading { color: var(--warn); }
+    #deck .time { font-size: 11px; color: var(--ink-faint); font-variant-numeric: tabular-nums; margin-top: 5px; min-height: 13px; }
     #slide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 10px; }
 
     .slide-thumb {
@@ -263,10 +279,26 @@
       padding: 9px 18px; border-radius: 6px; cursor: pointer; white-space: nowrap;
     }
     .nav-btn:hover { border-color: var(--ink-faint); background: var(--panel-3); }
-    .nav-btn.primary { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-    .nav-btn.primary:hover { background: #fff; }
-    #position-info { flex: 1; text-align: left; font-size: 13px; color: var(--ink-faint); pointer-events: none; }
+    .nav-btn.primary { background: var(--plate); border-color: var(--plate-line); color: #fff; font-size: 15px; padding: 0 34px; min-height: 46px; border-radius: 10px; }
+    .nav-btn.primary:hover { background: var(--panel-3); border-color: var(--plate-line); }
+    .nav-btn.primary:active { background: #2c2c30; }
+    #position-info { flex: 1; min-width: 0; text-align: left; font-size: 13px; color: var(--ink-faint); pointer-events: none; }
     #position-song { font-weight: 600; color: var(--ink-dim); }
+    /* what the next press puts on the TV, so nobody has to guess */
+    #position-next { display: block; margin-top: 3px; font-size: 12.5px; color: var(--ink-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #position-next b { font-weight: 600; color: var(--ink-faint); letter-spacing: 0.04em; margin-right: 6px; }
+    /* Blank is on (the TV shows the logo, not the words): said plainly where the eye already is, never only a red button */
+    #blank-note { display: none; font-size: 13.5px; font-weight: 600; color: var(--live); }
+    body.blanked #blank-note { display: block; }
+    body.blanked #position-now, body.blanked #position-next { display: none; }
+    body.blanked .slide-thumb.active { border-color: var(--live); }
+    body.blanked .live-badge { color: var(--ink-faint); }
+    /* a click on the wrong item is one press to take back */
+    #btn-back { display: none; position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--footer-h) + 12px); z-index: 70;
+      font: inherit; font-size: 13.5px; font-weight: 600; color: var(--ink); background: var(--plate); border: 1px solid var(--plate-line); border-radius: 999px;
+      padding: 0 20px; min-height: 44px; cursor: pointer; white-space: nowrap; box-shadow: 0 14px 40px -10px rgba(0,0,0,0.8); }
+    #btn-back.on { display: block; }
+    #btn-back:hover { background: var(--panel-3); }
     .blank-btn {
       background: transparent; border: 1px solid var(--line);
       color: var(--ink-faint); font: inherit; font-size: 12px; font-weight: 600;
@@ -305,9 +337,11 @@
       .slide-thumb { padding: 15px 16px; min-height: 124px; gap: 8px; }
       .thumb-lines { font-size: 14px; line-height: 1.5; }
       .thumb-label { font-size: 10.5px; }
-      .nav-btn { padding: 15px 28px; font-size: 16px; border-radius: 8px; }
-      .blank-btn { padding: 15px 18px; font-size: 14px; border-radius: 8px; }
-      #deck .row button { padding: 10px 12px; font-size: 13.5px; }
+      .nav-btn { padding: 0 28px; min-height: 54px; font-size: 16px; border-radius: 10px; }
+      .nav-btn.primary { min-height: 54px; font-size: 17px; }
+      .blank-btn { padding: 0 18px; min-height: 54px; font-size: 14px; border-radius: 10px; }
+      #btn-back { min-height: 54px; font-size: 15px; bottom: calc(var(--footer-h) + var(--deck-h, 0px) + 12px); }
+      #deck .row button { padding: 0 12px; min-height: 50px; font-size: 13.5px; }
     }
 
     /* ── mobile ─────────────────────────────── */
@@ -343,21 +377,24 @@
       .song-bar { gap: 8px; }
       .yt-link { display: none; }
       #slide-grid { grid-template-columns: 1fr; gap: 8px; }
-      .slide-thumb { min-height: 0; padding: 12px 14px; }
+      .slide-thumb { padding: 12px 14px; }
 
       /* the audio deck becomes a full-width strip above the footer, in its own space */
       #deck { left: 0; right: 0; width: auto; bottom: var(--footer-h); padding: 8px 10px; border-radius: 0; border-left: 0; border-right: 0; border-bottom: 0; }
       body.remote #deck.on { display: block; }
       #layout { bottom: calc(var(--footer-h) + var(--deck-h, 0px)); }
       #deck .vids { display: none; }
-      #deck .row button { padding: 10px 10px; font-size: 13px; flex: 1; }
+      #deck .row button { padding: 0 10px; min-height: 50px; font-size: 13.5px; flex: 1; }
       #deck .row button.gold { flex: 1.6; }
 
       /* footer: three big targets */
       #footer { padding: 0 10px; gap: 8px; }
-      .nav-btn { flex: 1; padding: 14px 0; font-size: 15px; }
-      .nav-btn.primary { flex: 1.5; }
-      .blank-btn { padding: 14px 12px; font-size: 13px; }
+      .nav-btn { flex: 1; padding: 0; min-height: 54px; font-size: 16px; border-radius: 10px; }
+      .nav-btn.primary { flex: 1.5; padding: 0; min-height: 54px; font-size: 17px; }
+      .blank-btn { padding: 0 14px; min-height: 54px; font-size: 14px; border-radius: 10px; }
+      #btn-back { min-height: 54px; font-size: 15px; max-width: calc(100vw - 20px); bottom: calc(var(--footer-h) + var(--deck-h, 0px) + 10px); }
+      .slide-thumb { min-height: 54px !important; }
+      .thumb-lines { font-size: 15px; }
       #position-info { display: none; }
     }
   </style>
@@ -383,9 +420,9 @@
   <div id="start">
     <div class="st-title">Before the service</div>
     <div class="st-row">
-      <button class="st-btn" id="st-tv" onclick="openTV()"><span class="n">1</span><span><b>Open the TV</b><small>A second Chrome window pops up. Drag it onto the TV and click it once. It fills the TV.</small></span><span class="ok"></span></button>
-      <button class="st-btn" id="st-stream" onclick="openStream()"><span class="n">2</span><span><b>Open the stream window</b><small>A green Chrome window pops up. Click it once so it fills a screen, then leave it. OBS watches it.</small></span><span class="ok"></span></button>
-      <button class="st-btn" id="st-mic" style="display:none" onclick="if (window.SermonRec) SermonRec.allow()"><span class="n">3</span><span><b>Allow the sermon recorder</b><small>Chrome asks once to use the microphone. Click Allow. The sermon then records by itself while it is on the screen.</small></span><span class="ok"></span></button>
+      <button class="st-btn plate" id="st-tv" onclick="openTV()"><span class="n">1</span><span><b>Open the TV</b><small>A second Chrome window pops up. Drag it onto the TV and click it once. It fills the TV.</small></span><span class="ok"></span></button>
+      <button class="st-btn plate" id="st-stream" onclick="openStream()"><span class="n">2</span><span><b>Open the stream window</b><small>A green Chrome window pops up. Click it once so it fills a screen, then leave it. OBS watches it.</small></span><span class="ok"></span></button>
+      <button class="st-btn plate" id="st-mic" style="display:none" onclick="if (window.SermonRec) SermonRec.allow()"><span class="n">3</span><span><b>Allow the sermon recorder</b><small>Chrome asks once to use the microphone. Click Allow. The sermon then records by itself while it is on the screen.</small></span><span class="ok"></span></button>
     </div>
     <div class="st-foot"><span>Then press <b>Next</b> when the service starts. <b>B</b> blanks the TV.</span><button class="st-skip" id="st-skip">Hide this</button></div>
     <div class="st-min"><span>The two buttons that open the TV and the stream window are hidden.</span><button id="st-show">Show again</button></div>
@@ -421,6 +458,7 @@
     <div class="vids"><div id="pA"></div><div id="pB"></div></div>
     <div class="bar"><i id="deck-bar"></i></div>
     <div class="now" id="deck-now"></div>
+    <div class="time" id="deck-time"></div>
     <div class="row">
       <button id="deck-pause" title="P">Pause</button>
       <input type="range" id="deck-vol" min="0" max="100" value="100" title="Volume">
@@ -432,10 +470,15 @@
   </div>
 
   <div id="footer">
-    <div id="position-info"><span id="position-song"></span><span id="position-slide"></span></div>
+    <div id="position-info">
+      <span id="position-now"><span id="position-song"></span><span id="position-slide"></span></span>
+      <span id="position-next"></span>
+      <span id="blank-note" role="status">The words are off the TV. Press Show to bring them back.</span>
+    </div>
     <div class="wait-timer" id="wait-timer" aria-live="off"></div>
+    <button id="btn-back" type="button">Go back to where it was</button>
     <button class="nav-btn" id="btn-prev">&larr; Previous</button>
-    <button class="nav-btn primary" id="btn-next">Next &rarr;</button>
+    <button class="nav-btn primary plate go" id="btn-next">Next &rarr;</button>
     <button class="blank-btn" id="btn-blank">Blank</button>
   </div>
 
@@ -443,7 +486,7 @@
   <script src="js/worship-songs.js"></script>
   <script src="js/worship-service.js"></script>
   <script src="js/sheet.js?v=47"></script>
-  <script src="js/sermon-recorder.js?v=4"></script>
+  <script src="js/sermon-recorder.js?v=5"></script>
   <script>
 
     // `songs` is every item of the service in order - songs, readings, the
@@ -506,6 +549,22 @@
       document.body.classList.toggle('start', !allOpen);
       document.getElementById('start').classList.toggle('min', startHidden);
       fitStart();
+      try { paintLine(); } catch (e) {}
+    }
+    // One travelling gold line on the page, on the thing to do right now: the first window still to open before
+    // the service, and Next from then on.
+    function paintLine() {
+      var strip = document.getElementById('start'), cur = null;
+      if (document.body.classList.contains('start') && !startHidden && strip.offsetHeight > 0) {
+        ['st-tv', 'st-stream', 'st-mic'].some(function (id) {
+          var b = document.getElementById(id);
+          if (b && b.offsetParent && !b.classList.contains('done')) { cur = b; return true; }
+          return false;
+        });
+      }
+      cur = cur || document.getElementById('btn-next');
+      document.querySelectorAll('.plate.go').forEach(function (x) { if (x !== cur) x.classList.remove('go'); });
+      cur.classList.add('go');
     }
     // the strip's text wraps on narrower screens: the page below starts wherever it ends
     function fitStart() { document.documentElement.style.setProperty('--start-h', document.getElementById('start').offsetHeight + 'px'); }
@@ -519,22 +578,75 @@
       songIdx = si; slideIdx = li; render(); broadcast();
       if (songChanged && Deck.isPlaying()) Deck.playSong(si);
     }
+    // ── a click on the wrong item or slide is one press to take back ──
+    // Clicking in the list or on a card remembers where the service was. "Go back to where it was" stays up for
+    // fifteen seconds. If the click also switched the music the recording picks up where it was cut off.
+    var backTo = null, backTimer = null;
+    function clearBack() {
+      backTo = null; clearTimeout(backTimer);
+      var b = document.getElementById('btn-back'); if (b) b.classList.remove('on');
+    }
+    function jump(si, li) {
+      if (!songs.length || (si === songIdx && li === slideIdx)) return;
+      var from = { si: songIdx, li: slideIdx, audio: null };
+      try { if (si !== songIdx && Deck.clock && Deck.isPlaying()) from.audio = Deck.clock(); } catch (e) {}
+      goTo(si, li);
+      if (songIdx !== si || slideIdx !== li) return;
+      backTo = from; clearTimeout(backTimer); backTimer = setTimeout(clearBack, 15000);
+      document.getElementById('btn-back').classList.add('on');
+    }
+    function goBack() {
+      var b = backTo; clearBack();
+      if (!b || !songs[b.si]) return;
+      var li = Math.min(b.li, songs[b.si].slides.length - 1), a = b.audio, now = null;
+      try { now = Deck.clock ? Deck.clock() : null; } catch (e) {}
+      if (a && songs[a.idx] && Deck.resumeAt && !(now && now.idx === a.idx)) {
+        songIdx = b.si; slideIdx = li; render(); broadcast();
+        Deck.resumeAt(a.idx, a.t);
+      } else goTo(b.si, li);
+    }
+    function paintBlank() {
+      var b = document.getElementById('btn-blank');
+      b.classList.toggle('blanked', isBlank);
+      b.textContent = isBlank ? 'Show' : 'Blank';
+      document.body.classList.toggle('blanked', isBlank);
+      var lb = document.querySelector('#slide-grid .live-badge'); if (lb) lb.textContent = isBlank ? 'Blank' : 'Live';
+    }
+    // what the next press of Next puts on the TV
+    function plainLine(slide, l) {
+      if (!slide.rich) return String(l);
+      var d = document.createElement('div'); d.innerHTML = LBCSheet.markup(l); return d.textContent || '';
+    }
+    function nextUp() {
+      var s = songs[songIdx]; if (!s) return '';
+      var sl = s.slides[slideIdx + 1];
+      if (sl) {
+        if (sl.logo) return sl.label || 'The logo';
+        var first = (sl.lines || []).filter(function (l) { return String(l).trim(); })[0];
+        if (first) return plainLine(sl, first);
+        return sl.pic ? 'A picture' : (sl.label || 'A slide with no words');
+      }
+      var n = songs[songIdx + 1];
+      if (!n) return 'This is the last slide.';
+      return (s_type(n) ? s_type(n) + ' ' : '') + n.title;
+    }
+
     function next() {
       if (!songs.length) return;
+      clearBack();
       var s = songs[songIdx];
       if (slideIdx < s.slides.length - 1) goTo(songIdx, slideIdx + 1);
       else if (songIdx < songs.length - 1) goTo(songIdx + 1, 0);
     }
     function prev() {
       if (!songs.length) return;
+      clearBack();
       if (slideIdx > 0) goTo(songIdx, slideIdx - 1);
       else if (songIdx > 0) goTo(songIdx - 1, songs[songIdx - 1].slides.length - 1);
     }
     function toggleBlank() {
       isBlank = !isBlank;
-      var b = document.getElementById('btn-blank');
-      b.classList.toggle('blanked', isBlank);
-      b.textContent = isBlank ? 'Show' : 'Blank';
+      paintBlank();
       broadcast();
     }
 
@@ -556,6 +668,7 @@
           '<a href="worship-studio.html" target="_blank" rel="noopener">Open Worship Studio</a> to add the songs, then come back here.</div>';
         document.getElementById('position-song').textContent = '';
         document.getElementById('position-slide').textContent = '';
+        document.getElementById('position-next').textContent = '';
         followSermon(null);
         return;
       }
@@ -563,7 +676,7 @@
       followSermon(song);
       var TN = LBCSheet.TYPE_NAMES || {};
       document.getElementById('song-list').innerHTML = songs.map(function (s, i) {
-        return '<div class="song-item' + (i === songIdx ? ' active' : '') + (s.ready ? '' : ' pending') + '" onclick="goTo(' + i + ',0)">' +
+        return '<div class="song-item' + (i === songIdx ? ' active' : '') + (s.ready ? '' : ' pending') + '" onclick="jump(' + i + ',0)">' +
           '<span class="song-num">' + (i + 1) + '</span>' +
           '<span class="song-name">' + (s.type !== 'song' ? '<span class="ty">' + esc(TN[s.type] || s.type) + '</span> ' : '') + esc(s.title) + (s.ready ? '' : ' <span class="pend-tag">not ready</span>') + '</span>' +
           '<span class="song-count">' + s.slides.length + '</span></div>';
@@ -589,14 +702,18 @@
         var preview = slide.lines.map(function (l) { return '<span class="tl">' + (slide.rich ? LBCSheet.markup(l) : esc(l)) + '</span>'; }).join('');
         if (slide.pic) preview += '<img class="tl-pic" src="' + esc(slide.pic) + '" alt="">';
         if (slide.cue) preview += '<span class="tl cue">' + esc(slide.cue) + '</span>';
-        return '<div class="slide-thumb' + (isActive ? ' active' : '') + '" onclick="goTo(' + songIdx + ',' + i + ')">' +
-          (isActive ? '<div class="live-badge">Live</div>' : '') +
+        return '<div class="slide-thumb' + (isActive ? ' active' : '') + '" onclick="jump(' + songIdx + ',' + i + ')">' +
+          (isActive ? '<div class="live-badge">' + (isBlank ? 'Blank' : 'Live') + '</div>' : '') +
           '<div class="thumb-label">' + esc(thumbLabel(slide, i)) + (slide.wait ? '<span class="wait-tag">Break' + (slide.waitFrom != null && slide.waitUntil ? ' · ' + Math.round(slide.waitUntil - slide.waitFrom) + 's' : '') + '</span>' : '') + (slide.kicker && slide.kicker !== slide.label ? '<span class="kick"> · ' + esc(slide.kicker) + '</span>' : '') + '</div>' +
           '<div class="thumb-lines">' + preview + '</div></div>';
       }).join('');
 
       document.getElementById('position-song').textContent = song.title + ' · ';
       document.getElementById('position-slide').textContent = 'slide ' + (slideIdx + 1) + ' of ' + song.slides.length;
+      try {
+        var nu = document.getElementById('position-next');
+        nu.innerHTML = '<b>Next</b>'; nu.appendChild(document.createTextNode(nextUp()));
+      } catch (e) {}
 
       setTimeout(function () {
         var a = grid.querySelector('.slide-thumb.active');
@@ -606,6 +723,9 @@
 
     document.addEventListener('keydown', function (e) {
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;      // Command F is Find. It must never fade the music out.
+      // a key held down, or leaned on, never runs through the slides
+      if (e.repeat) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === ' ') e.preventDefault(); return; }
       if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); next(); }
       if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
       if (e.key === 'b' || e.key === 'B') toggleBlank();
@@ -613,9 +733,12 @@
       if (e.key === 'f' || e.key === 'F') Deck.fadeOut();
       if (e.key === 'n' || e.key === 'N') Deck.fadeNext();
     });
-    document.getElementById('btn-next').addEventListener('click', next);
-    document.getElementById('btn-prev').addEventListener('click', prev);
-    document.getElementById('btn-blank').addEventListener('click', toggleBlank);
+    // a double click by accident moves one slide, not two
+    function once(fn, ms) { var last = 0; return function () { var t = Date.now(); if (t - last < ms) return; last = t; fn(); }; }
+    document.getElementById('btn-next').addEventListener('click', once(next, 180));
+    document.getElementById('btn-prev').addEventListener('click', once(prev, 180));
+    document.getElementById('btn-blank').addEventListener('click', once(toggleBlank, 300));
+    document.getElementById('btn-back').addEventListener('click', goBack);
 
     // ── Waits. In the Studio the person preparing Sunday marks a slide the band plays on after, with no words, and
     // can stamp the moment in the recording the singing comes back. That slide carries a WAIT tag in the list. While
@@ -679,12 +802,9 @@
           songIdx = saved.songIndex || 0;
           slideIdx = saved.slideIndex || 0;
           isBlank = !!saved.blank;
-          if (isBlank) {
-            document.getElementById('btn-blank').classList.add('blanked');
-            document.getElementById('btn-blank').textContent = 'Show';
-          }
         }
       } catch (e) {}
+      try { paintBlank(); } catch (e) {}
       if (songIdx >= songs.length) songIdx = 0;
       if (slideIdx >= (songs[songIdx] ? songs[songIdx].slides.length : 1)) slideIdx = 0;
       render();
@@ -771,8 +891,7 @@
         if (!songs.length) return;
         applyingRemote = true;
         songIdx = Math.min(d.songIndex, songs.length - 1); slideIdx = d.slideIndex || 0; isBlank = !!d.blank;
-        var b = document.getElementById('btn-blank');
-        b.classList.toggle('blanked', isBlank); b.textContent = isBlank ? 'Show' : 'Blank';
+        paintBlank();
         render();
         // pass it on to a Display in THIS browser, without echoing back to the relay
         var st = { songIndex: songIdx, slideIndex: slideIdx, blank: isBlank };
@@ -803,7 +922,7 @@
     var Deck = (function () {
       var CROSS_MS = 6000, OUT_MS = 8000, TICK = 80;   // song to song in six seconds, out to silence in eight: nothing abrupt
       var players = {}, ready = false, active = null, other = null;
-      var volume = 100, fadeTimer = null, playingIdx = -1, pendingIdx = -1;
+      var volume = 100, fadeTimer = null, playingIdx = -1, pendingIdx = -1, startedAt = 0, lastNext = 0;
       // The After Prayer Song is not one song long. When it ends the day's other songs follow, round and round,
       // until somebody presses Fade out. `tail` is that list, `tailAt` is where it is, `leaving` means a fade out
       // is under way, so nothing new may start.
@@ -826,6 +945,7 @@
         paint();
       }
       var el = function (id) { return document.getElementById(id); };
+      function mmss(t) { t = Math.max(0, Math.floor(t)); return Math.floor(t / 60) + ':' + (t % 60 < 10 ? '0' : '') + (t % 60); }
 
       function vid(url) {
         var m = String(url || '').match(/(?:v=|youtu\.be\/|\/embed\/|\/shorts\/)([A-Za-z0-9_-]{11})/);
@@ -867,18 +987,21 @@
       function isPlaying() {
         try { return ready && players[active].getPlayerState() === YT.PlayerState.PLAYING; } catch (x) { return false; }
       }
-      function playSong(i) {
+      // `at` is only given by Go back: the recording picks up at that second instead of at its start
+      function playSong(i, at) {
         var song = songs[i], v = song && vid(song.youtube);
         if (!v) return;
         if (!ready) { pendingIdx = i; el('deck').className = 'on'; el('deck-now').textContent = 'Loading player…'; return; }
         el('deck').className = 'on';
         if (playingIdx === i && isPlaying()) return;          // already on it
+        if (playingIdx === i && !(at > 0) && Date.now() - startedAt < 2500) return;   // a second press while the first is still loading
+        startedAt = Date.now();
         var was = isPlaying() ? players[active] : null;
         leaving = false; tailMiss = 0; tailAt = 0; tail = song.after ? buildTail(i) : [];
         // the incoming song starts silent on the other player, then fades up
         var t = active; active = other; other = t;
         var inc = players[active];
-        inc.setVolume(0); loadAt(inc, v, song.after ? song.start : 0); inc.playVideo();
+        inc.setVolume(0); loadAt(inc, v, at > 0 ? at : (song.after ? song.start : 0)); inc.playVideo();
         layout();
         playingIdx = i; paint();
         crossfade(was, inc);
@@ -897,6 +1020,7 @@
       }
       function fadeOut() {
         if (!isPlaying()) return;
+        if (leaving) return;            // a second press must not jump the volume back up and start the fade over
         clearInterval(fadeTimer);
         leaving = true;
         var p = players[active], t0 = Date.now();
@@ -910,6 +1034,8 @@
       function fadeNext() {
         var from = playingIdx >= 0 ? playingIdx : songIdx;
         if (from + 1 >= songs.length) return;
+        if (Date.now() - lastNext < 1200) return;   // a double press must not skip a song
+        lastNext = Date.now();
         // decide BEFORE moving: goTo itself crossfades when audio is playing, and
         // right after a swap the incoming player is still buffering (not "playing"),
         // so asking again here would start a second, hard-cut swap
@@ -950,10 +1076,14 @@
         nx.innerHTML = nx.disabled ? 'Last item' : (after && after.type !== 'song' ? 'Fade out, then next &rarr;' : 'Fade into next &rarr;');
       }
       setInterval(function () {
-        if (!ready || playingIdx < 0) return;
+        var tt = el('deck-time');
+        if (!ready || playingIdx < 0) { if (tt && tt.textContent) tt.textContent = ''; return; }
         try {
           var p = players[active], d = p.getDuration() || 0, c = p.getCurrentTime() || 0;
           el('deck-bar').style.width = d ? (100 * c / d) + '%' : '0';
+          // how far in and how long it is, so the end of a song is never a surprise
+          var txt = d ? mmss(c) + ' of ' + mmss(d) : '';
+          if (tt && tt.textContent !== txt) tt.textContent = txt;
         } catch (x) {}
       }, 500);
       // click or drag along the bar to move within the song
@@ -995,7 +1125,7 @@
                 isPlaying: function () { return false; },
                 paintButton: function () { var nx = el('deck-next'); if (nx) nx.disabled = songIdx + 1 >= songs.length; } };
       } else {
-        api = { playSong: playSong, fadeOut: fadeOut, fadeNext: fadeNext, toggle: toggle, isPlaying: isPlaying, paintButton: paint,
+        api = { playSong: function (i) { playSong(i); }, resumeAt: function (i, at) { playSong(i, at); }, fadeOut: fadeOut, fadeNext: fadeNext, toggle: toggle, isPlaying: isPlaying, paintButton: paint,
                 // where the recording is right now, for the countdown before a music-only stretch
                 clock: function () { try { return ready && playingIdx >= 0 && !tailOn() ? { idx: playingIdx, t: players[active].getCurrentTime() || 0 } : null; } catch (x) { return null; } } };
       }
