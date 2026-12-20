@@ -925,7 +925,9 @@
       var obj;
       try { obj = parseLib(fileText); } catch (e) { throw new Error('Refusing to save: the rebuilt library would not load. Nothing was changed.'); }
       if (Object.keys(obj).length !== expectCount) throw new Error('Refusing to save: the song count changed unexpectedly. Nothing was changed.');
-      var want = { title: song.title, youtube: song.youtube || '', lyrics: song.lyrics || [] };
+      var want = { title: song.title, youtube: song.youtube || '' };
+      if (song.writer) want.writer = song.writer;          // emitSong writes it after youtube, only when there is one
+      want.lyrics = song.lyrics || [];
       if (JSON.stringify(obj[slug]) !== JSON.stringify(want)) throw new Error('Refusing to save: the edit did not come back intact. Nothing was changed.');
     }
 
@@ -933,7 +935,11 @@
     function songOf(slug) {
       if (!draft[slug]) {
         var src = LIB[slug] || { title: (finding[slug] && finding[slug].title) || slug, youtube: '', lyrics: [] };
-        draft[slug] = { title: S.decodeEntities(src.title || slug), youtube: src.youtube || '', lyrics: JSON.parse(JSON.stringify(src.lyrics || [])) };
+        // the same fields in the order the library keeps them. A song's writer comes along so a save keeps it.
+        var d = { title: S.decodeEntities(src.title || slug), youtube: src.youtube || '' };
+        if (src.writer) d.writer = src.writer;
+        d.lyrics = JSON.parse(JSON.stringify(src.lyrics || []));
+        draft[slug] = d;
       }
       return draft[slug];
     }
