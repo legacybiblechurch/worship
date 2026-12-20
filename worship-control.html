@@ -623,7 +623,7 @@
     // is dimmed until then (it still works). No time stamped: the tag and a plain reminder, no countdown.
     // Nothing is worked out by a machine. All of this is extra: if any part fails the slides run exactly as before.
     (function () {
-      var LEAD = 1;      // the words go up one second before they are sung
+      var LEAD = 3;      // the words go up three seconds before they are sung, so people can read them before they sing
       function clock(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + (s % 60); }
       function tick() {
         var box = document.getElementById('wait-timer'), nx = document.getElementById('btn-next'); if (!box) return;
