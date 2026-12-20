@@ -2747,6 +2747,23 @@
           return putFile('js/sung.js', sung, f.sha, 'worship studio: sung ' + add.join(', '));
         }).catch(function () {});
       }).then(function () {
+        // each song keeps its breaks for the next Sunday it is sung (best effort, as with sung.js)
+        return getFile('song-breaks.json').then(function (f) { return f; }, function () { return { text: '{}', sha: null }; }).then(function (f) {
+          var lib = {}; try { lib = JSON.parse(f.text || '{}') || {}; } catch (e) { lib = {}; }
+          var before = JSON.stringify(lib), day = targetSunday(new Date());
+          order.forEach(function (it) {
+            if (it.type !== 'song' || it.after || typeof it.waitsFor !== 'string' || !/^[A-Za-z0-9_-]{11}\|[0-9a-z]{1,13}$/.test(it.waitsFor)) return;
+            if (it.waits && it.waits.length) lib[it.waitsFor] = { slug: it.slug, waits: JSON.parse(JSON.stringify(it.waits)), at: day };
+            else delete lib[it.waitsFor];
+          });
+          if (JSON.stringify(lib) === before) return;
+          var sorted = {}; Object.keys(lib).sort().forEach(function (k) { sorted[k] = lib[k]; });
+          keptBreaks = sorted;
+          var body = { message: 'breaks: kept from Sunday ' + day, content: b64encode(JSON.stringify(sorted, null, 1) + '\n'), branch: 'main' };
+          if (f.sha) body.sha = f.sha;
+          return gh('/repos/' + REPO + '/contents/song-breaks.json', { method: 'PUT', body: JSON.stringify(body) });
+        }).catch(function () {});
+      }).then(function () {
         published = order.map(plain); window.WORSHIP_FOR = targetSunday(new Date());
         try { localStorage.setItem('lbc-studio-just-set', JSON.stringify({ at: Date.now(), text: serviceText })); } catch (e) {}
         persistOrder();
@@ -3186,12 +3203,25 @@
     // for a song's words and recording (it.waitsFor remembers which), so a pause somebody removed stays removed, and
     // one added by hand is never touched. it.waitsRead says whether the recording could be read at all.
     var pauseBusy = {};
+    // Each song's breaks are kept on the song for its recording and words (song-breaks.json, key = the mark below).
+    // A song new to the order takes them before its recording is read (Quaid 2026-12-20: Sunday 12-20 had none).
+    var keptBreaks = null;
+    fetch('song-breaks.json?cb=' + Date.now(), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; })
+      .catch(function () { return {}; }).then(function (j) { keptBreaks = j && typeof j === 'object' ? j : {}; try { autoPauses(); } catch (e) {} });
     function autoPauses() {
       order.forEach(function (it) {
         if (it.type !== 'song' || it.after || !isReady(it.slug) || finding[it.slug] || found[it.slug] || dirty[it.slug]) return;
         var sg = songOf(it.slug), vid = S.videoId(sg.youtube); if (!vid) return;
         var mark = vid + '|' + hashOf(JSON.stringify(sg.lyrics || []));
         if (it.waitsFor === mark || pauseBusy[it.key + mark]) return;
+        if (keptBreaks === null) return;   // the kept breaks are still loading: checked again when they arrive
+        var kept = keptBreaks[mark];
+        if (kept && kept.waits && kept.waits.length) {
+          it.waits = JSON.parse(JSON.stringify(kept.waits)); it.waitsFor = mark; it.waitsRead = true;
+          tidyWaits(it); persistOrder(); renderRail();
+          if (current === it.key && wizOn && wizFull !== it.key && pzMode === 'home' && swapKey !== it.key) renderMain();
+          return;
+        }
         pauseBusy[it.key + mark] = true;
         pauseTimings(it.slug).then(function (lines) {
           delete pauseBusy[it.key + mark];
