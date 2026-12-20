@@ -31,10 +31,13 @@
       html, body { background: #fff !important; }
       #doc { opacity: 1 !important; }
       #doc .docx-wrapper { background: #fff !important; padding: 0 !important; zoom: 1 !important; }
-      #doc section.docx { filter: none !important; margin: 0 auto !important; }
+      /* one sheet of paper: a guide a little too long for the page is shrunk to fit (--print-zoom is measured below) */
+      #doc section.docx { filter: none !important; margin: 0 auto !important; zoom: var(--print-zoom, 1); break-inside: avoid; }
       #doc .fill:empty::before { content: '' !important; }
       #admin, #msg { display: none !important; }
     }
+    /* the document carries its own margins, so the paper adds none. This also drops Chrome's date and web address. */
+    @page { size: letter; margin: 0; }
     #msg a { color: #c9a84c; }
     #admin { padding: 18px 18px 40px; text-align: center; font-size: 13px; color: #62626a; }
     #admin button { background: none; border: 1px solid #2a2a2e; color: #9a9a9e; font: inherit; padding: 8px 16px; border-radius: 999px; cursor: pointer; }
@@ -141,6 +144,7 @@
         });
         // a printed page is wider than some windows: bring it down to fit, never up
         if (!phone) { var s = doc.querySelector('section.docx'); if (s) { var k = Math.min(1, (window.innerWidth - 24) / s.getBoundingClientRect().width); doc.querySelector('.docx-wrapper').style.zoom = k; } }
+        if (!phone) fitPrint();
         doc.classList.add('in'); msg.hidden = true;
       });
     }
@@ -255,8 +259,23 @@
         document.getElementById('printCopy').textContent = 'Download it again';   // it is already in Downloads: the button is only for a second copy
       }).catch(function (e) { note.textContent = e.message; });
     }
+    // Printing this page (Command P) must give one sheet. The document is drawn as a page of its own size; when its
+    // words run past that page it is shrunk just enough to fit. Measured as a ratio so the screen's own zoom cancels.
+    function fitPrint() {
+      try {
+        doc.querySelectorAll('section.docx').forEach(function (sec) {
+          var cs = getComputedStyle(sec), w = parseFloat(cs.width), mh = parseFloat(cs.minHeight), r = sec.getBoundingClientRect();
+          if (!(w > 0 && mh > 0 && r.width > 0)) return;
+          var over = (r.height / r.width) / (mh / w);
+          if (over > 1.003 && over < 1.45) sec.style.setProperty('--print-zoom', (0.995 / over).toFixed(4));
+          else sec.style.removeProperty('--print-zoom');
+        });
+      } catch (e) {}
+    }
+    window.addEventListener('load', function () { setTimeout(fitPrint, 1500); });
     // printing: every picture goes back to how it is in the document (the burgundy letterhead on white paper)
     window.addEventListener('beforeprint', function () {
+      if (!doc.classList.contains('flow')) fitPrint();
       doc.querySelectorAll('img[data-paper]').forEach(function (im) { im.src = im.getAttribute('data-paper'); im.style.filter = 'none'; });
     });
     window.addEventListener('afterprint', function () {
