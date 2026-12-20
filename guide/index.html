@@ -260,14 +260,15 @@
       }).catch(function (e) { note.textContent = e.message; });
     }
     // Printing this page (Command P) must give one sheet. The document is drawn as a page of its own size; when its
-    // words run past that page it is shrunk just enough to fit. Measured as a ratio so the screen's own zoom cancels.
+    // words run a few lines past that page it is shrunk just enough to fit. A guide much longer than a page is left at
+    // full size on two sheets: shrinking it made the type far too small to read (Quaid, 2026-12-20). Measured as a ratio so the screen's own zoom cancels.
     function fitPrint() {
       try {
         doc.querySelectorAll('section.docx').forEach(function (sec) {
           var cs = getComputedStyle(sec), w = parseFloat(cs.width), mh = parseFloat(cs.minHeight), r = sec.getBoundingClientRect();
           if (!(w > 0 && mh > 0 && r.width > 0)) return;
           var over = (r.height / r.width) / (mh / w);
-          if (over > 1.003 && over < 1.45) sec.style.setProperty('--print-zoom', (0.995 / over).toFixed(4));
+          if (over > 1.003 && over < 1.1) sec.style.setProperty('--print-zoom', (0.995 / over).toFixed(4));
           else sec.style.removeProperty('--print-zoom');
         });
       } catch (e) {}
