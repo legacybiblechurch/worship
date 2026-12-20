@@ -1,11 +1,11 @@
 {
   "slug": "thou-who-wast-rich-beyond-all-splendor",
   "title": "Thou Who Wast Rich beyond All Splendor",
-  "input": "Thou Who Wast Rich Beyond All Splendor",
+  "input": "Beyond All Splendor",
   "isNew": false,
   "forced": null,
-  "signature": "209d63ead6c823c4",
-  "generatedAt": "2026-11-29T03:26:57+00:00",
+  "signature": "814dba5e600ef3b2",
+  "generatedAt": "2026-12-20T17:40:10+00:00",
   "titleKey": "thou who wast rich beyond all splendor",
   "searchCandidates": [
     {
@@ -16,18 +16,18 @@
       "publishedAt": "2015-12-21T21:00:46Z",
       "durationSec": 305,
       "duration": "5:05",
-      "views": 159722,
+      "views": 162369,
       "hasCaptions": false
     },
     {
-      "videoId": "XCkjAjj8kxQ",
-      "url": "https://www.youtube.com/watch?v=XCkjAjj8kxQ",
+      "videoId": "FcB9MlUMPdY",
+      "url": "https://www.youtube.com/watch?v=FcB9MlUMPdY",
       "title": "Thou Who Wast Rich Beyond All Splendor",
-      "channel": "Keith & Kristyn Getty - Topic",
-      "publishedAt": "2018-07-30T00:08:30Z",
-      "durationSec": 268,
-      "duration": "4:28",
-      "views": 17722,
+      "channel": "Cathedral Church of St Luke",
+      "publishedAt": "2020-04-09T18:12:11Z",
+      "durationSec": 176,
+      "duration": "2:56",
+      "views": 21030,
       "hasCaptions": false
     },
     {
@@ -38,7 +38,7 @@
       "publishedAt": "2024-11-17T02:53:07Z",
       "durationSec": 159,
       "duration": "2:39",
-      "views": 2716,
+      "views": 3378,
       "hasCaptions": false
     },
     {
@@ -49,7 +49,7 @@
       "publishedAt": "2021-09-30T10:04:13Z",
       "durationSec": 214,
       "duration": "3:34",
-      "views": 24645,
+      "views": 31096,
       "hasCaptions": false
     },
     {
@@ -60,18 +60,18 @@
       "publishedAt": "2022-03-31T13:50:39Z",
       "durationSec": 227,
       "duration": "3:47",
-      "views": 19204,
+      "views": 21314,
       "hasCaptions": false
     },
     {
-      "videoId": "wQu1Q4ofthA",
-      "url": "https://www.youtube.com/watch?v=wQu1Q4ofthA",
-      "title": "Thou Who Wast Rich Beyond All Splendour by Frank Houghton.  Arranged and sung by Katie Ritson.",
-      "channel": "St. Peter's Anglican Church, Château d'Oex",
-      "publishedAt": "2023-12-28T08:36:01Z",
-      "durationSec": 224,
-      "duration": "3:44",
-      "views": 692,
+      "videoId": "0-apaB-WRqs",
+      "url": "https://www.youtube.com/watch?v=0-apaB-WRqs",
+      "title": "Thou who wast rich beyond all splendour (Arr. Charles Herbert Kitson &amp; Daniel Hyde) : Thou Who...",
+      "channel": "The Choir of King’s College, Cambridge - Topic",
+      "publishedAt": "2023-11-30T10:02:58Z",
+      "durationSec": 213,
+      "duration": "3:33",
+      "views": 3640,
       "hasCaptions": false
     },
     {
@@ -82,7 +82,7 @@
       "publishedAt": "2021-12-12T22:24:13Z",
       "durationSec": 224,
       "duration": "3:44",
-      "views": 2218,
+      "views": 2550,
       "hasCaptions": false
     },
     {
@@ -93,7 +93,7 @@
       "publishedAt": "2026-09-13T14:00:31Z",
       "durationSec": 223,
       "duration": "3:43",
-      "views": 168,
+      "views": 252,
       "hasCaptions": false
     }
   ],
@@ -106,13 +106,26 @@
       "publishedAt": "2015-12-21T21:00:46Z",
       "durationSec": 305,
       "duration": "5:05",
-      "views": 159722,
+      "views": 162369,
       "hasCaptions": false,
       "lyrics": [
         {
-          "label": "",
+          "label": "Verse 1",
           "lines": [
-            "Thou Who Wast Rich beyond All Splendor"
+            "It was a time like this, war and tumult",
+            "Of war, a horror in the air Hungry yon the abyss,",
+            "And yet there came the star and the child most wonderfully",
+            "It was a time like this of fear and lust for",
+            "Power, license and greed and blight, And yet the Prince of",
+            "Peace came into the darkest hour In quiet and silent light",
+            "And in a time like this how celebrate his birth",
+            "When all things fall apart Ah, wonderful it is With"
+          ]
+        },
+        {
+          "label": "Tag",
+          "lines": [
+            "No room on the earth, the stable is our heart"
           ]
         },
         {
@@ -126,8 +139,13 @@
         {
           "label": "Verse 1",
           "lines": [
-            "Sapphire paved courts for stable floor",
-            "Thou who was rich beyond all splendor,",
+            "Sapphire paved courts for stable floor"
+          ]
+        },
+        {
+          "label": "Verse 1",
+          "lines": [
+            "Thou who was rich beyond all splendor",
             "All for love's sake becamest poor"
           ]
         },
@@ -142,15 +160,25 @@
         {
           "label": "Verse 3",
           "lines": [
-            "Make us what thou wouldst have us be",
-            "Thou who art love beyond all telling,",
-            "Savior and King, we worship Thee"
+            "Make us what thou wouldst have us be"
+          ]
+        },
+        {
+          "label": "Verse 3",
+          "lines": [
+            "Thou who art love, beyond all telling, Savior",
+            "And King, we worship Thee"
+          ]
+        },
+        {
+          "label": "Verse 4",
+          "lines": [
+            "Thou who art God beyond all praising"
           ]
         },
         {
           "label": "Verse 2",
           "lines": [
-            "Thou who art love beyond all praising",
             "All for love's sake becamest man"
           ]
         },
@@ -164,22 +192,528 @@
         {
           "label": "Verse 4",
           "lines": [
-            "Thou who art God beyond all praising",
-            "All for loves sake becamest man"
+            "Thou who art God beyond all praising"
+          ]
+        },
+        {
+          "label": "Verse 2",
+          "lines": [
+            "All for love's sake becamest man"
           ]
         }
       ],
-      "transcriptSource": "reference",
-      "confidence": 55,
+      "transcriptSource": "engine",
+      "confidence": 100,
       "notes": "This video has no captions, so these are the lyrics already in the library, in the song's standard order. Play the video through and check the verses and repeats match - note any change in Fixes.",
       "order": "",
-      "fetchError": "ERROR: [youtube] cXWgFCx6oWE: Sign in to confirm you’re not a bot. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-",
+      "engine": {
+        "verdict": "verified",
+        "lines": [
+          {
+            "text": "It was a time like this, war and tumult",
+            "t0": 40.9,
+            "t1": 43.84,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "two listens agree",
+            "sources": {
+              "asr_large": "It was a time like this, war and tumult",
+              "asr_turbo": "It was a time like this War and tumult",
+              "asr_prompted": "It was a time like this, war and tumult"
+            },
+            "label": null,
+            "block": null
+          },
+          {
+            "text": "Of war, a horror in the air Hungry yon the abyss,",
+            "t0": 43.84,
+            "t1": 47.64,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "two listens agree",
+            "sources": {
+              "asr_large": "Of war, a horror in the air Hungry yon the abyss,",
+              "asr_turbo": "of war A horror in the air Hungry yawned the abyss",
+              "asr_prompted": "of war, a horror in the air, hungry yon the abyss,"
+            },
+            "label": null,
+            "block": null
+          },
+          {
+            "text": "And yet there came the star and the child most wonderfully",
+            "t0": 47.64,
+            "t1": 50.6,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "two listens agree",
+            "sources": {
+              "asr_large": "And yet there came the star and the child most wonderfully",
+              "asr_turbo": "And yet there came the star And the child most wonderfully",
+              "asr_prompted": "and yet there came the star and the child most wonderfully"
+            },
+            "label": null,
+            "block": null
+          },
+          {
+            "text": "It was a time like this of fear and lust for",
+            "t0": 52.2,
+            "t1": 54.72,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "two listens agree",
+            "sources": {
+              "asr_large": "It was a time like this of fear and lust for",
+              "asr_turbo": "It was a time like this Of fear and lust for",
+              "asr_prompted": "It was a time like this of fear and lust for"
+            },
+            "label": null,
+            "block": null
+          },
+          {
+            "text": "Power, license and greed and blight, And yet the Prince of",
+            "t0": 54.72,
+            "t1": 59.06,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "two listens agree",
+            "sources": {
+              "asr_large": "Power, license and greed and blight, And yet the Prince of",
+              "asr_turbo": "power License and greed and blight And yet the Prince of",
+              "asr_prompted": "power Licence and greed and blight And yet the Prince of"
+            },
+            "label": null,
+            "block": null
+          },
+          {
+            "text": "Peace came into the darkest hour In quiet and silent light",
+            "t0": 59.06,
+            "t1": 63.08,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "two listens agree",
+            "sources": {
+              "asr_large": "Peace came into the darkest hour In quiet and silent light",
+              "asr_turbo": "Peace came into the darkest hour in quiet and silent light.",
+              "asr_prompted": "Peace came into the darkest hour In quiet and silent light"
+            },
+            "label": null,
+            "block": null
+          },
+          {
+            "text": "And in a time like this how celebrate his birth",
+            "t0": 64.32,
+            "t1": 66.76,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "two listens agree",
+            "sources": {
+              "asr_large": "And in a time like this how celebrate his birth",
+              "asr_turbo": "And in a time like this, how celebrate his birth",
+              "asr_prompted": "And in a time like this how celebrate his birth"
+            },
+            "label": null,
+            "block": null
+          },
+          {
+            "text": "When all things fall apart Ah, wonderful it is With",
+            "t0": 66.5,
+            "t1": 72.62,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "two listens agree",
+            "sources": {
+              "asr_large": "When all things fall apart Ah, wonderful it is With",
+              "asr_turbo": "when all things fall apart. How wonderful it is. With",
+              "asr_prompted": "When all things fall apart How wonderful it is With"
+            },
+            "label": null,
+            "block": null
+          },
+          {
+            "text": "No room on the earth, the stable is our heart",
+            "t0": 72.62,
+            "t1": 76.16536,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "two listens agree",
+            "sources": {
+              "asr_large": "No room on the earth, the stable is our heart",
+              "asr_turbo": "no room on the earth, the stable is our heart.",
+              "asr_prompted": "no room on the earth, the stable is our heart."
+            },
+            "label": null,
+            "block": null
+          },
+          {
+            "text": "Thou who was rich beyond all splendor",
+            "t0": 113.70535,
+            "t1": 120.20535,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 2x, 2 agree",
+            "sources": {
+              "library": "Thou who was rich beyond all splendor",
+              "asr_large": "Thou who was rich beyond all splendor",
+              "asr_turbo": "Thou who was rich Beyond all splendor",
+              "asr_prompted": "Thou who wast rich beyond all splendor"
+            },
+            "label": "Verse 1",
+            "block": 0
+          },
+          {
+            "text": "All for love's sake becamest poor",
+            "t0": 120.465355,
+            "t1": 125.62536,
+            "conf": 0.95,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand; sung 4x, 2 agree",
+            "sources": {
+              "library": "All for love's sake becamest poor",
+              "asr_large": "All for love's sake becameest poor",
+              "asr_turbo": "All for love's sake Becamest poor",
+              "asr_prompted": "All for love's sake becamest poor"
+            },
+            "label": "Verse 1",
+            "block": 0
+          },
+          {
+            "text": "Thrones for a manger did surrender",
+            "t0": 126.58536,
+            "t1": 132.00536,
+            "conf": 0.85,
+            "status": "verified",
+            "alts": [],
+            "why": "one witness only; listens misheard a sound-alike; verified words stand",
+            "sources": {
+              "library": "Thrones for a manger did surrender",
+              "asr_large": "Throws for a manger, dead surrender",
+              "asr_turbo": "Throws for a major Did surrender"
+            },
+            "label": "Verse 1",
+            "block": 0
+          },
+          {
+            "text": "Sapphire paved courts for stable floor",
+            "t0": 132.56535,
+            "t1": 138.12537,
+            "conf": 0.87,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand",
+            "sources": {
+              "library": "Sapphire paved courts for stable floor",
+              "asr_large": "Sapphire paved courts for stable floor",
+              "asr_turbo": "Sapphire paved cords For stable floor"
+            },
+            "label": "Verse 1",
+            "block": 1
+          },
+          {
+            "text": "Thou who was rich beyond all splendor",
+            "t0": 139.26535,
+            "t1": 145.16536,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 2x, 2 agree",
+            "sources": {
+              "library": "Thou who was rich beyond all splendor",
+              "asr_large": "Thou who was rich beyond all splendor",
+              "asr_turbo": "Thou who was rich Beyond all splendor"
+            },
+            "label": "Verse 1",
+            "block": 0
+          },
+          {
+            "text": "All for love's sake becamest poor",
+            "t0": 144.98535,
+            "t1": 150.76535,
+            "conf": 0.95,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand; sung 4x, 2 agree",
+            "sources": {
+              "library": "All for love's sake becamest poor",
+              "asr_large": "All for love's sake becameest poor",
+              "asr_turbo": "All for love's sake Becamest",
+              "asr_prompted": "All for love's sake becamest"
+            },
+            "label": "Verse 1",
+            "block": 0
+          },
+          {
+            "text": "Thou who art love, beyond all telling, Savior",
+            "t0": 157.27072,
+            "t1": 164.15071,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 2x, 2 agree",
+            "sources": {
+              "library": "Thou who art love, beyond all telling, Savior",
+              "asr_large": "Thou who art love beyond all telling, Savior",
+              "asr_turbo": "Thou who art love Beyond all telling Savior",
+              "asr_prompted": "Thou who art love, beyond all telling, Savior"
+            },
+            "label": "Verse 3",
+            "block": 2
+          },
+          {
+            "text": "And King, we worship Thee",
+            "t0": 164.15071,
+            "t1": 168.87071,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 2x, 2 agree",
+            "sources": {
+              "library": "And King, we worship Thee",
+              "asr_large": "And King, we worship Thee",
+              "asr_turbo": "and King We worship Thee",
+              "asr_prompted": "And King, we worship Thee"
+            },
+            "label": "Verse 3",
+            "block": 2
+          },
+          {
+            "text": "Emmanuel, within us dwelling,",
+            "t0": 169.53072,
+            "t1": 174.59071,
+            "conf": 0.96,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "Emmanuel, within us dwelling,",
+              "asr_large": "Emmanuel, within us dwelling,",
+              "asr_turbo": "Emmanuel Within us dwelling",
+              "asr_prompted": "Immanuel, within us dwelling,"
+            },
+            "label": "Verse 3",
+            "block": 2
+          },
+          {
+            "text": "Make us what thou wouldst have us be",
+            "t0": 175.55072,
+            "t1": 180.43071,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "Make us what thou wouldst have us be",
+              "asr_large": "Make us what Thou wouldst have us be",
+              "asr_turbo": "Make us what Thou wouldst have us be",
+              "asr_prompted": "Make us what thou wouldst have us be"
+            },
+            "label": "Verse 3",
+            "block": 3
+          },
+          {
+            "text": "Thou who art love, beyond all telling, Savior",
+            "t0": 181.53072,
+            "t1": 188.1907,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 2x, 2 agree",
+            "sources": {
+              "library": "Thou who art love, beyond all telling, Savior",
+              "asr_large": "Thou who art love beyond all telling Savior",
+              "asr_turbo": "Thou who art love beyond all telling Savior",
+              "asr_prompted": "Thou who art love, beyond all telling, Savior"
+            },
+            "label": "Verse 3",
+            "block": 2
+          },
+          {
+            "text": "And King, we worship Thee",
+            "t0": 188.1907,
+            "t1": 192.77072,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 2x, 2 agree",
+            "sources": {
+              "library": "And King, we worship Thee",
+              "asr_large": "And King, we worship Thee",
+              "asr_turbo": "and King, we worship Thee",
+              "asr_prompted": "and King, we worship thee"
+            },
+            "label": "Verse 3",
+            "block": 2
+          },
+          {
+            "text": "Thou who art God beyond all praising",
+            "t0": 243.23608,
+            "t1": 248.85608,
+            "conf": 0.95,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand; sung 2x, 2 agree",
+            "sources": {
+              "library": "Thou who art God beyond all praising",
+              "asr_large": "Thou who art God Beyond all praising",
+              "asr_turbo": "Thou who art gone beyond all praising"
+            },
+            "label": "Verse 4",
+            "block": 6
+          },
+          {
+            "text": "All for love's sake becamest man",
+            "t0": 249.31607,
+            "t1": 254.07608,
+            "conf": 0.85,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand",
+            "sources": {
+              "library": "All for love's sake becamest man",
+              "asr_large": "All for love's sake Became as man",
+              "asr_turbo": "All for love's sake becamest man",
+              "asr_prompted": "All for love's sake becamest man."
+            },
+            "label": "Verse 2",
+            "block": 4
+          },
+          {
+            "text": "Stooping so low",
+            "t0": 254.99608,
+            "t1": 257.07608,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree",
+            "sources": {
+              "library": "Stooping so low",
+              "asr_large": "Stooping so low",
+              "asr_turbo": "Stooping so low"
+            },
+            "label": "Verse 2",
+            "block": 5
+          },
+          {
+            "text": "But sinners raising heavenward by thine eternal plan",
+            "t0": 256.81607,
+            "t1": 265.85608,
+            "conf": 0.85,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand",
+            "sources": {
+              "library": "But sinners raising heavenward by thine eternal plan",
+              "asr_large": "But sinners raising Heavenwards by thine Eternal plan",
+              "asr_turbo": "but sinners raising Heaven words by thine eternal plan"
+            },
+            "label": "Verse 2",
+            "block": 5
+          },
+          {
+            "text": "Thou who art God beyond all praising",
+            "t0": 267.15607,
+            "t1": 273.0561,
+            "conf": 1.0,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; sung 2x, 2 agree",
+            "sources": {
+              "library": "Thou who art God beyond all praising",
+              "asr_large": "Thou who art God Beyond all praising",
+              "asr_turbo": "Thou who art God beyond all praising"
+            },
+            "label": "Verse 4",
+            "block": 6
+          },
+          {
+            "text": "All for love's sake becamest man",
+            "t0": 273.29608,
+            "t1": 279.13608,
+            "conf": 0.85,
+            "status": "verified",
+            "alts": [],
+            "why": "independent sources agree; listens misheard a sound-alike; verified words stand",
+            "sources": {
+              "library": "All for love's sake becamest man",
+              "asr_large": "All for love's sake Became as man",
+              "asr_turbo": "All for love's sake became his man",
+              "asr_prompted": "All for love's sake becamest man"
+            },
+            "label": "Verse 2",
+            "block": 4
+          }
+        ],
+        "checks": [],
+        "report": {
+          "videoId": "cXWgFCx6oWE",
+          "sources": [
+            "library",
+            "asr_large",
+            "asr_turbo",
+            "asr_prompted"
+          ],
+          "missing": [
+            "captions"
+          ],
+          "asr_seconds": 5.4,
+          "excluded": [
+            {
+              "t0": 0.0,
+              "text": "The"
+            },
+            {
+              "t0": 50.6,
+              "text": "There"
+            },
+            {
+              "t0": 155.70535,
+              "text": "Poor"
+            },
+            {
+              "t0": 310.75607,
+              "text": "Thank you"
+            }
+          ],
+          "lines": 27,
+          "verified": 27,
+          "checks": 0,
+          "seconds": 6.1,
+          "generatedAt": "2026-12-20T17:40:39+00:00"
+        }
+      }
+    },
+    {
+      "videoId": "FcB9MlUMPdY",
+      "url": "https://www.youtube.com/watch?v=FcB9MlUMPdY",
+      "title": "Thou Who Wast Rich Beyond All Splendor",
+      "channel": "Cathedral Church of St Luke",
+      "publishedAt": "2020-04-09T18:12:11Z",
+      "durationSec": 176,
+      "duration": "2:56",
+      "views": 21030,
+      "hasCaptions": false,
+      "lyrics": null,
+      "transcriptSource": "none",
+      "confidence": 0,
+      "notes": "No transcript (yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run).",
+      "order": "",
+      "fetchError": "ERROR: [youtube] FcB9MlUMPdY: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-d",
       "engine": {
         "verdict": "unverified",
         "lines": [],
         "checks": [],
         "report": {
-          "videoId": "cXWgFCx6oWE",
+          "videoId": "FcB9MlUMPdY",
           "sources": [
             "library"
           ],
@@ -192,196 +726,6 @@
       }
     },
     {
-      "videoId": "XCkjAjj8kxQ",
-      "url": "https://www.youtube.com/watch?v=XCkjAjj8kxQ",
-      "title": "Thou Who Wast Rich Beyond All Splendor",
-      "channel": "Keith & Kristyn Getty - Topic",
-      "publishedAt": "2018-07-30T00:08:30Z",
-      "durationSec": 268,
-      "duration": "4:28",
-      "views": 17722,
-      "hasCaptions": false,
-      "lyrics": [
-        {
-          "label": "",
-          "lines": [
-            "Thou Who Wast Rich beyond All Splendor"
-          ]
-        },
-        {
-          "label": "Verse 1",
-          "lines": [
-            "Thou who was rich beyond all splendor",
-            "All for love's sake becamest poor",
-            "Thrones for a manger did surrender"
-          ]
-        },
-        {
-          "label": "Verse 1",
-          "lines": [
-            "Sapphire paved courts for stable floor",
-            "Thou who was rich beyond all splendor,",
-            "All for love's sake becamest poor"
-          ]
-        },
-        {
-          "label": "Verse 3",
-          "lines": [
-            "Thou who art love, beyond all telling, Savior",
-            "And King, we worship Thee",
-            "Emmanuel, within us dwelling,"
-          ]
-        },
-        {
-          "label": "Verse 3",
-          "lines": [
-            "Make us what thou wouldst have us be",
-            "Thou who art love beyond all telling,",
-            "Savior and King, we worship Thee"
-          ]
-        },
-        {
-          "label": "Verse 2",
-          "lines": [
-            "Thou who art love beyond all praising",
-            "All for love's sake becamest man"
-          ]
-        },
-        {
-          "label": "Verse 2",
-          "lines": [
-            "Stooping so low",
-            "But sinners raising heavenward by thine eternal plan"
-          ]
-        },
-        {
-          "label": "Verse 4",
-          "lines": [
-            "Thou who art God beyond all praising",
-            "All for loves sake becamest man"
-          ]
-        }
-      ],
-      "transcriptSource": "engine",
-      "confidence": 0,
-      "notes": "No transcript (yt-dlp: ERROR: [youtube] cXWgFCx6oWE: Requested format is not available. Use --list-formats for a list of available formats; yt-dlp: ERROR: [youtube] XCkjAjj8kxQ: Requested format is not available. Use --list-formats for a list of available formats).",
-      "order": "",
-      "fetchError": "ERROR: unable to download video data: HTTP Error 403: Forbidden",
-      "engine": {
-        "verdict": "verified",
-        "lines": [
-          {
-            "text": "Thou who was rich beyond all splendor",
-            "t0": 20.38,
-            "t1": 28.76
-          },
-          {
-            "text": "For all for love's sake became poor",
-            "t0": 29.22,
-            "t1": 36.66
-          },
-          {
-            "text": "Thrones for a manger did surrender",
-            "t0": 38.08,
-            "t1": 46.32
-          },
-          {
-            "text": "Sapphire paved courts for stable floor",
-            "t0": 47.06,
-            "t1": 54.78
-          },
-          {
-            "text": "Thou who was rich beyond all splendor,",
-            "t0": 55.86,
-            "t1": 64.76
-          },
-          {
-            "text": "All for love's sake became whole",
-            "t0": 64.76,
-            "t1": 72.14
-          },
-          {
-            "text": "Thou who art God Beyond",
-            "t0": 80.22,
-            "t1": 84.94
-          },
-          {
-            "text": "All praising All",
-            "t0": 84.94,
-            "t1": 89.74
-          },
-          {
-            "text": "For love's sake Became man",
-            "t0": 89.74,
-            "t1": 96.54
-          },
-          {
-            "text": "Stooping so low, but sinners raising heavenward by Thy eternal plan",
-            "t0": 97.76,
-            "t1": 114.44428
-          },
-          {
-            "text": "Thou art God beyond all praising All",
-            "t0": 115.76428,
-            "t1": 125.30428
-          },
-          {
-            "text": "For love's sake became man",
-            "t0": 125.30428,
-            "t1": 132.12428
-          },
-          {
-            "text": "Thou our love, beyond all telling, Savior",
-            "t0": 140.24428,
-            "t1": 150.26428
-          },
-          {
-            "text": "And King, we worship Thee",
-            "t0": 150.26428,
-            "t1": 157.26428
-          },
-          {
-            "text": "Emmanuel, within us dwelling,",
-            "t0": 158.16428,
-            "t1": 167.10428
-          },
-          {
-            "text": "Make us what Thou would have us be",
-            "t0": 167.10428,
-            "t1": 174.58429
-          },
-          {
-            "text": "Thou who art love beyond all telling,",
-            "t0": 175.88428,
-            "t1": 184.82428
-          },
-          {
-            "text": "Savior and King, we worship Thee",
-            "t0": 184.82428,
-            "t1": 192.60428
-          },
-          {
-            "text": "Thou who was rich beyond all splendor",
-            "t0": 195.78427,
-            "t1": 205.36429
-          },
-          {
-            "text": "For love's sake became poor",
-            "t0": 205.36429,
-            "t1": 214.14429
-          }
-        ],
-        "checks": [],
-        "report": {
-          "videoId": "XCkjAjj8kxQ",
-          "sources": [
-            "verified_recording"
-          ],
-          "note": "human-verified for this exact recording"
-        }
-      }
-    },
-    {
       "videoId": "QjLMF30JF60",
       "url": "https://www.youtube.com/watch?v=QjLMF30JF60",
       "title": "Thou Who Wast Rich beyond All Splendor",
@@ -389,12 +733,12 @@
       "publishedAt": "2024-11-17T02:53:07Z",
       "durationSec": 159,
       "duration": "2:39",
-      "views": 2716,
+      "views": 3378,
       "hasCaptions": false,
       "lyrics": null,
       "transcriptSource": "none",
       "confidence": 0,
-      "notes": "No transcript (yt-dlp: ERROR: [youtube] cXWgFCx6oWE: Requested format is not available. Use --list-formats for a list of available formats; yt-dlp: ERROR: [youtube] XCkjAjj8kxQ: Requested format is not available. Use --list-formats for a list of available formats; yt-dlp: yt-dlp blocked by YouTube this run).",
+      "notes": "No transcript (yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run).",
       "order": ""
     },
     {
@@ -405,12 +749,12 @@
       "publishedAt": "2021-09-30T10:04:13Z",
       "durationSec": 214,
       "duration": "3:34",
-      "views": 24645,
+      "views": 31096,
       "hasCaptions": false,
       "lyrics": null,
       "transcriptSource": "none",
       "confidence": 0,
-      "notes": "No transcript (yt-dlp: ERROR: [youtube] cXWgFCx6oWE: Requested format is not available. Use --list-formats for a list of available formats; yt-dlp: ERROR: [youtube] XCkjAjj8kxQ: Requested format is not available. Use --list-formats for a list of available formats; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run).",
+      "notes": "No transcript (yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run).",
       "order": ""
     },
     {
@@ -421,28 +765,28 @@
       "publishedAt": "2022-03-31T13:50:39Z",
       "durationSec": 227,
       "duration": "3:47",
-      "views": 19204,
+      "views": 21314,
       "hasCaptions": false,
       "lyrics": null,
       "transcriptSource": "none",
       "confidence": 0,
-      "notes": "No transcript (yt-dlp: ERROR: [youtube] cXWgFCx6oWE: Requested format is not available. Use --list-formats for a list of available formats; yt-dlp: ERROR: [youtube] XCkjAjj8kxQ: Requested format is not available. Use --list-formats for a list of available formats; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run).",
+      "notes": "No transcript (yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run).",
       "order": ""
     },
     {
-      "videoId": "wQu1Q4ofthA",
-      "url": "https://www.youtube.com/watch?v=wQu1Q4ofthA",
-      "title": "Thou Who Wast Rich Beyond All Splendour by Frank Houghton.  Arranged and sung by Katie Ritson.",
-      "channel": "St. Peter's Anglican Church, Château d'Oex",
-      "publishedAt": "2023-12-28T08:36:01Z",
-      "durationSec": 224,
-      "duration": "3:44",
-      "views": 692,
+      "videoId": "0-apaB-WRqs",
+      "url": "https://www.youtube.com/watch?v=0-apaB-WRqs",
+      "title": "Thou who wast rich beyond all splendour (Arr. Charles Herbert Kitson &amp; Daniel Hyde) : Thou Who...",
+      "channel": "The Choir of King’s College, Cambridge - Topic",
+      "publishedAt": "2023-11-30T10:02:58Z",
+      "durationSec": 213,
+      "duration": "3:33",
+      "views": 3640,
       "hasCaptions": false,
       "lyrics": null,
       "transcriptSource": "none",
       "confidence": 0,
-      "notes": "No transcript (yt-dlp: ERROR: [youtube] cXWgFCx6oWE: Requested format is not available. Use --list-formats for a list of available formats; yt-dlp: ERROR: [youtube] XCkjAjj8kxQ: Requested format is not available. Use --list-formats for a list of available formats; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run).",
+      "notes": "No transcript (yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run).",
       "order": ""
     },
     {
@@ -453,12 +797,12 @@
       "publishedAt": "2021-12-12T22:24:13Z",
       "durationSec": 224,
       "duration": "3:44",
-      "views": 2218,
+      "views": 2550,
       "hasCaptions": false,
       "lyrics": null,
       "transcriptSource": "none",
       "confidence": 0,
-      "notes": "No transcript (yt-dlp: ERROR: [youtube] cXWgFCx6oWE: Requested format is not available. Use --list-formats for a list of available formats; yt-dlp: ERROR: [youtube] XCkjAjj8kxQ: Requested format is not available. Use --list-formats for a list of available formats; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run).",
+      "notes": "No transcript (yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run).",
       "order": ""
     },
     {
@@ -469,14 +813,15 @@
       "publishedAt": "2026-09-13T14:00:31Z",
       "durationSec": 223,
       "duration": "3:43",
-      "views": 168,
+      "views": 252,
       "hasCaptions": false,
       "lyrics": null,
       "transcriptSource": "none",
       "confidence": 0,
-      "notes": "No transcript (yt-dlp: ERROR: [youtube] cXWgFCx6oWE: Requested format is not available. Use --list-formats for a list of available formats; yt-dlp: ERROR: [youtube] XCkjAjj8kxQ: Requested format is not available. Use --list-formats for a list of available formats; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run).",
+      "notes": "No transcript (yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run; yt-dlp: yt-dlp blocked by YouTube this run).",
       "order": ""
     }
   ],
-  "needsAudio": false
+  "needsAudio": false,
+  "listenedAt": "2026-12-20T17:40:55+00:00"
 }
