@@ -266,16 +266,25 @@ const LEGACY_SONGS = {
   },
   "behold-our-god": {
     title: "Behold Our God",
-    youtube: "https://youtu.be/n20t8xfBCio?si=4boIjShwDz1n3Pg4",
+    youtube: "https://www.youtube.com/watch?v=m6rY0SQCth0",
     lyrics: [
-    { label: "", lines: ["When I survey the wondrous cross", "On which the Prince of glory died,"] },
-    { label: "", lines: ["My richest gain I count but loss,", "And pour contempt on all my pride."] },
-    { label: "", lines: ["Forbid it, Lord, that I should boast,", "Save in the death of Christ my God!"] },
-    { label: "", lines: ["All the vain things that charm me most,", "I sacrifice them to His blood."] },
-    { label: "", lines: ["See from His head, His hands, His feet,", "Sorrow and love flow mingled down!"] },
-    { label: "", lines: ["Did e’er such love and sorrow meet,", "Or thorns compose so rich a crown?"] },
-    { label: "", lines: ["Were the whole realm of nature mine,", "That were a present far too small;"] },
-    { label: "", lines: ["Love so amazing, so divine,", "Demands my soul, my life, my all."] }
+    { label: "", lines: ["Who has held the oceans in His hands", "Who has numbered every grain of sand"] },
+    { label: "", lines: ["Kings and nations tremble at His voice", "All creation rises to rejoice"] },
+    { label: "", lines: ["Behold our God seated on His throne", "Come let us adore Him"] },
+    { label: "", lines: ["Behold our King nothing can compare", "Come let us adore Him"] },
+    { label: "", lines: ["Who has given counsel to the Lord", "Who can question any of His words"] },
+    { label: "", lines: ["Who can teach the One who knows all things", "Who can fathom all His wondrous deeds"] },
+    { label: "", lines: ["Behold our God seated on His throne", "Come let us adore Him"] },
+    { label: "", lines: ["Behold our King nothing can compare", "Come let us adore Him"] },
+    { label: "", lines: ["Who has felt the nails upon His hand", "Bearing all the guilt of sinful man", "God eternal humbled to the grave"] },
+    { label: "", lines: ["Jesus Savior risen now to reign", "Behold our God seated on His throne", "Come let us adore Him"] },
+    { label: "", lines: ["Behold our King nothing can compare", "Come let us adore Him"] },
+    { label: "", lines: ["You will reign forever", "Let Your glory fill the earth", "You will reign forever", "Let Your glory fill the earth"] },
+    { label: "", lines: ["You will reign forever", "Let Your glory fill the earth", "You will reign forever", "Let Your glory fill"] },
+    { label: "", lines: ["Behold our God seated on His throne", "Come let us adore Him"] },
+    { label: "", lines: ["Behold our King nothing can compare", "Come let us adore Him"] },
+    { label: "", lines: ["Behold our God seated on His throne", "Come let us adore Him"] },
+    { label: "", lines: ["Behold our King nothing can compare", "Come let us adore Him"] }
   ]
   },
   "behold-the-lamb": {
