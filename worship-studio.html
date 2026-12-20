@@ -1090,6 +1090,9 @@
       steps.splice(3, 0, { title: 'Extra Media', kind: 'item', item: picture || null, optional: !picture, done: !!(picture && itemReady(picture)),
         note: !picture ? 'Optional. A graph or a report for the TV' : !picN ? 'Click here and choose the file' : (picture.title ? picture.title + ' · ' : '') + (picN === 1 ? '1 slide' : picN + ' slides'),
         go: function () { var it = picture || addItem({ type: 'picture', title: '', pics: [] }); select(it.key); } });
+      // one closing song is a normal Sunday: an empty Closing Song 2 never holds Sunday up
+      var cs2 = steps.filter(function (st) { return st.title === 'Closing Song 2'; })[0];
+      if (cs2 && !cs2.item && closing[0]) { cs2.optional = true; cs2.note = 'Optional. Only if there is a second closing song'; }
       // not every Sunday has one, so an empty row never holds Sunday up
       var afterRow = songRow(AFTER_SLOT, exit, 'under the Closing Prayer');
       if (!exit) { afterRow.optional = true; afterRow.note = 'Optional. A song to play the moment the prayer ends'; }
