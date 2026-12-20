@@ -593,7 +593,7 @@
       RELAYS.forEach(function (base) {
         fetch(base + '/' + topic + '/json?poll=1&since=' + (since || '2h')).then(function (r) { return r.text(); }).then(function (t) {
           t.trim().split('\n').filter(Boolean).forEach(function (line) {
-            try { var m = JSON.parse(line), d = JSON.parse(m.message); if (d.type === 'state' && (!best || m.time > best.time)) best = { time: m.time, d: d }; } catch (x) {}
+            try { var m = JSON.parse(line), d = JSON.parse(m.message); if (d.type === 'state' && (!best || m.time >= best.time)) best = { time: m.time, d: d }; } catch (x) {}
           });
         }).catch(function () {}).then(function () { if (--left === 0 && best) fn(best.d, best.time); });
       });

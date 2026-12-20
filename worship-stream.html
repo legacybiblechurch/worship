@@ -212,6 +212,8 @@
   </div>
   </div>
 
+  <!-- Stream logo from Control: the logo on black over everything, like the TV's Blank (camera off or fallen) -->
+  <div id="slogo" style="position:fixed;inset:0;z-index:50;background:#000;opacity:0;pointer-events:none;transition:opacity .6s ease;display:flex;align-items:center;justify-content:center"><img src="images/logo-dark.png" alt="Legacy Bible Church" style="width:34vw;max-width:720px;height:auto"></div>
   <div id="hud"></div>
   <div id="fill">Click once to fill the screen, then leave this window alone</div>
 
@@ -328,9 +330,15 @@
       if (wait) setTimeout(function () { if (my === tok) show(arr, !!slide.kicker, !!slide.rich, !!slide.prose); }, wait);
       else show(arr, !!slide.kicker, !!slide.rich, !!slide.prose);
     }
+    function logoCover(on) { var c = document.getElementById('slogo'); if (c) c.style.opacity = on ? '1' : '0'; }
+    var lastLocalAt = 0;
     function handle(d, from, t) {
       if (t) { if (t < lastRelayT) return; lastRelayT = t; }   // never let an older relay message win
-      last = { songIndex: d.songIndex, slideIndex: d.slideIndex, blank: !!d.blank };
+      // on the laptop Control speaks here directly: a relay copy arriving late must not undo it (Stream logo, 2026-12-20)
+      if (from === 'local') lastLocalAt = Date.now();
+      else if (Date.now() - lastLocalAt < 8000) return;
+      last = { songIndex: d.songIndex, slideIndex: d.slideIndex, blank: !!d.blank, streamLogo: !!d.streamLogo };
+      logoCover(!!d.streamLogo);
       lastAt = Date.now(); lastFrom = from;
       if (TEST) return;
       if (!ready) { pending = last; return; }
@@ -496,7 +504,7 @@
         SIGS.forEach(function (u) { sig(u).then(function (v) { if (v && base[u] && v !== base[u]) fresh(); }); });
       }, 90000);
     }
-    load('js/sheet.js?v=47', function () {
+    load('js/sheet.js?v=48', function () {
       code = (qs.get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
       if (!code && window.LBCSheet) code = LBCSheet.ROOM;
       topic = code ? 'lbc-worship-' + code.toLowerCase() + '-7f3a' : '';

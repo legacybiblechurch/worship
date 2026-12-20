@@ -397,7 +397,8 @@
       #footer { padding: 0 10px; gap: 8px; }
       .nav-btn { flex: 1; padding: 0; min-height: 54px; font-size: 16px; border-radius: 10px; }
       .nav-btn.primary { flex: 1.5; padding: 0; min-height: 54px; font-size: 17px; }
-      .blank-btn { padding: 0 14px; min-height: 54px; font-size: 14px; border-radius: 10px; }
+      .blank-btn { padding: 0 8px; min-height: 54px; font-size: 13px; border-radius: 10px; white-space: normal; line-height: 1.15; max-width: 74px; }
+      #footer .nav-btn { font-size: 15px; }
       .slide-thumb { min-height: 54px !important; }
       .thumb-lines { font-size: 15px; }
       #position-info { display: none; }
@@ -486,12 +487,13 @@
     <button class="nav-btn primary plate go" id="btn-next">Next &rarr;</button>
     <div id="key-note" hidden>The keyboard is in another window. Click here before using the arrow keys.</div>
     <button class="blank-btn" id="btn-blank">Blank</button>
+    <button class="blank-btn" id="btn-slogo" title="Covers the camera on the livestream with the logo. The TV is not changed.">Stream logo</button>
   </div>
 
   <script src="js/songs-data.js"></script>
   <script src="js/worship-songs.js"></script>
   <script src="js/worship-service.js"></script>
-  <script src="js/sheet.js?v=47"></script>
+  <script src="js/sheet.js?v=48"></script>
   <script src="js/sermon-recorder.js?v=5"></script>
   <script>
 
@@ -502,15 +504,17 @@
     if (typeof BroadcastChannel === 'undefined') { window.BroadcastChannel = function () { this.onmessage = null; }; BroadcastChannel.prototype.postMessage = function () {}; BroadcastChannel.prototype.close = function () {}; }
     if (window.NodeList && !NodeList.prototype.forEach) NodeList.prototype.forEach = Array.prototype.forEach;
         var songs = [], songIdx = 0, slideIdx = 0, isBlank = false;
+    // Stream logo: covers the camera on the livestream with the logo, the TV untouched (camera off or fallen, 2026-12-20)
+    var streamLogo = false;
     var channel = new BroadcastChannel('lbc-worship');
 
     function buildSongs(items) { return items; }
 
     function broadcast() {
-      var state = { songIndex: songIdx, slideIndex: slideIdx, blank: isBlank };
+      var state = { songIndex: songIdx, slideIndex: slideIdx, blank: isBlank, streamLogo: streamLogo };
       localStorage.setItem('lbc-worship-state', JSON.stringify(state));
       channel.postMessage(state);
-      if (!applyingRemote) Net.send({ type: 'state', songIndex: songIdx, slideIndex: slideIdx, blank: isBlank });
+      if (!applyingRemote) Net.send({ type: 'state', songIndex: songIdx, slideIndex: slideIdx, blank: isBlank, streamLogo: streamLogo });
     }
 
     // the TV and the stream window each open as their own window and say hello every
@@ -595,7 +599,10 @@
       b.textContent = isBlank ? 'Show' : 'Blank';
       document.body.classList.toggle('blanked', isBlank);
       var lb = document.querySelector('#slide-grid .live-badge'); if (lb) lb.textContent = isBlank ? 'Blank' : 'Live';
+      var sl = document.getElementById('btn-slogo');
+      if (sl) { sl.classList.toggle('blanked', streamLogo); sl.textContent = streamLogo ? 'Show camera' : 'Stream logo'; }
     }
+    function toggleStreamLogo() { streamLogo = !streamLogo; paintBlank(); broadcast(); }
     // what the next press of Next puts on the TV
     function plainLine(slide, l) {
       if (!slide.rich) return String(l);
@@ -749,6 +756,7 @@
     document.getElementById('btn-next').addEventListener('click', once(next, 180));
     document.getElementById('btn-prev').addEventListener('click', once(prev, 180));
     document.getElementById('btn-blank').addEventListener('click', once(toggleBlank, 300));
+    document.getElementById('btn-slogo').addEventListener('click', once(toggleStreamLogo, 300));
 
     // ── Waits. In the Studio the person preparing Sunday marks a slide the band plays on after, with no words, and
     // can stamp the moment in the recording the singing comes back. That slide carries a WAIT tag in the list. While
@@ -812,6 +820,7 @@
           songIdx = saved.songIndex || 0;
           slideIdx = saved.slideIndex || 0;
           isBlank = !!saved.blank;
+          streamLogo = !!saved.streamLogo;
         }
       } catch (e) {}
       try { paintBlank(); } catch (e) {}
@@ -900,11 +909,11 @@
       if (d.type === 'state' && d.songIndex != null) {
         if (!songs.length) return;
         applyingRemote = true;
-        songIdx = Math.min(d.songIndex, songs.length - 1); slideIdx = d.slideIndex || 0; isBlank = !!d.blank;
+        songIdx = Math.min(d.songIndex, songs.length - 1); slideIdx = d.slideIndex || 0; isBlank = !!d.blank; streamLogo = !!d.streamLogo;
         paintBlank();
         render();
         // pass it on to a Display in THIS browser, without echoing back to the relay
-        var st = { songIndex: songIdx, slideIndex: slideIdx, blank: isBlank };
+        var st = { songIndex: songIdx, slideIndex: slideIdx, blank: isBlank, streamLogo: streamLogo };
         localStorage.setItem('lbc-worship-state', JSON.stringify(st)); channel.postMessage(st);
         applyingRemote = false;
       } else if (d.type === 'cmd' && !Net.isRemote) {
