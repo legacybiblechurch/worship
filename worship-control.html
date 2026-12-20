@@ -295,12 +295,6 @@
     body.blanked #position-now, body.blanked #position-next { display: none; }
     body.blanked .slide-thumb.active { border-color: var(--live); }
     body.blanked .live-badge { color: var(--ink-faint); }
-    /* a click on the wrong item is one press to take back */
-    #btn-back { display: none; position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--footer-h) + 12px); z-index: 70;
-      font: inherit; font-size: 13.5px; font-weight: 600; color: var(--ink); background: var(--plate); border: 1px solid var(--plate-line); border-radius: 999px;
-      padding: 0 20px; min-height: 44px; cursor: pointer; white-space: nowrap; box-shadow: 0 14px 40px -10px rgba(0,0,0,0.8); }
-    #btn-back.on { display: block; }
-    #btn-back:hover { background: var(--panel-3); }
     .blank-btn {
       background: transparent; border: 1px solid var(--line);
       color: var(--ink-faint); font: inherit; font-size: 12px; font-weight: 600;
@@ -342,7 +336,6 @@
       .nav-btn { padding: 0 28px; min-height: 54px; font-size: 16px; border-radius: 10px; }
       .nav-btn.primary { min-height: 54px; font-size: 17px; }
       .blank-btn { padding: 0 18px; min-height: 54px; font-size: 14px; border-radius: 10px; }
-      #btn-back { min-height: 54px; font-size: 15px; bottom: calc(var(--footer-h) + var(--deck-h, 0px) + 12px); }
       #deck .row button { padding: 0 12px; min-height: 50px; font-size: 13.5px; }
     }
 
@@ -394,7 +387,6 @@
       .nav-btn { flex: 1; padding: 0; min-height: 54px; font-size: 16px; border-radius: 10px; }
       .nav-btn.primary { flex: 1.5; padding: 0; min-height: 54px; font-size: 17px; }
       .blank-btn { padding: 0 14px; min-height: 54px; font-size: 14px; border-radius: 10px; }
-      #btn-back { min-height: 54px; font-size: 15px; max-width: calc(100vw - 20px); bottom: calc(var(--footer-h) + var(--deck-h, 0px) + 10px); }
       .slide-thumb { min-height: 54px !important; }
       .thumb-lines { font-size: 15px; }
       #position-info { display: none; }
@@ -478,7 +470,6 @@
       <span id="blank-note" role="status">The words are off the TV. Press Show to bring them back.</span>
     </div>
     <div class="wait-timer" id="wait-timer" aria-live="off"></div>
-    <button id="btn-back" type="button">Go back to where it was</button>
     <button class="nav-btn" id="btn-prev">&larr; Previous</button>
     <button class="nav-btn primary plate go" id="btn-next">Next &rarr;</button>
     <div id="key-note" hidden>The keyboard is in another window. Click here before using the arrow keys.</div>
@@ -581,33 +572,10 @@
       songIdx = si; slideIdx = li; render(); broadcast();
       if (songChanged && Deck.isPlaying()) Deck.playSong(si);
     }
-    // ── a click on the wrong item or slide is one press to take back ──
-    // Clicking in the list or on a card remembers where the service was. "Go back to where it was" stays up for
-    // fifteen seconds. If the click also switched the music the recording picks up where it was cut off.
-    var backTo = null, backTimer = null;
-    function clearBack() {
-      backTo = null; clearTimeout(backTimer);
-      var b = document.getElementById('btn-back'); if (b) b.classList.remove('on');
-    }
+    // a click in the list or on a card goes straight there (the Go back button was removed 2026-12-20, Quaid hated it)
     function jump(si, li) {
       if (!songs.length || (si === songIdx && li === slideIdx)) return;
-      var from = { si: songIdx, li: slideIdx, audio: null };
-      try { if (si !== songIdx && Deck.clock && Deck.isPlaying()) from.audio = Deck.clock(); } catch (e) {}
       goTo(si, li);
-      if (songIdx !== si || slideIdx !== li) return;
-      if (Net.isRemote) return;   // the phone remote has no Go back button (Quaid 2026-12-20): a tap there is the choice
-      backTo = from; clearTimeout(backTimer); backTimer = setTimeout(clearBack, 15000);
-      document.getElementById('btn-back').classList.add('on');
-    }
-    function goBack() {
-      var b = backTo; clearBack();
-      if (!b || !songs[b.si]) return;
-      var li = Math.min(b.li, songs[b.si].slides.length - 1), a = b.audio, now = null;
-      try { now = Deck.clock ? Deck.clock() : null; } catch (e) {}
-      if (a && songs[a.idx] && Deck.resumeAt && !(now && now.idx === a.idx)) {
-        songIdx = b.si; slideIdx = li; render(); broadcast();
-        Deck.resumeAt(a.idx, a.t);
-      } else goTo(b.si, li);
     }
     function paintBlank() {
       var b = document.getElementById('btn-blank');
@@ -637,14 +605,12 @@
 
     function next() {
       if (!songs.length) return;
-      clearBack();
       var s = songs[songIdx];
       if (slideIdx < s.slides.length - 1) goTo(songIdx, slideIdx + 1);
       else if (songIdx < songs.length - 1) goTo(songIdx + 1, 0);
     }
     function prev() {
       if (!songs.length) return;
-      clearBack();
       if (slideIdx > 0) goTo(songIdx, slideIdx - 1);
       else if (songIdx > 0) goTo(songIdx - 1, songs[songIdx - 1].slides.length - 1);
     }
@@ -770,7 +736,6 @@
     document.getElementById('btn-next').addEventListener('click', once(next, 180));
     document.getElementById('btn-prev').addEventListener('click', once(prev, 180));
     document.getElementById('btn-blank').addEventListener('click', once(toggleBlank, 300));
-    document.getElementById('btn-back').addEventListener('click', goBack);
 
     // ── Waits. In the Studio the person preparing Sunday marks a slide the band plays on after, with no words, and
     // can stamp the moment in the recording the singing comes back. That slide carries a WAIT tag in the list. While
