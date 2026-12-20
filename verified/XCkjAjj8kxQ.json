@@ -20,25 +20,9 @@
    ]
   },
   {
-   "label": "Verse 3",
-   "lines": [
-    "Thou who art love, beyond all telling, Savior",
-    "And King, we worship Thee",
-    "Emmanuel, within us dwelling,"
-   ]
-  },
-  {
-   "label": "Verse 3",
-   "lines": [
-    "Make us what thou wouldst have us be",
-    "Thou who art love beyond all telling,",
-    "Savior and King, we worship Thee"
-   ]
-  },
-  {
    "label": "Verse 2",
    "lines": [
-    "Thou who art love beyond all praising",
+    "Thou who art God beyond all praising",
     "All for love's sake becamest man"
    ]
   },
@@ -55,9 +39,32 @@
     "Thou who art God beyond all praising",
     "All for loves sake becamest man"
    ]
+  },
+  {
+   "label": "Verse 3",
+   "lines": [
+    "Thou who art love, beyond all telling, Savior",
+    "And King, we worship Thee",
+    "Emmanuel, within us dwelling,"
+   ]
+  },
+  {
+   "label": "Verse 3",
+   "lines": [
+    "Make us what thou wouldst have us be",
+    "Thou who art love beyond all telling,",
+    "Savior and King, we worship Thee"
+   ]
+  },
+  {
+   "label": "",
+   "lines": [
+    "Thou who was rich beyond all splendor",
+    "All for love's sake becamest poor"
+   ]
   }
  ],
  "lines": [],
- "verifiedAt": "2026-11-29T03:55:27.145Z",
+ "verifiedAt": "2026-12-20T03:53:59.824Z",
  "by": "worship studio"
 }
