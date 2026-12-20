@@ -449,6 +449,13 @@
       function paint() { hint.className = document.fullscreenElement ? 'off' : ''; }
       document.addEventListener('click', fill);
       document.addEventListener('keydown', function (e) { if (e.key === 'f' || e.key === 'F') fill(); });
+      // keys meant for the slides go to Control, so a click on this window never leaves Next deaf (2026-12-13)
+      document.addEventListener('keydown', function (e) {
+        if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+        if (['ArrowRight', 'ArrowLeft', ' ', 'PageDown', 'PageUp', 'b', 'B'].indexOf(e.key) < 0) return;
+        e.preventDefault();
+        try { channel.postMessage({ type: 'key', key: e.key }); } catch (x) {}
+      });
       document.addEventListener('fullscreenchange', paint);
       paint();
     })();
@@ -460,7 +467,7 @@
     // Live updates from control page
     channel.onmessage = function(e) {
       if (e.data && e.data.type === 'who') { channel.postMessage({ type: 'ping', from: 'display' }); return; }
-      if (!e.data || e.data.type === 'ping') return;
+      if (!e.data || e.data.type === 'ping' || e.data.type === 'key') return;
       localStorage.setItem('lbc-worship-state', JSON.stringify(e.data));
       if (songsReady) {
         renderState(e.data);

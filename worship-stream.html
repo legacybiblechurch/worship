@@ -346,6 +346,13 @@
         if (!d || d.type === 'ping' || d.type === 'cmd' || d.songIndex === undefined) return;
         handle(d, 'local');
       };
+      // keys meant for the slides go to Control: pressing F11 here leaves the keyboard in this window (2026-12-13)
+      document.addEventListener('keydown', function (e) {
+        if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+        if (['ArrowRight', 'ArrowLeft', ' ', 'PageDown', 'PageUp', 'b', 'B'].indexOf(e.key) < 0) return;
+        e.preventDefault();
+        try { ch.postMessage({ type: 'key', key: e.key }); } catch (x) {}
+      });
       // tell Control this window is open (its start strip ticks "stream window")
       if (bg) { ch.postMessage({ type: 'ping', from: 'stream' }); setInterval(function () { ch.postMessage({ type: 'ping', from: 'stream' }); }, 1500); }
     } catch (e) {}

@@ -179,6 +179,8 @@
     .wait-tag { display: inline-block; margin-left: 8px; padding: 1px 7px; border: 1px solid var(--gold); border-radius: 999px; color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; vertical-align: 1px; }
     /* the countdown beside Next: gold while the music plays on, green the moment to press */
     /* the timer for a long pause: large, right above the Next button it is about */
+    #key-note { position: fixed; right: 24px; bottom: 84px; z-index: 59; max-width: 360px; padding: 8px 14px; border-radius: 10px; background: #2a1f12; border: 1px solid #8a6a2e; color: #f0d9a8; font-size: 13px; line-height: 1.35; }
+    #key-note[hidden] { display: none; }
     .wait-timer { display: none; position: fixed; right: 24px; bottom: 92px; z-index: 60; min-width: 320px; max-width: 92vw; text-align: center; padding: 14px 28px 16px; border-radius: 14px; background: #15130c; border: 1px solid var(--gold); color: var(--gold); box-shadow: 0 22px 60px -14px rgba(0,0,0,0.85); pointer-events: none; }
     .wait-timer.hold, .wait-timer.go { display: block; }
     .wait-timer .wt-k { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
@@ -479,6 +481,7 @@
     <button id="btn-back" type="button">Go back to where it was</button>
     <button class="nav-btn" id="btn-prev">&larr; Previous</button>
     <button class="nav-btn primary plate go" id="btn-next">Next &rarr;</button>
+    <div id="key-note" hidden>The keyboard is in another window. Click here before using the arrow keys.</div>
     <button class="blank-btn" id="btn-blank">Blank</button>
   </div>
 
@@ -512,7 +515,7 @@
     function openTV() { window.open('worship-display.html', 'lbc-display', 'popup,width=1280,height=720'); }
     function openStream() { window.open('worship-stream.html?bg=green', 'lbc-stream', 'popup,width=1920,height=1080'); }
     var displaySeen = 0, streamSeen = 0, startHidden = false;
-    if (/Win/.test(navigator.platform)) document.querySelector('#st-stream small').textContent = 'A green Chrome window pops up. Press F11 so it fills the screen, then click OBS to come back. OBS watches it.';
+    if (/Win/.test(navigator.platform)) document.querySelector('#st-stream small').textContent = 'A green Chrome window pops up. Press F11 so it fills the screen, then open OBS. OBS watches it. Click back on this page before the service so the arrow keys work here.';
     try { startHidden = sessionStorage.getItem('lbc-start-hidden') === '1'; } catch (e) {}
     channel.onmessage = function (e) {
       if (!e.data || e.data.type !== 'ping') return;
@@ -721,13 +724,41 @@
       }, 50);
     }
 
+    // Next and Previous from the keyboard or a presentation clicker (most clickers send Page Down and Page Up).
+    var NEXT_KEYS = { 'ArrowRight': 1, ' ': 1, 'PageDown': 1 }, PREV_KEYS = { 'ArrowLeft': 1, 'PageUp': 1 };
+    var pressOnce = null;   // the same guard as the button: a double press moves one slide
+    function slideKey(key) {
+      if (NEXT_KEYS[key]) { pressOnce = pressOnce || once(next, 180); pressOnce(); return true; }
+      if (PREV_KEYS[key]) { prev(); return true; }
+      if (key === 'b' || key === 'B') { toggleBlank(); return true; }
+      return false;
+    }
+    // The TV and stream windows pass these keys here. Clicking the TV to fill the screen, or clicking OBS as the
+    // start strip says, sends the keyboard to that window; on 2026-12-13 Next stopped answering until a slide was
+    // clicked. Keys pressed in the TV or stream window now move the slides all the same.
+    channel.addEventListener('message', function (e) {
+      if (e.data && e.data.type === 'key' && typeof e.data.key === 'string') slideKey(e.data.key);
+    });
+    // A click into a YouTube player inside this page takes the keyboard into it: hand it straight back.
+    window.addEventListener('blur', function () {
+      setTimeout(function () {
+        var a = document.activeElement;
+        if (a && a.tagName === 'IFRAME') { try { a.blur(); window.focus(); } catch (x) {} }
+      }, 0);
+    });
+    // When the keyboard is in another program (OBS) or window, say so beside Next, so nobody presses keys into nothing.
+    setInterval(function () {
+      var n = document.getElementById('key-note'); if (!n) return;
+      var away = !document.hasFocus() && songs.length > 0;
+      if (n.hidden === !away) return;
+      n.hidden = !away;
+    }, 500);
     document.addEventListener('keydown', function (e) {
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;      // Command F is Find. It must never fade the music out.
       // a key held down, or leaned on, never runs through the slides
-      if (e.repeat) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === ' ') e.preventDefault(); return; }
-      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); next(); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+      if (e.repeat) { if (NEXT_KEYS[e.key] || PREV_KEYS[e.key]) e.preventDefault(); return; }
+      if (NEXT_KEYS[e.key] || PREV_KEYS[e.key]) { e.preventDefault(); slideKey(e.key); return; }
       if (e.key === 'b' || e.key === 'B') toggleBlank();
       if (e.key === 'p' || e.key === 'P') Deck.toggle();
       if (e.key === 'f' || e.key === 'F') Deck.fadeOut();
