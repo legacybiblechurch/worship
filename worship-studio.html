@@ -85,7 +85,9 @@
     .wz-menu button:hover, .wz-menu button:focus-visible { background: var(--line-soft); outline: none; }
     .wz-note { flex: 1; font-size: 13.5px; color: var(--ink-dim); text-align: right; min-width: 0; }
     #wzNext { font-size: 15px; padding: 13px 28px; border-radius: 9px; }
-    #wzBack { padding: 12px 18px; }
+    #wzBack, #wzSkip { padding: 12px 18px; }
+    #wzSkip[hidden] { display: none; }
+    body.wiz.wiz-full #wzSkip, body.wiz.wiz-ask #wzSkip { display: none; }
     /* every step of the guided setup is one question in the middle of the page, like the After Prayer Song screen */
     .ap.wz { justify-content: center; justify-content: safe center; overflow-x: hidden; overflow-y: auto; padding: 36px 24px 44px; min-height: 0; }
     .ap.wz > * { flex-shrink: 0; }
@@ -199,6 +201,7 @@
       .wz-note { order: -1; flex-basis: 100%; text-align: left; }
       .wz-note:empty { display: none; }
       #wzNext { flex: 1; justify-content: center; }
+      #wizFoot .btn { min-height: 54px; }
       /* on a phone a step is one page that scrolls: the editor first, what the TV shows under it */
       body.wiz .main { overflow-y: auto; }
       body.wiz .panes { display: block; flex: none; }
@@ -605,7 +608,7 @@
     </div>
     <div class="rail" id="rail"></div>
     <div class="main" id="main"></div>
-    <div id="wizFoot"><button class="btn" id="wzBack" type="button">Back</button><span class="wz-note" id="wzNote"></span><button class="btn primary" id="wzNext" type="button"></button></div>
+    <div id="wizFoot"><button class="btn" id="wzBack" type="button">Back</button><span class="wz-note" id="wzNote"></span><button class="btn" id="wzSkip" type="button" hidden>Skip for now</button><button class="btn primary" id="wzNext" type="button"></button></div>
   </div>
 
   <div class="rs" id="rs" aria-hidden="true">
@@ -3537,7 +3540,7 @@
     var wizAt = null;        // the title of the step on screen. null is the opening question
     var wizBusy = false, wizDrawn = '', wizBar = '';
     // what has been checked: step title -> a fingerprint of what was on the step when "This is right" was pressed
-    function newSeen() { return { sunday: targetSunday(new Date()), ok: {}, guide: false, begun: false }; }
+    function newSeen() { return { sunday: targetSunday(new Date()), ok: {}, later: {}, guide: false, begun: false }; }
     var seen = (function () { try { var j = JSON.parse(localStorage.getItem(SEEN_KEY) || 'null'); return j && j.sunday === targetSunday(new Date()) && j.ok ? j : null; } catch (e) { return null; } })() || newSeen();
     function keepSeen() { try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch (e) {} }
     function hashOf(t) { var h = 5381; for (var i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
@@ -3563,7 +3566,10 @@
       if (stEmptyOk(st)) return seen.ok[st.title] === 'skip';
       return stReady(st) && seen.ok[st.title] === sigOf(st);
     }
-    function stPassed(st) { return stSeen(st) || stWaiting(st); }
+    // "Skip for now": a step with nothing ready in it is left behind on purpose, so the songs can be set before the
+    // passage is known. It is still not checked: Ready for Sunday lists it and Sunday cannot be set without it.
+    function stLater(st) { return st.kind === 'item' && !!(seen.later && seen.later[st.title]) && !stSeen(st); }
+    function stPassed(st) { return stSeen(st) || stWaiting(st) || stLater(st); }
     function wizReach(steps) { for (var i = 0; i < steps.length; i++) if (!stPassed(steps[i])) return i; return steps.length - 1; }
     function wizIndex(steps) { for (var i = 0; i < steps.length; i++) if (steps[i].title === wizAt) return i; return -1; }
     function wizGo(i) {
@@ -3585,6 +3591,7 @@
     function wizNext() {
       if (wizFull && current === wizFull) { wizStepOut(); return; }      // Done: the editor closes and the step is still to be checked
       var steps = buildSteps(), i = wizIndex(steps), st = steps[i]; if (!st) return;
+      var wasLater = !!(seen.later && seen.later[st.title]);
       if (st.kind === 'connect') { if (!st.done) { openConnect(); return; } }
       else if (st.kind === 'ready') { if (!st.done) { publish(); return; } }
       else if (st.kind === 'print') { if (steps.some(function (x) { return x.kind === 'ready' && x.done; })) openPrintCopy(); return; }
@@ -3592,6 +3599,15 @@
       else if (stEmptyOk(st)) { seen.ok[st.title] = 'skip'; keepSeen(); }
       else if (stReady(st)) { seen.ok[st.title] = sigOf(st); keepSeen(); }
       else return;
+      // a step that had been skipped is now done: carry on from the first step still to do, not the one after it
+      if (wasLater) { delete seen.later[st.title]; keepSeen(); wizGo(wizReach(buildSteps())); return; }
+      wizGo(i + 1);
+    }
+    function wizSkip() {
+      var steps = buildSteps(), i = wizIndex(steps), st = steps[i];
+      if (!st || st.kind !== 'item' || stSeen(st) || stEmptyOk(st)) return;
+      if (!seen.later) seen.later = {};
+      seen.later[st.title] = true; keepSeen();
       wizGo(i + 1);
     }
     function wizReset() { seen = newSeen(); keepSeen(); wizAt = null; wizDrawn = ''; }
@@ -3725,7 +3741,7 @@
             var ok = stSeen(r.x), b = document.createElement('button'); b.type = 'button'; b.className = 'ck' + (ok ? ' done' : '');
             b.appendChild(el('span', 'n', ok ? '✓' : String(r.n + 1)));
             var tx = el('span', 'tx'); tx.appendChild(el('b', '', r.x.title));
-            tx.appendChild(el('small', '', stEmptyOk(r.x) ? (ok ? 'None this Sunday' : 'Not decided yet') : stWaiting(r.x) ? 'Still being found' : ok ? (r.x.item ? itemTitle(r.x.item) : '') : 'Not checked yet'));
+            tx.appendChild(el('small', '', stEmptyOk(r.x) ? (ok ? 'None this Sunday' : 'Not decided yet') : stWaiting(r.x) ? 'Still being found' : ok ? (r.x.item ? itemTitle(r.x.item) : '') : stLater(r.x) ? 'Skipped for now' : 'Not checked yet'));
             b.appendChild(tx); b.onclick = function () { wizGo(r.n); }; box.appendChild(b);
           });
         };
@@ -3755,7 +3771,7 @@
       } else if (wizAt !== null && wizIndex(steps) < 0 && !wizBusy) { wizBusy = true; try { wizGo(reach); } finally { wizBusy = false; } return; }
       var idx = wizIndex(steps), st = steps[idx] || null, start = wizAt === null;
       document.body.classList.toggle('wiz-open', start);
-      var bar = steps.map(function (x, n) { return (n === idx ? 'now' : (x.kind === 'item' ? stSeen(x) : x.done) ? 'seen' : stWaiting(x) ? 'wait' : 'todo') + (n > reach ? '!' : ''); }).join(',');
+      var bar = steps.map(function (x, n) { return (n === idx ? 'now' : (x.kind === 'item' ? stSeen(x) : x.done) ? 'seen' : stWaiting(x) ? 'wait' : stLater(x) ? 'later' : 'todo') + (n > reach ? '!' : ''); }).join(',');
       wizBar = bar;
       // the bar fills to the step on screen
       var box = document.getElementById('wzBar'), fill = box.firstChild;
@@ -3779,6 +3795,8 @@
         document.getElementById('wzNext').disabled = full ? unsaved : !!f.off;
         document.getElementById('wzBack').disabled = !asking && idx <= 0;
       }
+      // only where Continue cannot be pressed yet: a step that is ready is confirmed, not skipped
+      document.getElementById('wzSkip').hidden = !(st && st.kind === 'item' && f && f.off && !full && !asking && !stSeen(st) && !stEmptyOk(st));
       document.getElementById('wzImportAgain').style.display = start ? 'none' : '';
       document.getElementById('wzOver').style.display = hasWork() ? '' : 'none';
       // its own screens are redrawn when what they show has changed
@@ -3788,6 +3806,7 @@
       } else wizDrawn = '';
     }
     document.getElementById('wzNext').onclick = wizNext;
+    document.getElementById('wzSkip').onclick = wizSkip;
     document.getElementById('wzBack').onclick = function () {
       if (wizStepOut()) return;
       var i = wizIndex(buildSteps()); if (i > 0) wizGo(i - 1);
