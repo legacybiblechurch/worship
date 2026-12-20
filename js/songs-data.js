@@ -726,7 +726,7 @@ const LEGACY_SONGS = {
   },
   "great-is-thy-faithfulness": {
     title: "Great Is Thy Faithfulness",
-    youtube: "https://www.youtube.com/watch?v=lbDNkwcuBus",
+    youtube: "https://www.youtube.com/watch?v=JEJrlhquUKI",
     lyrics: [
     { label: "Verse 1", lines: ["Great is Thy faithfulness", "O God, my Father", "There is no shadow of", "Turning with Thee", "Thou changest not", "Thy compassions, they fail not", "As Thou hast been", "Thou forever wilt be"] },
     { label: "Chorus", lines: ["Great is Thy faithfulness", "Great is Thy faithfulness", "Morning by morning", "New mercies I see", "All I have needed", "Thy hand hath provided", "Great is Thy faithfulness,", "Lord, unto me"] },
