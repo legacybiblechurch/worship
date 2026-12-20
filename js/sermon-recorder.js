@@ -241,13 +241,19 @@
   // ── what Control calls ──
   // Control reopens on its last slide. If that is the sermon, recording waits for a click: going to the
   // sermon from another item starts it, and so does the "Record now" button (for a mid-sermon reopen).
-  var firstFollow = true;
+  // Control draws the same slide again for many reasons (the service loads a second time, a save lands, the phone
+  // remote says where it is). Only a move to a different item counts, so a redraw never starts the recorder.
+  var firstFollow = true, lastKey = null;
+  function keyOf(item) { return item ? String(item.type || '') + '|' + String(item.title || item.slug || item.id || '') : ''; }
   var follow = safe(function (item) {
     S.want = !!(item && item.type === 'sermon');
+    var key = keyOf(item), same = key === lastKey;
+    lastKey = key;
     if (firstFollow) {
       firstFollow = false;
       if (S.want && S.phase === 'idle') { note('waiting'); return; }
     }
+    if (same) return;
     if (S.want) {
       if (noteKind === 'waiting') note('');
       if (S.phase === 'paused') resume();
