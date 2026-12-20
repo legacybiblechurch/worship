@@ -732,7 +732,7 @@ const LEGACY_SONGS = {
     { label: "Chorus", lines: ["Great is Thy faithfulness", "Great is Thy faithfulness", "Morning by morning", "New mercies I see", "All I have needed", "Thy hand hath provided", "Great is Thy faithfulness,", "Lord, unto me"] },
     { label: "Verse 2", lines: ["Summer and winter", "And springtime and harvest", "Sun, moon, and stars", "In their courses above", "Join with all nature", "In manifold witness", "To Thy great faithfulness,", "Mercy and love"] },
     { label: "Chorus", lines: ["Great is Thy faithfulness", "Great is Thy faithfulness", "Morning by morning", "New mercies I see", "All I have needed", "Thy hand hath provided", "Great is Thy faithfulness,", "Lord, unto me"] },
-    { label: "Verse 3", lines: ["Pardon for sin", "And a peace that endureth", "Thine own dear presence", "To cheer and to guide", "Strength for today", "And bright hope for tomorrow", "Blessings all mine,", "With ten-thousand beside"] },
+    { label: "Verse 3", lines: ["Pardon for sin", "And a peace that endureth", "Thy own dear presence", "To cheer and to guide", "Strength for today", "And bright hope for tomorrow", "Blessings all mine,", "With ten-thousand beside"] },
     { label: "Chorus", lines: ["Great is Thy faithfulness", "Great is Thy faithfulness", "Morning by morning", "New mercies I see", "All I have needed", "Thy hand hath provided", "Great is Thy faithfulness,", "Lord, unto me"] }
   ]
   },
