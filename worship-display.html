@@ -111,7 +111,7 @@
     /* ── SONG TITLE FOOTER ──────────────────────── */
     #song-title {
       position: fixed;
-      bottom: 28px; right: 40px;
+      bottom: 5vh; right: 5vw;   /* inside the TV's safe area, level with the CCLI line */
       font-size: clamp(11px, 1vw, 17px);
       font-weight: 400;
       letter-spacing: 0.07em;
@@ -121,12 +121,14 @@
     }
 
     /* STRICT RULE: the CCLI license line on the last slide of every song, small and quiet. Never drop it. */
+    /* Inside the TV's safe area: many TVs trim the outer few percent of the picture, and at 14px from the edge and a
+       third brightness it was cut off or too faint to see on 2026-12-20 while the stream showed it. Still small. */
     #ccli-credit {
       position: fixed;
-      bottom: 14px; left: 22px;
-      font-size: clamp(9px, 0.55vw, 11px);   /* as small as stays readable: CCLI sets no size, only that it is shown */
+      bottom: 5vh; left: 5vw;
+      font-size: clamp(12px, 0.85vw, 18px);
       letter-spacing: 0.04em;
-      color: rgba(255,255,255,0.32);
+      color: rgba(255,255,255,0.6);
       z-index: 2;
     }
 
