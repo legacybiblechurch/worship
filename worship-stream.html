@@ -116,10 +116,10 @@
       -webkit-mask-composite: xor;
               mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
     }
-    /* each new card: the sliver goes round twice and fades, then the box is quiet */
-    body.third #lines.go::after { animation: trace-spin 4.5s linear 2, trace-show 9s linear forwards; }
+    /* each new card: the sliver goes round once and fades, then the box is quiet (Quaid 2026-12-20: only once) */
+    body.third #lines.go::after { animation: trace-spin 4.5s linear 1, trace-show 4.5s linear forwards; }
     @keyframes trace-spin { to { --trace-angle: 360deg; } }
-    @keyframes trace-show { 0%, 86% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes trace-show { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
     body.third .kicker { font-size: 0.4em; letter-spacing: 0.22em; margin-bottom: 0.42em; opacity: 0.95; }
     body.third .line { font-weight: 500; text-shadow: none; line-height: 1.24; text-wrap: balance; }
     body.third .line + .line { margin-top: 0.28em; }
