@@ -290,8 +290,6 @@
     #position-next { display: block; margin-top: 3px; font-size: 12.5px; color: var(--ink-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     #position-next b { font-weight: 600; color: var(--ink-faint); letter-spacing: 0.04em; margin-right: 6px; }
     /* Blank is on (the TV shows the logo, not the words): said plainly where the eye already is, never only a red button */
-    #blank-note { display: none; font-size: 13.5px; font-weight: 600; color: var(--live); }
-    body.blanked #blank-note { display: block; }
     body.blanked #position-now, body.blanked #position-next { display: none; }
     body.blanked .slide-thumb.active { border-color: var(--live); }
     body.blanked .live-badge { color: var(--ink-faint); }
@@ -467,7 +465,6 @@
     <div id="position-info">
       <span id="position-now"><span id="position-song"></span><span id="position-slide"></span></span>
       <span id="position-next"></span>
-      <span id="blank-note" role="status">The words are off the TV. Press Show to bring them back.</span>
     </div>
     <div class="wait-timer" id="wait-timer" aria-live="off"></div>
     <button class="nav-btn" id="btn-prev">&larr; Previous</button>
