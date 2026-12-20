@@ -595,6 +595,7 @@
       try { if (si !== songIdx && Deck.clock && Deck.isPlaying()) from.audio = Deck.clock(); } catch (e) {}
       goTo(si, li);
       if (songIdx !== si || slideIdx !== li) return;
+      if (Net.isRemote) return;   // the phone remote has no Go back button (Quaid 2026-12-20): a tap there is the choice
       backTo = from; clearTimeout(backTimer); backTimer = setTimeout(clearBack, 15000);
       document.getElementById('btn-back').classList.add('on');
     }
