@@ -1,34 +1,77 @@
 <!DOCTYPE html>
 <html lang="en"><head>
   <script>if (location.protocol === "http:" && /legacybiblechurch\.com$/.test(location.hostname)) location.replace("https:" + location.href.slice(5));</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Phone Remote · LBC Worship</title>
+<title>Remote · LBC Worship</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:#0d0d0f;color:#ececed;font-family:'Inter',-apple-system,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
-  .box{width:100%;max-width:360px;text-align:center}
-  h1{font-size:20px;font-weight:600;margin-bottom:6px}
-  p{color:#9a9a9e;font-size:14px;line-height:1.5;margin-bottom:22px}
-  input{width:100%;font:inherit;font-size:30px;font-weight:600;letter-spacing:.2em;text-align:center;text-transform:uppercase;background:#161618;color:#ececed;border:1px solid #2a2a2e;border-radius:12px;padding:16px 10px;outline:none}
-  input:focus{border-color:#c9a84c}
-  button{width:100%;margin-top:12px;font:inherit;font-size:17px;font-weight:600;background:#c9a84c;color:#16130a;border:0;border-radius:12px;padding:16px;cursor:pointer}
-  .hint{margin-top:18px;font-size:12.5px;color:#6a6a6e}
+  body{background:#0d0d0f;color:#ececed;font-family:'Inter',-apple-system,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;line-height:1.5}
+  .box{width:100%;max-width:380px;text-align:center}
+  h1{font-size:24px;font-weight:600;margin-bottom:8px}
+  p{color:#ececed;font-size:17px;margin-bottom:22px}
+  .room{font-size:17px;color:#9a9a9e;margin-bottom:14px}
+  .room b{display:block;font-size:30px;font-weight:600;letter-spacing:.2em;color:#ececed;margin-top:2px}
+  input{width:100%;font:inherit;font-size:30px;font-weight:600;letter-spacing:.2em;text-align:center;text-transform:uppercase;background:#161618;color:#ececed;border:1px solid #363639;border-radius:12px;padding:14px 10px;outline:none;min-height:54px}
+  input:focus{border-color:#f0d585}
+  #edit[hidden],#other[hidden],#mainhint[hidden],#err[hidden]{display:none}
+  button{width:100%;font:inherit;font-size:17px;font-weight:600;border-radius:12px;min-height:54px;padding:0 16px;cursor:pointer}
+  /* Connect is the one thing to do here: a dark plate with the church's travelling gold line, never a gold fill */
+  .plate{position:relative;isolation:isolate;margin-top:12px;background:#1c1c1e;border:1px solid #363639;color:#fff}
+  @property --gold-angle{syntax:'<angle>';initial-value:0deg;inherits:false}
+  .plate::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;
+    background:conic-gradient(from var(--gold-angle),transparent 0deg,transparent 200deg,rgba(240,213,133,0.35) 280deg,#f0d585 330deg,rgba(240,213,133,0.35) 345deg,transparent 360deg);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+    animation:gold-travel 6s linear infinite}
+  @keyframes gold-travel{to{--gold-angle:360deg}}
+  @media (prefers-reduced-motion: reduce){.plate::before{animation:none;--gold-angle:120deg}}
+  .plain{margin-top:12px;background:#141416;border:1px solid #363639;color:#ececed;font-weight:600}
+  button:focus-visible,input:focus-visible{outline:2px solid #9a9a9e;outline-offset:2px}
+  .hint{margin-top:18px;font-size:15px;color:#9a9a9e}
+  .err{margin-top:10px;font-size:15px;color:#e8a29f}
+  #mainhint{margin-top:28px;padding-top:20px;border-top:1px solid #2a2a2e}
+  #mainhint .hint{margin-top:0}
 </style></head><body>
 <div class="box">
   <h1>Phone or iPad remote</h1>
-  <p>Have Worship Control open on the church computer, then tap <b>Connect</b>.</p>
-  <input id="code" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="CODE" inputmode="text">
-  <button id="go">Connect</button>
-  <div class="hint">This device moves the slides on the TV and can play / fade the songs on the computer.</div>
-  <div class="hint" id="mainhint" style="display:none">No laptop today? <a href="worship-control.html?main=1" style="color:#c9a84c">Use this phone as the main computer</a> instead.</div>
+  <p>Open Worship Control on the church laptop first. Then tap Connect.</p>
+  <div class="room" id="room">Room code<b id="room-code"></b></div>
+  <div id="edit" hidden>
+    <label for="code" class="hint" style="display:block;margin:0 0 8px">Type the code shown on the laptop.</label>
+    <input id="code" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="CODE" inputmode="text" spellcheck="false">
+  </div>
+  <button id="go" class="plate" type="button">Connect</button>
+  <div class="err" id="err" role="alert" hidden>Type the code shown on the laptop.</div>
+  <button id="other" class="plain" type="button">Use a different code</button>
+  <div class="hint">This phone moves the words on the TV. It can also play and fade the music on the laptop.</div>
+  <div id="mainhint" hidden>
+    <div class="hint">No laptop today? This phone can play the music and the livestream words. The TV will not show the words.</div>
+    <button id="main" class="plain" type="button">Use this phone anyway</button>
+  </div>
 </div>
 <script src="js/sheet.js?v=48"></script>
 <script>
-  var i=document.getElementById('code');
-  i.value=LBCSheet.ROOM;   // the church's one code: nothing to type, just Connect
-  function go(){ var c=i.value.trim().toUpperCase().replace(/[^A-Z0-9]/g,''); if(c.length<4) return; location.href='worship-control.html?remote='+c; }
-  document.getElementById('go').onclick=go; i.onkeydown=function(e){ if(e.key==='Enter') go(); };
-  if(new URLSearchParams(location.search).get('from')==='control') document.getElementById('mainhint').style.display='';
-  i.focus();
+  var i = document.getElementById('code');
+  // the church's one code (js/sheet.js): nothing to type, just Connect
+  document.getElementById('room-code').textContent = LBCSheet.ROOM;
+  i.value = LBCSheet.ROOM;
+  var editing = false;
+  function go() {
+    var c = (editing ? i.value : LBCSheet.ROOM).trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (c.length < 4) { document.getElementById('err').hidden = false; i.focus(); return; }
+    location.href = 'worship-control.html?remote=' + c;
+  }
+  document.getElementById('go').onclick = go;
+  i.onkeydown = function (e) { if (e.key === 'Enter') go(); };
+  i.oninput = function () { document.getElementById('err').hidden = true; };
+  document.getElementById('other').onclick = function () {
+    editing = true;
+    document.getElementById('room').hidden = true; document.getElementById('room').style.display = 'none';
+    document.getElementById('edit').hidden = false;
+    this.hidden = true;
+    i.value = ''; i.focus();
+  };
+  if (new URLSearchParams(location.search).get('from') === 'control') document.getElementById('mainhint').hidden = false;
+  document.getElementById('main').onclick = function () { location.href = 'worship-control.html?main=1'; };
 </script>
 </body></html>
