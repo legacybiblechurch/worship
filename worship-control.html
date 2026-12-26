@@ -26,7 +26,7 @@
       --line-soft: #202024;
       --ink:       #ececed;
       --ink-dim:   #9a9a9e;
-      --ink-faint: #62626a;
+      --ink-faint: #7c7c84;   /* 4.5:1 on the panels */
       --gold:      #f0d585;   /* the bright gold of the church app's moving line */
       --gold-rgb:  240, 213, 133;
       --plate:     #1c1c1e;
@@ -34,7 +34,7 @@
       --live:      #d9534f;
       --warn:      #d8a657;
       --header-h:  52px;
-      --footer-h:  62px;
+      --footer-h:  78px;
       --sidebar-w: 250px;
       --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
@@ -44,7 +44,7 @@
       background: var(--bg);
       color: var(--ink);
       font-family: var(--font);
-      font-size: 14px;
+      font-size: 15px;
       overflow: hidden;
       -webkit-font-smoothing: antialiased;
     }
@@ -60,10 +60,11 @@
       z-index: 100;
     }
     .wordmark { font-family: 'Priestacy', var(--font); font-size: 22px; color: var(--ink); white-space: nowrap; }
-    @media (max-width: 1500px) { .kbd-hint { display: none; } }
     #header .display-link { white-space: nowrap; }
     .header-spacer { flex: 1; }
-    .kbd-hint { font-size: 12px; color: var(--ink-faint); display: flex; align-items: center; gap: 6px; }
+    .kbd-hint { font-size: 12px; color: var(--ink-faint); display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+    @media (max-width: 1500px) { .kbd-hint { display: none; } }
+    #rec-pill.on ~ .kbd-hint { display: none; }   /* the recording pill needs the room more than the hint does */
     .kbd {
       background: var(--panel-2); border: 1px solid var(--line);
       border-radius: 4px; padding: 1px 6px; font-size: 11px; color: var(--ink-dim);
@@ -76,7 +77,7 @@
       background: none; font-family: inherit; cursor: pointer;   /* Phone remote is a button: without this Chrome paints it white */
     }
     .display-link:hover { border-color: var(--ink-faint); background: var(--panel-2); }
-    .disp-pill { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--ink-dim); margin-right: 6px; }
+    .disp-pill { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--ink-dim); margin-right: 2px; white-space: nowrap; }
     .disp-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); }
     .disp-pill.on .dot { background: #7bb37e; }
     .disp-pill.on { color: var(--ink-dim); }
@@ -92,17 +93,17 @@
     .st-btn { flex: 1; display: flex; align-items: center; gap: 14px; text-align: left; font: inherit; color: var(--ink); background: var(--plate); border: 1px solid var(--plate-line); border-radius: 12px; padding: 12px 14px; min-height: 64px; cursor: pointer; transition: background 0.15s; }
     .st-btn:hover { background: var(--panel-3); }
     .st-btn:active { background: #2c2c30; }
-    .st-btn .n { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(240,213,133,0.6); color: var(--gold); font-weight: 600; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+    .st-btn .n { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--plate-line); color: var(--ink-dim); font-weight: 600; font-size: 14px; display: flex; align-items: center; justify-content: center; }
     .st-btn b { display: block; font-size: 15px; font-weight: 600; }
-    .st-btn small { display: block; font-size: 12.5px; color: var(--ink-dim); margin-top: 2px; line-height: 1.4; }
+    .st-btn small { display: block; font-size: 13px; color: var(--ink-dim); margin-top: 2px; line-height: 1.4; }
     .st-btn .ok { margin-left: auto; flex-shrink: 0; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--panel-3); border: 1px solid var(--plate-line); border-radius: 999px; padding: 8px 16px; white-space: nowrap; }
     .st-btn.done { border-color: #2f4a32; background: var(--panel); }
     .st-btn.done .n { border-color: #7bb37e; color: #7bb37e; }
     .st-btn.done .ok { color: #7bb37e; background: none; border-color: transparent; }
-    .st-btn.done .ok::before { content: 'Open ✓'; }
+    .st-btn.done .ok::before { content: 'Done'; }
     .st-btn:not(.done) .ok::before { content: 'Click to open ↗'; }
     #st-mic:not(.done) .ok::before { content: 'Click to allow'; }
-    #st-mic.done .ok::before { content: 'Ready ✓'; }
+    #st-mic.done .ok::before { content: 'Ready'; }
     #start .st-foot { display: flex; align-items: center; gap: 12px; margin-top: 8px; font-size: 12.5px; color: var(--ink-dim); }
     #start .st-foot b { color: var(--ink); }
     #start .st-skip, #start .st-min button { margin-left: auto; font: inherit; font-size: 12px; color: var(--ink-faint); background: none; border: 0; cursor: pointer; text-decoration: underline; }
@@ -120,12 +121,24 @@
     .plate.go::before { opacity: 1; }
     @keyframes gold-travel { to { --gold-angle: 360deg; } }
     @media (prefers-reduced-motion: reduce) { .plate::before { animation: none; --gold-angle: 120deg; } }
-    .remote-pill { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--gold); margin-right: 6px; }
-    .remote-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
-    #phone-panel { position: fixed; top: calc(var(--header-h) + 8px); right: 16px; width: 320px; z-index: 120; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: none; font-size: 13px; color: var(--ink-dim); line-height: 1.55; }
+    .remote-pill { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--ink-dim); margin-right: 6px; white-space: nowrap; }
+    .remote-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); }
+    .remote-pill.on .dot { background: #7bb37e; }
+    /* a remote that cannot hear the laptop, or has no internet: one plain line right under the header */
+    #remote-line { display: none; position: fixed; top: var(--header-h); left: 0; right: 0; z-index: 95; padding: 10px 14px; font-size: 15px; line-height: 1.4; color: var(--ink); background: #2a1414; border-bottom: 1px solid #5a2a28; }
+    body.remote.lost #remote-line { display: block; }
+    body.remote.lost #layout { top: calc(var(--header-h) + var(--remote-line-h, 44px)); }
+    /* the TV window closed after the service started: one slim red line instead of the whole start strip */
+    #tv-lost { display: none; position: fixed; top: var(--header-h); left: 0; right: 0; z-index: 95; height: 44px; padding: 0 16px; align-items: center; gap: 14px; font-size: 14px; color: var(--ink); background: #2a1414; border-bottom: 1px solid #5a2a28; }
+    #tv-lost button { font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--plate); border: 1px solid var(--plate-line); border-radius: 8px; min-height: 34px; padding: 0 14px; cursor: pointer; }
+    body.tvlost:not(.remote) #tv-lost { display: flex; }
+    body.tvlost:not(.remote) #layout { top: calc(var(--header-h) + 44px); }
+    #phone-panel .close { display: block; margin: 12px 0 0 auto; font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--panel-2); border: 1px solid var(--plate-line); border-radius: 8px; min-height: 40px; padding: 0 18px; cursor: pointer; }
+    #phone-panel .qr-miss { display: none; margin: 10px 0; color: var(--ink); }
+    #phone-panel { position: fixed; top: calc(var(--header-h) + 8px); right: 16px; width: 330px; z-index: 120; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: none; font-size: 14px; box-shadow: 0 18px 50px -12px rgba(0,0,0,0.8); color: var(--ink-dim); line-height: 1.55; }
     #phone-panel.on { display: block; }
     #phone-panel .code { font-size: 30px; font-weight: 700; letter-spacing: 0.18em; color: var(--ink); margin: 8px 0 6px; font-variant-numeric: tabular-nums; }
-    #phone-panel .url { font-size: 12.5px; color: var(--ink); word-break: break-all; }
+    #phone-panel .url { font-size: 13px; color: var(--ink); }
     #phone-panel b { color: var(--ink); }
     #phone-panel .qr { background: #fff; border-radius: 8px; padding: 10px; width: 196px; height: 196px; margin: 10px auto 12px; }
     #phone-panel .qr svg { display: block; width: 176px; height: 176px; }
@@ -145,7 +158,7 @@
     }
     .sidebar-head {
       padding: 14px 16px 9px;
-      font-size: 10px; font-weight: 700; letter-spacing: 0.16em;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.16em;
       text-transform: uppercase; color: var(--ink-faint);
     }
     #song-list { flex: 1; overflow-y: auto; padding: 4px 0 8px; }
@@ -156,64 +169,60 @@
     }
     .song-item:hover { background: var(--panel-2); }
     .song-item.active { border-left-color: var(--gold); background: var(--panel-2); }
-    .song-num { font-size: 11px; color: var(--ink-faint); flex-shrink: 0; font-variant-numeric: tabular-nums; padding-top: 1px; min-width: 12px; }
+    .song-num { font-size: 12px; color: var(--ink-faint); flex-shrink: 0; font-variant-numeric: tabular-nums; padding-top: 1px; min-width: 12px; }
     .song-name {
       flex: 1; min-width: 0;
-      font-size: 13px; font-weight: 500; line-height: 1.4; color: var(--ink-dim);
+      font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--ink-dim);
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
     .song-item.active .song-name { color: var(--ink); }
     .song-item.pending .song-name { color: var(--ink-faint); }
     .pend-tag {
-      font-size: 9px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
       color: var(--warn); border: 1px solid rgba(216,166,87,0.35); border-radius: 3px;
       padding: 0 4px; margin-left: 4px; white-space: nowrap;
     }
-    .song-count { font-size: 11px; color: var(--ink-faint); flex-shrink: 0; font-variant-numeric: tabular-nums; padding-top: 1px; }
-    .song-name .ty { font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
+    .song-count { font-size: 12px; color: var(--ink-faint); flex-shrink: 0; font-variant-numeric: tabular-nums; padding-top: 1px; }
+    .song-name .ty { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); }
     .thumb-label .kick { color: var(--ink-faint); font-weight: 500; letter-spacing: 0.04em; text-transform: none; }
     .thumb-lines .cue { color: var(--ink-faint); font-style: italic; }
     #stale-note { flex-shrink: 0; padding: 11px 16px; font-size: 13.5px; line-height: 1.5; color: #e2c46a; background: #17140a; border: 1px solid #3a3219; border-radius: 10px; }
     #stale-note[hidden] { display: none; }
     #stale-note a { color: #efefef; font-weight: 600; margin-left: 6px; }
-    .wait-tag { display: inline-block; margin-left: 8px; padding: 1px 7px; border: 1px solid var(--gold); border-radius: 999px; color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; vertical-align: 1px; }
+    .wait-tag { display: inline-block; margin-left: 8px; padding: 1px 7px; border: 1px solid var(--plate-line); border-radius: 999px; color: var(--ink-dim); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; vertical-align: 1px; }
     /* the countdown beside Next: gold while the music plays on, green the moment to press */
     /* the timer for a long pause: large, right above the Next button it is about */
-    #key-note { position: fixed; right: 16px; bottom: calc(var(--footer-h) + var(--deck-h, 0px) + 24px); z-index: 59; max-width: 360px; padding: 8px 14px; border-radius: 10px; background: #2a1f12; border: 1px solid #8a6a2e; color: #f0d9a8; font-size: 13px; line-height: 1.35; }
-    #key-note[hidden] { display: none; }
-    .wait-timer { display: none; position: fixed; right: 24px; bottom: 92px; z-index: 60; min-width: 320px; max-width: 92vw; text-align: center; padding: 14px 28px 16px; border-radius: 14px; background: #15130c; border: 1px solid var(--gold); color: var(--gold); box-shadow: 0 22px 60px -14px rgba(0,0,0,0.85); pointer-events: none; }
+    /* the keyboard is in another program: said in the footer where the eye already is, in place of the next line */
+    #key-note { display: none; font-size: 14px; line-height: 1.35; color: var(--warn); white-space: normal; }
+    body.keyaway #key-note { display: block; }
+    body.keyaway #position-now, body.keyaway #position-next { display: none; }
+    .wait-timer { display: none; position: fixed; right: 16px; bottom: calc(var(--footer-h) + var(--deck-h, 0px) + 24px); z-index: 60; min-width: 320px; max-width: 92vw; text-align: center; padding: 14px 28px 16px; border-radius: 14px; background: var(--panel-2); border: 1px solid var(--plate-line); color: var(--ink); box-shadow: 0 22px 60px -14px rgba(0,0,0,0.85); pointer-events: none; }
     .wait-timer.hold, .wait-timer.go { display: block; }
-    .wait-timer .wt-k { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+    .wait-timer .wt-k { font-size: 12px; color: var(--ink-dim); font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
     .wait-timer .wt-n { font-size: 52px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; margin-top: 2px; }
     .wait-timer .wt-n.txt { font-size: 26px; line-height: 1.5; }
-    .wait-timer .wt-bar { height: 2px; border-radius: 2px; background: rgba(240,213,133,0.25); margin-top: 9px; overflow: hidden; }
-    .wait-timer .wt-bar i { display: block; height: 100%; background: var(--gold); transform-origin: left center; }
+    .wait-timer .wt-bar { height: 2px; border-radius: 2px; background: var(--line); margin-top: 9px; overflow: hidden; }
+    .wait-timer .wt-bar i { display: block; height: 100%; background: var(--ink-dim); transform-origin: left center; }
     .wait-timer.go { background: #2e7d4f; border-color: #2e7d4f; color: #fff; }
-    #btn-next.holding { opacity: 0.4; }
+    .wait-timer.go .wt-k { color: #fff; }
+    /* while the timer runs Next stays at full strength: the timer box says why to wait, and Next still works */
 
     /* ── main / slide grid ──────────────────── */
-    #main { flex: 1; overflow-y: auto; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; }
+    #main { flex: 1; overflow-y: auto; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; scroll-padding-bottom: calc(24px + var(--deck-h, 0px)); }
     .song-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .main-song-title {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
       text-transform: uppercase; color: var(--ink-faint);
     }
-    /* the congregation sings to the YouTube audio, so the video has to be one
-       click away from the slides - never a hunt in another tab mid-service */
-    .yt-link {
-      font-size: 12px; font-weight: 500; text-decoration: none;
-      color: var(--ink-dim); background: var(--panel); border: 1px solid var(--line);
-      padding: 4px 10px; border-radius: 5px; white-space: nowrap;
-    }
-    .yt-link:hover { color: var(--ink); border-color: var(--ink-faint); }
-    .yt-link.missing { display: none; }
+    .no-rec { font-size: 13px; color: var(--ink-faint); }
+    .no-rec[hidden] { display: none; }
     .play-btn {
-      font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
-      color: var(--ink); background: var(--plate); border: 1px solid rgba(240,213,133,0.55);
-      padding: 6px 14px; border-radius: 8px; white-space: nowrap;
+      font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+      color: var(--ink); background: var(--plate); border: 1px solid var(--plate-line);
+      min-height: 40px; padding: 0 16px; border-radius: 8px; white-space: nowrap;
     }
     .play-btn:hover:not(:disabled) { background: var(--panel-3); }
-    .play-btn.playing { background: transparent; color: var(--gold); }
+    .play-btn.playing { background: transparent; color: var(--ink); }
     .play-btn:disabled { opacity: 0.35; cursor: default; }
 
     /* ── audio deck: the two YouTube players live here; one is always fading ── */
@@ -227,33 +236,37 @@
     #deck .vids { position: relative; width: 220px; height: 124px; border-radius: 5px; overflow: hidden; background: #000; }
     #deck .vids iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     #deck .vids iframe.back { opacity: 0; pointer-events: none; }
-    #deck .now { font-size: 11.5px; color: var(--ink-dim); margin-top: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #deck .now { font-size: 13px; color: var(--ink-dim); margin-top: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #deck .now.problem { white-space: normal; color: var(--ink); line-height: 1.4; }
     #deck .now b { color: var(--ink); font-weight: 500; }
-    #deck .now span { display: block; margin-top: 3px; color: var(--gold); }
+    #deck .now span { display: block; margin-top: 3px; color: var(--ink-dim); white-space: normal; }
     #deck .row { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
-    #deck .row button { font: inherit; font-size: 11.5px; padding: 4px 8px; border-radius: 4px; cursor: pointer; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); }
+    #deck .row button { font: inherit; font-size: 13px; min-height: 44px; padding: 0 10px; border-radius: 6px; cursor: pointer; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); }
     #deck .row button:hover { border-color: var(--ink-faint); }
-    #deck .row button.gold { background: var(--plate); color: var(--ink); border-color: rgba(240,213,133,0.55); font-weight: 600; flex: 1; }
+    #deck .row button.gold { background: var(--plate); color: var(--ink); border-color: var(--plate-line); font-weight: 600; flex: 1; }
     #deck .row button:disabled { opacity: 0.35; cursor: default; }
-    #deck input[type=range] { flex: 1; accent-color: var(--gold); }
+    #deck input[type=range] { flex: 1; accent-color: var(--ink-dim); }
     #deck .bar { height: 3px; background: var(--line); border-radius: 2px; margin-top: 6px; overflow: hidden; cursor: pointer; padding: 5px 0; background-clip: content-box; box-sizing: content-box; }  /* a fat hit area, a thin line */
-    #deck .bar i { display: block; height: 100%; width: 0; background: var(--gold); }
+    #deck .bar i { display: block; height: 100%; width: 0; background: var(--ink-dim); }
+    #deck .yt { display: inline-block; margin-top: 6px; font-size: 12.5px; color: var(--ink-dim); }
+    #deck .yt:hover { color: var(--ink); }
+    #deck .yt[hidden], body.remote #deck .yt { display: none; }
     #deck .fading { color: var(--warn); }
     /* Hide tucks the music box into one slim line: the song name and Show (Quaid 2026-12-20, above all for the phone).
        The music keeps playing; the players only move out of sight, never stop. */
     #deck .deck-top { display: flex; justify-content: flex-end; margin: -2px 0 4px; }
-    #deck .deck-top button, #deck-mini button { font: inherit; font-size: 11.5px; padding: 3px 10px; border-radius: 4px; cursor: pointer; background: var(--panel-2); color: var(--ink-dim); border: 1px solid var(--line); }
+    #deck .deck-top button, #deck-mini button { font: inherit; font-size: 13px; min-height: 36px; padding: 0 14px; border-radius: 6px; cursor: pointer; background: var(--panel-2); color: var(--ink-dim); border: 1px solid var(--line); }
     #deck-mini { display: none; align-items: center; gap: 10px; }
-    #deck-mini span { flex: 1; min-width: 0; font-size: 12.5px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #deck-mini span { flex: 1; min-width: 0; font-size: 13px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     body.deck-mini #deck-mini { display: flex; }
     body.deck-mini #deck > :not(#deck-mini):not(.vids) { display: none !important; }
     body.deck-mini #deck .vids { position: fixed; left: -9999px; top: 0; }
     body.remote #deck .deck-top { margin: 0; order: 9; }
-    body.remote #deck .deck-top button, body.remote #deck-mini button { min-height: 40px; padding: 0 16px; font-size: 13.5px; }
+    body.remote #deck .deck-top button, body.remote #deck-mini button { min-height: 54px; padding: 0 20px; font-size: 15px; border-radius: 10px; }
     body.remote #deck-mini span { font-size: 14px; }
     body.deck-mini.remote #deck.on { display: block; }
-    #deck .time { font-size: 11px; color: var(--ink-faint); font-variant-numeric: tabular-nums; margin-top: 5px; min-height: 13px; }
-    #slide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 10px; }
+    #deck .time { font-size: 12px; color: var(--ink-faint); font-variant-numeric: tabular-nums; margin-top: 5px; min-height: 13px; }
+    #slide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
 
     .slide-thumb {
       background: var(--panel); border: 1px solid var(--line-soft);
@@ -262,18 +275,18 @@
       display: flex; flex-direction: column; gap: 7px;
     }
     .slide-thumb:hover { border-color: var(--ink-faint); background: var(--panel-2); }
-    .slide-thumb.active { border-color: var(--gold); }
-    .slide-thumb.active .thumb-label { padding-right: 46px; }      /* room for the Live badge */
+    .slide-thumb.active { border-color: var(--gold); }   /* a thin marker on the card that is live */
+    .slide-thumb.active .thumb-label { padding-right: 70px; }      /* room for the Live badge */
     .thumb-label {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--gold);
+      font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--ink-faint);
     }
-    .thumb-lines { font-size: 12px; line-height: 1.5; color: var(--ink-dim); }
+    .thumb-lines { font-size: 15px; line-height: 1.5; color: var(--ink-dim); }
     .thumb-lines .tl { display: block; }
     .thumb-lines .tl-pic { display: block; width: 100%; max-height: 130px; object-fit: contain; background: #000; border-radius: 4px; margin-bottom: 6px; }
     .live-badge {
       position: absolute; top: 10px; right: 10px;
-      font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
       color: var(--live);
     }
     .live-badge::before { content: '● '; }
@@ -290,36 +303,61 @@
     }
     .nav-btn {
       background: var(--panel-2); border: 1px solid var(--line);
-      color: var(--ink); font: inherit; font-size: 13px; font-weight: 600;
-      padding: 9px 18px; border-radius: 6px; cursor: pointer; white-space: nowrap;
+      color: var(--ink); font: inherit; font-size: 15px; font-weight: 600;
+      min-height: 54px; padding: 0 22px; border-radius: 10px; cursor: pointer; white-space: nowrap;
     }
+    .nav-btn[aria-disabled="true"] { color: var(--ink-faint); cursor: default; }
+    .nav-btn[aria-disabled="true"]:hover { border-color: var(--line); background: var(--panel-2); }
     .nav-btn:hover { border-color: var(--ink-faint); background: var(--panel-3); }
-    .nav-btn.primary { background: var(--plate); border-color: var(--plate-line); color: #fff; font-size: 15px; padding: 0 34px; min-height: 46px; border-radius: 10px; }
+    .nav-btn.primary { background: var(--plate); border-color: var(--plate-line); color: #fff; font-size: 17px; padding: 0 34px; min-height: 54px; border-radius: 10px; }
+    .nav-btn.primary[aria-disabled="true"] { color: var(--ink-dim); font-size: 15px; }
+    .nav-btn.primary[aria-disabled="true"]:hover { background: var(--plate); border-color: var(--plate-line); }
     .nav-btn.primary:hover { background: var(--panel-3); border-color: var(--plate-line); }
     .nav-btn.primary:active { background: #2c2c30; }
-    #position-info { flex: 1; min-width: 0; text-align: left; font-size: 13px; color: var(--ink-faint); pointer-events: none; }
+    #position-info { flex: 1; min-width: 0; text-align: left; font-size: 14px; color: var(--ink-faint); pointer-events: none; }
     #position-song { font-weight: 600; color: var(--ink-dim); }
     /* what the next press puts on the TV, so nobody has to guess */
-    #position-next { display: block; margin-top: 3px; font-size: 12.5px; color: var(--ink-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #position-next { display: block; margin-top: 3px; font-size: 14px; color: var(--ink-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     #position-next b { font-weight: 600; color: var(--ink-faint); letter-spacing: 0.04em; margin-right: 6px; }
     /* Blank is on (the TV shows the logo, not the words): said plainly where the eye already is, never only a red button */
     body.blanked #position-now, body.blanked #position-next { display: none; }
+    #position-blank, #position-slogo, #position-wait { display: none; font-size: 14px; line-height: 1.35; white-space: normal; }
+    #position-blank { color: var(--live); font-weight: 600; }
+    body.blanked #position-blank { display: block; }
+    #position-slogo { color: var(--ink-dim); }
+    body.slogo #position-slogo { display: block; }
+    /* a remote that has not heard where the service is yet, or is catching up after the phone slept */
+    #position-wait { color: var(--ink); }
+    body.waiting #position-wait { display: block; }
+    body.waiting #position-now, body.waiting #position-next, body.waiting #position-blank { display: none; }
+    body.syncing #footer button { opacity: 0.45; pointer-events: none; }
+    /* the phone's one line above the footer: what Next puts up, or that the words are off the TV */
+    #phone-line { display: none; }
+    #btn-slogo2 { display: none; }
     body.blanked .slide-thumb.active { border-color: var(--live); }
     body.blanked .live-badge { color: var(--ink-faint); }
+    .live-badge.here { color: var(--warn); }
+    .live-badge.here::before { content: ''; }
+    body.remote:not(.heard) .plate.go::before { opacity: 0.35; }
     .blank-btn {
-      background: transparent; border: 1px solid var(--line);
-      color: var(--ink-faint); font: inherit; font-size: 12px; font-weight: 600;
-      padding: 9px 14px; border-radius: 6px; cursor: pointer; white-space: nowrap;
+      background: transparent; border: 1px solid var(--plate-line);
+      color: var(--ink-dim); font: inherit; font-size: 14px; font-weight: 600;
+      min-height: 54px; padding: 0 16px; border-radius: 10px; cursor: pointer; white-space: nowrap;
     }
-    .blank-btn:hover { border-color: var(--ink-faint); color: var(--ink-dim); }
+    .blank-btn:hover { border-color: var(--ink-faint); color: var(--ink); }
     .blank-btn.blanked { border-color: var(--live); color: var(--live); }
+
+    /* one focus ring for the keyboard everywhere */
+    :focus { outline: none; }
+    :focus-visible { outline: 2px solid var(--ink-dim); outline-offset: 2px; }
+    .song-item:focus-visible, .slide-thumb:focus-visible { outline-offset: -2px; }
 
     ::-webkit-scrollbar { width: 7px; }
     ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
 
     /* ── a remote (phone or iPad): the TV lives on the computer, so nothing that opens or watches it ── */
     body.remote .kbd-hint, body.remote #header a[href="worship-display.html"], body.remote #header a[target="lbc-stream"],
-    body.remote #disp-pill, body.remote #phone-btn, body.remote #start { display: none !important; }
+    body.remote #disp-pill, body.remote #stream-pill, body.remote #phone-btn, body.remote #start { display: none !important; }
     body.remote.start #layout { top: var(--header-h); }
     /* the audio deck never sits on top of the last slide. On the laptop it floats at the right and the
        grid gets room under it; on a remote or a phone it is a strip above the footer that takes its own
@@ -329,30 +367,33 @@
     body.remote #deck.on { display: flex; align-items: center; gap: 12px; }
     body.remote #deck .now, body.remote #deck .row { margin: 0; }
     body.remote #deck .now { flex: 1; }
-    body.remote #deck .row button { padding: 9px 14px; font-size: 13px; }
+    body.remote #deck .row button { min-height: 54px; padding: 0 16px; font-size: 15px; border-radius: 10px; }
     body.remote #deck .row button.gold { flex: none; }
     body.remote #layout { bottom: calc(var(--footer-h) + var(--deck-h, 0px)); }
     body.remote #main { padding-bottom: 20px; }
+    /* on a remote the song on screen is named plainly, not as a small label */
+    body.remote .main-song-title { font-size: 17px; font-weight: 600; color: var(--ink); text-transform: none; letter-spacing: 0; }
+    body.remote .play-btn { min-height: 54px; padding: 0 20px; font-size: 16px; border-radius: 10px; }
+    /* on any remote the camera button lives under the slides, so the footer keeps to Previous, Next and Blank */
+    body.remote #footer #btn-slogo { display: none; }
+    body.remote #btn-slogo2 { display: block; width: 100%; min-height: 54px; flex: none; margin-top: 4px; font-size: 15px; color: var(--ink); background: var(--panel-2); }
+    body.remote .blank-btn { color: var(--ink); background: var(--panel-2); font-size: 15px; }
+    body.remote .blank-btn.blanked { color: var(--live); border-color: var(--live); }
 
     /* ── a tablet or any finger-driven screen wider than a phone ── */
     @media (pointer: coarse) and (min-width: 761px) {
       :root { --footer-h: 74px; --sidebar-w: 230px; }
       .kbd-hint { display: none; }
       .song-item { padding: 12px 14px 12px 16px; }
-      .song-name { font-size: 14px; }
       #slide-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
       .slide-thumb { padding: 15px 16px; min-height: 124px; gap: 8px; }
-      .thumb-lines { font-size: 14px; line-height: 1.5; }
-      .thumb-label { font-size: 10.5px; }
-      .nav-btn { padding: 0 28px; min-height: 54px; font-size: 16px; border-radius: 10px; }
-      .nav-btn.primary { min-height: 54px; font-size: 17px; }
-      .blank-btn { padding: 0 18px; min-height: 54px; font-size: 14px; border-radius: 10px; }
+      .nav-btn { padding: 0 28px; font-size: 16px; }
       #deck .row button { padding: 0 12px; min-height: 50px; font-size: 13.5px; }
     }
 
     /* ── mobile ─────────────────────────────── */
     @media (max-width: 760px) {
-      :root { --header-h: 50px; --footer-h: 72px; }
+      :root { --header-h: 50px; --footer-h: 108px; }
       .kbd-hint { display: none; }
 
       /* header: brand + the two things a phone needs. On a phone the TV is
@@ -361,12 +402,15 @@
       .wordmark::after { content: 'Control'; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-dim); }
       .wordmark { font-size: 0 !important; font-family: var(--font); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1; }
       #header a.display-link[href="worship.html"] { padding: 7px 9px; font-size: 12px; flex-shrink: 0; }
-      #header a[href="worship-display.html"], #header a[target="lbc-stream"], #disp-pill, #phone-btn { display: none; }
+      #header a[href="worship-display.html"], #header a[target="lbc-stream"], #disp-pill, #stream-pill, #phone-btn { display: none !important; }
+      body.phone-main .wordmark { display: none; }
+      #main-pill { margin: 0 0 0 auto; white-space: normal; line-height: 1.25; text-align: right; }
+      #main-pill .dot { display: none; }
       body.start #start { display: none; }   /* a phone never opens the TV */
       body.start #layout { top: var(--header-h); }
-      body.remote #remote-pill { flex-shrink: 0; margin: 0 0 0 auto; }
+      body.remote #remote-pill { flex-shrink: 1; min-width: 0; margin: 0 0 0 auto; overflow: hidden; text-overflow: ellipsis; }
+      #main-pill { flex-shrink: 1; min-width: 0; font-size: 13px; }
       body.remote .wordmark { display: none; }     /* on the phone remote it squeezed down to a stray "CO" */
-      body:not(.remote) #phone-btn { display: inline-block; padding: 7px 9px; font-size: 12px; flex-shrink: 0; }
       #phone-panel { right: 10px; left: 10px; width: auto; }
 
       #layout { flex-direction: column; }
@@ -378,10 +422,13 @@
       .song-item.active { border-color: var(--gold); }
       .song-name { -webkit-line-clamp: 1; font-size: 13px; }
       .song-count::before { content: '· '; }
+      body.remote .song-count { display: none; }
+      .main-song-title { font-size: 17px; font-weight: 600; color: var(--ink); text-transform: none; letter-spacing: 0; }
+      .play-btn { min-height: 54px; padding: 0 20px; font-size: 16px; border-radius: 10px; }
+      #deck .deck-top button, #deck-mini button { min-height: 54px; padding: 0 20px; font-size: 15px; border-radius: 10px; }
 
       #main { padding: 12px 12px 16px !important; }
       .song-bar { gap: 8px; }
-      .yt-link { display: none; }
       #slide-grid { grid-template-columns: 1fr; gap: 8px; }
       .slide-thumb { padding: 12px 14px; }
 
@@ -390,15 +437,22 @@
       body.remote #deck.on { display: block; }
       #layout { bottom: calc(var(--footer-h) + var(--deck-h, 0px)); }
       #deck .vids { display: none; }
-      #deck .row button { padding: 0 10px; min-height: 50px; font-size: 13.5px; flex: 1; }
+      #deck .row button { padding: 0 10px; min-height: 54px; font-size: 15px; flex: 1; border-radius: 10px; }
       #deck .row button.gold { flex: 1.6; }
 
-      /* footer: three big targets */
-      #footer { padding: 0 10px; gap: 8px; }
+      /* footer: one line saying what Next puts up, then three big targets. Cover the camera moves under the slides. */
+      #footer { padding: 8px 10px; gap: 8px; row-gap: 8px; flex-wrap: wrap; align-content: center; }
+      #phone-line { display: block; order: -1; flex: 0 0 100%; font-size: 15px; line-height: 1.4; color: var(--ink-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      #phone-line b { font-weight: 600; color: var(--ink-faint); margin-right: 6px; }
+      body.blanked #phone-line { color: var(--live); font-weight: 600; white-space: normal; }
+      body.waiting #phone-line { color: var(--ink); }
       .nav-btn { flex: 1; padding: 0; min-height: 54px; font-size: 16px; border-radius: 10px; }
-      .nav-btn.primary { flex: 1.5; padding: 0; min-height: 54px; font-size: 17px; }
-      .blank-btn { padding: 0 8px; min-height: 54px; font-size: 13px; border-radius: 10px; white-space: normal; line-height: 1.15; max-width: 74px; }
+      .nav-btn.primary { flex: 1.8; padding: 0; min-height: 54px; font-size: 17px; }
+      .blank-btn { padding: 0 8px; min-height: 54px; font-size: 15px; border-radius: 10px; white-space: normal; line-height: 1.15; max-width: 100px; color: var(--ink); border-color: var(--plate-line); background: var(--panel-2); }
       #footer .nav-btn { font-size: 15px; }
+      #footer #btn-slogo { display: none; }
+      #btn-slogo2 { display: block; width: 100%; max-width: none; flex: none; margin-top: 4px; }
+      .blank-btn.blanked { color: var(--live); border-color: var(--live); }
       .slide-thumb { min-height: 54px !important; }
       .thumb-lines { font-size: 15px; }
       #position-info { display: none; }
@@ -413,16 +467,22 @@
     <a class="lbc-back bar" href="worship.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>Home</a>
     <span class="wordmark">Worship Control</span>
     <span class="header-spacer"></span>
-    <span class="remote-pill" id="remote-pill" style="display:none"><span class="dot"></span>Phone remote</span>
-    <button class="display-link" id="phone-btn" style="font-weight:500;color:var(--ink-dim)">Phone remote</button>
-    <span class="disp-pill off" id="disp-pill" title="Is the congregation screen open?"><span class="dot"></span><span id="disp-pill-text">Display not open</span></span>
-    <span class="kbd-hint"><span class="kbd">&larr;</span><span class="kbd">&rarr;</span> move &nbsp;<span class="kbd">B</span> blank &nbsp;<span class="kbd">F</span> fade out &nbsp;<span class="kbd">N</span> fade to next</span>
+    <span class="remote-pill" id="remote-pill" role="status" style="display:none"><span class="dot"></span><span id="remote-pill-text">Remote</span></span>
+    <span class="remote-pill" id="main-pill" style="display:none"><span class="dot" style="background:#7bb37e"></span>This phone is running the service<button class="display-link" id="main-stop" type="button" style="margin-left:8px;padding:6px 12px">Stop</button></span>
+    <button class="display-link" id="phone-btn" type="button" style="font-weight:500;color:var(--ink-dim)">Phone remote</button>
+    <span class="disp-pill off" id="disp-pill" role="status" title="Shows whether the TV window is open"><span class="dot"></span><span id="disp-pill-text">TV not open</span></span>
+    <span class="disp-pill off" id="stream-pill" role="status" title="Shows whether the stream window is open"><span class="dot"></span><span id="stream-pill-text">Stream window not open</span></span>
+    <span class="kbd-hint"><span class="kbd">&larr;</span><span class="kbd">&rarr;</span> move &nbsp;<span class="kbd">B</span> blank &nbsp;<span class="kbd">P</span> pause &nbsp;<span class="kbd">F</span> fade out &nbsp;<span class="kbd">N</span> fade into next</span>
     <a href="worship-display.html" target="lbc-display" class="display-link" title="The TV window" onclick="openTV(); return false;">Open the TV &nearr;</a>
     <a href="worship-stream.html?bg=green" target="lbc-stream" class="display-link" title="The window OBS captures for the stream: words and countdown on green"
        onclick="openStream(); return false;">Open the stream window &nearr;</a>
   </div>
 
-  <!-- before the service: two buttons, each opens a window; click the window once and it fills its screen -->
+  <!-- a remote that cannot hear the laptop, or has no internet -->
+  <div id="remote-line" role="status"></div>
+  <!-- the TV window closed after the service started -->
+  <div id="tv-lost" role="alert"><span>The TV window closed.</span><button type="button" onclick="openTV()">Open the TV</button></div>
+  <!-- before the service: the windows to open, each a button; click the window once and it fills its screen -->
   <div id="start">
     <div class="st-title">Before the service</div>
     <div class="st-row">
@@ -431,7 +491,7 @@
       <button class="st-btn plate" id="st-mic" style="display:none" onclick="if (window.SermonRec) SermonRec.allow()"><span class="n">3</span><span><b>Allow the sermon recorder</b><small>Chrome asks once to use the microphone. Click Allow. The sermon then records by itself while it is on the screen.</small></span><span class="ok"></span></button>
     </div>
     <div class="st-foot"><span>Then press <b>Next</b> when the service starts. <b>B</b> blanks the TV.</span><button class="st-skip" id="st-skip">Hide this</button></div>
-    <div class="st-min"><span>The two buttons that open the TV and the stream window are hidden.</span><button id="st-show">Show again</button></div>
+    <div class="st-min"><span>The steps for the TV, the stream window and the sermon recorder are hidden.</span><button id="st-show">Show again</button></div>
   </div>
 
   <div id="layout">
@@ -444,20 +504,23 @@
       <div id="stale-note" hidden></div>
       <div class="song-bar">
         <div class="main-song-title" id="main-song-title"></div>
-        <button class="play-btn" id="play-btn" disabled>&#9654;&nbsp; Play</button>
-        <a class="yt-link missing" id="yt-link" target="_blank" rel="noopener" style="font-size:11px;padding:3px 8px">open on YouTube &nearr;</a>
+        <button class="play-btn" id="play-btn" type="button" hidden>&#9654;&nbsp; Play</button>
+        <span class="no-rec" id="no-rec" hidden>This song has no recording. The band or the iPad plays it.</span>
       </div>
       <div id="slide-grid"></div>
+      <button class="blank-btn" id="btn-slogo2" type="button" aria-pressed="false">Cover the camera</button>
     </main>
   </div>
 
-  <div id="phone-panel">
+  <div id="phone-panel" role="dialog" aria-label="Run the slides from a phone">
     <b>Run the slides from a phone</b><br>
-    Point the phone's camera at this code. It connects by itself.
+    Point the phone's camera at this code and it connects by itself.
     <div class="qr" id="phone-qr"></div>
-    Or open <span class="url">worship.legacybiblechurch.com/remote</span> on the phone and tap <b>Connect</b>. The code is already filled in:
+    <div class="qr-miss" id="phone-qr-miss">Type the code on the phone.</div>
+    Or open <span class="url">worship.legacybiblechurch.com<wbr>/remote</span> on the phone and tap <b>Connect</b>. The code is filled in already.
     <div class="code" id="phone-code"></div>
-    The phone then moves the slides on this computer's Display, and its Play / Fade buttons drive the audio playing here. Leave this window open.
+    The phone then moves the words on the TV and plays the music from this laptop. Leave this window open.
+    <button class="close" id="phone-close" type="button">Close</button>
   </div>
 
   <div id="deck">
@@ -468,33 +531,38 @@
     <div class="now" id="deck-now"></div>
     <div class="time" id="deck-time"></div>
     <div class="row">
-      <button id="deck-pause" title="P">Pause</button>
-      <input type="range" id="deck-vol" min="0" max="100" value="100" title="Volume">
+      <button id="deck-pause" type="button" title="P">Pause</button>
+      <input type="range" id="deck-vol" min="0" max="100" value="100" title="Music volume" aria-label="Music volume">
     </div>
     <div class="row">
-      <button id="deck-fade" title="F. End the song, silence after">Fade out</button>
-      <button id="deck-next" title="N. Fade into the next song" class="gold">Fade into next &rarr;</button>
+      <button id="deck-fade" type="button" title="F. End the song, silence after">Fade out</button>
+      <button id="deck-next" type="button" title="N. Fade into the next song" class="gold">Fade into next &rarr;</button>
     </div>
+    <a class="yt" id="deck-yt" target="_blank" rel="noopener" hidden>Watch on YouTube &nearr;</a>
   </div>
 
   <div id="footer">
-    <div id="position-info">
+    <div id="phone-line" aria-live="polite"></div>
+    <div id="position-info" aria-live="polite">
       <span id="position-now"><span id="position-song"></span><span id="position-slide"></span></span>
       <span id="position-next"></span>
+      <span id="position-wait"></span>
+      <span id="position-blank">The words are off the TV. Press Show the words or B to put them back.</span>
+      <span id="position-slogo">The stream shows the logo instead of the camera.</span>
+      <span id="key-note">Another program has the keyboard. Click anywhere on this page so the arrow keys work here.</span>
     </div>
     <div class="wait-timer" id="wait-timer" aria-live="off"></div>
-    <button class="nav-btn" id="btn-prev">&larr; Previous</button>
-    <button class="nav-btn primary plate go" id="btn-next">Next &rarr;</button>
-    <div id="key-note" hidden>The keyboard is in another window. Click here before using the arrow keys.</div>
-    <button class="blank-btn" id="btn-blank">Blank</button>
-    <button class="blank-btn" id="btn-slogo" title="Covers the camera on the livestream with the logo. The TV is not changed.">Stream logo</button>
+    <button class="nav-btn" id="btn-prev" type="button">&larr; Previous</button>
+    <button class="nav-btn primary plate go" id="btn-next" type="button">Next &rarr;</button>
+    <button class="blank-btn" id="btn-blank" type="button" aria-pressed="false">Blank</button>
+    <button class="blank-btn" id="btn-slogo" type="button" aria-pressed="false" title="Covers the camera on the livestream with the logo. The TV is not changed.">Cover the camera</button>
   </div>
 
   <script src="js/songs-data.js"></script>
   <script src="js/worship-songs.js"></script>
   <script src="js/worship-service.js"></script>
   <script src="js/sheet.js?v=48"></script>
-  <script src="js/sermon-recorder.js?v=5"></script>
+  <script src="js/sermon-recorder.js?v=6"></script>
   <script>
 
     // `songs` is every item of the service in order - songs, readings, the
@@ -514,7 +582,10 @@
       var state = { songIndex: songIdx, slideIndex: slideIdx, blank: isBlank, streamLogo: streamLogo };
       localStorage.setItem('lbc-worship-state', JSON.stringify(state));
       channel.postMessage(state);
-      if (!applyingRemote) Net.send({ type: 'state', songIndex: songIdx, slideIndex: slideIdx, blank: isBlank, streamLogo: streamLogo });
+      // a remote never sends where the service is on its own: only a press does (see press()). A phone checking
+      // whether the laptop is already running the service sends nothing until it knows (Net.holding).
+      if (!applyingRemote && Net.isRemote && syncText) { syncText = ''; paintLines(); }   // a press: this remote now says where it is
+      if (!applyingRemote && !Net.holding) Net.send({ type: 'state', songIndex: songIdx, slideIndex: slideIdx, blank: isBlank, streamLogo: streamLogo });
     }
 
     // the TV and the stream window each open as their own window and say hello every
@@ -522,6 +593,15 @@
     function openTV() { window.open('worship-display.html', 'lbc-display', 'popup,width=1280,height=720'); }
     function openStream() { window.open('worship-stream.html?bg=green', 'lbc-stream', 'popup,width=1920,height=1080'); }
     var displaySeen = 0, streamSeen = 0, startHidden = false;
+    // Once Next has been pressed the service has started: the start strip never comes back. If the TV window closes
+    // after that a slim red line says so instead (2026-12-26).
+    var serviceStarted = false;
+    try { serviceStarted = sessionStorage.getItem('lbc-service-started') === '1'; } catch (e) {}
+    function markStarted() {
+      if (serviceStarted) return;
+      serviceStarted = true;
+      try { sessionStorage.setItem('lbc-service-started', '1'); } catch (e) {}
+    }
     if (/Win/.test(navigator.platform)) document.querySelector('#st-stream small').textContent = 'A green Chrome window pops up. Press F11 so it fills the screen, then open OBS. OBS watches it. Click back on this page before the service so the arrow keys work here.';
     try { startHidden = sessionStorage.getItem('lbc-start-hidden') === '1'; } catch (e) {}
     channel.onmessage = function (e) {
@@ -538,8 +618,11 @@
       var on = Date.now() - displaySeen < 6000, st = Date.now() - streamSeen < 6000;
       document.getElementById('disp-pill').className = 'disp-pill ' + (on ? 'on' : 'off');
       document.getElementById('disp-pill-text').textContent = on ? 'TV connected' : 'TV not open';
+      document.getElementById('stream-pill').className = 'disp-pill ' + (st ? 'on' : 'off');
+      document.getElementById('stream-pill-text').textContent = st ? 'Stream window open' : 'Stream window not open';
       document.getElementById('st-tv').classList.toggle('done', on);
-      document.getElementById('st-stream').classList.toggle('done', st);
+      // once the service has started the stream step counts as done, so the gold line never sits on it all service
+      document.getElementById('st-stream').classList.toggle('done', st || serviceStarted);
       // once a window is up its button only needs to be a way back to it
       var tvA = document.querySelector('#header a[target="lbc-display"]'), stA = document.querySelector('#header a[target="lbc-stream"]');
       if (tvA) tvA.innerHTML = on ? 'TV &nearr;' : 'Open the TV &nearr;';
@@ -547,16 +630,21 @@
       // the sermon recorder asks for the mic here, before the service, so Chrome's question never lands mid-sermon
       var micOk = true;
       try {
-        var hasSermon = songs.some(function (x) { return x && x.type === 'sermon'; }) && !(typeof Net !== 'undefined' && Net && Net.isRemote) && !!window.SermonRec;
+        var hasSermon = songs.some(function (x) { return x && x.type === 'sermon'; }) && !(typeof Net !== 'undefined' && Net && (Net.isRemote || Net.phoneMain)) && !!window.SermonRec;
         var mb = document.getElementById('st-mic');
         mb.style.display = hasSermon ? '' : 'none';
         micOk = !hasSermon || SermonRec.startDone(songs);
         mb.classList.toggle('done', micOk);
       } catch (e) { micOk = true; }
-      paintStart(on && st && micOk);
+      paintStart(on && st && micOk, on);
     }, 1000);
-    function paintStart(allOpen) {
-      document.body.classList.toggle('start', !allOpen);
+    var tvOpen = false;
+    function paintStart(allOpen, tv) {
+      if (tv !== undefined) tvOpen = tv;
+      if (allOpen === undefined) allOpen = !document.body.classList.contains('start');
+      var phoneSize = window.matchMedia && matchMedia('(max-width: 760px)').matches;
+      document.body.classList.toggle('start', !allOpen && !serviceStarted);
+      document.body.classList.toggle('tvlost', serviceStarted && !tvOpen && !Net.isRemote && !phoneSize);
       document.getElementById('start').classList.toggle('min', startHidden);
       fitStart();
       try { paintLine(); } catch (e) {}
@@ -572,21 +660,28 @@
           return false;
         });
       }
-      cur = cur || document.getElementById('btn-next');
+      // on the last slide of the service there is nothing left to press: no line at all
+      if (!cur && !atEnd()) cur = document.getElementById('btn-next');
       document.querySelectorAll('.plate.go').forEach(function (x) { if (x !== cur) x.classList.remove('go'); });
-      cur.classList.add('go');
+      if (cur) cur.classList.add('go');
     }
+    function atEnd() {
+      if (!songs.length) return false;
+      return songIdx === songs.length - 1 && slideIdx >= songs[songIdx].slides.length - 1;
+    }
+    function atStart() { return !songs.length || (songIdx === 0 && slideIdx === 0); }
     // the strip's text wraps on narrower screens: the page below starts wherever it ends
     function fitStart() { document.documentElement.style.setProperty('--start-h', document.getElementById('start').offsetHeight + 'px'); }
     window.addEventListener('resize', fitStart);
 
+    // goTo only moves the slides. The music changes only when Next steps into the next song while music plays
+    // (next() below), or when someone presses Play or Switch to this. Previous, a click in the list and a click
+    // on a card never touch the music (2026-12-26: Previous from a title slide used to switch the song).
     function goTo(si, li) {
       if (!songs.length) return;
       if (si < 0 || si >= songs.length) return;
       if (li < 0 || li >= songs[si].slides.length) return;
-      var songChanged = si !== songIdx;
       songIdx = si; slideIdx = li; render(); broadcast();
-      if (songChanged && Deck.isPlaying()) Deck.playSong(si);
     }
     // a click in the list or on a card goes straight there (the Go back button was removed 2026-12-20, Quaid hated it)
     function jump(si, li) {
@@ -596,11 +691,39 @@
     function paintBlank() {
       var b = document.getElementById('btn-blank');
       b.classList.toggle('blanked', isBlank);
-      b.textContent = isBlank ? 'Show' : 'Blank';
+      b.textContent = isBlank ? 'Show the words' : 'Blank';
+      b.setAttribute('aria-pressed', isBlank ? 'true' : 'false');
       document.body.classList.toggle('blanked', isBlank);
-      var lb = document.querySelector('#slide-grid .live-badge'); if (lb) lb.textContent = isBlank ? 'Blank' : 'Live';
-      var sl = document.getElementById('btn-slogo');
-      if (sl) { sl.classList.toggle('blanked', streamLogo); sl.textContent = streamLogo ? 'Show camera' : 'Stream logo'; }
+      document.body.classList.toggle('slogo', streamLogo);
+      paintBadge();
+      ['btn-slogo', 'btn-slogo2'].forEach(function (id) {
+        var sl = document.getElementById(id); if (!sl) return;
+        sl.classList.toggle('blanked', streamLogo);
+        sl.textContent = streamLogo ? 'Show the camera' : 'Cover the camera';
+        sl.setAttribute('aria-pressed', streamLogo ? 'true' : 'false');
+      });
+      paintLines();
+    }
+    // the live card's badge: Live, Blank, or on a remote that cannot hear the laptop, Here only
+    function paintBadge() {
+      var lb = document.querySelector('#slide-grid .live-badge'); if (!lb) return;
+      var here = Net.isRemote && !heardLaptop;
+      lb.textContent = isBlank ? 'Blank' : here ? 'Here only' : 'Live';
+      lb.classList.toggle('here', here && !isBlank);
+      lb.title = here ? 'This phone has not heard the laptop. The TV may not be showing this.' : '';
+    }
+    // the footer's lines: what Next puts on the TV, or that the words are off the TV, or that a remote is catching up
+    var syncText = '';
+    function paintLines() {
+      var wait = document.getElementById('position-wait'); if (wait) wait.textContent = syncText;
+      document.body.classList.toggle('waiting', !!syncText);
+      var pl = document.getElementById('phone-line'); if (!pl) return;
+      if (syncText) { pl._t = ''; pl.textContent = syncText; return; }
+      if (isBlank) { pl._t = ''; pl.textContent = 'The words are off the TV. Tap Show the words to bring them back.'; return; }
+      if (!songs.length) { pl._t = ''; pl.textContent = ''; return; }
+      var t = atEnd() ? 'This is the last slide.' : nextUp();
+      if (pl._t === t && pl.firstChild) return;
+      pl._t = t; pl.innerHTML = atEnd() ? '' : '<b>Next</b>'; pl.appendChild(document.createTextNode(t));
     }
     function toggleStreamLogo() { streamLogo = !streamLogo; paintBlank(); broadcast(); }
     // what the next press of Next puts on the TV
@@ -624,9 +747,15 @@
 
     function next() {
       if (!songs.length) return;
+      markStarted();
       var s = songs[songIdx];
       if (slideIdx < s.slides.length - 1) goTo(songIdx, slideIdx + 1);
-      else if (songIdx < songs.length - 1) goTo(songIdx + 1, 0);
+      else if (songIdx < songs.length - 1) {
+        goTo(songIdx + 1, 0);
+        // Next out of the last slide of a song into the next song while the music plays: the music follows
+        var n = songs[songIdx];
+        if (s.type === 'song' && n && n.type === 'song' && n.youtube && Deck.isPlaying()) Deck.playSong(songIdx);
+      }
     }
     function prev() {
       if (!songs.length) return;
@@ -642,7 +771,7 @@
     // the sermon item records the pastor's mic (js/sermon-recorder.js). Only the computer running the service records,
     // never a phone remote. A failure there only ever shows a note.
     function followSermon(item) {
-      try { if (window.SermonRec && !(typeof Net !== 'undefined' && Net && Net.isRemote)) SermonRec.follow(item); } catch (e) {}
+      try { if (window.SermonRec && !(typeof Net !== 'undefined' && Net && (Net.isRemote || Net.phoneMain))) SermonRec.follow(item); } catch (e) {}
     }
     function esc(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
     function s_type(s) { return s && s.type !== 'song' ? ((LBCSheet.TYPE_NAMES || {})[s.type] || s.type) : ''; }
@@ -651,13 +780,18 @@
       if (!songs.length) {
         document.getElementById('song-list').innerHTML = '';
         document.getElementById('main-song-title').textContent = '';
-        document.getElementById('yt-link').className = 'yt-link missing';
-        document.getElementById('slide-grid').innerHTML =
-          '<div class="empty-service">Nothing is ready for Sunday yet.<br>' +
-          '<a href="worship-studio.html" target="_blank" rel="noopener">Open Worship Studio</a> to add the songs, then come back here.</div>';
+        document.getElementById('play-btn').hidden = true;
+        document.getElementById('no-rec').hidden = true;
+        document.getElementById('slide-grid').innerHTML = Net.isRemote
+          ? '<div class="empty-service">Nothing is ready for Sunday yet. The songs are added on the laptop.</div>'
+          : '<div class="empty-service">Nothing is ready for Sunday yet.<br>' +
+            '<a href="worship-studio.html" target="_blank" rel="noopener">Open Worship Studio</a> to add the songs, then come back here.<br>' +
+            'The TV shows the church logo until then.</div>';
         document.getElementById('position-song').textContent = '';
         document.getElementById('position-slide').textContent = '';
         document.getElementById('position-next').textContent = '';
+        paintEnds();
+        paintLines();
         followSermon(null);
         return;
       }
@@ -665,20 +799,19 @@
       followSermon(song);
       var TN = LBCSheet.TYPE_NAMES || {};
       document.getElementById('song-list').innerHTML = songs.map(function (s, i) {
-        return '<div class="song-item' + (i === songIdx ? ' active' : '') + (s.ready ? '' : ' pending') + '" onclick="jump(' + i + ',0)">' +
-          '<span class="song-num">' + (i + 1) + '</span>' +
-          '<span class="song-name">' + (s.type !== 'song' ? '<span class="ty">' + esc(TN[s.type] || s.type) + '</span> ' : '') + esc(s.title) + (s.ready ? '' : ' <span class="pend-tag">not ready</span>') + '</span>' +
-          '<span class="song-count">' + s.slides.length + '</span></div>';
+        var n = s.slides.length + (s.slides.length === 1 ? ' slide' : ' slides');
+        return '<div class="song-item' + (i === songIdx ? ' active' : '') + (s.ready ? '' : ' pending') + '" role="button" tabindex="0"' + (i === songIdx ? ' aria-current="true"' : '') + ' data-jump="' + i + ',0" onclick="jump(' + i + ',0)">' +
+          '<span class="song-num" aria-hidden="true">' + (i + 1) + '</span>' +
+          '<span class="song-name">' + (s.type !== 'song' ? '<span class="ty">' + esc(TN[s.type] || s.type) + '</span> ' : '') + esc(s.title) + (s.ready ? '' : ' <span class="pend-tag" title="The words for this item were not finished in the Studio. It still runs.">not ready</span>') + '</span>' +
+          '<span class="song-count" title="' + n + '" aria-label="' + n + '">' + s.slides.length + '</span></div>';
       }).join('');
 
       document.getElementById('main-song-title').textContent = (s_type(song) ? s_type(song) + ' · ' : '') + song.title;
 
-      var yt = document.getElementById('yt-link');
-      yt.href = song.youtube || '#';
-      yt.className = 'yt-link' + (song.youtube ? '' : ' missing');
       var pb = document.getElementById('play-btn');
-      pb.style.display = song.type === 'song' ? '' : 'none';   // only a song has something to play
-      pb.disabled = !song.youtube;
+      // only a song has something to play. A song with no recording says so instead of showing a Play that does nothing.
+      pb.hidden = !(song.type === 'song' && song.youtube);
+      document.getElementById('no-rec').hidden = !(song.type === 'song' && !song.youtube);
       pb.onclick = function () { Deck.playSong(songIdx); };   // paintButton refines this once the deck knows its state
       Deck.paintButton();
 
@@ -691,7 +824,7 @@
         var preview = slide.lines.map(function (l) { return '<span class="tl">' + (slide.rich ? LBCSheet.markup(l) : esc(l)) + '</span>'; }).join('');
         if (slide.pic) preview += '<img class="tl-pic" src="' + esc(slide.pic) + '" alt="">';
         if (slide.cue) preview += '<span class="tl cue">' + esc(slide.cue) + '</span>';
-        return '<div class="slide-thumb' + (isActive ? ' active' : '') + '" onclick="jump(' + songIdx + ',' + i + ')">' +
+        return '<div class="slide-thumb' + (isActive ? ' active' : '') + '" role="button" tabindex="0"' + (isActive ? ' aria-current="true"' : '') + ' data-jump="' + songIdx + ',' + i + '" onclick="jump(' + songIdx + ',' + i + ')">' +
           (isActive ? '<div class="live-badge">' + (isBlank ? 'Blank' : 'Live') + '</div>' : '') +
           '<div class="thumb-label">' + esc(thumbLabel(slide, i)) + (slide.wait ? '<span class="wait-tag">Break' + (slide.waitFrom != null && slide.waitUntil ? ' · ' + Math.round(slide.waitUntil - slide.waitFrom) + 's' : '') + '</span>' : '') + (slide.kicker && slide.kicker !== slide.label ? '<span class="kick"> · ' + esc(slide.kicker) + '</span>' : '') + '</div>' +
           '<div class="thumb-lines">' + preview + '</div></div>';
@@ -701,22 +834,43 @@
       document.getElementById('position-slide').textContent = 'slide ' + (slideIdx + 1) + ' of ' + song.slides.length;
       try {
         var nu = document.getElementById('position-next');
-        nu.innerHTML = '<b>Next</b>'; nu.appendChild(document.createTextNode(nextUp()));
+        if (atEnd()) nu.textContent = 'This is the last slide of the service.';
+        else { nu.innerHTML = '<b>Next</b>'; nu.appendChild(document.createTextNode(nextUp())); }
       } catch (e) {}
+      paintBadge();
+      paintEnds();
+      paintLines();
 
       setTimeout(function () {
         var a = grid.querySelector('.slide-thumb.active');
         if (a) a.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        // the phone's row of items scrolls sideways: keep the one on screen in view
+        var c = document.querySelector('#song-list .song-item.active');
+        if (c) c.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
       }, 50);
+    }
+    // The last slide of the service: Next says so and carries no gold line. The first slide: Previous goes quiet.
+    function paintEnds() {
+      var nx = document.getElementById('btn-next'), pv = document.getElementById('btn-prev'), end = atEnd(), first = atStart();
+      if (nx._end !== end) {
+        nx._end = end;
+        nx.innerHTML = end ? 'End of the service' : 'Next &rarr;';
+        if (end) nx.setAttribute('aria-disabled', 'true'); else nx.removeAttribute('aria-disabled');
+      }
+      if (first) pv.setAttribute('aria-disabled', 'true'); else pv.removeAttribute('aria-disabled');
+      try { paintLine(); } catch (e) {}
     }
 
     // Next and Previous from the keyboard or a presentation clicker (most clickers send Page Down and Page Up).
     var NEXT_KEYS = { 'ArrowRight': 1, ' ': 1, 'PageDown': 1 }, PREV_KEYS = { 'ArrowLeft': 1, 'PageUp': 1 };
-    var pressOnce = null;   // the same guard as the button: a double press moves one slide
+    // B or a full stop blanks the TV: many clickers send a full stop from their blank button
+    var BLANK_KEYS = { 'b': 1, 'B': 1, '.': 1 };
+    var pressOnce = null, prevOnce = null, blankOnce = null;   // the same guard as the buttons: a double press moves one slide
     function slideKey(key) {
+      if (document.body.classList.contains('syncing')) return true;
       if (NEXT_KEYS[key]) { pressOnce = pressOnce || once(next, 180); pressOnce(); return true; }
-      if (PREV_KEYS[key]) { prev(); return true; }
-      if (key === 'b' || key === 'B') { toggleBlank(); return true; }
+      if (PREV_KEYS[key]) { prevOnce = prevOnce || once(prev, 180); prevOnce(); return true; }
+      if (BLANK_KEYS[key]) { blankOnce = blankOnce || once(toggleBlank, 300); blankOnce(); return true; }
       return false;
     }
     // The TV and stream windows pass these keys here. Clicking the TV to fill the screen, or clicking OBS as the
@@ -733,30 +887,51 @@
       }, 0);
     });
     // When the keyboard is in another program (OBS) or window, say so beside Next, so nobody presses keys into nothing.
+    // The note sits in the footer in place of the next line (body.keyaway).
     setInterval(function () {
-      var n = document.getElementById('key-note'); if (!n) return;
       // never on the phone remote or a touch screen: there is no keyboard to lose
       var away = !document.hasFocus() && songs.length > 0 && !Net.isRemote && !(navigator.maxTouchPoints > 0);
-      if (n.hidden === !away) return;
-      n.hidden = !away;
+      if (document.body.classList.contains('keyaway') !== away) document.body.classList.toggle('keyaway', away);
     }, 500);
     document.addEventListener('keydown', function (e) {
-      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      var t = e.target;
+      // typing in a box is left alone. The volume slider is not a box: the arrow keys still move the slides there.
+      if ((t.tagName === 'INPUT' && t.type !== 'range') || t.tagName === 'TEXTAREA') return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;      // Command F is Find. It must never fade the music out.
+      if (e.key === 'Escape') { var pp = document.getElementById('phone-panel'); if (pp.classList.contains('on')) { pp.classList.remove('on'); document.getElementById('phone-btn').focus(); } return; }
+      // Enter on a focused item in the list or a slide card goes there. Space stays Next everywhere.
+      if (e.key === 'Enter' && t.getAttribute && t.getAttribute('data-jump')) {
+        e.preventDefault(); var j = t.getAttribute('data-jump').split(',');
+        jump(+j[0], +j[1]);
+        // the list and cards are drawn again: keep the keyboard on the same place
+        var again = document.querySelector('[data-jump="' + (t.classList.contains('song-item') ? songIdx + ',0' : songIdx + ',' + slideIdx) + '"]' + (t.classList.contains('song-item') ? '.song-item' : '.slide-thumb'));
+        if (again) again.focus();
+        return;
+      }
       // a key held down, or leaned on, never runs through the slides
       if (e.repeat) { if (NEXT_KEYS[e.key] || PREV_KEYS[e.key]) e.preventDefault(); return; }
       if (NEXT_KEYS[e.key] || PREV_KEYS[e.key]) { e.preventDefault(); slideKey(e.key); return; }
-      if (e.key === 'b' || e.key === 'B') toggleBlank();
+      if (BLANK_KEYS[e.key]) slideKey(e.key);
       if (e.key === 'p' || e.key === 'P') Deck.toggle();
       if (e.key === 'f' || e.key === 'F') Deck.fadeOut();
       if (e.key === 'n' || e.key === 'N') Deck.fadeNext();
     });
     // a double click by accident moves one slide, not two
     function once(fn, ms) { var last = 0; return function () { var t = Date.now(); if (t - last < ms) return; last = t; fn(); }; }
-    document.getElementById('btn-next').addEventListener('click', once(next, 180));
-    document.getElementById('btn-prev').addEventListener('click', once(prev, 180));
-    document.getElementById('btn-blank').addEventListener('click', once(toggleBlank, 300));
-    document.getElementById('btn-slogo').addEventListener('click', once(toggleStreamLogo, 300));
+    // a remote that has not yet heard where the service is sends nothing (body.syncing): a press from stale slides
+    // would move the TV backwards
+    function guard(fn) { return function () { if (document.body.classList.contains('syncing')) return; fn(); }; }
+    document.getElementById('btn-next').addEventListener('click', once(guard(function () { if (!atEnd()) next(); }), 180));
+    document.getElementById('btn-prev').addEventListener('click', once(guard(prev), 180));
+    document.getElementById('btn-blank').addEventListener('click', once(guard(toggleBlank), 300));
+    document.getElementById('btn-slogo').addEventListener('click', once(guard(toggleStreamLogo), 300));
+    document.getElementById('btn-slogo2').addEventListener('click', once(guard(toggleStreamLogo), 300));
+    // the volume slider gives the keyboard back as soon as it is let go
+    (function () {
+      var v = document.getElementById('deck-vol');
+      function give() { try { v.blur(); } catch (e) {} }
+      v.addEventListener('change', give); v.addEventListener('pointerup', give);
+    })();
 
     // ── Waits. In the Studio the person preparing Sunday marks a slide the band plays on after, with no words, and
     // can stamp the moment in the recording the singing comes back. That slide carries a WAIT tag in the list. While
@@ -801,15 +976,28 @@
     function paintWhich() {
       var head = document.getElementById('svc-head'), note = document.getElementById('stale-note'); if (!head || !note) return;
       var was = typeof window.WORSHIP_FOR === 'string' ? window.WORSHIP_FOR : '';
-      var d = new Date(), add = (7 - d.getDay()) % 7; if (d.getDay() === 0 && d.getHours() >= 16) add = 7;
-      d.setDate(d.getDate() + add);
-      var target = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-      function day(t, long) { return new Date(t + 'T12:00:00').toLocaleDateString('en-US', { month: long ? 'long' : 'short', day: 'numeric' }); }
+      // the church's clock decides which Sunday it is, not this computer's: Pacific time, like the sermon recorder
+      var P = churchNow(), d = new Date(Date.UTC(P.y, P.m - 1, P.d, 12)), add = (7 - P.dow) % 7;
+      if (P.dow === 0 && P.h >= 16) add = 7;
+      d.setUTCDate(d.getUTCDate() + add);
+      var target = d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2);
+      function day(t, long) { return new Date(t + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: long ? 'long' : 'short', day: 'numeric' }); }
       if (!was) { head.textContent = "Today's service"; note.hidden = true; return; }
       head.textContent = 'Sunday ' + day(was, false);
       if (was >= target) { note.hidden = true; return; }
       note.hidden = false;
-      note.innerHTML = 'This is the service from Sunday ' + day(was, true) + '. Sunday ' + day(target, true) + ' has not been set yet.<a href="worship-studio.html">Set it in Worship Studio &rarr;</a>';
+      note.textContent = 'This is the service from Sunday ' + day(was, true) + '. Sunday ' + day(target, true) + ' has not been set yet.';
+      // a remote cannot set Sunday, so it gets no link. On the laptop the Studio opens in its own tab so the music
+      // and the sermon recording here are never cut off.
+      if (!Net.isRemote) note.insertAdjacentHTML('beforeend', '<a href="worship-studio.html" target="_blank" rel="noopener">Set it in Worship Studio &rarr;</a>');
+    }
+    // year, month, day, weekday (0 is Sunday) and hour at the church in Pacific time
+    function churchNow() {
+      try {
+        var f = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', year: 'numeric', month: 'numeric', day: 'numeric', weekday: 'short', hour: 'numeric', hourCycle: 'h23' });
+        var o = {}; f.formatToParts(new Date()).forEach(function (p) { o[p.type] = p.value; });
+        return { y: +o.year, m: +o.month, d: +o.day, h: +o.hour % 24, dow: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(o.weekday) };
+      } catch (e) { var n = new Date(); return { y: n.getFullYear(), m: n.getMonth() + 1, d: n.getDate(), h: n.getHours(), dow: n.getDay() }; }
     }
     function init(items) {
       try { paintWhich(); } catch (e) {}
@@ -827,16 +1015,18 @@
       if (songIdx >= songs.length) songIdx = 0;
       if (slideIdx >= (songs[songIdx] ? songs[songIdx].slides.length : 1)) slideIdx = 0;
       render();
-      if (songs.length) broadcast();
-      if (Net.isRemote) Net.last(function (d) { goTo(Math.min(d.songIndex || 0, songs.length - 1), d.slideIndex || 0); });
+      // Only the computer running the service says where it is. A remote that loads (or an iPhone that reloads the
+      // page after the lock screen) used to send the slide it last saw and pull the TV backwards (2026-12-26).
+      if (songs.length && !Net.isRemote) broadcast();
+      if (Net.isRemote) Remote.catchUp(!heardState);
     }
 
     LBCSheet.loadService(init);
     // a save in the Studio lands here at once (js/sheet.js "live data"). Same place in the service, new words.
     if (LBCSheet.watchService) LBCSheet.watchService(function (items) {
       init(items);
-      var n = document.getElementById('live-note');
-      if (!n) { n = document.createElement('div'); n.id = 'live-note'; n.style.cssText = 'position:fixed;left:16px;bottom:74px;z-index:60;background:#1b1b1e;border:1px solid #2a2a2e;color:#7bb37e;font:600 12.5px Inter,-apple-system,sans-serif;padding:8px 14px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.5);transition:opacity .4s;pointer-events:none'; document.body.appendChild(n); }
+      var n = document.getElementById('toast-live');
+      if (!n) { n = document.createElement('div'); n.id = 'toast-live'; n.style.cssText = 'position:fixed;left:16px;bottom:calc(var(--footer-h) + var(--deck-h, 0px) + 8px);z-index:60;background:#1b1b1e;border:1px solid #2a2a2e;color:#7bb37e;font:600 12.5px Inter,-apple-system,sans-serif;padding:8px 14px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.5);transition:opacity .4s;pointer-events:none'; document.body.appendChild(n); }
       n.textContent = 'Updated from the Studio'; n.style.opacity = '1';
       clearTimeout(n._t); n._t = setTimeout(function () { n.style.opacity = '0'; }, 4000);
     }, { poll: true });
@@ -854,8 +1044,12 @@
       var phone = navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) < 700;
       var tablet = navigator.maxTouchPoints > 1 && (/iPad|MacIntel/.test(navigator.platform) || /Android/.test(navigator.userAgent));
       phone = phone || tablet;
-      var mainHere = false; try { mainHere = localStorage.getItem('lbc-main-device') === '1'; } catch (e) {}
-      if (qs.get('main') === '1') { mainHere = true; try { localStorage.setItem('lbc-main-device', '1'); } catch (e) {} }
+      // "Use this phone anyway" lasts for this tab only (sessionStorage). It used to be kept for good in
+      // localStorage, so a phone used once without the laptop could later become a second main computer.
+      var MAIN_KEY = 'lbc-main-device-v2', mainHere = false;
+      try { localStorage.removeItem('lbc-main-device'); } catch (e) {}
+      try { mainHere = sessionStorage.getItem(MAIN_KEY) === '1'; } catch (e) {}
+      if (qs.get('main') === '1') { mainHere = true; try { sessionStorage.setItem(MAIN_KEY, '1'); } catch (e) {} }
       if (!isRemote && phone && !mainHere) { location.replace('remote.html?from=control'); }
       var code = (qs.get('remote') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
       // one fixed code for the church (js/sheet.js): the phone remote and the livestream
@@ -868,54 +1062,68 @@
       function send(obj) { r.send(obj); }
       function listen(fn) { r.listen(fn); }
       function last(fn) { r.last(fn, '12h'); }
-      return { code: code, send: send, listen: listen, last: last, isRemote: isRemote };
+      function online() { try { return r.online(); } catch (e) { return true; } }
+      var phoneMain = !isRemote && phone && mainHere;
+      return { code: code, send: send, listen: listen, last: last, online: online, isRemote: isRemote,
+               phoneMain: phoneMain, holding: phoneMain, mainKey: MAIN_KEY };
     })();
     if (Net.isRemote) {
       document.body.classList.add('remote');
       document.getElementById('remote-pill').style.display = '';
-      setTimeout(function () { Net.send({ type: 'hello' }); paintRemotePill(); }, 800);
-      setTimeout(function () { if (!heardLaptop) Net.send({ type: 'hello' }); }, 6000);
       document.getElementById('disp-pill').style.display = 'none';
+      document.getElementById('stream-pill').style.display = 'none';
       document.getElementById('phone-btn').style.display = 'none';
     }
+    if (Net.isRemote) document.getElementById('position-blank').textContent = 'The words are off the TV. Tap Show the words to bring them back.';
     document.getElementById('phone-code').textContent = Net.code;
-    // the QR code carries the full connect link, so a phone joins with one scan
-    (function drawQr() {
+    // the QR code carries the full connect link, so a phone joins with one scan. With no internet the
+    // QR library never arrives: after ten tries the box goes and the panel says to type the code.
+    (function drawQr(tries) {
       var box = document.getElementById('phone-qr');
-      if (typeof qrcode !== 'function') { setTimeout(drawQr, 300); return; }
+      tries = tries || 0;
+      if (typeof qrcode !== 'function') {
+        if (tries < 10) { setTimeout(function () { drawQr(tries + 1); }, 300); return; }
+        box.style.display = 'none'; document.getElementById('phone-qr-miss').style.display = 'block'; return;
+      }
       try {
         var q = qrcode(0, 'M');
         q.addData('https://worship.legacybiblechurch.com/worship-control.html?remote=' + Net.code);
         q.make();
         box.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
-      } catch (e) { box.style.display = 'none'; }
+      } catch (e) { box.style.display = 'none'; document.getElementById('phone-qr-miss').style.display = 'block'; }
     })();
+    function closePhonePanel() { document.getElementById('phone-panel').classList.remove('on'); }
     document.getElementById('phone-btn').onclick = function () { document.getElementById('phone-panel').classList.toggle('on'); };
+    document.getElementById('phone-close').onclick = function () { closePhonePanel(); document.getElementById('phone-btn').focus(); };
     document.addEventListener('click', function (e) {
       var p = document.getElementById('phone-panel');
       if (p.classList.contains('on') && !p.contains(e.target) && e.target.id !== 'phone-btn') p.classList.remove('on');
     });
 
-    var applyingRemote = false, heardLaptop = false;
-    function paintRemotePill() {
-      if (!Net.isRemote) return;
-      var p = document.getElementById('remote-pill');
-      p.innerHTML = '<span class="dot"></span>' + (heardLaptop ? 'Phone remote · connected to the computer' : 'Phone remote · waiting for the computer… check the code');
-      p.style.color = heardLaptop ? '' : 'var(--bad, #d98a7a)';
+    var applyingRemote = false, heardLaptop = false, heardState = false;
+    // where the service is, as the relay said: set it here and pass it to a Display in this browser, never back
+    // to the relay
+    function applyState(d) {
+      if (!songs.length || !d || d.songIndex == null) return;
+      applyingRemote = true;
+      songIdx = Math.max(0, Math.min(+d.songIndex || 0, songs.length - 1));
+      slideIdx = Math.max(0, Math.min(+d.slideIndex || 0, songs[songIdx].slides.length - 1));
+      isBlank = !!d.blank; streamLogo = !!d.streamLogo;
+      paintBlank();
+      render();
+      var st = { songIndex: songIdx, slideIndex: slideIdx, blank: isBlank, streamLogo: streamLogo };
+      try { localStorage.setItem('lbc-worship-state', JSON.stringify(st)); } catch (e) {}
+      channel.postMessage(st);
+      applyingRemote = false;
     }
     Net.listen(function (d) {
-      if (Net.isRemote && (d.type === 'state' || d.type === 'here')) { heardLaptop = true; paintRemotePill(); }
       if (d.type === 'hello' && !Net.isRemote) { Net.send({ type: 'here' }); broadcast(); return; }
+      // a remote checking the laptop is still there: one short answer, nothing more (the relay servers ration messages)
+      if (d.type === 'ping' && !Net.isRemote && !Net.holding) { Net.send({ type: 'here' }); return; }
       if (d.type === 'state' && d.songIndex != null) {
-        if (!songs.length) return;
-        applyingRemote = true;
-        songIdx = Math.min(d.songIndex, songs.length - 1); slideIdx = d.slideIndex || 0; isBlank = !!d.blank; streamLogo = !!d.streamLogo;
-        paintBlank();
-        render();
-        // pass it on to a Display in THIS browser, without echoing back to the relay
-        var st = { songIndex: songIdx, slideIndex: slideIdx, blank: isBlank, streamLogo: streamLogo };
-        localStorage.setItem('lbc-worship-state', JSON.stringify(st)); channel.postMessage(st);
-        applyingRemote = false;
+        if (Net.isRemote) Remote.gotState();
+        else markStarted();     // a remote pressed something: the service is under way
+        applyState(d);
       } else if (d.type === 'cmd' && !Net.isRemote) {
         if (d.action === 'play') Deck.playSong(d.song != null ? d.song : songIdx);
         if (d.action === 'toggle') Deck.toggle();
@@ -923,6 +1131,123 @@
         if (d.action === 'fadeNext') Deck.fadeNext();
       }
     });
+
+    // ── A remote: hearing the laptop, catching up after the phone slept, and saying plainly when it cannot ──
+    var Remote = (function () {
+      var on = Net.isRemote, lastHeard = 0, helloAt = 0, checked = false, stateAt = 0, lockTimer = null, offSince = 0, offline = false;
+      var word = /iPad/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /MacIntel/.test(navigator.platform)) ? 'iPad' : 'phone';
+      var why = new URLSearchParams(location.search).get('why') === 'laptop', whyUntil = why ? Date.now() + 12000 : 0;
+      function paint() {
+        if (!on) return;
+        var pill = document.getElementById('remote-pill'), txt = document.getElementById('remote-pill-text');
+        var t = heardLaptop ? 'Remote · Connected to the laptop' : checked ? 'Remote · Not connected' : 'Remote · Connecting';
+        if (txt.textContent !== t) txt.textContent = t;
+        pill.classList.toggle('on', heardLaptop);
+        document.body.classList.toggle('heard', heardLaptop);
+        var line = '', info = false;
+        if (offline) line = 'No internet on this ' + word + '. Check the Wi-Fi.';
+        else if (checked && !heardLaptop) line = 'The laptop is not connected. Open Worship Control on the church laptop.';
+        else if (Date.now() < whyUntil) { line = 'The church laptop is already running the service. This ' + word + ' is the remote.'; info = true; }
+        var el = document.getElementById('remote-line');
+        if (el.textContent !== line) el.textContent = line;
+        el.style.background = info ? 'var(--panel-2)' : ''; el.style.borderBottomColor = info ? 'var(--line)' : '';
+        document.body.classList.toggle('lost', !!line);
+        if (line) document.documentElement.style.setProperty('--remote-line-h', el.offsetHeight + 'px');
+        paintBadge();
+      }
+      function heard() { lastHeard = Date.now(); if (!heardLaptop) { heardLaptop = true; checked = true; paint(); } }
+      // The laptop answers a hello with where the service is and what is playing, and a ping with a short "here".
+      // Ten seconds with no answer: not connected. The relay servers allow about one message every five seconds from
+      // the church's internet, so a remote only pings after thirty seconds of hearing nothing from the laptop.
+      function hello(kind) {
+        if (!on) return;
+        var at = helloAt = Date.now();
+        Net.send({ type: kind || 'hello' });
+        setTimeout(function () {
+          checked = true;
+          if (lastHeard < at && heardLaptop) heardLaptop = false;
+          paint();
+        }, 10000);
+      }
+      // The words "Finding where the service is" until the laptop says, and the buttons held for a moment, so a
+      // press is never sent from old slides. Held two seconds at most: with no laptop the remote still works.
+      function lock(text) {
+        syncText = text; document.body.classList.add('syncing'); paintLines();
+        clearTimeout(lockTimer);
+        lockTimer = setTimeout(function () { document.body.classList.remove('syncing'); paintLines(); }, 2000);
+      }
+      function unlock() { syncText = ''; clearTimeout(lockTimer); document.body.classList.remove('syncing'); paintLines(); }
+      function gotState() { heardState = true; stateAt = Date.now(); unlock(); }
+      // ask the relay for the newest place (works even when the live connection died while the phone slept)
+      function poll() {
+        var asked = Date.now();
+        Net.last(function (d) { if (stateAt > asked) return; applyState(d); heardState = true; stateAt = Date.now(); unlock(); });
+      }
+      function catchUp(first) {
+        if (!on) return;
+        if (first) lock(heardState ? 'Catching up with the laptop.' : 'Finding where the service is.');
+        poll();
+      }
+      // back from the lock screen or another app: say hello, ask where the service is, and hold the buttons a moment
+      function wake() {
+        if (!on || document.visibilityState === 'hidden') return;
+        lock('Catching up with the laptop.');
+        hello(); poll();
+        setTimeout(function () { if (Date.now() - stateAt > 1500) poll(); }, 1500);   // the laptop's answer to the hello
+        keepAwake();
+      }
+      // the phone's screen stays on while it is the remote (after the first tap, as the browser asks)
+      var wl = null;
+      function keepAwake() {
+        try { if (navigator.wakeLock && !wl && document.visibilityState === 'visible') navigator.wakeLock.request('screen').then(function (l) { wl = l; l.addEventListener('release', function () { wl = null; }); }).catch(function () {}); } catch (e) {}
+      }
+      if (on) {
+        Net.listen(function (d) { if (d && (d.type === 'here' || d.type === 'deck' || d.type === 'state')) heard(); });
+        setTimeout(function () { hello(); paint(); }, 800);
+        // thirty seconds of silence from the laptop: ping it. While it is not connected ask every twenty seconds, so a
+        // laptop that opens late is seen soon (it also says here when it opens).
+        setInterval(function () {
+          if (document.visibilityState === 'hidden' || Date.now() - helloAt < 10000) return;
+          var quiet = Date.now() - Math.max(lastHeard, helloAt);
+          if (heardLaptop ? quiet > 30000 : quiet > 20000) hello('ping');
+        }, 5000);
+        document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') wake(); });
+        window.addEventListener('pageshow', function (e) { if (e.persisted) wake(); });
+        document.addEventListener('pointerdown', keepAwake, { once: true });
+        // no internet: the browser says so, or no relay server has answered for five seconds
+        setInterval(function () {
+          var off = navigator.onLine === false || !Net.online();
+          if (off) { if (!offSince) offSince = Date.now(); } else offSince = 0;
+          var now = navigator.onLine === false || (!!offSince && Date.now() - offSince > 5000);
+          if (now !== offline) { offline = now; paint(); }
+          if (whyUntil && Date.now() > whyUntil) { whyUntil = 0; paint(); }
+        }, 1000);
+        paint();
+      }
+      return { gotState: gotState, catchUp: catchUp, paint: paint };
+    })();
+
+    // the laptop says it is here as soon as it opens, so a remote that is already waiting sees it at once
+    if (!Net.isRemote && !Net.phoneMain) setTimeout(function () { Net.send({ type: 'here' }); }, 1200);
+
+    // ── A phone running the service by itself (no laptop today) ──
+    // It first asks whether a laptop is already running the service. If one answers within three seconds this phone
+    // becomes its remote instead, so there are never two computers playing music. Until then it sends nothing.
+    if (Net.phoneMain) {
+      document.body.classList.add('phone-main');
+      document.getElementById('main-pill').style.display = '';
+      document.getElementById('main-stop').onclick = function () {
+        try { sessionStorage.removeItem(Net.mainKey); } catch (e) {}
+        location.href = 'remote.html';
+      };
+      Net.listen(function (d) {
+        if (!Net.holding || !d || d.type !== 'here') return;
+        try { sessionStorage.removeItem(Net.mainKey); } catch (e) {}
+        location.replace('worship-control.html?remote=' + encodeURIComponent(Net.code) + '&why=laptop');
+      });
+      setTimeout(function () { Net.send({ type: 'hello' }); }, 300);
+      setTimeout(function () { if (Net.holding) { Net.holding = false; Net.send({ type: 'here' }); if (songs.length) broadcast(); } }, 3300);
+    }
 
     // ── Audio deck ───────────────────────────────────────────────────────
     // Two YouTube players. Pressing Play on a song (or stepping into a new song
@@ -958,6 +1283,9 @@
       var CROSS_MS = 6000, OUT_MS = 8000, TICK = 80;   // song to song in six seconds, out to silence in eight: nothing abrupt
       var players = {}, ready = false, active = null, other = null;
       var volume = 100, fadeTimer = null, playingIdx = -1, pendingIdx = -1, startedAt = 0, lastNext = 0;
+      // problem: a sentence for the deck when the music cannot play (a recording YouTube refuses, or no YouTube at all)
+      // askedIdx: the song last asked to play, for Watch on YouTube
+      var problem = '', askedIdx = -1, slowTimer = null;
       // The After Prayer Song is not one song long. When it ends the day's other songs follow, round and round,
       // until somebody presses Fade out. `tail` is that list, `tailAt` is where it is, `leaving` means a fade out
       // is under way, so nothing new may start.
@@ -993,6 +1321,7 @@
         });
       }
       window.onYouTubeIframeAPIReady = function () {
+        clearTimeout(slowTimer); slowTimer = null;
         players.A = make('pA'); players.B = make('pB');
         active = 'A'; other = 'B';
         var check = setInterval(function () {
@@ -1014,29 +1343,45 @@
         }
         else { if (e.data === YT.PlayerState.PLAYING) tailMiss = 0; paint(); }
       }
-      // a recording that will not play must not leave the room in silence: step past it, once round at most
+      // a recording that will not play must not leave the room in silence: after the prayer, step past it, once round
+      // at most. Any other song says so plainly instead of claiming Playing forever (2026-12-26).
       function onError(e) {
-        if (e.target !== players[active] || !tailOn() || leaving) return;
-        if (++tailMiss < tail.length) tailNext();
+        if (e.target !== players[active]) return;
+        if (tailOn() && !leaving && ++tailMiss < tail.length) { tailNext(); return; }
+        clearInterval(fadeTimer); fadeTimer = null; leaving = false;
+        playingIdx = -1;
+        problem = 'This recording will not play here. Play it on the iPad or pick another video in the Studio.';
+        paint();
       }
       function isPlaying() {
         try { return ready && players[active].getPlayerState() === YT.PlayerState.PLAYING; } catch (x) { return false; }
       }
-      // `at` is only given by Go back: the recording picks up at that second instead of at its start
-      function playSong(i, at) {
+      function playSong(i) {
         var song = songs[i], v = song && vid(song.youtube);
         if (!v) return;
-        if (!ready) { pendingIdx = i; el('deck').className = 'on'; el('deck-now').textContent = 'Loading player…'; return; }
+        askedIdx = i; problem = '';
+        if (!ready) {
+          // the player has not arrived yet. It plays as soon as it does. After ten seconds with no player, say why.
+          pendingIdx = i; el('deck').className = 'on'; el('deck-now').className = 'now'; el('deck-now').textContent = 'Loading the music player.';
+          paintYt();
+          if (!slowTimer) slowTimer = setTimeout(function () {
+            slowTimer = null;
+            if (ready || pendingIdx < 0) return;
+            el('deck-now').className = 'now problem';
+            el('deck-now').textContent = 'The music player cannot reach YouTube. Check the internet or play the song on the iPad.';
+          }, 10000);
+          return;
+        }
         el('deck').className = 'on';
         if (playingIdx === i && isPlaying()) return;          // already on it
-        if (playingIdx === i && !(at > 0) && Date.now() - startedAt < 2500) return;   // a second press while the first is still loading
+        if (playingIdx === i && Date.now() - startedAt < 2500) return;   // a second press while the first is still loading
         startedAt = Date.now();
         var was = isPlaying() ? players[active] : null;
         leaving = false; tailMiss = 0; tailAt = 0; tail = song.after ? buildTail(i) : [];
         // the incoming song starts silent on the other player, then fades up
         var t = active; active = other; other = t;
         var inc = players[active];
-        inc.setVolume(0); loadAt(inc, v, at > 0 ? at : (song.after ? song.start : 0)); inc.playVideo();
+        inc.setVolume(0); loadAt(inc, v, song.after ? song.start : 0); inc.playVideo();
         layout();
         playingIdx = i; paint();
         crossfade(was, inc);
@@ -1067,18 +1412,17 @@
       }
       // fade into the NEXT song in the set (and move the slides there too)
       function fadeNext() {
-        var from = playingIdx >= 0 ? playingIdx : songIdx;
+        // the later of the song playing and the slides on screen, so N never moves the TV backwards
+        var from = Math.max(playingIdx, songIdx);
         if (from + 1 >= songs.length) return;
         if (Date.now() - lastNext < 1200) return;   // a double press must not skip a song
         lastNext = Date.now();
-        // decide BEFORE moving: goTo itself crossfades when audio is playing, and
-        // right after a swap the incoming player is still buffering (not "playing"),
-        // so asking again here would start a second, hard-cut swap
+        markStarted();
         var wasPlaying = isPlaying();
-        goTo(from + 1, 0);
+        goTo(from + 1, 0);       // goTo only moves the slides: the music is decided here, once
         // the next thing isn't a song (a reading, the sermon…): the music ends here
         if (songs[from + 1].type !== 'song') { if (wasPlaying) fadeOut(); return; }
-        if (!wasPlaying) playSong(from + 1);
+        playSong(from + 1);
       }
       function toggle() {
         if (!ready) return;
@@ -1099,17 +1443,30 @@
         }
         var now = el('deck-now');
         if (playingIdx >= 0 && songs[playingIdx]) {
+          now.className = 'now' + (fadeTimer && leaving ? ' fading' : '');
           now.innerHTML = (isPlaying() ? 'Playing ' : 'Paused ') + '<b></b>' + (tailOn() ? ' <span></span>' : '');
           now.querySelector('b').textContent = tailOn() ? tail[tailAt].title : songs[playingIdx].title;
           if (tailOn()) now.querySelector('span').textContent = 'Music keeps going. Press Fade out to end it.';
         }
-        else now.textContent = 'Nothing playing';
+        else if (problem) { now.className = 'now problem'; now.textContent = problem; }
+        else { now.className = 'now'; now.textContent = 'No music playing'; }
         el('deck-pause').textContent = isPlaying() ? 'Pause' : 'Play';
         tellPhone();
-        var nx = el('deck-next'), from = playingIdx >= 0 ? playingIdx : songIdx;
+        nextLabel(Math.max(playingIdx, songIdx));
+        paintYt();
+      }
+      // what Fade into next will do, the same words on the laptop and the remote
+      function nextLabel(from) {
+        var nx = el('deck-next'); if (!nx) return;
         nx.disabled = from + 1 >= songs.length;
         var after = songs[from + 1];
-        nx.innerHTML = nx.disabled ? 'Last item' : (after && after.type !== 'song' ? 'Fade out, then next &rarr;' : 'Fade into next &rarr;');
+        nx.innerHTML = nx.disabled ? 'No next song' : (after && after.type !== 'song' ? 'Fade out, then next &rarr;' : 'Fade into next &rarr;');
+      }
+      // Watch on YouTube, tucked in the deck: the song playing, or the one that would not play
+      function paintYt() {
+        var a = el('deck-yt'); if (!a) return;
+        var i = playingIdx >= 0 ? playingIdx : askedIdx, u = songs[i] && songs[i].youtube;
+        if (u) { if (a.getAttribute('href') !== u) a.href = u; a.hidden = false; } else a.hidden = true;
       }
       setInterval(function () {
         var tt = el('deck-time');
@@ -1159,7 +1516,7 @@
         el('deck-pause').textContent = heard.playing ? 'Pause' : 'Play';
         var now = el('deck-now');
         if (heard.idx >= 0) { now.innerHTML = (heard.playing ? 'Playing ' : 'Paused ') + '<b></b>'; now.querySelector('b').textContent = heard.title; el('deck').className = 'on'; }
-        else now.textContent = 'Nothing playing';
+        else now.textContent = 'No music playing';
         var pb = el('play-btn');
         if (pb) {
           var here = heard.idx === songIdx && heard.playing, pausedHere = heard.idx === songIdx && !heard.playing;
@@ -1167,7 +1524,7 @@
           pb.innerHTML = here ? '&#9646;&#9646;&nbsp; Pause' : pausedHere ? '&#9654;&nbsp; Resume' : (heard.idx >= 0 && heard.playing ? '&#9654;&nbsp; Switch to this' : '&#9654;&nbsp; Play');
           pb.onclick = (here || pausedHere) ? function () { api.toggle(); } : function () { api.playSong(songIdx); };
         }
-        var nx = el('deck-next'); if (nx) nx.disabled = songIdx + 1 >= songs.length;
+        nextLabel(Math.max(heard.idx, songIdx));
       }
       if (Net.isRemote) {
         Net.listen(function (d) {
@@ -1207,12 +1564,23 @@
                 isPlaying: function () { return heard.playing; },
                 paintButton: paintPhone };
       } else {
-        api = { playSong: function (i) { playSong(i); }, resumeAt: function (i, at) { playSong(i, at); }, fadeOut: fadeOut, fadeNext: fadeNext, toggle: toggle, isPlaying: isPlaying, paintButton: paint,
+        api = { playSong: function (i) { playSong(i); }, fadeOut: fadeOut, fadeNext: fadeNext, toggle: toggle, isPlaying: isPlaying, paintButton: paint,
                 // where the recording is right now, for the countdown before a music-only stretch
                 clock: function () { try { return ready && playingIdx >= 0 && !tailOn() ? { idx: playingIdx, t: players[active].getCurrentTime() || 0 } : null; } catch (x) { return null; } } };
       }
       return api;
     })();
+
+    // Leaving this page by mistake (Home, a link, closing the tab) stops the music and cuts the sermon recording
+    // short. While either is going Chrome asks first. A remote has nothing to lose, so it never asks.
+    window.addEventListener('beforeunload', function (e) {
+      if (Net.isRemote) return;
+      var busy = false;
+      try { busy = Deck.isPlaying(); } catch (x) {}
+      try { var ph = window.SermonRec && SermonRec.state().phase; if (ph === 'recording' || ph === 'paused') busy = true; } catch (x) {}
+      if (!busy) return;
+      e.preventDefault(); e.returnValue = ''; return '';
+    });
   </script>
 </body>
 </html>
