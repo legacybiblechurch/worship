@@ -1544,11 +1544,17 @@ const LEGACY_SONGS = {
     youtube: "https://www.youtube.com/watch?v=eKQHqUo6qOw",
     lyrics: [
     { label: "", lines: ["O great God of highest heav'n", "Occupy my lowly heart", "Own it all and reign supreme", "Conquer every rebel pow'r"] },
-    { label: "", lines: ["Let no vice or sin remain", "That resists Your holy war", "You have loved and purchased me", "Make me Yours forever more"] },
-    { label: "", lines: ["I was blinded by my sin", "Had no ears to hear Your voice", "Did not know Your love within", "Had no taste for heaven's joys"] },
-    { label: "", lines: ["Then Your Spirit gave me life", "Opened up Your word to me", "Through the gospel of Your Son", "Gave me endless hope and peace", "Help me now to live a life", "That's dependent on Your grace", "Keep my heart and guard my soul", "From the evils that I face"] },
-    { label: "", lines: ["You are worthy to be praised", "With my every thought and deed", "O great God of highest heav'n", "Glorify Your Name through me"] },
-    { label: "", lines: ["You are worthy to be praised", "With my every thought and deed", "O great God of highest heav'n", "Glorify Your Name through me"] }
+    { label: "", lines: ["Let no vice or sin remain", "That resists Your holy war"] },
+    { label: "", lines: ["You have loved and purchased me", "Make me Yours forever more"] },
+    { label: "", lines: ["I was blinded by my sin", "Had no ears to hear Your voice"] },
+    { label: "", lines: ["Did not know Your love within", "Had no taste for heaven's joys"] },
+    { label: "", lines: ["Then Your Spirit gave me life", "Opened up Your word to me", "Through the gospel of Your Son", "Gave me endless hope and peace"] },
+    { label: "", lines: ["Help me now to live a life", "That's dependent on Your grace"] },
+    { label: "", lines: ["Keep my heart and guard my soul", "From the evils that I face"] },
+    { label: "", lines: ["You are worthy to be praised", "With my every thought and deed"] },
+    { label: "", lines: ["O great God of highest heav'n", "Glorify Your Name through me"] },
+    { label: "", lines: ["You are worthy to be praised", "With my every thought and deed"] },
+    { label: "", lines: ["O great God of highest heav'n", "Glorify Your Name through me"] }
   ]
   },
   "o-holy-night": {
