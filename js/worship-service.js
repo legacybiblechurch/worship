@@ -8,51 +8,57 @@
 window.WORSHIP_SERVICE = [
   {
     "type": "scripture",
-    "ref": "Deuteronomy 15:7-11",
+    "ref": "Psalm 90:10-17",
+    "who": "",
     "version": "NASB",
     "verses": [
       {
-        "n": 7,
-        "text": "“If there is a poor man with you, one of your brothers, in any of your towns in your land which the LORD your God is giving you, you shall not harden your heart, nor close your hand from your poor brother;"
-      },
-      {
-        "n": 8,
-        "text": "but you shall freely open your hand to him, and shall generously lend him sufficient for his need in whatever he lacks."
-      },
-      {
-        "n": 9,
-        "text": "Beware that there is no base thought in your heart, saying, ‘The seventh year, the year of remission, is near,’ and your eye is hostile toward your poor brother, and you give him nothing; then he may cry to the LORD against you, and it will be a sin in you."
-      },
-      {
         "n": 10,
-        "text": "You shall generously give to him, and your heart shall not be grieved when you give to him, because for this thing the LORD your God will bless you in all your work and in all your undertakings."
+        "text": "As for the days of our life, they contain seventy years, Or if due to strength, eighty years, Yet their pride is but labor and sorrow; For soon it is gone and we fly away."
       },
       {
         "n": 11,
-        "text": "For the poor will never cease to be in the land; therefore I command you, saying, ‘You shall freely open your hand to your brother, to your needy and poor in your land.’"
+        "text": "Who understands the power of Your anger And Your fury, according to the fear that is due You?"
+      },
+      {
+        "n": 12,
+        "text": "So teach us to number our days, That we may present to You a heart of wisdom."
+      },
+      {
+        "n": 13,
+        "text": "Do return, O LORD; how long will it be? And be sorry for Your servants."
+      },
+      {
+        "n": 14,
+        "text": "O satisfy us in the morning with Your lovingkindness, That we may sing for joy and be glad all our days."
+      },
+      {
+        "n": 15,
+        "text": "Make us glad according to the days You have afflicted us, And the years we have seen evil."
+      },
+      {
+        "n": 16,
+        "text": "Let Your work appear to Your servants And Your majesty to their children."
+      },
+      {
+        "n": 17,
+        "text": "Let the favor of the Lord our God be upon us; And confirm for us the work of our hands; Yes, confirm the work of our hands."
       }
-    ],
-    "who": "Dan Alley"
+    ]
   },
   {
     "type": "song",
-    "slug": "great-is-thy-faithfulness",
-    "waitsFor": "JEJrlhquUKI|18j5vqi",
+    "slug": "speak-o-lord",
+    "waitsFor": "jKtJVv5ffdw|1alhqu8",
     "waitsRead": false
   },
   {
     "type": "sermon",
-    "title": "The Indescribable Gift",
-    "passage": "2 Corinthians 9:10-16",
-    "thesis": "This morning we will see that God generously supplies the necessary resources for a life of ministry and increasing spiritual growth to those who obey Him with generosity, so that we will be thankful for Jesus.",
-    "points": [
-      "1. God’s lavish generosity multiplies righteousness and produces overflowing thanksgiving (10-12).",
-      "2. God’s surpassing grace produces His glory in generous obedience to the gospel and a personal affection (13-14).",
-      "3. God’s indescribable gift deserves intentional thanksgiving (15).",
-      "STEWARDSHIP MINISTRY REPORT"
-    ],
-    "from": "q7vs4n",
-    "who": "Todd Barnett"
+    "title": "Discpline Yourself for Godliness",
+    "passage": "1 Timothy 4:6-16",
+    "thesis": "This morning we will see that godliness requires discipline, and that the faithful shepherd must live and teach well, so that the flock will persevere in Christ.",
+    "points": [],
+    "from": "45h"
   },
   {
     "type": "words",
@@ -60,23 +66,23 @@ window.WORSHIP_SERVICE = [
   },
   {
     "type": "song",
-    "slug": "thou-who-wast-rich-beyond-all-splendor",
-    "waitsFor": "XCkjAjj8kxQ|rs3rt1",
+    "slug": "yet-not-i-but-through-christ-in-me",
+    "waitsFor": "hwc2d1Xt8gM|1jmp999",
     "waitsRead": false
   },
   {
     "type": "song",
-    "slug": "my-worth-is-not-in-what-i-own",
-    "waitsFor": "05jKxv8ApuI|1nvs5br",
+    "slug": "o-great-god",
+    "waitsFor": "eKQHqUo6qOw|u86xla",
     "waitsRead": false
   },
   {
     "type": "prayer",
-    "who": "Todd Barnett"
+    "who": "."
   },
   {
     "type": "song",
-    "slug": "my-worth-is-not-in-what-i-own",
+    "slug": "to-god-be-the-glory",
     "after": true
   }
 ];
@@ -111,4 +117,4 @@ window.WORSHIP_SAVED = {
 };
 
 // the Sunday this service was set for
-window.WORSHIP_FOR = "2026-12-20";
+window.WORSHIP_FOR = "2026-12-27";
