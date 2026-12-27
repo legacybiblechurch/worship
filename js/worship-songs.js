@@ -5,7 +5,8 @@
  */
 
 window.WORSHIP_SETLIST = [
-  'great-is-thy-faithfulness',
-  'thou-who-wast-rich-beyond-all-splendor',
-  'my-worth-is-not-in-what-i-own',
+  'speak-o-lord',
+  'yet-not-i-but-through-christ-in-me',
+  'o-great-god',
+  'to-god-be-the-glory',
 ];
