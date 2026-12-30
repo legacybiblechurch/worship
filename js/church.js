@@ -9,6 +9,7 @@
  *   pastor       who preaches when nobody else is named
  *   repo         the GitHub repository the Studio saves to (owner/name)
  *   site         where this site is served, no https:// and no slash at the end
+ *   app          the church app, no https://. The Studio reads the weekly memory passage from it
  *   timeZone     the church's clock. "Today" and "Sunday" are worked out here, not on the phone
  *   serviceTime  when the service starts, 24 hour, like 10:30
  *   bible        the translation a reading starts on when the church's key has it
@@ -21,6 +22,7 @@ window.CHURCH = {
   pastor: 'Todd Barnett',
   repo: 'legacybiblechurch/worship',
   site: 'worship.legacybiblechurch.com',
+  app: 'app.legacybiblechurch.com',
   timeZone: 'America/Los_Angeles',
   serviceTime: '10:30',
   bible: 'NASB',

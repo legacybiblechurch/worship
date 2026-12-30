@@ -327,6 +327,10 @@
     .pv-line { font-size: 14px; }
     .pv-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 5px; }
     .pv-cue { font-size: 13px; color: var(--ink-faint); font-style: italic; }
+    .mem-ref { font-size: 15px; color: var(--ink); padding: 2px 0 4px; }
+    .mem-text { white-space: pre-wrap; font-size: 14.5px; line-height: 1.55; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+    .ap.wz .mem-text.wz { width: min(540px, 100%); margin-top: 18px; text-align: left; font-size: 16px; }
+    .ap.wz .mem-wz-ref { color: var(--gold); font-weight: 600; margin-top: 6px; }
     .pv-credit { font-size: 11px; color: var(--ink-faint); margin-top: 8px; letter-spacing: 0.01em; }
     .pv-pic { display: block; width: 100%; border-radius: 6px; background: #000; margin: 4px 0 8px; }
     .fields .btn.pick { align-self: flex-start; }
@@ -740,11 +744,13 @@
     // The shape of a Sunday here: the reading, one song, the sermon, the Lord's
     // Table, two songs to close. A new item drops into its slot; videos and the
     // logo stay wherever they were put.
-    var RANK = { scripture: 0, sermon: 2, words: 3, prayer: 4.5 };
+    var RANK = { scripture: 0, memory: 0.5, sermon: 2, words: 3, prayer: 4.5 };
     // One more song may sit after the Closing Prayer: the music for the moment the prayer ends. It is marked
     // `after` so it keeps that place and is never taken for a closing song.
     var AFTER_SLOT = 'After Prayer Song', AFTER_RANK = 4.8;
     function isMedia(it) { return it.type === 'video' || it.type === 'logo' || it.type === 'picture'; }
+    // the memory passage starts right after the reading. Moved somewhere else on purpose, it stays there
+    function staysPut(it) { return isMedia(it) || it.type === 'memory'; }
     function rankOf(it) {
       if (it.type === 'song') {
         if (it.after) return AFTER_RANK;
@@ -774,10 +780,10 @@
     }
     // the order the list would have if every ranked item sat in its slot (media where it is)
     function canonical() {
-      var ranked = order.filter(function (x) { return !isMedia(x); }).map(function (x) { return { it: x, r: rankOf(x) }; });
+      var ranked = order.filter(function (x) { return !staysPut(x); }).map(function (x) { return { it: x, r: rankOf(x) }; });
       ranked.sort(function (a, b) { return a.r - b.r; });
       var q = ranked.map(function (x) { return x.it; }), out = [];
-      order.forEach(function (x) { out.push(isMedia(x) ? x : q.shift()); });
+      order.forEach(function (x) { out.push(staysPut(x) ? x : q.shift()); });
       return out;
     }
     function inPlace(it) { var c = canonical(); return c.indexOf(it) === order.indexOf(it); }
@@ -969,6 +975,7 @@
       if (it.type === 'words') { var w = saved[it.id]; return !!(w && w.lyrics && w.lyrics.length); }
       if (it.type === 'prayer') return !!(it.who && it.who.trim());
       if (it.type === 'picture') return !!(it.pics && it.pics.length);
+      if (it.type === 'memory') return S.memoryOk(it, targetSunday(new Date()));
       return true;
     }
     function itemTitle(it) {
@@ -994,7 +1001,7 @@
       rail.innerHTML = '';
       var lbl = el('div', 'rail-label', 'Set up Sunday');
       // Start over: clears this page for a new week. Shown once there is something to clear.
-      if (order.some(function (x) { return !(x.type === 'words' && x.id === 'lords-table'); })) {
+      if (hasWork()) {
         var so = el('button', 'start-over', 'Start over'); so.type = 'button'; so.onclick = startOver; lbl.appendChild(so);
       }
       lbl.appendChild(el('span', 'sub', '')); lbl.lastChild.id = 'progText';
@@ -1036,7 +1043,7 @@
           var nm = el('span', 'nm', itemTitle(it));
           if (slug && finding[slug]) nm.appendChild(el('small', '', finding[slug].phase === 'listening' ? 'listening to the recording…' : 'finding the song…'));
           else if (slug && found[slug]) nm.appendChild(el('small', '', 'pick a video'));
-          else if (!itemReady(it)) nm.appendChild(el('small', '', it.type === 'scripture' ? 'no passage yet' : it.type === 'sermon' ? 'no title yet' : it.type === 'picture' ? 'no picture yet' : 'no words yet'));
+          else if (!itemReady(it)) nm.appendChild(el('small', '', it.type === 'scripture' ? 'no passage yet' : it.type === 'memory' ? 'not for this Sunday' : it.type === 'sermon' ? 'no title yet' : it.type === 'picture' ? 'no picture yet' : 'no words yet'));
           row.appendChild(nm);
           if (slug && dirty[slug]) row.appendChild(el('span', 'unsaved', '•'));
           var ctl = el('span', 'ctl');
@@ -1098,9 +1105,14 @@
         rowFor('Closing Prayer', prayer, !!(prayer && itemReady(prayer)), !prayer ? 'Click here and type who is praying' : 'Type who is praying',
                prayer ? prayer.who : '', function () { return { type: 'prayer', who: '' }; }, 'after Closing Song 2')
       ];
+      // the weekly memory passage comes from the church app by itself. A Sunday without one is a normal Sunday
+      var memory = firstOf('memory');
+      steps.splice(1, 0, { title: MEM_STEP, kind: 'item', item: memory || null, optional: !memory, done: !!(memory && itemReady(memory)),
+        note: memory ? (memory.ref || 'Memory Passage') + (itemReady(memory) ? '' : ' · not for this Sunday') : memNote(),
+        go: function () { if (memory) select(memory.key); else { current = null; pick = null; renderRail(); renderMain(); } } });
       // a graph or a report for the TV: most Sundays have none, so the row is optional until one is added
       var picture = firstOf('picture'), picN = picture && picture.pics ? picture.pics.length : 0;
-      steps.splice(3, 0, { title: 'Extra Media', kind: 'item', item: picture || null, optional: !picture, done: !!(picture && itemReady(picture)),
+      steps.splice(4, 0, { title: 'Extra Media', kind: 'item', item: picture || null, optional: !picture, done: !!(picture && itemReady(picture)),
         note: !picture ? 'Optional. A graph or a report for the TV' : !picN ? 'Click here and choose the file' : (picture.title ? picture.title + ' · ' : '') + (picN === 1 ? '1 slide' : picN + ' slides'),
         go: function () { var it = picture || addItem({ type: 'picture', title: '', pics: [] }); select(it.key); } });
       // one closing song is a normal Sunday: an empty Closing Song 2 never holds Sunday up
@@ -1171,6 +1183,7 @@
         if (!hasSong(slug)) { delete dirty[slug]; delete finding[slug]; delete found[slug]; }
       } else {
         order = order.filter(function (x) { return x.key !== key; });
+        if (it.type === 'memory') { try { localStorage.setItem(MEM_OFF, it.id || 'x'); } catch (e) {} mem = { st: 'off' }; }
       }
       persistOrder(); persistFinding();
       if (current === key) current = order[0] ? order[0].key : null;
@@ -1717,6 +1730,7 @@
         return;
       }
       if (it.type === 'scripture') { renderReading(it); return; }
+      if (it.type === 'memory') { renderMemory(it); return; }
       if (it.type === 'sermon') { renderSermon(it); return; }
       if (it.type === 'words') { renderWords(it); return; }
       if (it.type === 'video') { renderVideo(it); return; }
@@ -2294,6 +2308,76 @@
       if (!it.ref) setTimeout(function () { ref.focus(); }, 30);
     }
 
+    // ───────────────────────────── the weekly memory passage (from the church app)
+    // The team sets it in the app, which takes the words from the NASB 1995. The Studio asks the app when it opens and
+    // when Refresh is pressed, and copies it into the order right after the reading. It counts only when the app
+    // has it for the Sunday being prepared (this_week, and its week is that Sunday). Nothing else stands in for it:
+    // no other translation and no typed words. With none set there is simply no memory slide.
+    var MEM_STEP = 'Memory Passage', MEM_OFF = 'lbc-memory-removed', mem = { st: 'idle' };
+    function memDay(t) { return new Date(t + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); }
+    function memNote() {
+      var d = memDay(targetSunday(new Date()));
+      return mem.st === 'loading' || mem.st === 'idle' ? 'Checking the app…' : mem.st === 'error' ? 'Unable to load. Try again.'
+        : mem.st === 'off' ? 'Removed from Sunday ' + d.replace(/^Sunday, /, '') : 'Optional. None is set in the app for ' + d;
+    }
+    function memFrom(it) { return 'From the app: set by the team for ' + memDay(it.week) + '.'; }
+    // API.Bible counts each fetched passage once with its FUMS pixel, as a reading does when the Studio gets it
+    function memCount(it) { (it.fums || []).forEach(function (u) { if (/^https:\/\//.test(u)) { var im = new Image(); im.src = u; } }); }
+    function memRedraw() {
+      var inp = document.getElementById('addName');
+      if (!(inp && document.activeElement === inp)) renderRail(); else paintCheck();
+      var c = curItem();
+      if (wizOn && wizAt === MEM_STEP) { var at = wizIndex(buildSteps()); if (at >= 0) { wizGo(at); return; } }
+      if (c && c.type === 'memory') renderMain();
+    }
+    function memSync(manual) {
+      var day = targetSunday(new Date());
+      if (manual) { try { localStorage.removeItem(MEM_OFF); } catch (e) {} }
+      mem = { st: 'loading' }; if (manual) memRedraw();
+      return fetch(S.MEMORY_URL, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('app'); return r.json(); }).then(function (p) {
+        var have = firstOf('memory'), off = '';
+        try { off = localStorage.getItem(MEM_OFF) || ''; } catch (e) {}
+        var ok = !!(p && p.this_week === true && p.week === day && String(p.text || '').trim() && S.memoryVersionOk(p.version));
+        if (!ok) {
+          mem = { st: 'none' };
+          if (have) {
+            order = order.filter(function (x) { return x.type !== 'memory'; });
+            if (current === have.key) current = null;
+            persistOrder();
+            toast('The memory passage for ' + memDay(day) + ' is no longer set in the app. It was removed from Sunday.', 'ok');
+          } else if (manual) toast('No memory passage is set in the app for ' + memDay(day) + '.', 'ok');
+          memRedraw(); return;
+        }
+        var next = { type: 'memory', id: String(p.id || ''), ref: String(p.reference || '').trim(), text: String(p.text).replace(/\r/g, '').trim(),
+                     week: p.week, version: String(p.version).trim(), copyright: String(p.copyright || '').trim(),
+                     fums: (Array.isArray(p.fums) ? p.fums : []).filter(function (u) { return typeof u === 'string' && /^https:\/\//.test(u); }) };
+        mem = { st: 'set' };
+        if (have) {
+          if (['id', 'ref', 'text', 'week', 'version', 'copyright'].every(function (k) { return have[k] === next[k]; })) { if (manual) toast('The memory passage is up to date.', 'ok'); }
+          else { Object.keys(next).forEach(function (k) { have[k] = next[k]; }); persistOrder(); memCount(have); toast('Memory passage updated from the app: ' + next.ref + '.', 'ok'); }
+        } else if (manual || off !== next.id) {
+          addItem(next); memCount(next); toast('Memory passage added from the app: ' + next.ref + '.', 'ok');
+        } else mem = { st: 'off' };          // removed from this Sunday by hand: it stays out until Refresh
+        memRedraw();
+      }).catch(function () { mem = { st: 'error' }; memRedraw(); if (manual) toast('Unable to load the memory passage. Try again.', 'err'); });
+    }
+    function renderMemory(it) {
+      var main = document.getElementById('main'), ok = itemReady(it);
+      main.innerHTML = head('', '<button class="btn quiet" id="memRefresh" type="button">Refresh</button>') +
+        '<div class="panes"><div class="pane"><div class="fields">' +
+          '<label>Passage</label><div class="mem-ref"></div>' +
+          '<div class="note" id="memFrom"></div>' +
+          '<label>The words</label><div class="mem-text" id="memText"></div>' +
+          '<div class="note">The words are the NASB 1995 from the app. To change the passage, change it in the app and press Refresh.</div>' +
+        '</div></div>' + previewPane() + '</div>';
+      main.querySelector('.main-title').textContent = 'Memory Passage' + (it.ref ? ' · ' + it.ref : '');
+      main.querySelector('.mem-ref').textContent = (it.ref || '') + (it.version ? ' · ' + it.version : '');
+      document.getElementById('memFrom').textContent = mem.st === 'loading' ? 'Checking the app…' : ok ? memFrom(it) : 'This passage is not for ' + memDay(targetSunday(new Date())) + '. It has no slide.';
+      document.getElementById('memText').textContent = it.text || '';
+      document.getElementById('memRefresh').onclick = function () { memSync(true); };
+      paintItemPreview(it);
+    }
+
     function renderSermon(it) {
       var main = document.getElementById('main');
       if (!Array.isArray(it.points)) it.points = [];
@@ -2712,6 +2796,8 @@
     function publish() {
       if (publishing) return;
       if (!order.length) { toast('Add at least one thing first.', 'err'); return; }
+      var stale = order.filter(function (it) { return it.type === 'memory' && !itemReady(it); });
+      if (stale.length) { order = order.filter(function (it) { return stale.indexOf(it) < 0; }); persistOrder(); renderRail(); }
       var busy = order.filter(function (it) { return it.type === 'song' && finding[it.slug]; });
       if (busy.length) { toast('Still finding “' + songOf(busy[0].slug).title + '”. Give it a minute.', 'err'); return; }
       var missing = order.filter(function (it) { return !itemReady(it); });
@@ -2909,7 +2995,7 @@
     // Each field the guide fills is remembered on the item (`gv`, what the guide put there). A later copy of the
     // guide replaces a field only while it is empty or still exactly what the earlier guide put in, so anything
     // typed here is kept.
-    function hasWork() { return order.some(function (it) { return !(it.type === 'words' && it.id === 'lords-table'); }); }
+    function hasWork() { return order.some(function (it) { return !(it.type === 'words' && it.id === 'lords-table') && it.type !== 'memory'; }); }
     function blankText(v) { return !v || !String(v).replace(/[\s._\-]/g, ''); }
     function fillFromGuide(it, field, value) {
       if (!value) return false;
@@ -2980,7 +3066,7 @@
     function applyGuide(g) {
       if (hasWork()) { mergeGuide(g); return; }
       var report = [];
-      order = []; pick = null;
+      order = order.filter(function (it) { return it.type === 'memory'; }); pick = null;      // the memory passage came from the app, not the guide: it stays
       if (g.reading) { addItem(guideStamp({ type: 'scripture', ref: g.reading, who: g.reader, version: defaultVersion(), verses: [] }, ['ref', 'who'])); report.push('the reading (' + g.reading + ')'); }
       function addSongs(names) {
         names.forEach(function (name) {
@@ -3499,6 +3585,20 @@
         return true;
       }
 
+      if (it.type === 'memory') {
+        main.innerHTML = head0 + apOpen('', 'Memory Passage') +
+          '<p class="mem-wz-ref"></p><p id="wzMemFrom"></p><div class="mem-text wz" id="wzMemText"></div>' +
+          '<div class="ap-btns"><button class="btn" id="wzSee" type="button">See the slides</button>' +
+          '<button class="btn quiet" id="wzMemRefresh" type="button">Refresh</button><button class="btn quiet" id="wzMemRm" type="button">Remove from Sunday</button></div></div>';
+        main.querySelector('.mem-wz-ref').textContent = (it.ref || '') + (it.version ? ' · ' + it.version : '');
+        document.getElementById('wzMemFrom').textContent = mem.st === 'loading' ? 'Checking the app…' : memFrom(it);
+        document.getElementById('wzMemText').textContent = it.text || '';
+        document.getElementById('wzSee').onclick = function () { wizOpenFull(it); };
+        document.getElementById('wzMemRefresh').onclick = function () { memSync(true); };
+        document.getElementById('wzMemRm').onclick = function () { remove(it.key); };
+        return true;
+      }
+
       if (it.type === 'scripture') {
         main.innerHTML = head0 + apOpen('', 'Scripture Reading') +
           '<p>The TV shows this passage while it is read aloud. Make sure the passage and the reader are correct.</p>' +
@@ -3660,7 +3760,7 @@
       var tst = document.getElementById('toast'); if (tst && /\berr\b/.test(tst.className)) tst.className = '';      // an old error does not follow to the next step
       if (!seen.begun) { seen.begun = true; keepSeen(); }
       if (st.kind === 'item' && st.item) { select(st.item.key); return; }
-      if (st.kind === 'item' && st.title !== 'Extra Media') { st.go(); return; }     // nothing there yet: its own question
+      if (st.kind === 'item' && st.title !== 'Extra Media' && st.title !== MEM_STEP) { st.go(); return; }     // nothing there yet: its own question
       current = null; pick = null; swapKey = null; renderRail(); renderMain();
     }
     function wizStepOut() {      // out of the full editor or a pause question, back to the step's plain screen. true when it did
@@ -3740,12 +3840,13 @@
       'Closing Prayer': 'Type the name of the person praying.'
     };
     WIZ_HELP['Extra Media'] = 'Most Sundays have none. If there is none press the button below.';
+    WIZ_HELP[MEM_STEP] = 'The team sets the memory passage in the church app.';
     WIZ_HELP[AFTER_SLOT] = 'This song plays the moment the prayer ends.';
     // what the step says at the top and on its button
     function wizFace(st, steps) {
       var CONT = 'Continue →';
       var f = { title: st.title, help: '', note: '', off: false,
-        next: !st.item ? CONT : 'Confirm ' + ({ song: 'song', scripture: 'reading', sermon: 'outline', words: 'passage', prayer: 'name', picture: 'media' })[st.item.type] + ' and continue →' };
+        next: !st.item ? CONT : 'Confirm ' + ({ song: 'song', scripture: 'reading', memory: 'passage', sermon: 'outline', words: 'passage', prayer: 'name', picture: 'media' })[st.item.type] + ' and continue →' };
       if (st.kind === 'connect') { f.help = 'A one-time setup on this computer. It takes about two minutes.'; f.next = 'Connect this computer'; return f; }
       if (st.kind === 'ready') {
         var open = steps.filter(function (x) { return x.kind === 'item' && !stSeen(x); });
@@ -3809,6 +3910,18 @@
         wire = function () {
           document.getElementById('wzPic').onclick = function () { var n = addItem({ type: 'picture', title: '', pics: [] }); select(n.key); };
           document.getElementById('wzNoMedia').onclick = wizNext;
+        };
+      } else if (st.kind === 'item' && !st.item && st.title === MEM_STEP) {
+        var md = memDay(targetSunday(new Date()));
+        html = '<div class="ap wz"><h2>Memory Passage</h2>' +
+          '<p id="wzMemSay"></p>' +
+          '<div class="ap-btns"><button class="btn" id="wzMemRefresh" type="button"' + (mem.st === 'loading' ? ' disabled' : '') + '>' + (mem.st === 'loading' ? 'Checking the app…' : 'Refresh') + '</button></div></div>';
+        wire = function () {
+          document.getElementById('wzMemSay').textContent = mem.st === 'error' ? 'Unable to load the memory passage from the app. Try again.'
+            : mem.st === 'off' ? 'The memory passage was removed from this Sunday. Press Refresh to bring it back.'
+            : mem.st === 'loading' || mem.st === 'idle' ? 'Checking the app for ' + md + '.'
+            : 'No memory passage is set in the app for ' + md + '. Without one there is no memory slide.';
+          document.getElementById('wzMemRefresh').onclick = function () { memSync(true); };
         };
       } else if (st.kind === 'connect') {
         html = '<div class="ap wz"><div class="ap-k">One-time setup</div><h2>Connect this computer</h2><p>Saving Sunday to the church website needs a one-time setup on this computer. It takes about two minutes.</p></div>';
@@ -3975,6 +4088,8 @@
       finding = {}; found = {}; pendingChecks = {}; dirty = {}; persistFinding(); persistOrder();
       try { localStorage.removeItem('lbc-ap-confirmed'); localStorage.removeItem('lbc-guide-printed'); } catch (e) {}
       current = null; pick = null; swapKey = null; wizReset(); renderRail(); renderMain();
+      try { localStorage.removeItem(MEM_OFF); } catch (e) {}
+      memSync(false);
       toast(msg || (wizOn ? 'A clean page.' : 'A clean page. Import the worship guide when it is in.'), 'ok', !wizOn);
     }
     document.addEventListener('visibilitychange', function () { if (!document.hidden) maybeFresh(); });
@@ -3995,6 +4110,7 @@
     renderRail(); renderMain(); paintConn();
     maybeFresh();          // Sunday is over and nothing new has been started: open on a clean page
     wizBoot();
+    memSync(false);        // this Sunday's memory passage from the church app
     if (token()) {
       checkAccess().then(function () { connected = true; paintConn(); Object.keys(finding).forEach(pollFind); recoverFound(); fetchChurchKey(); })
         .catch(function () { connected = false; paintConn(); });

@@ -287,11 +287,12 @@
   // words written once and kept (the Lord's Table…), published alongside the service
   function saved() { return global.WORSHIP_SAVED && typeof global.WORSHIP_SAVED === 'object' ? global.WORSHIP_SAVED : {}; }
 
-  var TYPE_NAMES = { song: 'Song', scripture: 'Reading', sermon: 'Sermon', words: 'Words', video: 'Video', logo: 'Logo', prayer: 'Prayer', picture: 'Picture', codes: 'TV' };
+  var TYPE_NAMES = { song: 'Song', scripture: 'Reading', sermon: 'Sermon', words: 'Words', video: 'Video', logo: 'Logo', prayer: 'Prayer', picture: 'Picture', codes: 'TV', memory: 'Memory' };
   function itemTitle(it) {
     switch (it.type) {
       case 'song': return titleOf(it.slug);
       case 'scripture': return it.ref || 'Scripture reading';
+      case 'memory': return it.ref || 'Memory Passage';
       case 'sermon': return it.title || 'Sermon';
       case 'words': var w = saved()[it.id]; return (w && w.title) || it.id || 'Words';
       case 'video': return it.title || 'Video';
@@ -338,6 +339,61 @@
     slides.unshift({ label: 'Title', title: true, kicker: 'Scripture Reading', lines: [String(it.ref || '').trim() || 'Scripture Reading'].concat(who ? [who] : []) });
     return slides;
   }
+  // ── THE WEEKLY MEMORY PASSAGE. The team sets it in the church app, which fetches the words from the NASB 1995
+  // (https://<app>/api/memory/current). The Studio copies it into the order of service as
+  //   {type:'memory', id, ref, text, week, version, copyright, fums}
+  // and nothing on Sunday fetches anything. It is only ever the NASB 1995: never another translation in its place.
+  // A passage set for a different Sunday than the service, or with no words, has no slide at all.
+  var MEMORY_URL = 'https://' + (C.app || 'app.legacybiblechurch.com') + '/api/memory/current';
+  function memoryVersionOk(v) { return /^NASB\s?1995$/i.test(String(v || '').trim()); }
+  function memoryOk(it, sunday) {
+    return !!(it && it.type === 'memory' && String(it.text || '').trim() && memoryVersionOk(it.version) && (!sunday || it.week === sunday));
+  }
+  // the words as the app gives them: no verse numbers, a new line where the Bible starts one, a blank line between
+  // chapters. They are shown like the reading (left-aligned paragraphs). A slide holds about as much as a reading
+  // slide does; a long line is split between sentences, and a new chapter starts a new slide.
+  var MEM_CAP = 230, MEM_LINES = 4;
+  function memPieces(line) {
+    if (line.length <= MEM_CAP) return [line];
+    var parts = line.match(/[^.;:?!]+[.;:?!]+[\u2019'"\u201d)]*\s*|[^.;:?!]+$/g) || [line], out = [];
+    parts.forEach(function (p) {
+      p = p.trim(); if (!p) return;
+      while (p.length > MEM_CAP) {                       // one very long sentence: at a comma, or else between words
+        var cut = p.lastIndexOf(', ', MEM_CAP); if (cut < MEM_CAP / 2) cut = p.lastIndexOf(' ', MEM_CAP); if (cut < 1) cut = MEM_CAP;
+        out.push(p.slice(0, cut + 1).trim()); p = p.slice(cut + 1).trim();
+      }
+      if (p) out.push(p);
+    });
+    return out;
+  }
+  function buildMemorySlides(it) {
+    var text = String(it.text || '').replace(/\r/g, '').trim();
+    if (!text) return [];
+    var ref = String(it.ref || '').trim(), ver = String(it.version || '').trim();
+    var kicker = (ref || 'Memory Passage') + (ver ? ' \u00b7 ' + ver : '');
+    var groups = [];
+    text.split(/\n\s*\n/).forEach(function (chapter) {
+      var cur = [], chars = 0;
+      function flush() { if (cur.length) groups.push(cur); cur = []; chars = 0; }
+      chapter.split('\n').map(function (l) { return l.replace(/\s+/g, ' ').trim(); }).filter(Boolean).forEach(function (line) {
+        memPieces(line).forEach(function (piece, k) {
+          if (cur.length && (chars + piece.length > MEM_CAP || (k === 0 && cur.length >= MEM_LINES))) flush();
+          // the rest of a split line stays one paragraph with its start when they share a slide
+          if (k > 0 && cur.length) cur[cur.length - 1] += ' ' + piece; else cur.push(piece);
+          chars += piece.length;
+        });
+      });
+      flush();
+    });
+    // a line that starts with a number would be read as a verse number on the screen: a word joiner keeps it words
+    var slides = groups.map(function (lines, i) {
+      return { label: groups.length > 1 ? 'Part ' + (i + 1) : 'Passage', kicker: kicker, prose: true,
+               lines: lines.map(function (l) { return /^\d+\s/.test(l) ? '\u2060' + l : l; }) };
+    });
+    slides.unshift({ label: 'Title', title: true, kicker: 'Memory Passage', lines: [ref || 'Memory Passage'] });
+    return slides;
+  }
+
   // sermon -> a title slide, then one slide per point, the title riding above each
   // a point may hold several lines (a heading and its verse); they stay on one slide
   function buildSermonSlides(it) {
@@ -411,6 +467,10 @@
       out.slides = buildScriptureSlides(it);
       out.ready = out.slides.length > 0;
       if (!out.ready) out.slides = [{ label: '', kicker: it.ref || '', lines: ['No passage yet. Open Studio'] }];
+    } else if (it.type === 'memory') {
+      out.slides = buildMemorySlides(it);
+      out.ready = memoryOk(it) && out.slides.length > 0;
+      if (!out.ready) out.slides = [{ label: '', lines: ['No memory passage for this Sunday'] }];
     } else if (it.type === 'sermon') {
       out.slides = buildSermonSlides(it);
       out.ready = !!(it.title && String(it.title).trim());
@@ -445,7 +505,9 @@
     return { type: 'codes', title: title, ready: true, slides: [{ label: 'QR codes', lines: [], qr: true, logo: true, cue: 'The TV shows the QR codes' }] };
   }
   function buildService() {
-    var items = service().map(buildItem);
+    // the memory passage counts only for the Sunday this service was set for. Otherwise it has no slide at all
+    var day = typeof global.WORSHIP_FOR === 'string' ? global.WORSHIP_FOR : '';
+    var items = service().filter(function (it) { return it.type !== 'memory' || memoryOk(it, day); }).map(buildItem);
     if (!items.length || !TV_CODES.length) return items;
     var last = items[items.length - 1];
     if (last.after && last.slides[0]) { last.slides[0].qr = true; last.slides[0].cue += '. The TV shows the QR codes'; }   // the After Prayer Song plays over the codes
@@ -710,6 +772,7 @@
     service: service, saved: saved, TYPE_NAMES: TYPE_NAMES, itemTitle: itemTitle,
     buildItem: buildItem, resolveWait: resolveWait, lastLine: lastLine, buildService: buildService, tvCodes: tvCodes, loadService: loadService, watchService: watchService, announceData: announceData,
     buildScriptureSlides: buildScriptureSlides, buildSermonSlides: buildSermonSlides,
+    buildMemorySlides: buildMemorySlides, memoryOk: memoryOk, memoryVersionOk: memoryVersionOk, MEMORY_URL: MEMORY_URL,
     versesToText: versesToText, textToVerses: textToVerses, fetchPassage: fetchPassage,
     parseRef: parseRef, bibleList: bibleList, fetchPassageBible: fetchPassageBible,
     buildSlides: buildSlides, splitLine: splitLine, tidyBlocks: tidyBlocks,
