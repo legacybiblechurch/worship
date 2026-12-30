@@ -70,14 +70,14 @@
     @property --gold-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
     label.it { position: relative; isolation: isolate; display: flex; gap: 14px; align-items: flex-start; min-height: 54px; padding: 15px 16px; border-bottom: 1px solid var(--line-soft); cursor: pointer; -webkit-tap-highlight-color: transparent; }
     label.it:hover { background: var(--panel-2); }
-    /* the one gold line: on the next task still open */
+    /* the one gold line: on the first task, only before anything is ticked */
     label.it::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; opacity: 0; transition: opacity 0.4s; pointer-events: none; z-index: 1;
       background: conic-gradient(from var(--gold-angle), transparent 0deg, transparent 200deg, rgba(240,213,133,0.35) 280deg, #f0d585 330deg, rgba(240,213,133,0.35) 345deg, transparent 360deg);
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
       mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
     }
-    /* the gold goes around once each time a task becomes the next one, then rests */
-    label.it.next::before { opacity: 1; animation: gold-travel 6s linear 1 forwards; }
+    /* the gold loops around the first task until something is ticked, then it is gone */
+    label.it.next::before { opacity: 1; animation: gold-travel 6s linear infinite; }
     @keyframes gold-travel { to { --gold-angle: 360deg; } }
     @media (prefers-reduced-motion: reduce) { label.it::before, label.it.next::before { animation: none; --gold-angle: 120deg; } .bar i { transition: none; } }
 
@@ -330,7 +330,7 @@
         if (c.checked) { done++; per[g][0]++; perP[p][0]++; } else if (!next) next = l;
         l.classList.remove('next');
       });
-      if (next) next.classList.add('next');
+      if (next && done === 0) next.classList.add('next'); // the gold loops only until the first task is ticked
       var left = total - done, pre = perP.pre || [0, 0];
       var level = done === total ? 'complete' : (pre[1] && pre[0] === pre[1] ? 'ready' : 'open');
       var leftText = left + (left === 1 ? ' task remaining' : ' tasks remaining');
