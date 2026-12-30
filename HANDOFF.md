@@ -82,6 +82,9 @@ The candidate card says why in plain words. Usual causes: the listener Mac is of
 ### Old pieces, kept for compatibility
 `worship-prep.html` redirects to the Studio. The Google-Sheet-driven schedule in `worship-prep.yml` is commented out; `scripts/prep/sheet.py` remains only because `run.py` reuses its `Row` type.
 
+### The livestream checklist (`worship-setup.html`, rewritten 2026-12-29)
+Quaid's wording as a professional procedure in three phases: Pre-service preparation (six groups), Start livestream, Post-service procedures. The media laptop list has 30 tasks and the Mac list 28. The status reads "N tasks remaining", then "Ready to stream" once every pre-service task is ticked (post-service is not needed for it), then "Checklist complete"; a line says it reflects ticks and checks no equipment. One travelling gold line sits on the next open task. Saved ticks keep the old keys (`lbc-setup-<date>`, `lbc-setup-away-<date>`, positions `i0`...), so never reorder tasks without moving saved ticks; `lbc-setup-computer`, `lbc-setup-progress`, `?away=1` and `?embed=1` are unchanged. The sermon recording goes to the Legacy app (Team, Sermons, Upload a sermon, Upload now and trim later), not Drive.
+
 ## STRICT RULE: CCLI line on the last slide of every song (Quaid, 2026-12-18)
 The last slide of every song, on the TV and the stream, carries "CCLI License #23579942 · CCLI Streaming License #23579928",
 whatever the occasion. The numbers are written in one place (`ccli` in `js/church.js`; `js/sheet.js` reads them and applies the line in `buildItem`) and drawn by
