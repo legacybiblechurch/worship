@@ -674,11 +674,12 @@
     // for Sunday is kept for ten minutes, so a refresh inside that minute shows it and not the copy from before.
     try { (function () { var k = JSON.parse(localStorage.getItem('lbc-studio-just-set') || 'null'); if (k && k.text && Date.now() - k.at < 600000) new Function(k.text)(); else localStorage.removeItem('lbc-studio-just-set'); })(); } catch (e) {}
   </script>
-  <script src="js/sheet.js?v=48"></script>
+  <script src="js/church.js?v=1"></script>
+  <script src="js/sheet.js?v=49"></script>
   <script>
   (function () {
     'use strict';
-    var REPO = 'legacybiblechurch/worship';
+    var REPO = LBCSheet.CHURCH.repo || '';      // written in js/church.js
     var SONGS_PATH = 'js/songs-data.js', SETLIST_PATH = 'js/worship-songs.js', SERVICE_PATH = 'js/worship-service.js', WORKFLOW = 'worship-prep.yml';
     var TOKEN_KEY = 'lbc-gh-token', FIND_KEY = 'lbc-studio-finding', ORDER_KEY = 'lbc-studio-order2';
     var S = LBCSheet;
@@ -803,7 +804,7 @@
       });
     }
     function bibleFor(abbr) { return bibles().filter(function (b) { return b.abbr === abbr; })[0] || null; }
-    function defaultVersion() { var n = bibles().filter(function (b) { return /^NASB/.test(b.abbr); })[0]; return n ? n.abbr : 'WEB'; }
+    function defaultVersion() { var want = LBCSheet.CHURCH.bible || 'NASB', n = bibles().filter(function (b) { return b.abbr.indexOf(want) === 0; })[0]; return n ? n.abbr : 'WEB'; }
     // The NASB key reaches a connected computer by itself. This browser makes a one-time lock, GitHub puts the
     // church's key inside it (the bible-key workflow), and only this browser can open it. Nothing to paste.
     var KEY_ASKED = 'lbc-bible-key-asked', keyOnItsWay = false;
@@ -2286,7 +2287,7 @@
           '<div class="fields">' +
             '<label>Title</label><input id="titleIn" placeholder="The sermon’s title">' +
             '<label>Passage</label><input id="passIn" placeholder="1 Peter 4:7-11" spellcheck="false">' +
-            '<label>Preacher</label><input id="whoIn" placeholder="Todd Barnett">' +
+            '<label>Preacher</label><input id="whoIn" placeholder="' + esc(LBCSheet.CHURCH.pastor || '') + '">' +
             '<label>So that</label><textarea id="thesisIn" rows="2" placeholder="In preparation for the soon-coming end, pray, love, and serve so that God will be glorified."></textarea>' +
           '</div>' +
           '<div class="pane-head">Points<span class="hint">CAPITAL words come out underlined</span><button class="addpt" id="addPt">+ Add a slide</button></div>' +
@@ -2410,7 +2411,7 @@
       var main = document.getElementById('main');
       main.innerHTML = head() +
         '<div class="panes"><div class="pane"><div class="fields">' +
-          '<label>Who is praying</label><input id="whoIn" placeholder="Todd Barnett">' +
+          '<label>Who is praying</label><input id="whoIn" placeholder="' + esc(LBCSheet.CHURCH.pastor || '') + '">' +
           '<div class="note">The TV shows “Closing Prayer” and the name. Comes after the last song.</div>' +
         '</div></div>' + previewPane() + '</div>';
       main.querySelector('.main-title').textContent = 'Closing Prayer';

@@ -49,6 +49,8 @@ Saving needs permission to write to the website. The Studio walks through it (cl
 
 ## How it works (for whoever maintains it)
 
+- **The church's own facts:** `js/church.js` (`window.CHURCH`, added 2026-12-29). The one place the church's name, pastor, GitHub repository, site address, time zone, service time, Bible translation, room code, CCLI numbers and TV QR codes are written. Every page loads it before `js/sheet.js`, which also hands it on as `LBCSheet.CHURCH`. Pages without sheet.js (Checklist, Rotation, the livestream checklist, Run the stream, the stream window, the Guide & Slides job) load it by itself. If a page kept in a browser's memory from before this file existed has no tag for it, or the church app loads sheet.js by itself, sheet.js fetches church.js once. Nothing private goes in it. **Still written into the pages and not yet read from this file:** page titles and headings with the church's name, the logo and QR picture files, the gold colour, the `lbc-` names of saved things (left alone on purpose so nothing saved is lost), the Studio's sentences about the NASB, the worship guide reader's headings, the job guides and the rotation.
+
 - **Song library:** `js/songs-data.js` — every song ever prepared: title, YouTube link, words in labelled blocks. The permanent memory; the Studio writes to it directly through the GitHub API.
 - **This Sunday:** `js/worship-service.js` — the whole order of service: `WORSHIP_SERVICE` is a list of items (`{type:'song', slug}`, `{type:'scripture', ref, version, verses}`, `{type:'sermon', title, passage, points}`, `{type:'words', id}`, `{type:'video', title, note}`, `{type:'logo'}`), and `WORSHIP_SAVED` holds words written once and kept (the Lord's Table), keyed by id. Written by **Ready for Sunday**. `LBCSheet.loadService()` turns every item into slides, the one builder Control, Display, the stream overlay and the Studio preview all use. `js/worship-songs.js` (just the song ids) is still written alongside for the Song Videos page and the sung-songs list. Readings fetch WEB/KJV from bible-api.com (free, no key) and the NASB from API.Bible with the church's key, which the Studio keeps in that browser's localStorage (`lbc-bible-key`) like the GitHub token, never in the repo. `LBCSheet.parseRef` turns "1 John 3:16-18" into API.Bible's `1JN.3.16-1JN.3.18`.
 - **Shared logic:** `js/sheet.js` (`LBCSheet`) — the one slide builder used by the Studio preview, Control and Display, plus search and the editor's text format. Sunday depends on nothing outside the site.
@@ -77,6 +79,6 @@ The candidate card says why in plain words. Usual causes: the listener Mac is of
 
 ## STRICT RULE: CCLI line on the last slide of every song (Quaid, 2026-12-18)
 The last slide of every song, on the TV and the stream, carries "CCLI License #23579942 · CCLI Streaming License #23579928",
-whatever the occasion. It is set in one place (`CCLI` in `js/sheet.js`, applied in `buildItem`) and drawn by
+whatever the occasion. The numbers are written in one place (`ccli` in `js/church.js`; `js/sheet.js` reads them and applies the line in `buildItem`) and drawn by
 `worship-display.html` (#ccli-credit) and `worship-stream.html` (#ccli). The worship guide page adds it at the bottom.
-Never drop it. (Quaid first said every slide, then the same day: the last slide only.) Renew the licenses each December and change the numbers only in sheet.js.
+Never drop it. (Quaid first said every slide, then the same day: the last slide only.) Renew the licenses each December and change the numbers only in `js/church.js`.

@@ -129,7 +129,8 @@
   <script src="js/songs-data.js"></script>
   <script src="js/worship-songs.js"></script>
   <script src="js/worship-service.js"></script>
-  <script src="js/sheet.js?v=48"></script>
+  <script src="js/church.js?v=1"></script>
+  <script src="js/sheet.js?v=49"></script>
   <script src="js/rotation-data.js"></script>
   <script src="js/rotation.js"></script>
   <script>
@@ -167,14 +168,14 @@
     var setupDone = false;
     (function () {
       // the checklist page writes how far along today's list is. The Mac and the media laptop have different lists
-      var day = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date()), st = {};
+      var day = new Intl.DateTimeFormat('en-CA', { timeZone: LBCSheet.CHURCH.timeZone }).format(new Date()), st = {};
       try { st = JSON.parse(localStorage.getItem('lbc-setup-progress') || '{}') || {}; } catch (e) {}
       var done = st.day === day ? (+st.done || 0) : 0, TOTAL = st.day === day ? (+st.total || 0) : 0;
       if (TOTAL && done >= TOTAL) { setupDone = true; el('setup-p').innerHTML = el('setup-p2').innerHTML = '<span class="good">All set</span>'; }
       else if (done) el('setup-p').innerHTML = el('setup-p2').innerHTML = '<span class="warn">' + done + ' of ' + TOTAL + ' done</span>';
     })();
     (function () {
-      var tz = 'America/Los_Angeles';
+      var tz = LBCSheet.CHURCH.timeZone;
       var sunday = /sunday/.test(location.search) || new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short' }).format(new Date()) === 'Sun';
       var hour = +new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', hourCycle: 'h23' }).format(new Date());
       var id = sunday && hour < 14 ? (setupDone ? 'act-run' : 'act-setup') : 'act-prep';
@@ -191,7 +192,7 @@
       try { mine = (JSON.parse(localStorage.getItem('lbc-checklist') || 'null') || {}).items || []; t = localStorage.getItem('lbc-gh-token') || ''; } catch (e) {}
       show(mine);
       var h = { 'Accept': 'application/vnd.github.raw+json' }; if (t) h.Authorization = 'Bearer ' + t;
-      fetch('https://api.github.com/repos/legacybiblechurch/worship/contents/checklist.json?ref=checklist&cb=' + Date.now(), { headers: h })
+      fetch('https://api.github.com/repos/' + (LBCSheet.CHURCH.repo || '') + '/contents/checklist.json?ref=checklist&cb=' + Date.now(), { headers: h })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (d) {
           if (!d || !Array.isArray(d.items)) return;

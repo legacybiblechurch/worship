@@ -43,7 +43,7 @@
 
   // ── the date on the file: today if today is Sunday at the church, else the Sunday the service was set for ──
   function churchToday() {
-    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: (window.CHURCH || {}).timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
     catch (e) { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   }
   function fileDate() {

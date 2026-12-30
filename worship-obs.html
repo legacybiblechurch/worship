@@ -83,6 +83,7 @@
 
     <p class="foot">If OBS is not on this laptop yet, or something looks wrong, the one-time setup is in <a href="https://github.com/legacybiblechurch/worship/blob/main/OBS-SETUP.md">OBS-SETUP.md</a>. Questions: Quaid.</p>
   </div>
+  <script src="js/church.js?v=1"></script>
   <script>
     // The description writes itself from the order of service set for Sunday (Set up Sunday or the Studio),
     // in the layout given on 2026-12-20. Only the date, the sermon title and the passage change each week.
@@ -94,17 +95,19 @@
         var sermon = order.filter(function (it) { return it && it.type === 'sermon'; })[0];
         var m = day.match(/^(\d{4})-(\d{2})-(\d{2})$/);
         var date = m ? MONTHS[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1] : '';
-        var lines = ['Sunday worship at Legacy Bible Church'];
+        var CH = window.CHURCH || {}, pastor = CH.pastor || '', ccli = CH.ccli || {}, site = 'https://' + (CH.site || location.host);
+        var lines = ['Sunday worship at ' + (CH.name || 'our church')];
         if (date) lines.push(date);
         if (sermon && (sermon.title || sermon.passage)) {
           lines.push('');
           if (sermon.title) lines.push('\u201c' + sermon.title + '\u201d');
           if (sermon.passage) lines.push(sermon.passage);
-          var who = String(sermon.who || 'Todd Barnett');
-          lines.push(/^(pastor )?todd barnett$/i.test(who) ? 'Pastor Todd Barnett' : who);   // a guest keeps their own name
+          var who = String(sermon.who || pastor);
+          lines.push(pastor && who.replace(/^pastor\s+/i, '').trim().toLowerCase() === pastor.toLowerCase() ? 'Pastor ' + pastor : who);   // a guest keeps their own name
         }
-        lines.push('', 'Worship guide: https://worship.legacybiblechurch.com/guide', 'Give: https://worship.legacybiblechurch.com/give',
-          '', 'Songs used by permission. CCLI License #23579942 \u00b7 CCLI Streaming License #23579928');
+        lines.push('', 'Worship guide: ' + site + '/guide', 'Give: ' + site + '/give');
+        // STRICT RULE: wherever songs appear the CCLI line goes with them. The numbers are written in js/church.js only.
+        if (ccli.license) lines.push('', 'Songs used by permission. CCLI License #' + ccli.license + ' \u00b7 CCLI Streaming License #' + ccli.streaming);
         pre.textContent = lines.join('\n');
         btn.disabled = false;
       }

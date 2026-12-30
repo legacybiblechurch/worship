@@ -59,13 +59,14 @@
   <!-- this Sunday's songs, as set in the Studio: they are written in where the guide only says "Song" -->
   <script src="../js/songs-data.js"></script>
   <script src="../js/worship-service.js"></script>
-  <script src="../js/sheet.js?v=48"></script>
+  <script src="../js/church.js?v=1"></script>
+  <script src="../js/sheet.js?v=49"></script>
   <script src="../js/vendor/jszip.min.js"></script>
   <script src="../js/vendor/docx-preview.min.js"></script>
   <script>
   (function () {
     'use strict';
-    var REPO = 'legacybiblechurch/worship', PATH = 'guide/guide.docx';
+    var REPO = LBCSheet.CHURCH.repo || '', PATH = 'guide/guide.docx';
     var FALLBACK = 'https://legacybiblechurch.github.io/legacy-bible-church/prepare.html';
     var doc = document.getElementById('doc'), msg = document.getElementById('msg'), admin = document.getElementById('admin'), note = document.getElementById('note');
     function token() { try { return localStorage.getItem('lbc-gh-token') || ''; } catch (e) { return ''; } }
@@ -245,7 +246,7 @@
       });
     }
     function sundayStamp() {       // 2026.11.15: the Sunday this guide is for, the way the files are named
-      var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-');
+      var p = new Intl.DateTimeFormat('en-CA', { timeZone: LBCSheet.CHURCH.timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-');
       var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); d.setUTCDate(d.getUTCDate() + (7 - d.getUTCDay()) % 7);
       function two(n) { return (n < 10 ? '0' : '') + n; }
       return d.getUTCFullYear() + '.' + two(d.getUTCMonth() + 1) + '.' + two(d.getUTCDate());

@@ -15,9 +15,21 @@
   'use strict';
 
   var live = { songs: null };
-  // The church's CCLI licenses (bought 2026-12-18, renew each December). STRICT RULE: the last slide of every song carries
-  // this line on the TV and the stream, whatever the occasion. Change the numbers here only.
-  var CCLI = { license: '23579942', streaming: '23579928' };
+  // The church's own facts (name, repository, room code, CCLI numbers and so on) live in js/church.js, the one place
+  // they are written. A page kept in a browser's memory from before that file existed has no tag for it, so it is
+  // fetched here once. Nothing below may break if it still is not there.
+  var C = global.CHURCH;
+  if (!C) {
+    try {
+      var me = document.currentScript, rq = new XMLHttpRequest();
+      rq.open('GET', new URL('church.js', me.src).href, false); rq.send();
+      if (rq.status === 200) { new Function(rq.responseText)(); C = global.CHURCH; }
+    } catch (e) {}
+  }
+  C = C || {};
+  // The church's CCLI licenses. STRICT RULE: the last slide of every song carries this line on the TV and the stream,
+  // whatever the occasion. The numbers are written in js/church.js only.
+  var CCLI = C.ccli || { license: '', streaming: '' };
   var CCLI_LINE = 'CCLI License #' + CCLI.license + '  \u00b7  CCLI Streaming License #' + CCLI.streaming;
   // songs-data.js declares LEGACY_SONGS with `const`, so it is NOT a property of
   // window. Every reader has to fall back to the bare identifier.
@@ -427,11 +439,7 @@
   // plain logo. It is its own screen, so the logo between songs and the sermon is untouched. Every page builds the
   // service through buildService(), so Run Sunday, the TV, the stream and the phone remote always count the same items.
   //   label  the words under the code            img  the code itself (images/, made once, see guide/index.html)
-  var TV_CODES = [
-    { label: 'Stay in touch', img: 'images/qr-connect.svg' },     // the contact form in Planning Center
-    { label: 'Give', img: 'images/qr-give.svg?v=2' },             // worship.legacybiblechurch.com/give -> the give page. NOT the raw Zelle code: banks like USAA cannot open it yet
-    { label: 'Worship guide', img: 'images/qr-guide.svg' }        // worship.legacybiblechurch.com/guide
-  ];
+  var TV_CODES = Array.isArray(C.tvCodes) ? C.tvCodes : [];      // written in js/church.js
   function tvCodes() { return TV_CODES.slice(); }
   function codesItem(title) {
     return { type: 'codes', title: title, ready: true, slides: [{ label: 'QR codes', lines: [], qr: true, logo: true, cue: 'The TV shows the QR codes' }] };
@@ -551,9 +559,9 @@
 
   // The church's one room code. Control publishes each slide change to the
   // relay under this code, and the phone remote and the livestream lyrics
-  // listen to it, so none of them needs a code typed in. Change it here if it
-  // ever has to change, and every page follows.
-  var ROOM = 'LEGACY';
+  // listen to it, so none of them needs a code typed in. It is written in
+  // js/church.js. Change it there and every page follows.
+  var ROOM = C.room || '';
 
   // The relay. ntfy servers: a topic is a long name and anyone holding it hears it.
   // ntfy.sh itself allows only 250 messages a day from one address (a Sunday can
@@ -628,7 +636,7 @@
   //   2. any other computer: one page (Run Sunday) asks GitHub, which has the save before the website does,
   //      and passes what it finds to the TV and stream windows beside it
   // Nothing here can break a page: if it all fails the page simply keeps what the website gave it.
-  var DATA_FILES = ['js/songs-data.js', 'js/worship-songs.js', 'js/worship-service.js'], DATA_REPO = 'legacybiblechurch/worship';
+  var DATA_FILES = ['js/songs-data.js', 'js/worship-songs.js', 'js/worship-service.js'], DATA_REPO = C.repo || '';
   var dataChannel = null;
   function dataChan() { if (!dataChannel) { try { dataChannel = new BroadcastChannel('lbc-worship-data'); } catch (e) { dataChannel = { postMessage: function () {} }; } } return dataChannel; }
   // run the text of a data file: the two worship-*.js files set window.X themselves, songs-data.js declares a const
@@ -662,7 +670,7 @@
     }
     var ch = dataChan();
     ch.onmessage = function (e) { if (e.data && e.data.files) { lastLocal = Date.now(); take(e.data.files); } };
-    if (!opts.poll || typeof fetch !== 'function') return;
+    if (!opts.poll || typeof fetch !== 'function' || !DATA_REPO) return;
     var etag = '', sha = '', busy = false, anon = false;
     function token() { if (anon) return ''; try { return localStorage.getItem('lbc-gh-token') || ''; } catch (e) { return ''; } }
     function hdr(accept) { var h = { 'Accept': accept, 'X-GitHub-Api-Version': '2022-11-28' }, t = token(); if (t) h.Authorization = 'Bearer ' + t; return h; }
@@ -693,7 +701,7 @@
   }
 
   global.LBCSheet = {
-    CCLI: CCLI, CCLI_LINE: CCLI_LINE,
+    CHURCH: C, CCLI: CCLI, CCLI_LINE: CCLI_LINE,
     markup: markup, proseLine: proseLine,
     ROOM: ROOM, RELAYS: RELAYS, relay: relay, relayTopic: relayTopic,
     library: library, setlist: setlist, titleOf: titleOf, decodeEntities: decodeEntities,

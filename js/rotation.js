@@ -9,7 +9,7 @@
  */
 (function (global) {
   'use strict';
-  var TZ = 'America/Los_Angeles';
+  var TZ = (global.CHURCH || {}).timeZone;      // the church's clock, written in js/church.js
   var JOBS = ['slides', 'stream', 'table'];
   function cfg() { return global.LBC_ROTATION || { people: [], start: '2026-11-15', jobs: { slides: 0, stream: 1, table: 3 }, changes: {} }; }
   function parse(s) { var p = String(s).split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }     // midnight UTC stands in for the calendar day

@@ -202,12 +202,13 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-t"></span><button type="button" id="toast-undo" hidden>Undo</button></div>
 
+  <script src="js/church.js?v=1"></script>
   <script src="js/rotation-data.js"></script>
   <script src="js/rotation.js"></script>
   <script>
   (function () {
     'use strict';
-    var R = LBCRotation, REPO = 'legacybiblechurch/worship', PATH = 'js/rotation-data.js', TOKEN_KEY = 'lbc-gh-token', ME_KEY = 'lbc-me';
+    var R = LBCRotation, REPO = (window.CHURCH || {}).repo || '', PATH = 'js/rotation-data.js', TOKEN_KEY = 'lbc-gh-token', ME_KEY = 'lbc-me';
     var JOB = { slides: 'Guide & Slides', stream: 'Stream', table: "Lord's Table" };
     var qs = new URLSearchParams(location.search);
     var TODAY = qs.get('today') || R.today();          // ?today=2026-12-20 to look at another week

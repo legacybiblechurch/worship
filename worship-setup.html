@@ -99,6 +99,7 @@
     <p class="foot">The scene switching during the service is on <a href="worship-obs.html">Run the stream</a>. Screens act up? <a href="worship-control.html">Worship Control</a> says which window is missing. Questions: Quaid.</p>
   </div>
 
+  <script src="js/church.js?v=1"></script>
   <script>
     // The list. Every line is one thing with your hands. Hints are short because they are read standing up.
     var GROUPS = [
@@ -213,7 +214,7 @@
 
     var EMBED = /[?&]embed=1/.test(location.search) && window.parent !== window;
     if (EMBED) document.documentElement.className = 'embed';
-    var KEY = 'lbc-setup-' + (MODE === 'away' ? 'away-' : '') + new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date());
+    var KEY = 'lbc-setup-' + (MODE === 'away' ? 'away-' : '') + new Intl.DateTimeFormat('en-CA', { timeZone: (window.CHURCH || {}).timeZone }).format(new Date());
     var state = {};
     try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
     function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }

@@ -561,7 +561,8 @@
   <script src="js/songs-data.js"></script>
   <script src="js/worship-songs.js"></script>
   <script src="js/worship-service.js"></script>
-  <script src="js/sheet.js?v=48"></script>
+  <script src="js/church.js?v=1"></script>
+  <script src="js/sheet.js?v=49"></script>
   <script src="js/sermon-recorder.js?v=6"></script>
   <script>
 
@@ -994,7 +995,7 @@
     // year, month, day, weekday (0 is Sunday) and hour at the church in Pacific time
     function churchNow() {
       try {
-        var f = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', year: 'numeric', month: 'numeric', day: 'numeric', weekday: 'short', hour: 'numeric', hourCycle: 'h23' });
+        var f = new Intl.DateTimeFormat('en-US', { timeZone: LBCSheet.CHURCH.timeZone, year: 'numeric', month: 'numeric', day: 'numeric', weekday: 'short', hour: 'numeric', hourCycle: 'h23' });
         var o = {}; f.formatToParts(new Date()).forEach(function (p) { o[p.type] = p.value; });
         return { y: +o.year, m: +o.month, d: +o.day, h: +o.hour % 24, dow: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(o.weekday) };
       } catch (e) { var n = new Date(); return { y: n.getFullYear(), m: n.getMonth() + 1, d: n.getDate(), h: n.getHours(), dow: n.getDay() }; }

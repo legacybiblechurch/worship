@@ -172,12 +172,13 @@
   <div id="foot"><button type="button" class="btn plain" id="back">Back</button><button type="button" class="btn plain quiet" id="out" hidden>See the whole list</button><span class="sp"></span><button type="button" class="btn main" id="next"></button></div>
   <div id="toast" role="status" aria-live="polite"><span id="toastT"></span><button type="button" id="toastU">Undo</button></div>
 
+  <script src="js/church.js?v=1"></script>
   <script>
   (function () {
     'use strict';
     // The list is one small file on its own branch of the worship repo, so ticking a thing never rebuilds the website.
     // Every change is kept on this device first and then shared through the same connection the Studio uses.
-    var REPO = 'legacybiblechurch/worship', BRANCH = 'checklist', PATH = 'checklist.json', TOKEN_KEY = 'lbc-gh-token', LS = 'lbc-checklist';
+    var REPO = (window.CHURCH || {}).repo || '', BRANCH = 'checklist', PATH = 'checklist.json', TOKEN_KEY = 'lbc-gh-token', LS = 'lbc-checklist';
     var KIND = { fix: 'To fix', 'do': 'To do' };
     var CHECK = '<i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.4 6.6 11.6 12.8 4.8"/></svg></i>';
     var main = el('main'), nextB = el('next'), backB = el('back'), outB = el('out');

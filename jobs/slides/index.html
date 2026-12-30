@@ -72,11 +72,12 @@
       });
     })();
   </script>
+  <script src="../../js/church.js?v=1"></script>
   <script>
     // name this Sunday's file, so nobody has to hunt for it: LBC Worship Guide 2026.11.15
     (function () {
       try {
-        var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-');
+        var p = new Intl.DateTimeFormat('en-CA', { timeZone: (window.CHURCH || {}).timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-');
         var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
         d.setUTCDate(d.getUTCDate() + (7 - d.getUTCDay()) % 7);
         var two = function (n) { return (n < 10 ? '0' : '') + n; };

@@ -217,6 +217,7 @@
   <div id="hud"></div>
   <div id="fill">Click once to fill the screen, then leave this window alone</div>
 
+  <script src="js/church.js?v=1"></script>
   <script>
   (function () {
     var qs    = new URLSearchParams(location.search);
@@ -234,8 +235,9 @@
 
     // the starting-soon card
     var CARD  = qs.get('card') !== '0';                           // ?card=0 turns it off
-    var TZ    = qs.get('tz') || 'America/Los_Angeles';
-    var parts = (qs.get('at') || '10:30').split(':');
+    var CH    = window.CHURCH || {};                              // the church's own facts, js/church.js
+    var TZ    = qs.get('tz') || CH.timeZone || 'America/Los_Angeles';
+    var parts = (qs.get('at') || CH.serviceTime || '10:30').split(':');
     var AT    = (+parts[0] || 0) * 3600 + (+parts[1] || 0) * 60;  // service start, seconds into the day
     var IN    = qs.has('in') ? parseFloat(qs.get('in')) : null;   // rehearsal: pretend it starts in N minutes
     var HOLD  = qs.has('hold') ? parseFloat(qs.get('hold')) : 0.25;  // minutes to stay up after the start time (15 s: clocks differ a little)
