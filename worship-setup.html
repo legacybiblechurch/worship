@@ -75,10 +75,11 @@
       background: conic-gradient(from var(--gold-angle), transparent 0deg, transparent 200deg, rgba(240,213,133,0.35) 280deg, #f0d585 330deg, rgba(240,213,133,0.35) 345deg, transparent 360deg);
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
       mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
-      animation: gold-travel 6s linear infinite; }
-    label.it.next::before { opacity: 1; }
+    }
+    /* the gold goes around once each time a task becomes the next one, then rests */
+    label.it.next::before { opacity: 1; animation: gold-travel 6s linear 1 forwards; }
     @keyframes gold-travel { to { --gold-angle: 360deg; } }
-    @media (prefers-reduced-motion: reduce) { label.it::before { animation: none; --gold-angle: 120deg; } .bar i { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { label.it::before, label.it.next::before { animation: none; --gold-angle: 120deg; } .bar i { transition: none; } }
 
     label.it input { position: absolute; opacity: 0; width: 1px; height: 1px; }
     .chk { flex-shrink: 0; width: 24px; height: 24px; margin-top: 1px; border-radius: 7px; border: 1.5px solid var(--ink-faint); display: flex; align-items: center; justify-content: center; transition: border-color 160ms, background 160ms; }
