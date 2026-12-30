@@ -54,7 +54,7 @@ window.WORSHIP_SERVICE = [
   },
   {
     "type": "sermon",
-    "title": "Discpline Yourself for Godliness",
+    "title": "Discipline Yourself for Godliness",
     "passage": "1 Timothy 4:6-16",
     "thesis": "This morning we will see that godliness requires discipline, and that the faithful shepherd must live and teach well, so that the flock will persevere in Christ.",
     "points": [],
