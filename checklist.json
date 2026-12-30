@@ -342,6 +342,150 @@
    "made": 1798610844821,
    "done": 1798610844821,
    "at": 1798610844821
+  },
+  {
+   "id": "w1sc33ivo0yv",
+   "kind": "do",
+   "text": "Sermon editor with a waveform",
+   "note": "",
+   "made": 1798618500915,
+   "done": 1798618500915,
+   "at": 1798618500915
+  },
+  {
+   "id": "42hezqgq920o",
+   "kind": "do",
+   "text": "Smoother trimming and clearer editor labels",
+   "note": "",
+   "made": 1798618500916,
+   "done": 1798618500916,
+   "at": 1798618500916
+  },
+  {
+   "id": "74f3qhx70lol",
+   "kind": "do",
+   "text": "Unsaved trim protection",
+   "note": "",
+   "made": 1798618500917,
+   "done": 1798618500917,
+   "at": 1798618500917
+  },
+  {
+   "id": "uuw3mawh7vti",
+   "kind": "do",
+   "text": "Extract audio from a video",
+   "note": "",
+   "made": 1798618500918,
+   "done": 1798618500918,
+   "at": 1798618500918
+  },
+  {
+   "id": "sutrg1fud9qz",
+   "kind": "do",
+   "text": "Team access chosen per person",
+   "note": "",
+   "made": 1798618500919,
+   "done": 1798618500919,
+   "at": 1798618500919
+  },
+  {
+   "id": "09h51sjf1ny1",
+   "kind": "do",
+   "text": "Sermon management",
+   "note": "",
+   "made": 1798618500920,
+   "done": 1798618500920,
+   "at": 1798618500920
+  },
+  {
+   "id": "suh5jmfa2n1e",
+   "kind": "do",
+   "text": "Livestream checklist rewrite",
+   "note": "",
+   "made": 1798618500921,
+   "done": 1798618500921,
+   "at": 1798618500921
+  },
+  {
+   "id": "ll5kqjhxobey",
+   "kind": "do",
+   "text": "Watch Live outside Sunday hours",
+   "note": "",
+   "made": 1798618500922,
+   "done": 1798618500922,
+   "at": 1798618500922
+  },
+  {
+   "id": "fcc8busf7j9d",
+   "kind": "do",
+   "text": "Livestream notifications",
+   "note": "",
+   "made": 1798618500923,
+   "done": 1798618500923,
+   "at": 1798618500923
+  },
+  {
+   "id": "v1bgm9l5plkq",
+   "kind": "do",
+   "text": "Worship with us live card",
+   "note": "",
+   "made": 1798618500924,
+   "done": 1798618500924,
+   "at": 1798618500924
+  },
+  {
+   "id": "9zvf7lzn4c7n",
+   "kind": "do",
+   "text": "Bible reading reminder schedule editor",
+   "note": "",
+   "made": 1798618500925,
+   "done": 1798618500925,
+   "at": 1798618500925
+  },
+  {
+   "id": "yzoxkrg5zcxg",
+   "kind": "do",
+   "text": "No reminder after the day's reading is done",
+   "note": "",
+   "made": 1798618500926,
+   "done": 1798618500926,
+   "at": 1798618500926
+  },
+  {
+   "id": "ljzdeeh7ps5x",
+   "kind": "do",
+   "text": "So that statement filled from the worship guide",
+   "note": "",
+   "made": 1798618500927,
+   "done": 1798618500927,
+   "at": 1798618500927
+  },
+  {
+   "id": "zruvg9kq8ki1",
+   "kind": "do",
+   "text": "So That filled for past 2026 guides",
+   "note": "",
+   "made": 1798618500928,
+   "done": 1798618500928,
+   "at": 1798618500928
+  },
+  {
+   "id": "qkwm8up8miy5",
+   "kind": "do",
+   "text": "Notification switches respond instantly",
+   "note": "",
+   "made": 1798618500929,
+   "done": 1798618500929,
+   "at": 1798618500929
+  },
+  {
+   "id": "5dx4fflsx3a4",
+   "kind": "do",
+   "text": "Permanent writing standard",
+   "note": "",
+   "made": 1798618500930,
+   "done": 1798618500930,
+   "at": 1798618500930
   }
  ]
 }
