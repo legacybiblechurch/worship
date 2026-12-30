@@ -12,7 +12,7 @@
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
       --bg: #0e0e0e; --panel: #141414; --panel-2: #1c1c1c; --line: #2a2a2a; --line-soft: #202020; --edge: #363636;
-      --ink: #efefef; --ink-dim: #9a9a9a; --ink-faint: #6a6a6a;
+      --ink: #efefef; --ink-dim: #9a9a9a; --ink-faint: #7c7c84;
       --gold: #c9a84c; --gold-hi: #f0d585; --good: #7bb37e; --warn: #d8a657; --bad: #d98a7a;
       --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -54,6 +54,7 @@
     .btn.quiet:hover { color: var(--ink); border-color: var(--line); }
 
     #work { flex: 1; display: grid; grid-template-columns: 290px 1fr; min-height: 0; }
+    @media (min-width: 1600px) { #work { grid-template-columns: 320px 1fr; } }
 
     /* ── THE GUIDED SETUP: one step fills the page. What to do is at the top, the one button that moves on is at the bottom. ── */
     #wizTop, #wizFoot { display: none; }
@@ -63,7 +64,8 @@
     body.wiz #wizFoot { display: flex; align-items: center; gap: 14px; padding: 12px 22px; border-top: 1px solid var(--line); background: var(--panel); }
     body.wiz.wiz-open #wizFoot { display: none; }
     body.wiz .main { overflow: hidden; }
-    .btn.guided { width: 100%; justify-content: center; margin-bottom: 8px; font-size: 13.5px; padding: 11px 12px; white-space: normal; text-align: center; }
+    .btn.guided { width: 100%; justify-content: center; margin-bottom: 8px; font-size: 13.5px; padding: 11px 12px; white-space: normal; text-align: center; border-color: var(--edge); }
+    .btn.guided:hover { background: #262626; border-color: #4a4a4a; }
     body.wiz #toast { bottom: 86px; }
     /* one plain bar: how far through the steps this is. What is done and what is not is listed on the Ready step */
     .wz-bar { height: 2px; border-radius: 2px; background: var(--line); margin-bottom: 15px; }
@@ -81,6 +83,13 @@
     .wz-menu button { text-align: left; font: inherit; font-size: 13.5px; color: var(--ink); background: none; border: 0; border-radius: 6px; padding: 10px 12px; cursor: pointer; }
     .wz-menu button.danger { color: var(--bad); }
     #wzMore { padding: 7px 9px; }
+    .wz-tools { display: flex; align-items: center; gap: 8px; }
+    .wz-tools .btn.wz-guide { font-size: 13px; padding: 7px 13px; border-radius: 999px; color: var(--ink-dim); background: none; border-color: var(--line); }
+    .wz-tools .btn.wz-guide:hover:not(:disabled) { color: var(--ink); border-color: var(--ink-faint); }
+    .wz-guide svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .wz-guide[hidden] { display: none; }
+    .wz-guide-s { display: none; }
+    @media (max-width: 600px) { #wzGuideT { display: none; } .wz-guide-s { display: inline; } .wz-tools .btn.wz-guide { padding: 7px 11px; } }
     #wzMore svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
     .wz-menu button:hover, .wz-menu button:focus-visible { background: var(--line-soft); outline: none; }
     .wz-note { flex: 1; font-size: 13.5px; color: var(--ink-dim); text-align: right; min-width: 0; }
@@ -108,7 +117,7 @@
     .wz-stat.bad { color: var(--bad); }
     .wz-words { width: min(540px, 100%); margin-top: 22px; display: flex; flex-direction: column; gap: 8px; text-align: left; }
     .wz-slide { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 11px 15px; font-size: 14.5px; line-height: 1.7; color: var(--ink); white-space: pre-wrap; }
-    .wz-slide .k { font-size: 10.5px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--gold); margin-bottom: 2px; white-space: normal; }
+    .wz-slide .k { font-size: 11px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--gold); margin-bottom: 2px; white-space: normal; }
     .wz-slide.sub { margin-left: 26px; }
     .wz-slide .row-btns { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; white-space: normal; }
     .wz-slide img { display: block; width: 100%; border-radius: 6px; }
@@ -178,7 +187,7 @@
     .ap.still > *, .ap.still::before { animation: none !important; opacity: 1 !important; }
     #wzNext { transition: transform .15s ease, filter .2s ease, background .25s ease, color .25s ease; }
     #wzNext:active:not(:disabled) { transform: scale(.97); }
-    body.wiz .btn:focus-visible, .wz-pick button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .btn:focus-visible, .wz-pick button:focus-visible, .ck:focus-visible, .import-btn:focus-visible, .song-row:focus-visible, .more-btn:focus-visible, .start-over:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
     body.wiz.wiz-full #wzBack { display: none; }
     .wz-askline { text-align: center; padding: 24px 22px 8px; flex-shrink: 0; }
     .wz-askline h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin-top: 10px; }
@@ -216,12 +225,13 @@
     #check { display: flex; flex-direction: column; gap: 5px; margin-bottom: 6px; }
     .ck { display: flex; align-items: center; gap: 10px; text-align: left; font: inherit; color: var(--ink); background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; cursor: pointer; min-width: 0; width: 100%; }
     .ck:hover { border-color: var(--ink-faint); }
-    .ck .n { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--gold); color: var(--bg); font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+    .ck.picking .n { border-color: var(--gold); color: var(--ink); }
+    .ck .n { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: none; border: 1px solid var(--edge); color: var(--ink-dim); font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center; }
     .ck .tx { min-width: 0; flex: 1; }
     .ck b { display: block; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ck small { display: block; font-size: 11px; color: var(--ink-dim); margin-top: 1px; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .ck.done { border-color: #3d5a3f; }
-    .ck.done .n { background: var(--good); }
+    .ck.done .n { background: var(--good); border-color: var(--good); color: var(--bg); }
     .ck.picking { border-color: var(--gold); }
     .ck.done small { color: var(--ink-faint); }
 
@@ -241,7 +251,7 @@
     .import-btn.busy svg { animation: impPulse 1s ease-in-out infinite; }
     @keyframes impPulse { 50% { transform: translateY(-3px); opacity: 0.55; } }
     @media (prefers-reduced-motion: reduce) { .import-btn, .import-btn svg { transition: none; animation: none; } }
-    .rail-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-faint); margin: 8px 2px 4px; display: flex; align-items: center; }
+    .rail-label { font-size: 11px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-faint); margin: 8px 2px 4px; display: flex; align-items: center; }
     .rail-label .sub { margin-left: auto; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--warn); }
     .song-row { display: flex; align-items: center; gap: 6px; border: 1px solid transparent; border-radius: 7px; padding: 4px 4px 4px 10px; color: var(--ink-dim); cursor: pointer; }
     .song-row:hover { background: var(--panel); color: var(--ink); }
@@ -307,16 +317,17 @@
     .panes { flex: 1; display: grid; grid-template-columns: 1fr 1fr; min-height: 0; }
     .pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
     .pane + .pane { border-left: 1px solid var(--line); }
-    .pane-head { padding: 9px 16px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-faint); border-bottom: 1px solid var(--line-soft); flex-shrink: 0; display: flex; align-items: center; gap: 10px; }
+    .pane-head { padding: 9px 16px; font-size: 11px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-faint); border-bottom: 1px solid var(--line-soft); flex-shrink: 0; display: flex; align-items: center; gap: 10px; }
     .pane-head .hint { font-weight: 400; letter-spacing: 0; text-transform: none; font-size: 11.5px; }
     .pane-head .right { margin-left: auto; font-weight: 400; letter-spacing: 0; text-transform: none; font-size: 11.5px; }
     #lyricBox { flex: 1; width: 100%; resize: none; font: inherit; font-size: 15px; line-height: 1.72; background: var(--bg); color: var(--ink); border: 0; padding: 16px 20px; outline: none; }
     .preview { flex: 1; overflow-y: auto; padding: 16px; }
     .pv { border: 1px solid var(--line-soft); border-radius: 6px; padding: 11px 13px; margin-bottom: 7px; background: var(--panel); }
-    .pv-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 5px; }
+    .pv-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 5px; }
     .pv-line { font-size: 14px; }
-    .pv-kicker { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 5px; }
+    .pv-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 5px; }
     .pv-cue { font-size: 13px; color: var(--ink-faint); font-style: italic; }
+    .pv-credit { font-size: 11px; color: var(--ink-faint); margin-top: 8px; letter-spacing: 0.01em; }
     .pv-pic { display: block; width: 100%; border-radius: 6px; background: #000; margin: 4px 0 8px; }
     .fields .btn.pick { align-self: flex-start; }
     .pv.here { border-color: var(--gold); background: rgba(201,168,76,0.09); }
@@ -351,7 +362,7 @@
     body.sorting, body.sorting * { user-select: none !important; cursor: grabbing !important; }
     .pt { border: 1px solid var(--line-soft); border-radius: 8px; padding: 10px 12px 12px; margin-bottom: 10px; background: var(--panel); }
     .pt.here { border-color: var(--gold); }
-    .pt-head { display: flex; align-items: center; gap: 6px; margin-bottom: 7px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-faint); }
+    .pt-head { display: flex; align-items: center; gap: 6px; margin-bottom: 7px; font-size: 11px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-faint); }
     .pt-head .sp { flex: 1; }
     .pt-head button { font: inherit; font-size: 11px; letter-spacing: 0; text-transform: none; font-weight: 500; background: none; border: 1px solid var(--line); color: var(--ink-dim); border-radius: 6px; padding: 3px 8px; cursor: pointer; }
     .pt-head button:hover { color: var(--ink); border-color: var(--ink-faint); }
@@ -370,12 +381,12 @@
     .addpt:hover { color: var(--ink); border-color: var(--ink-faint); }
 
     /* the order of service: every kind of item */
-    .song-row .ty { font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); flex-shrink: 0; min-width: 46px; }
+    .song-row .ty { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); flex-shrink: 0; min-width: 46px; }
     .add-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .add-row button { font: inherit; font-size: 12px; background: none; border: 1px solid var(--line); color: var(--ink-dim); padding: 6px 9px; border-radius: 6px; cursor: pointer; }
     .add-row button:hover { color: var(--ink); border-color: var(--ink-faint); }
     .fields { padding: 12px 16px; border-bottom: 1px solid var(--line-soft); display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
-    .fields label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-faint); }
+    .fields label { font-size: 11px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-faint); }
     .fields textarea { width: 100%; font: inherit; font-size: 14px; line-height: 1.5; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 7px; padding: 9px 11px; resize: vertical; }
     .fields textarea:focus { outline: none; border-color: var(--ink-faint); }
     .fields input, .fields select { width: 100%; font: inherit; font-size: 14px; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 7px; padding: 9px 11px; }
@@ -388,7 +399,8 @@
     .fields .note { font-size: 12px; color: var(--ink-faint); line-height: 1.5; }
     .box { flex: 1; width: 100%; resize: none; font: inherit; font-size: 15px; line-height: 1.72; background: var(--bg); color: var(--ink); border: 0; padding: 16px 20px; outline: none; }
     .video-strip { padding: 12px 16px; border-bottom: 1px solid var(--line-soft); flex-shrink: 0; }
-    .video-strip .vwrap { position: relative; aspect-ratio: 16/9; }
+    .video-strip .vwrap { position: relative; aspect-ratio: 16/9; width: min(100%, calc(40vh * 16 / 9)); margin: 0 auto; }
+    .video-strip .novid { width: min(100%, calc(40vh * 16 / 9)); margin: 0 auto; }
     .video-strip iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 6px; background: #000; display: block; }
     /* scrolled past the video: it keeps playing, small, in the corner of this column */
     .video-strip iframe.mini { position: fixed; inset: auto; width: 300px; height: 169px; z-index: 40; border-radius: 8px; border: 1px solid var(--line); box-shadow: 0 16px 44px rgba(0,0,0,0.65); }
@@ -407,7 +419,7 @@
     .rematch span.m { flex: 1; min-width: 180px; }
     @keyframes rm-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
     .video-strip .novid { aspect-ratio: 16/9; border: 1px dashed var(--line); border-radius: 6px; display: flex; align-items: center; justify-content: center; color: var(--ink-faint); font-size: 13px; }
-    .video-strip input { width: 100%; margin-top: 8px; font: inherit; font-size: 12.5px; font-family: var(--mono); background: var(--panel); color: var(--ink-dim); border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; }
+    .video-strip input { width: 100%; margin-top: 8px; font: inherit; font-size: 13px; background: var(--panel); color: var(--ink-dim); border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; }
 
     /* finding / candidates */
     .center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 24px; color: var(--ink-dim); gap: 10px; }
@@ -602,8 +614,8 @@
       <div class="wz-bar" id="wzBar"></div>
       <div class="wz-row">
         <div class="wz-txt"><div class="wz-k" id="wzK"></div><h1 id="wzT"></h1><p id="wzP"></p></div>
-        <div class="wz-tools"><button class="btn quiet" id="wzMore" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Menu" title="Menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button>
-          <div class="wz-menu" id="wzMenu"><button id="wzImportAgain" type="button">Reload guide</button><button id="wzAll" type="button">View all</button><button id="wzOver" class="danger" type="button">Start over</button></div></div>
+        <div class="wz-tools"><button class="btn wz-guide" id="wzGuide" type="button" title="The reading, the sermon and the prayer fill in from the guide. Songs already prepared stay as they are."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5"/><path d="M7.5 9.5 12 5l4.5 4.5"/><path d="M5 15.5V18a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 18v-2.5"/></svg><span id="wzGuideT">Bring in the worship guide</span><span class="wz-guide-s">Worship guide</span></button><button class="btn quiet" id="wzMore" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Menu" title="Menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button>
+          <div class="wz-menu" id="wzMenu"><button id="wzAll" type="button">View all</button><button id="wzOver" class="danger" type="button">Start over</button></div></div>
       </div>
     </div>
     <div class="rail" id="rail"></div>
@@ -988,7 +1000,7 @@
       lbl.appendChild(el('span', 'sub', '')); lbl.lastChild.id = 'progText';
       rail.appendChild(lbl);
       if (!wizOn) {
-        var back = wizBackTo(), gd = el('button', 'btn primary guided', back ? '← Back to step ' + (back.i + 1) + ' · ' + back.title : '← Back to the steps');
+        var back = wizBackTo(), gd = el('button', 'btn guided', back ? '← Back to step ' + (back.i + 1) + ' · ' + back.title : '← Back to the steps');
         gd.type = 'button'; gd.onclick = function () { wizSet(true); }; rail.appendChild(gd);
       }
       // the whole Sunday from the worship guide in one go
@@ -2101,6 +2113,10 @@
           pv.appendChild(d); n++;
         });
       });
+      // STRICT: the CCLI line is on the last slide of every song, here as on the TV and the stream (sheet.js buildItem).
+      // The After Prayer Song shows only the logo on the TV, so it has none.
+      var cur = curItem(), last = pv.lastElementChild;
+      if (last && !(cur && cur.after) && S.CCLI_LINE) last.appendChild(el('div', 'pv-credit', S.CCLI_LINE));
       document.getElementById('pvCount').textContent = n ? n + (n === 1 ? ' slide' : ' slides') : '';
     }
     // light the one word on the right that the cursor is on
@@ -2179,6 +2195,7 @@
         sl.lines.forEach(function (line) { var ln = el('div', 'pv-line', ''); if (sl.rich) ln.innerHTML = S.markup(line); else ln.textContent = line; d.appendChild(ln); });
         if (sl.pic) { var im = document.createElement('img'); im.className = 'pv-pic'; im.alt = ''; im.src = picLocal[sl.pic] || sl.pic; d.appendChild(im); }
         if (sl.cue) d.appendChild(el('div', 'pv-cue', sl.cue));
+        if (sl.credit) d.appendChild(el('div', 'pv-credit', sl.credit));
         pv.appendChild(d);
       });
       var c = document.getElementById('pvCount');
@@ -2884,16 +2901,36 @@
       });
       return g;
     }
-    // A second import, onto a page that already has work on it, keeps that work. Only what the guide has and the
-    // page lacks is added: a missing reading, songs that are not on the list, an empty sermon field, the prayer.
+    // The guide can come in at any point, from any step, even after the songs are prepared. Bringing it in onto a
+    // page that already has work fills the reading (passage and reader), the sermon (title, passage, So That, outline)
+    // and the closing prayer. Song work is never touched: no song's words, recording, breaks, waits or start time,
+    // and nothing already on the page is moved. A song the guide names that is missing here is added only when a
+    // song slot is still empty.
+    // Each field the guide fills is remembered on the item (`gv`, what the guide put there). A later copy of the
+    // guide replaces a field only while it is empty or still exactly what the earlier guide put in, so anything
+    // typed here is kept.
     function hasWork() { return order.some(function (it) { return !(it.type === 'words' && it.id === 'lords-table'); }); }
+    function blankText(v) { return !v || !String(v).replace(/[\s._\-]/g, ''); }
+    function fillFromGuide(it, field, value) {
+      if (!value) return false;
+      var gv = it.gv || (it.gv = {});
+      if (it[field] === value) { gv[field] = value; return false; }
+      if (!blankText(it[field]) && it[field] !== gv[field]) return false;      // typed here: kept
+      it[field] = value; gv[field] = value; return true;
+    }
+    function guideStamp(it, fields) { var gv = it.gv = it.gv || {}; fields.forEach(function (f) { if (it[f]) gv[f] = it[f]; }); return it; }
     function mergeGuide(g) {
       var added = [], firstKey = null;
       pick = null; swapKey = null;
       function note(it, label) { if (it && !firstKey) firstKey = it.key; added.push(label); }
       var reading = firstOf('scripture');
-      if (g.reading && !reading) { reading = addItem({ type: 'scripture', ref: g.reading, who: g.reader, version: defaultVersion(), verses: [] }); note(reading, 'the reading (' + g.reading + ')'); autoFetch(reading); }
-      else if (g.reading && !reading.ref) { reading.ref = g.reading; if (!reading.who) reading.who = g.reader; note(reading, 'the reading (' + g.reading + ')'); autoFetch(reading); }
+      if (g.reading && !reading) { reading = addItem(guideStamp({ type: 'scripture', ref: g.reading, who: g.reader, version: defaultVersion(), verses: [] }, ['ref', 'who'])); note(reading, 'the reading (' + g.reading + ')'); autoFetch(reading); }
+      else if (reading) {
+        var rb = [];
+        if (fillFromGuide(reading, 'ref', g.reading)) { reading.verses = []; rb.push(g.reading); autoFetch(reading); }
+        if (fillFromGuide(reading, 'who', g.reader)) rb.push('read by ' + g.reader);
+        if (rb.length) note(reading, 'the reading (' + rb.join(', ') + ')');
+      }
       // each name in the guide is either a song we already have or a new one to find
       function resolve(name) { var top = S.searchLibrary(name, 1)[0]; return top && top.score >= 80 ? { slug: top.slug, title: top.title, lib: true } : { slug: S.slugify(name), title: name, lib: false }; }
       var s1 = g.songs1.map(resolve), s2 = g.songs2.map(resolve), closing = s2.map(function (x) { return x.slug; });
@@ -2918,12 +2955,12 @@
       }
       addSongs(s1, true);
       var sermon = firstOf('sermon');
-      if (!sermon && (g.title || g.points.length)) note(addItem({ type: 'sermon', title: g.title, passage: g.passage, thesis: g.thesis, points: g.points, from: stamp(g.points) }), 'the sermon with ' + g.points.length + ' points');
+      if (!sermon && (g.title || g.points.length)) note(addItem(guideStamp({ type: 'sermon', title: g.title, passage: g.passage, thesis: g.thesis, points: g.points, from: stamp(g.points) }, ['title', 'passage', 'thesis'])), 'the sermon' + (g.points.length ? ' with ' + g.points.length + ' points' : ''));
       else if (sermon) {
         var bits = [];
-        if (g.title && !sermon.title) { sermon.title = g.title; bits.push('title'); }
-        if (g.passage && !sermon.passage) { sermon.passage = g.passage; bits.push('passage'); }
-        if (g.thesis && !sermon.thesis) { sermon.thesis = g.thesis; bits.push('So That'); }
+        if (fillFromGuide(sermon, 'title', g.title)) bits.push('title');
+        if (fillFromGuide(sermon, 'passage', g.passage)) bits.push('passage');
+        if (fillFromGuide(sermon, 'thesis', g.thesis)) bits.push('So That');
         if (g.points.length && !(sermon.points || []).filter(String).length) { sermon.points = g.points; sermon.from = stamp(g.points); bits.push(g.points.length + ' points'); }
         // the outline came from an earlier copy of the guide and nobody has changed it here: the guide's new outline replaces it
         else if (g.points.length && sermon.from && stamp(sermon.points) === sermon.from && stamp(g.points) !== sermon.from) { sermon.points = g.points; sermon.from = stamp(g.points); bits.push('new outline'); }
@@ -2933,17 +2970,18 @@
       if (!order.some(function (it) { return it.type === 'words' && it.id === 'lords-table'; })) addItem({ type: 'words', id: 'lords-table' });
       addSongs(s2, false);
       var prayer = firstOf('prayer');
-      if (g.prayer && !prayer) note(addItem({ type: 'prayer', who: g.prayer }), 'closing prayer (' + g.prayer + ')');
-      else if (g.prayer && !prayer.who) { prayer.who = g.prayer; note(prayer, 'closing prayer (' + g.prayer + ')'); }
-      order = canonical(); persistOrder();
+      if (g.prayer && !prayer) note(addItem(guideStamp({ type: 'prayer', who: g.prayer }, ['who'])), 'closing prayer (' + g.prayer + ')');
+      else if (prayer && fillFromGuide(prayer, 'who', g.prayer)) note(prayer, 'closing prayer (' + g.prayer + ')');
+      // nothing already on the page moves: new items went into their slots as they were added
+      persistOrder();
       if (firstKey) select(firstKey); else { renderRail(); renderMain(); }
-      toast(added.length ? 'Added ' + added.join(', ') + '. The rest of this page was kept as it was.' : 'Nothing was missing. This page was kept as it was.', 'ok', true);
+      toast(added.length ? 'Filled in ' + added.join(', ') + '. Song work was kept as it was.' : 'Nothing new in the guide. This page was kept as it was.', 'ok', true);
     }
     function applyGuide(g) {
       if (hasWork()) { mergeGuide(g); return; }
       var report = [];
       order = []; pick = null;
-      if (g.reading) { addItem({ type: 'scripture', ref: g.reading, who: g.reader, version: defaultVersion(), verses: [] }); report.push('the reading (' + g.reading + ')'); }
+      if (g.reading) { addItem(guideStamp({ type: 'scripture', ref: g.reading, who: g.reader, version: defaultVersion(), verses: [] }, ['ref', 'who'])); report.push('the reading (' + g.reading + ')'); }
       function addSongs(names) {
         names.forEach(function (name) {
           var top = S.searchLibrary(name, 1)[0];
@@ -2952,11 +2990,11 @@
         });
       }
       addSongs(g.songs1);
-      if (g.title || g.points.length) { addItem({ type: 'sermon', title: g.title, passage: g.passage, thesis: g.thesis, points: g.points, from: stamp(g.points) }); report.push('the sermon with ' + g.points.length + ' points'); }
+      if (g.title || g.points.length) { addItem(guideStamp({ type: 'sermon', title: g.title, passage: g.passage, thesis: g.thesis, points: g.points, from: stamp(g.points) }, ['title', 'passage', 'thesis'])); report.push('the sermon' + (g.points.length ? ' with ' + g.points.length + ' points' : '')); }
       if (!saved['lords-table']) saved['lords-table'] = { title: 'The Lord’s Table', lyrics: [] };
       addItem({ type: 'words', id: 'lords-table' });
       addSongs(g.songs2);
-      if (g.prayer) { addItem({ type: 'prayer', who: g.prayer }); report.push('closing prayer (' + g.prayer + ')'); }
+      if (g.prayer) { addItem(guideStamp({ type: 'prayer', who: g.prayer }, ['who'])); report.push('closing prayer (' + g.prayer + ')'); }
       order = canonical(); persistOrder();
       var reading = firstOf('scripture');
       if (reading) autoFetch(reading);
@@ -2968,6 +3006,7 @@
       var v = it.version || 'WEB', bible = bibleFor(v);
       if (!bible && v !== 'WEB' && v !== 'KJV') return;
       (bible ? S.fetchPassageBible(it.ref, bible, bibleKey()) : S.fetchPassage(it.ref, v.toLowerCase())).then(function (p) {
+        if (it.gv && it.gv.ref === it.ref) it.gv.ref = p.ref;      // the tidied reference still counts as the guide's
         it.ref = p.ref; it.verses = p.verses; it.version = p.version; persistOrder(); renderRail(); if (current === it.key) renderMain();
       }).catch(function () {});
     }
@@ -3440,6 +3479,7 @@
       var v = it.version || defaultVersion(), bible = bibleFor(v);
       if (!bible && v !== 'WEB' && v !== 'KJV') { v = 'WEB'; bible = null; }
       (bible ? S.fetchPassageBible(it.ref, bible, bibleKey()) : S.fetchPassage(it.ref, v.toLowerCase())).then(function (p) {
+        if (it.gv && it.gv.ref === it.ref) it.gv.ref = p.ref;      // the tidied reference still counts as the guide's
         it.ref = p.ref; it.verses = p.verses; it.version = p.version; persistOrder(); done(null);
       }).catch(function (e) { done(e || new Error('')); });
     }
@@ -3588,7 +3628,8 @@
       var it = st.item; if (!it) return 'none';
       if (it.type === 'song') { var sg = songOf(it.slug); return hashOf(it.slug + '|' + (sg.youtube || '') + '|' + (it.start || '') + '|' + JSON.stringify(sg.lyrics || [])); }
       if (it.type === 'words') return hashOf(JSON.stringify(saved[it.id] || {}));
-      return hashOf(JSON.stringify(plain(it)));
+      var o = plain(it); delete o.gv;          // what the guide once put in is bookkeeping, not something to check again
+      return hashOf(JSON.stringify(o));
     }
     function apConfirmed(it) { try { return localStorage.getItem('lbc-ap-confirmed') === it.slug; } catch (e) { return false; } }
     function stWaiting(st) { return !!(st.item && st.item.type === 'song' && finding[st.item.slug]); }
@@ -3837,7 +3878,9 @@
       }
       // only where Continue cannot be pressed yet: a step that is ready is confirmed, not skipped
       document.getElementById('wzSkip').hidden = !(st && st.kind === 'item' && f && f.off && !full && !asking && !stSeen(st) && !stEmptyOk(st));
-      document.getElementById('wzImportAgain').style.display = start ? 'none' : '';
+      // the worship guide can come in from any step (the opening question asks for it on its own)
+      var gb = document.getElementById('wzGuide'); gb.hidden = start; gb.disabled = importBusy;
+      put('wzGuideT', importBusy ? 'Reading the guide…' : 'Bring in the worship guide');
       document.getElementById('wzOver').style.display = hasWork() ? '' : 'none';
       // its own screens are redrawn when what they show has changed
       if (!current && !pick) {
@@ -3869,7 +3912,7 @@
     });
     document.getElementById('wzAll').onclick = function () { wizSet(false); };
     document.getElementById('wzOver').onclick = function () { startOver(); };
-    document.getElementById('wzImportAgain').onclick = function () { if (!importBusy) document.getElementById('guideFile').click(); };
+    document.getElementById('wzGuide').onclick = function () { if (!importBusy) document.getElementById('guideFile').click(); };
     setInterval(function () { if (wizOn && !document.hidden) { try { paintWiz(); } catch (e) {} } }, 1500);
 
     // ───────────────────────────── boot
