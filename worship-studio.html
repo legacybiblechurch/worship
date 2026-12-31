@@ -772,6 +772,7 @@
       if (it.type === 'song' && pick === AFTER_SLOT) it.after = true;      // chosen from the After Prayer Song row
       // a picture (a report, a graph) starts right after the sermon. The arrows move it from there.
       if (it.type === 'picture') {
+        if (seen.noMedia) { delete seen.noMedia; keepSeen(); }
         var at = -1; order.forEach(function (x, i) { if (x.type === 'sermon') at = i; });
         if (at >= 0) order.splice(at + 1, 0, it); else order.push(it);
         persistOrder(); return it;
@@ -1112,7 +1113,8 @@
         go: function () { if (memory) select(memory.key); else { current = null; pick = null; renderRail(); renderMain(); } } });
       // a graph or a report for the TV: most Sundays have none, so the row is optional until one is added
       var picture = firstOf('picture'), picN = picture && picture.pics ? picture.pics.length : 0;
-      steps.splice(4, 0, { title: 'Extra Media', kind: 'item', item: picture || null, optional: !picture, done: !!(picture && itemReady(picture)),
+      // Remove from Sunday on the media takes the row off the list for this Sunday. Picture under Full order brings it back
+      if (picture || !seen.noMedia) steps.splice(4, 0, { title: 'Extra Media', kind: 'item', item: picture || null, optional: !picture, done: !!(picture && itemReady(picture)),
         note: !picture ? 'Optional. A graph or a report for the TV' : !picN ? 'Click here and choose the file' : (picture.title ? picture.title + ' · ' : '') + (picN === 1 ? '1 slide' : picN + ' slides'),
         go: function () { var it = picture || addItem({ type: 'picture', title: '', pics: [] }); select(it.key); } });
       // one closing song is a normal Sunday: an empty Closing Song 2 never holds Sunday up
@@ -1176,6 +1178,7 @@
     }
     function remove(key) {
       var it = order.filter(function (x) { return x.key === key; })[0]; if (!it) return;
+      var wasAt = wizOn && wizAt !== null ? wizIndex(buildSteps()) : -1;
       if (it.type === 'song') {
         var slug = it.slug, s = songOf(slug);
         if (dirty[slug] && !confirm('“' + s.title + '” has unsaved edits. Remove it from Sunday anyway?')) return;
@@ -1183,11 +1186,13 @@
         if (!hasSong(slug)) { delete dirty[slug]; delete finding[slug]; delete found[slug]; }
       } else {
         order = order.filter(function (x) { return x.key !== key; });
+        if (it.type === 'picture' && !firstOf('picture')) { seen.noMedia = true; seen.ok['Extra Media'] = 'skip'; keepSeen(); }
         if (it.type === 'memory') { try { localStorage.setItem(MEM_OFF, it.id || 'x'); } catch (e) {} mem = { st: 'off' }; }
       }
       persistOrder(); persistFinding();
       if (current === key) current = order[0] ? order[0].key : null;
-      if (wizOn && wizAt !== null) { var at = wizIndex(buildSteps()); if (at >= 0) { wizGo(at); return; } }
+      // a row that left the list hands over to the step that took its place
+      if (wizOn && wizAt !== null) { var at = wizIndex(buildSteps()); if (at < 0) at = wasAt; if (at >= 0) { wizGo(at); return; } }
       renderRail(); renderMain();
     }
 
