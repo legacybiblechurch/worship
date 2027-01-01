@@ -230,7 +230,7 @@
   <script src="js/worship-songs.js"></script>
   <script src="js/worship-service.js"></script>
   <script src="js/church.js?v=1"></script>
-  <script src="js/sheet.js?v=49"></script>
+  <script src="js/sheet.js?v=50"></script>
   <script>
     var SONGS_BUILT = [];
     var songsReady  = false;
@@ -347,8 +347,9 @@
         for (var q = 0; q < subs.length; q++) subs[q].innerHTML = subs[q].innerHTML.replace(/^(?:\u2003|&emsp;)+/, '');
         slideLines.style.fontSize = '';
         if (slide.prose) {
-          var room = window.innerHeight * 0.84, size = parseFloat(getComputedStyle(slideLines).fontSize) || 40, tries = 0;
-          while (slideLines.scrollHeight > room && tries++ < 14) { size *= 0.94; slideLines.style.fontSize = size + 'px'; }
+          // the reference above the words takes room too: without it a very long verse pushed it into the TV's trimmed edge
+          var room = window.innerHeight * 0.86 - (slideLabel.offsetHeight ? slideLabel.offsetHeight + (parseFloat(getComputedStyle(slideLabel).marginBottom) || 0) : 0), size = parseFloat(getComputedStyle(slideLines).fontSize) || 40, tries = 0;
+          while (slideLines.scrollHeight > room && tries++ < 24) { size *= 0.94; slideLines.style.fontSize = size + 'px'; }
         } else {
           try { fitSlide(slide); } catch (e) {}
         }

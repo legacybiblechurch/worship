@@ -596,8 +596,10 @@
   // the English Bibles this key may read: [{id, abbr, name}]
   function bibleList(key) {
     return bibleCall('/bibles?language=eng', key).then(function (j) {
-      var seen = {};
-      return (j.data || []).map(function (b) {
+      var seen = {}, list = j.data || [];
+      // the church reads the NASB 1995. A key that also opens the 2020 NASB must never serve that one under the same label
+      if (list.some(function (b) { return /^(eng)?NASB1995$/i.test(b.abbreviation); })) list = list.filter(function (b) { return !/^(eng)?NASB(2020)?$/i.test(b.abbreviation); });
+      return list.map(function (b) {
         // the label people see: API.Bible says NASB1995, the church says NASB
         return { id: b.id, abbr: String(b.abbreviation || '').replace(/^eng/, '').toUpperCase().replace(/^NASB1995$/, 'NASB'), name: b.name };
       }).filter(function (b) { if (!b.abbr || seen[b.abbr]) return false; seen[b.abbr] = true; return true; });

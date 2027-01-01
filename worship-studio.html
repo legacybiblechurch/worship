@@ -691,7 +691,7 @@
     try { (function () { var k = JSON.parse(localStorage.getItem('lbc-studio-just-set') || 'null'); if (k && k.text && Date.now() - k.at < 600000) new Function(k.text)(); else localStorage.removeItem('lbc-studio-just-set'); })(); } catch (e) {}
   </script>
   <script src="js/church.js?v=1"></script>
-  <script src="js/sheet.js?v=49"></script>
+  <script src="js/sheet.js?v=50"></script>
   <script>
   (function () {
     'use strict';
@@ -751,15 +751,24 @@
     function isMedia(it) { return it.type === 'video' || it.type === 'logo' || it.type === 'picture'; }
     // the memory passage starts right after the reading. Moved somewhere else on purpose, it stays there
     function staysPut(it) { return isMedia(it) || it.type === 'memory'; }
+    // The opening song is the first song before the sermon and the Lord's Table. A closing song is never taken for it:
+    // when the opening song was removed or skipped, its row is empty and the closing songs keep their own places.
+    function openingSong() {
+      for (var i = 0; i < order.length; i++) {
+        if (order[i].type === 'sermon' || order[i].type === 'words') return null;
+        if (order[i].type === 'song' && !order[i].after) return order[i];
+      }
+      return null;
+    }
     function rankOf(it) {
       if (it.type === 'song') {
         if (it.after) return AFTER_RANK;
-        var first = order.filter(function (x) { return x.type === 'song' && !x.after; })[0]; return first && first.key === it.key ? 1 : 4;
+        var first = openingSong(); return first && first.key === it.key ? 1 : 4;
       }
       return RANK[it.type] != null ? RANK[it.type] : 5;
     }
-    function rankForNew(it) {
-      if (it.type === 'song') return it.after ? AFTER_RANK : order.some(function (x) { return x.type === 'song' && !x.after; }) ? 4 : 1;
+    function rankForNew(it, closing) {
+      if (it.type === 'song') return it.after ? AFTER_RANK : closing || pick === 'Closing Song 1' || pick === 'Closing Song 2' || openingSong() ? 4 : 1;
       return RANK[it.type] != null ? RANK[it.type] : 5;
     }
     function insertRanked(it, rank) {
@@ -767,7 +776,7 @@
       for (var i = 0; i < order.length; i++) { if (!isMedia(order[i]) && rankOf(order[i]) > rank) { order.splice(i, 0, it); return; } }
       order.push(it);
     }
-    function addItem(it) {
+    function addItem(it, closing) {
       it = withKey(it);
       if (it.type === 'song' && pick === AFTER_SLOT) it.after = true;      // chosen from the After Prayer Song row
       // a picture (a report, a graph) starts right after the sermon. The arrows move it from there.
@@ -777,7 +786,7 @@
         if (at >= 0) order.splice(at + 1, 0, it); else order.push(it);
         persistOrder(); return it;
       }
-      insertRanked(it, rankForNew(it)); persistOrder(); return it;
+      insertRanked(it, rankForNew(it, closing)); persistOrder(); return it;
     }
     // the order the list would have if every ranked item sat in its slot (media where it is)
     function canonical() {
@@ -802,6 +811,19 @@
       if (Array.isArray(o) && o.length && base === JSON.stringify(published.map(plain))) order = o.map(function (x) { return withKey(typeof x === 'string' ? { type: 'song', slug: x } : x); });
       else localStorage.removeItem(ORDER_KEY);
     } catch (e) {}
+    // The Lord's Table words typed here are kept the same way until Sunday is set: a reload used to drop them.
+    var SAVED_KEY = 'lbc-studio-saved';
+    try {
+      var sv = JSON.parse(localStorage.getItem(SAVED_KEY) || 'null');
+      if (sv && sv.saved && typeof sv.saved === 'object' && sv.base === JSON.stringify(S.saved())) saved = sv.saved;
+      else localStorage.removeItem(SAVED_KEY);
+    } catch (e) {}
+    // an item's slides as they are on this page. The shared builder reads the Lord's Table words from the service that
+    // is set, so without this the preview kept showing the old words while new ones were typed.
+    function slidesNow(it) {
+      var set = window.WORSHIP_SAVED; window.WORSHIP_SAVED = saved;
+      try { return S.buildItem(plain(it)).slides; } finally { window.WORSHIP_SAVED = set; }
+    }
     try { finding = JSON.parse(localStorage.getItem(FIND_KEY) || '{}') || {}; } catch (e) {}
     // a song that is in the library with its words is not being found, whatever an old note on this computer says
     Object.keys(finding).forEach(function (slug) { var d = LIB[slug]; if (d && d.lyrics && d.lyrics.length) delete finding[slug]; });
@@ -874,7 +896,7 @@
         method: opts.method || 'GET',
         headers: { 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + token(), 'X-GitHub-Api-Version': '2022-11-28' },
         body: opts.body
-      }).then(function (r) {
+      }).catch(function () { throw new Error('The website could not be reached. Check the internet connection and try again.'); }).then(function (r) {
         return r.text().then(function (t) {
           var j = null; try { j = JSON.parse(t); } catch (e) {}
           if (!r.ok) {
@@ -985,7 +1007,11 @@
       return S.itemTitle(it);
     }
     function anyDirty() { return Object.keys(dirty).some(function (k) { return dirty[k]; }); }
-    function persistOrder() { try { localStorage.setItem(ORDER_KEY, JSON.stringify(order)); localStorage.setItem(BASE_KEY, JSON.stringify(published.map(plain))); } catch (e) {} }
+    function persistOrder() { try { localStorage.setItem(ORDER_KEY, JSON.stringify(order)); localStorage.setItem(BASE_KEY, JSON.stringify(published.map(plain))); persistSaved(); } catch (e) {} }
+    function persistSaved() {
+      var base = JSON.stringify(S.saved());
+      if (JSON.stringify(saved) === base) localStorage.removeItem(SAVED_KEY); else localStorage.setItem(SAVED_KEY, JSON.stringify({ base: base, saved: saved }));
+    }
     function persistFinding() { try { localStorage.setItem(FIND_KEY, JSON.stringify(finding)); } catch (e) {} }
 
     function toast(msg, kind, sticky) {
@@ -1079,7 +1105,7 @@
     }
     function buildSteps() {
       var songsIn = order.filter(function (it) { return it.type === 'song' && !it.after; });
-      var opening = songsIn[0], closing = songsIn.slice(1), exit = order.filter(function (it) { return it.type === 'song' && it.after; })[0];
+      var opening = openingSong(), closing = songsIn.filter(function (it) { return it !== opening; }), exit = order.filter(function (it) { return it.type === 'song' && it.after; })[0];
       var reading = firstOf('scripture'), sermon = firstOf('sermon'), table = firstOf('words'), prayer = firstOf('prayer');
       function songNote(it) { return finding[it.slug] ? 'Finding “' + itemTitle(it) + '”… about a minute' : !itemReady(it) ? '“' + itemTitle(it) + (it.after ? '” needs a recording' : '” needs its words') : dirty[it.slug] ? '“' + itemTitle(it) + '” has edits to save' : ''; }
       function songOk(it) { return !!it && itemReady(it) && !finding[it.slug] && !dirty[it.slug]; }
@@ -2205,7 +2231,7 @@
     // What the TV will show for this item, from the same builder every page uses.
     function paintItemPreview(it) {
       var pv = document.getElementById('preview'); if (!pv) return;
-      var slides = S.buildItem(plain(it)).slides;
+      var slides = slidesNow(it);
       pv.innerHTML = '';
       slides.forEach(function (sl, si) {
         var d = el('div', 'pv'); d.dataset.block = si;
@@ -2875,8 +2901,8 @@
       }).then(function () {
         published = order.map(plain); window.WORSHIP_FOR = targetSunday(new Date());
         try { localStorage.setItem('lbc-studio-just-set', JSON.stringify({ at: Date.now(), text: serviceText })); } catch (e) {}
-        persistOrder();
         window.WORSHIP_SAVED = JSON.parse(JSON.stringify(saved));
+        persistOrder();
         RS.done();
       }).catch(function (e) { RS.fail(e.message); })
         .then(function () { publishing = false; renderRail(); });
@@ -3028,8 +3054,8 @@
       function place(slug, opening) {
         var songs = order.filter(function (x) { return x.type === 'song' && !x.after; });
         // the opening song is missing and a closing song is sitting in its place: the new one goes first
-        if (opening && songs.length && closing.indexOf(songs[0].slug) >= 0) { var it = withKey({ type: 'song', slug: slug }); order.splice(order.indexOf(songs[0]), 0, it); return it; }
-        return addItem({ type: 'song', slug: slug });
+        if (opening && openingSong() && closing.indexOf(songs[0].slug) >= 0) { var it = withKey({ type: 'song', slug: slug }); order.splice(order.indexOf(songs[0]), 0, it); return it; }
+        return addItem({ type: 'song', slug: slug }, !opening);
       }
       // Every song slot the guide has is already filled here: the songs were chosen on this page, so the guide's
       // own song names are left out. (Otherwise a song swapped for another would come back as an extra row.)
@@ -3073,18 +3099,23 @@
       var report = [];
       order = order.filter(function (it) { return it.type === 'memory'; }); pick = null;      // the memory passage came from the app, not the guide: it stays
       if (g.reading) { addItem(guideStamp({ type: 'scripture', ref: g.reading, who: g.reader, version: defaultVersion(), verses: [] }, ['ref', 'who'])); report.push('the reading (' + g.reading + ')'); }
-      function addSongs(names) {
+      function addSongs(names, closing) {
         names.forEach(function (name) {
           var top = S.searchLibrary(name, 1)[0];
-          if (top && top.score >= 80) { if (!hasSong(top.slug)) addItem({ type: 'song', slug: top.slug }); report.push('“' + top.title + '”'); }
-          else { report.push('“' + name + '” (new: it will be found)'); setTimeout(function () { findNew(name); }, 50); }
+          if (top && top.score >= 80) { if (!hasSong(top.slug)) addItem({ type: 'song', slug: top.slug }, closing); report.push('“' + top.title + '”'); }
+          else {
+            // a new song takes its place now: added when its search starts, a new opening song landed behind the closing songs
+            report.push('“' + name + '” (new: it will be found)');
+            var slug = S.slugify(name); if (connected && slug && !hasSong(slug)) { addItem({ type: 'song', slug: slug }, closing); songOf(slug).title = name; }
+            setTimeout(function () { findNew(name); }, 50);
+          }
         });
       }
-      addSongs(g.songs1);
+      addSongs(g.songs1, false);
       if (g.title || g.points.length) { addItem(guideStamp({ type: 'sermon', title: g.title, passage: g.passage, thesis: g.thesis, points: g.points, from: stamp(g.points) }, ['title', 'passage', 'thesis'])); report.push('the sermon' + (g.points.length ? ' with ' + g.points.length + ' points' : '')); }
       if (!saved['lords-table']) saved['lords-table'] = { title: 'The Lord’s Table', lyrics: [] };
       addItem({ type: 'words', id: 'lords-table' });
-      addSongs(g.songs2);
+      addSongs(g.songs2, true);
       if (g.prayer) { addItem(guideStamp({ type: 'prayer', who: g.prayer }, ['who'])); report.push('closing prayer (' + g.prayer + ')'); }
       order = canonical(); persistOrder();
       var reading = firstOf('scripture');
@@ -3684,7 +3715,7 @@
       }
 
       if (it.type === 'words') {
-        var w = saved[it.id], slides = w && w.lyrics && w.lyrics.length ? S.buildItem(plain(it)).slides : [];
+        var w = saved[it.id], slides = w && w.lyrics && w.lyrics.length ? slidesNow(it) : [];
         main.innerHTML = head0 + apOpen('', 'Lord’s Table') +
           (slides.length ? (w.ref ? '<p class="wz-ref">' + esc(w.ref) + '</p>' : '') + '<p>The TV shows this passage during the Lord’s Table. If it is correct there is nothing to change.</p>' : '<p>The TV shows a passage during the Lord’s Table. There is none yet.</p>') +
           '<div class="ap-btns"><button class="btn' + (slides.length ? ' quiet' : '') + '" id="wzFix" type="button">' + (slides.length ? 'Edit the passage' : 'Type the passage') + '</button></div>' +
@@ -3836,7 +3867,7 @@
       wizGo(back ? back.i : wizReach(steps));
     }
     var WIZ_HELP = {
-      'Scripture Reading': 'Type the passage the way the guide has it. Psalm 24 or John 3:16-21. Then click Get the passage.',
+      'Scripture Reading': 'Type the passage the way the guide has it. Psalm 24 or John 3:16-21. Then press Enter.',
       'Opening Song': 'Type the song name. Songs we have sung come up as you type. A new one is found for you.',
       'Sermon': 'Type the title and the passage. Then the points with one on each line.',
       'Lord’s Table': 'Type what the TV shows during the Table. These words stay from week to week.',

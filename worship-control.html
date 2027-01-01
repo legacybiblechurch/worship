@@ -562,7 +562,7 @@
   <script src="js/worship-songs.js"></script>
   <script src="js/worship-service.js"></script>
   <script src="js/church.js?v=1"></script>
-  <script src="js/sheet.js?v=49"></script>
+  <script src="js/sheet.js?v=50"></script>
   <script src="js/sermon-recorder.js?v=6"></script>
   <script>
 
@@ -579,9 +579,12 @@
 
     function buildSongs(items) { return items; }
 
+    var DAY_KEY = 'lbc-worship-day';      // the day at the church the saved place belongs to
+    function churchDay() { var n = churchNow(); return n.y + '-' + n.m + '-' + n.d; }
     function broadcast() {
       var state = { songIndex: songIdx, slideIndex: slideIdx, blank: isBlank, streamLogo: streamLogo };
       localStorage.setItem('lbc-worship-state', JSON.stringify(state));
+      try { localStorage.setItem(DAY_KEY, churchDay()); } catch (e) {}
       channel.postMessage(state);
       // a remote never sends where the service is on its own: only a press does (see press()). A phone checking
       // whether the laptop is already running the service sends nothing until it knows (Net.holding).
@@ -1005,7 +1008,9 @@
       songs = buildSongs(items);
       try {
         var saved = JSON.parse(localStorage.getItem('lbc-worship-state') || 'null');
-        if (saved && saved.songIndex != null) {
+        // the place is picked up again the same day only. A new Sunday starts at the top: it used to open on the
+        // slide where the Sunday before ended, blanked or with the camera covered if it was left that way
+        if (saved && saved.songIndex != null && localStorage.getItem(DAY_KEY) === churchDay()) {
           songIdx = saved.songIndex || 0;
           slideIdx = saved.slideIndex || 0;
           isBlank = !!saved.blank;
@@ -1113,7 +1118,7 @@
       paintBlank();
       render();
       var st = { songIndex: songIdx, slideIndex: slideIdx, blank: isBlank, streamLogo: streamLogo };
-      try { localStorage.setItem('lbc-worship-state', JSON.stringify(st)); } catch (e) {}
+      try { localStorage.setItem('lbc-worship-state', JSON.stringify(st)); localStorage.setItem(DAY_KEY, churchDay()); } catch (e) {}
       channel.postMessage(st);
       applyingRemote = false;
     }
